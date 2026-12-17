@@ -1,6 +1,6 @@
 """Zero-dependency SQLite WAL registry for Wingnut hypotheses, runs, and receipts.
 
-Modeled on Desalzes/Calc_Theory's experiment_registry and Project Cairn's
+Modeled on private-math-repo's experiment_registry and the private orchestration project's
 Verifier receipt discipline so experiments remain auditable without paid SaaS
 dependencies.
 """

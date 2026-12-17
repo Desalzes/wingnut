@@ -1,6 +1,6 @@
 # Foundational Research: Bottlenecks, Prior Art, and Ecosystem Reuse
 
-This document addresses Foundational Questions **A** (What are we actually trying to invent or improve?), **B** (What has already been invented?), and **F** (What can we reuse from `Calc_Theory` and Cairn?) as of December 2026.
+This document addresses Foundational Questions **A** (What are we actually trying to invent or improve?), **B** (What has already been invented?), and **F** (What can we reuse from existing private and public upstream work?) as of December 2026.
 
 ---
 
@@ -17,7 +17,7 @@ Modern general-purpose CPUs and data-parallel GPUs are not uniformly "fast"; the
 
 2. **GPU Warp Divergence, Register Pressure, and Latency-Stalled Pipelines**:
    - GPUs hide `20`--`400` cycles of arithmetic and memory latency via massive SIMT multithreading across tens of thousands of resident threads.
-   - When an algorithm requires **large per-walker live state** -- for example, 256-bit prime-field Montgomery batch inversion across `B` independent pseudorandom walks (`secp256k1` kangaroo `SOTA+` in `Calc_Theory/_cuda_sota.cu`), where each additional batch slot consumes `4 x 32-bit` registers per 256-bit temporary (`px`, `py`, `dx`, `prod`) -- register-file capacity (`64K` 32-bit registers per SM) forces small per-thread batch factors (`B = 8`), leaving **33.75 field multiplications of Fermat inversion overhead per step** (`41.375` total `fe_mul`/step) or spilling catastrophically to L1/local memory.
+   - When an algorithm requires **large per-walker live state** -- for example, 256-bit prime-field Montgomery batch inversion across `B` independent pseudorandom walks (`secp256k1` kangaroo `SOTA+` in `private-math-repo/_cuda_sota.cu`), where each additional batch slot consumes `4 x 32-bit` registers per 256-bit temporary (`px`, `py`, `dx`, `prod`) -- register-file capacity (`64K` 32-bit registers per SM) forces small per-thread batch factors (`B = 8`), leaving **33.75 field multiplications of Fermat inversion overhead per step** (`41.375` total `fe_mul`/step) or spilling catastrophically to L1/local memory.
    - Similarly, bit-level permutations, irregular finite-field reductions (`256`--`381`-bit carries across 32-bit CUDA integer `addc.cc` chains), and data-dependent cycle-escape branches leave a large fraction of GPU tensor/FP32 silicon dark.
 
 3. **Sparse, Irregular, and Sub-Byte Precision Workloads**:
@@ -130,7 +130,7 @@ Wingnut explicitly documents prior art so existing mechanisms are built upon rat
 
 ---
 
-## Part F: Reuse Plan Across `Calc_Theory`, Project Cairn, and Sibling Repos
+## Part F: Reuse Plan Across `private-math-repo`, the private orchestration project, and Sibling Repos
 
 Wingnut is designed to extract maximum leverage from existing engineering without polluting or destabilizing active research repositories.
 
@@ -138,18 +138,18 @@ Wingnut is designed to extract maximum leverage from existing engineering withou
 
 | Source Repository | Specific Artifact / Subsystem | Wingnut Disposition | Rationale |
 | :--- | :--- | :--- | :--- |
-| `Desalzes/Calc_Theory` | `_cuda_sota.cu` 4x64-bit `secp256k1` `P_C = 2^32 + 977` fast reduction & `SOTA+` dual-candidate `P +/- J` batch step | **REUSE (Algorithmic Reference)** | Directly grounds `EXP-003` (`41.375` `fe_mul`/step at `B=8`, `52.05 M inv-steps/s` on RTX 5060 Ti) as a real, measured GPU baseline |
+| `private-math-repo` | `_cuda_sota.cu` 4x64-bit `secp256k1` `P_C = 2^32 + 977` fast reduction & `SOTA+` dual-candidate `P +/- J` batch step | **REUSE (Algorithmic Reference)** | Directly grounds `EXP-003` (`41.375` `fe_mul`/step at `B=8`, `52.05 M inv-steps/s` on RTX 5060 Ti) as a real, measured GPU baseline |
 | `Desalzes/semaev-s3-zero-count` (Public, `Apache-2.0`) | Finite-field Macaulay / `F_4` polynomial and Boolean ANF degree/rank evaluation kernels | **REUSE (Track 1 & 3 Benchmarks)** | Already public `Apache-2.0`; ideal irregular bit-level / small-prime algebraic workload for Track 1 LUT fabrics |
-| `Desalzes/Calc_Theory` | `ef003_cert` exact rational pivoted `LDL^T` factorization & `experiment_registry` + `cert-receipt-v1` schema | **REUSE (Pattern & Workload)** | Adapted into `wingnut_registry` and `schemas/experiment-receipt-v1.schema.json` with hardware evidence tiers |
-| `Desalzes/Calc_Theory` & `bnw-0.2btc-analysis` | Lean 4 RH/GRH formal studies; live puzzle search keys/intervals (`b1000`, `puzzlebox`) | **STRICTLY SEPARATE** | Pure analytic number theory has no hardware target; live puzzle targets must never enter an open-source public hardware repo |
-| `Desalzes/config-control-center` (Project Cairn) | `configctl`, colocated `jj v0.48.0` workspaces, `Beads (bd v1.4.0)` CAS task graph, `Verifier` receipt contract, `Git AI` `refs/notes/ai` | **REUSE AS EXTERNAL CONTROL PLANE** | Register `wingnut` as a managed repository in `~/harness/projects.toml`; do **not** rewrite task orchestration or multi-agent IPC inside `wingnut` |
-| `Desalzes/llm-research-lab` | `benchmarks/io_bound.py`, empirical `tandem.cpp v0.7.1`, `colibri v2.4.0`, and `inferssd` NVMe/RAM/VRAM MoE metrics | **REUSE (Track 2 Ground Truth)** | Provides real local hardware numbers (`~50.9 tok/s` `Qwen3.8-Flash-Next` RAM+VRAM vs. `1.5`--`2.55 tok/s` cold NVMe) to calibrate `EXP-002` |
-| `Desalzes/futures_daytrading` (`fdt-cairn`) | Trading strategies, NQ/MNQ bars, Topstep logic | **STRICTLY SEPARATE (0% Code)** | Zero domain overlap; touching `futures_daytrading` risks breaking pinned bot import hashes. Reuse **only** methodological ideas (clean-room worker vs. dual-ballot audit, Stage-0 deterministic gates) |
+| `private-math-repo` | `ef003_cert` exact rational pivoted `LDL^T` factorization & `experiment_registry` + `cert-receipt-v1` schema | **REUSE (Pattern & Workload)** | Adapted into `wingnut_registry` and `schemas/experiment-receipt-v1.schema.json` with hardware evidence tiers |
+| `private-math-repo` (analytic number theory studies) | Lean 4 RH/GRH formal studies | **STRICTLY SEPARATE** | Pure analytic number theory has no hardware target; live puzzle targets must never enter an open-source public hardware repo |
+| `private-orchestration-repo` (the private orchestration project) | `configctl`, colocated `jj v0.48.0` workspaces, `Beads (bd v1.4.0)` CAS task graph, `Verifier` receipt contract, `Git AI` `refs/notes/ai` | **REUSE AS EXTERNAL CONTROL PLANE** | Register `wingnut` as a managed repository in `the maintainer's local project registry`; do **not** rewrite task orchestration or multi-agent IPC inside `wingnut` |
+| `private-llm-lab` | `benchmarks/io_bound.py`, empirical `tandem.cpp v0.7.1`, `colibri v2.4.0`, and `inferssd` NVMe/RAM/VRAM MoE metrics | **REUSE (Track 2 Ground Truth)** | Provides real local hardware numbers (`~50.9 tok/s` `Qwen3.8-Flash-Next` RAM+VRAM vs. `1.5`--`2.55 tok/s` cold NVMe) to calibrate `EXP-002` |
+| Prior private quantitative work | Financial time-series strategies | **STRICTLY SEPARATE (0% Code)** | Zero domain overlap, and that repository's pinned import hashes must not be disturbed. Reuse **only** methodological ideas (clean-room worker vs. dual-ballot audit, Stage-0 deterministic gates) |
 
-### 2. How Project Cairn Manages Wingnut Without Duplication
+### 2. How the private orchestration project Manages Wingnut Without Duplication
 
-Rather than building a bespoke multi-agent runner inside `Desalzes/wingnut`, Cairn (`configctl` on `127.0.0.1:8820`) governs Wingnut research directly through its six `cairn-provider/1` interfaces:
+Rather than building a bespoke multi-agent runner inside `Desalzes/wingnut`, a private orchestration service (reached over loopback) governs Wingnut research directly through its six `orchestration-provider/1` interfaces:
 1. **Task Ownership & Checkpoints (`Task` via `bd v1.4.0`)**: Each hypothesis (`H1.1`..`H3.4`) and milestone maps to a Beads issue with `--if-status open` CAS claims and lease heartbeats so parallel agents never clobber the same RTL module or sweep.
-2. **Workspace Isolation (`Workspace` via colocated `jj v0.48.0`)**: Experimental sweeps execute inside isolated `jj` workspaces gated by Cairn's pre-export conflict check (`E_UNRESOLVED_CONFLICT`).
-3. **Evidence Tracking & Reproducibility (`Verifier`)**: Cairn's `Verifier` executes `python3 -m unittest` + `python3 -m wingnut_registry verify --root .` (and in Phase 1, `yosys`/`verilator` regressions), binding the input tree SHA, deterministic seed, exit status, and receipt SHA-256 into an immutable `cc-event/1` handoff record.
+2. **Workspace Isolation (`Workspace` via colocated `jj v0.48.0`)**: Experimental sweeps execute inside isolated `jj` workspaces gated by the orchestrator's pre-export conflict check (`E_UNRESOLVED_CONFLICT`).
+3. **Evidence Tracking & Reproducibility (`Verifier`)**: The orchestrator's `Verifier` executes `python3 -m unittest` + `python3 -m wingnut_registry verify --root .` (and in Phase 1, `yosys`/`verilator` regressions), binding the input tree SHA, deterministic seed, exit status, and receipt SHA-256 into an immutable `cc-event/1` handoff record.
 4. **Literature & Model Comparisons**: Model comparisons across independent hypothesis generators and clean-room critics attach off-remote provenance via `Git AI` (`refs/notes/ai`), keeping the public Git history clean while preserving full auditability.

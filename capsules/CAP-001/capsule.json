@@ -9,5 +9,6 @@
   "champion_score": 11373.0,
   "champion_handle": "Desalzes",
   "max_nonempty_lines": 250,
-  "incentive_badge": "Tier 1 Tiny Tapeout / ECP5 Silicon Trophy + Charter VIPs"
+  "incentive_badge": "Tier 1 Tiny Tapeout / ECP5 Silicon Trophy + Charter VIPs",
+  "cost_model_note": "Deliberate DSP-scarcity weighting (issue #17). One MULT18X18D substitutes for about 1775 LUT4 positions on ECP5, so dsp18_muls carries weight 120 and accounts for 97.1% of the current champion score (120 * 92 = 11040 of 11373). add_sub_ops is a flat 1 and therefore prices a wide ~40-bit ADD_P/SUB_P product accumulation the same as a narrow 18-bit ADD_A/ADD_B limb add, which measured ECP5 synthesis prices at 21 vs 10 CCU2C (2.10x). Repricing wide adds at 2.1x moves the score by about 2%; v1 keeps the flat weight so champion scores stay comparable across contributors. See docs/cost-model-validation.md."
 }

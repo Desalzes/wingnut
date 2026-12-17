@@ -37,17 +37,17 @@ Per project constraints, Wingnut **does not install every EDA tool upfront**. Be
 | **CIRCT / MLIR (`firtool`)** | `Apache-2.0 WITH LLVM-exception` | Compiler IR infrastructure for Chisel/FIRRTL and spatial dataflow lowering | **DEFER** -- unnecessary unless building a custom C/DSL compiler for `H1.2` (`Amaranth` emits `RTLIL` directly to Yosys) |
 | **gem5** | `BSD-3-Clause` | Full-system CPU/cache/NoC microarchitectural simulator | **SKIP FOR PHASE 0--2** -- multi-hour C++ builds and slow kIPS simulation speed offer poor ROI when Wingnut targets standalone streaming accelerators rather than out-of-order CPU cores |
 
-### Minimal Phase 1 Installation Command (On `goblin-cave` Ubuntu/Debian)
+### Minimal Phase 1 Installation Command (Ubuntu/Debian)
 
 When ready to begin Phase 1 RTL synthesis (`Days 2--5`), install the entire core stack inside an isolated user virtual environment / official OSS CAD Suite tarball without polluting system packages:
 
 ```bash
 # Option A: Lightweight Python venv + distro Yosys/Verilator/nextpnr-ecp5
 sudo apt-get update && sudo apt-get install -y yosys verilator nextpnr-ecp5 fpga-trellis
-python3 -m venv ~/projects/wingnut/.venv
-~/projects/wingnut/.venv/bin/pip install amaranth cocotb pytest
+python3 -m venv .venv
+.venv/bin/pip install amaranth cocotb pytest
 
-# Option B: Reproducible pinned YosysHQ OSS CAD Suite release tarball in ~/opt/oss-cad-suite
+# Option B: Reproducible pinned YosysHQ OSS CAD Suite release tarball (see scripts/install_formal_eda.sh)
 ```
 
 ---
@@ -75,7 +75,7 @@ python3 -m venv ~/projects/wingnut/.venv
 2. **Throughput**:
    - Track 1: Effective primitive/subword operations per second (`Gops/s`), excluding NOP padding and explicitly including or separating reconfiguration dead-time (`t_reconfig_ms`).
    - Track 2: End-to-end generated `tokens/s` (separating prefill `tok/s` from `batch=1` decode `tok/s`) for host systems, or `GMAC-equiv/s` for isolated `LUT-GEMV` RTL tiles.
-   - Track 3: Canonical `SOTA+` dual-candidate walk steps per second (`M inv-steps/s`, matching `Calc_Theory`'s `52.05 M inv-steps/s` RTX 5060 Ti baseline metric).
+   - Track 3: Canonical `SOTA+` dual-candidate walk steps per second (`M inv-steps/s`, matching `private-math-repo`'s `52.05 M inv-steps/s` RTX 5060 Ti baseline metric).
 3. **Latency**:
    - Single-item pipeline transit latency (`cycles` and `ns = cycles / Fmax`) and `p50` / `p95` / `p99` per-token decode latency (`ms/token`).
 4. **Memory Bandwidth & Traffic**:
@@ -92,7 +92,7 @@ python3 -m venv ~/projects/wingnut/.venv
 
 - **Valid Direct Comparisons**:
   - Two RTL designs synthesized with the exact same `Yosys` + `nextpnr-ecp5` versions onto the same `LFE5U-85F` speed grade (`-6` or `-8`): compare `Gops/s per 1k LUT4` (when `DSP = 0`) or normalized composite area `LUT4_equiv` (reporting `LUT4`, `DSP`, and `EBR` separately as a Pareto vector rather than hiding DSP usage).
-  - Physical `LFE5U-85F` board vs. RTX 5060 Ti on `Calc_Theory` `SOTA+` walks: compare **`inv-steps per Joule` (`M inv-steps / W`)** and **`inv-steps/s per $100 hardware cost`**, while stating process node (`40 nm` Lattice ECP5 FPGA vs. `4 nm`/`5 nm` TSMC Blackwell GPU ASIC) explicitly so architectural efficiency is never confused with foundry lithography differences!
+  - Physical `LFE5U-85F` board vs. RTX 5060 Ti on `private-math-repo` `SOTA+` walks: compare **`inv-steps per Joule` (`M inv-steps / W`)** and **`inv-steps/s per $100 hardware cost`**, while stating process node (`40 nm` Lattice ECP5 FPGA vs. `4 nm`/`5 nm` TSMC Blackwell GPU ASIC) explicitly so architectural efficiency is never confused with foundry lithography differences!
 - **Invalid / Forbidden Comparisons**:
   - Comparing `SOFTWARE_TRACE_SIM` Python runtime (`ms`) against C++ or GPU wall-clock runtime (`ms`). Python simulators measure *simulated hardware cycles and byte counts*, not host interpreter speed.
   - Comparing `LUT4` counts on Lattice ECP5 directly `1:1` against Xilinx `LUT6` counts or inflated Xilinx "Logic Cells" without noting `LUT4` vs. `LUT6` input fan-in.

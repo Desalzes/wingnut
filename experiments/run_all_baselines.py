@@ -135,7 +135,7 @@ def main() -> int:
         deterministic_seed=20261216,
         matched_baseline={
             "name": "reactive_lru",
-            "workload_id": "moe_32L_64E_top4_2p5mib_goblin_cave_v1",
+            "workload_id": "moe_32L_64E_top4_2p5mib_linux_workstation_v1",
             "parameters": {"eval_tokens": 160, "vram_mib": 1280.0, "ram_mib": 2560.0},
         },
         metrics={

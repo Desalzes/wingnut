@@ -14,45 +14,85 @@ Verifies:
 from __future__ import annotations
 
 import hashlib
-import importlib.util
+import itertools
 import json
+import os
 import random
+import signal
+import subprocess
+import sys
 import time
 from collections import OrderedDict
 from pathlib import Path
-from typing import Any, Dict, List, Set, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
+from . import errors
+from .errors import CapsuleEvaluationError
 from .sandbox_guard import assert_safe_submission
 
+CAP001_MAX_NODES = 4000
+CAP003_MAX_LUTS = 2000
+WORKER_TIMEOUT_S = 5.0
+_WORKER_PATH = Path(__file__).resolve().parent / "_worker.py"
+_RESULT_MARKER = "@@WINGNUT_WORKER_RESULT@@"
 
-def _load_submission_module(sub_path: Path, max_lines: int = 250) -> Any:
-    assert_safe_submission(sub_path, max_nonempty_lines=max_lines)
-    mod_name = f"wingnut_sub_{sub_path.parent.name.lower().replace('-', '_')}"
-    spec = importlib.util.spec_from_file_location(mod_name, str(sub_path))
-    if spec is None or spec.loader is None:
-        raise RuntimeError(f"Could not load module spec from {sub_path}")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+
+def _run_in_worker(task: Dict[str, Any], timeout_s: Optional[float] = None) -> Dict[str, Any]:
+    """Run one untrusted submission in an isolated `python3 -I -B` subprocess.
+
+    The child lowers its own rlimits and uses restricted builtins; this parent
+    enforces the hard wall-clock limit and never imports the submission.
+    """
+    if timeout_s is None:
+        timeout_s = WORKER_TIMEOUT_S
+    task = dict(task)
+    task.setdefault("cpu_seconds", max(1, int(timeout_s + 0.999)))
+    env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LC_ALL": "C.UTF-8"}
+    try:
+        proc = subprocess.run(
+            [sys.executable, "-I", "-B", str(_WORKER_PATH)],
+            input=json.dumps(task),
+            capture_output=True,
+            text=True,
+            timeout=timeout_s,
+            env=env,
+            cwd=str(_WORKER_PATH.parent),
+        )
+    except subprocess.TimeoutExpired:
+        raise CapsuleEvaluationError(
+            errors.E_TIMEOUT, f"submission exceeded the {timeout_s:.1f}s wall-clock limit"
+        ) from None
+
+    reply: Optional[Dict[str, Any]] = None
+    for line in reversed(proc.stdout.splitlines()):
+        if line.startswith(_RESULT_MARKER):
+            reply = json.loads(line[len(_RESULT_MARKER):])
+            break
+    if reply is None:
+        rc = proc.returncode
+        if rc in (-getattr(signal, "SIGXCPU", 24), -signal.SIGKILL):
+            raise CapsuleEvaluationError(errors.E_TIMEOUT, f"worker hit its CPU limit (exit {rc})")
+        if rc == -signal.SIGSEGV or "MemoryError" in proc.stderr:
+            raise CapsuleEvaluationError(errors.E_RESOURCE_LIMIT, f"worker exceeded a resource limit (exit {rc})")
+        tail = proc.stderr.strip().splitlines()[-1:] or ["no output"]
+        raise CapsuleEvaluationError(errors.E_WORKER_CRASH, f"worker exited {rc} without a result: {tail[0][:300]}")
+    if not reply.get("ok"):
+        raise CapsuleEvaluationError(reply.get("code", errors.E_WORKER_CRASH), reply.get("error", "unknown error"))
+    return reply["payload"]
 
 
 # ---------------------------------------------------------------------------
 # CAP-001 Verifier: 16-Limb (256-Bit) -> Signed 18x18 DSP Bilinear Circuit
 # ---------------------------------------------------------------------------
-def _verify_and_score_cap001(module: Any, cap_meta: Dict[str, Any]) -> Dict[str, Any]:
-    if not hasattr(module, "build_mul16_circuit"):
-        raise ValueError("submission.py must define build_mul16_circuit()")
-
-    t0 = time.perf_counter()
-    nodes, outputs = module.build_mul16_circuit()
-    elapsed_s = time.perf_counter() - t0
+def _score_cap001_circuit(nodes: List[Any], outputs: List[Any], elapsed_s: float) -> Dict[str, Any]:
+    """Verify and score a CAP-001 bilinear DAG given as plain data (no submission code runs here)."""
     if elapsed_s > 5.0:
         raise TimeoutError(f"build_mul16_circuit() took {elapsed_s:.2f}s > 5.0s limit")
 
     if not isinstance(nodes, list) or not isinstance(outputs, list) or len(outputs) != 31:
         raise ValueError("Must return (nodes: list, outputs: list of 31 wire indices for c_0..c_30)")
-    if len(nodes) > 4000:
-        raise ValueError(f"Circuit too large: {len(nodes)} nodes > 4000 max")
+    if len(nodes) > CAP001_MAX_NODES:
+        raise ValueError(f"Circuit too large: {len(nodes)} nodes > {CAP001_MAX_NODES} max")
 
     # Wire representation:
     # - A-linear wire: ("A", tuple of 16 integer coefficients alpha_0..alpha_15)
@@ -271,12 +311,36 @@ def _verify_and_score_cap002(module: Any, cap_meta: Dict[str, Any], seed_base: i
             for l_idx, (exps, preds) in enumerate(tok)
         ]
 
+        def _as_key(obj: Any) -> Optional[Tuple[int, int]]:
+            """Return obj as a bounds-checked (layer_idx, expert_id) key, else None."""
+            if type(obj) is not tuple or len(obj) != 2:
+                return None
+            l_k, e_k = obj
+            if type(l_k) is not int or type(e_k) is not int:
+                return None
+            if not (0 <= l_k < num_layers and 0 <= e_k < experts_per_layer):
+                return None
+            return (l_k, e_k)
+
+        def _request_keys(reqs: Any, kind: str) -> List[Tuple[int, int]]:
+            """Take at most 4 requests from an untrusted iterable; reject malformed keys."""
+            keys: List[Tuple[int, int]] = []
+            for raw in itertools.islice(iter(reqs), 4):
+                key = _as_key(raw)
+                if key is None:
+                    raise ValueError(
+                        f"{kind} prefetch request {raw!r:.80} is not a (layer_idx, expert_id) "
+                        f"tuple within [0, {num_layers}) x [0, {experts_per_layer})"
+                    )
+                keys.append(key)
+            return keys
+
         def _insert_ram(k: Tuple[int, int]) -> None:
             if k in ram_res or k in vram_res:
                 return
             while len(ram_res) >= ram_cap:
-                victim = policy.choose_ram_victim(tuple(ram_res.keys()))
-                if victim not in ram_res:
+                victim = _as_key(policy.choose_ram_victim(tuple(ram_res.keys())))
+                if victim is None or victim not in ram_res:
                     victim = next(iter(ram_res))
                 del ram_res[victim]
                 # Evicted entries cannot remain eligible for DDR5 hits. The
@@ -290,10 +354,12 @@ def _verify_and_score_cap002(module: Any, cap_meta: Dict[str, Any], seed_base: i
                 return
             if k in ram_res:
                 del ram_res[k]
+            # A promoted key leaves DDR5, so no DDR5 DMA can still be pending for it.
+            ram_inflight.pop(k, None)
             evicted: List[Tuple[int, int]] = []
             while len(vram_res) >= vram_cap:
-                victim = policy.choose_vram_victim(tuple(vram_res.keys()))
-                if victim not in vram_res:
+                victim = _as_key(policy.choose_vram_victim(tuple(vram_res.keys())))
+                if victim is None or victim not in vram_res:
                     victim = next(iter(vram_res))
                 del vram_res[victim]
                 evicted.append(victim)
@@ -304,7 +370,10 @@ def _verify_and_score_cap002(module: Any, cap_meta: Dict[str, Any], seed_base: i
         used_future_keys: Set[Tuple[int, Tuple[int, int]]] = set()
 
         for s_idx, (l_idx, true_exps, _preds) in enumerate(flat_steps):
-            # Retire completed inflight transfers that landed before or during demand check
+            # Retire NVMe->DDR5 transfers that have landed: the expert is now plainly
+            # DDR5-resident. (Score-neutral: every reader takes max(clock, ready).)
+            for done_key in [k for k, ready_t in ram_inflight.items() if ready_t <= clock_us]:
+                del ram_inflight[done_key]
             layer_ready_us = clock_us
             for e_id in true_exps:
                 key = (l_idx, e_id)
@@ -351,16 +420,20 @@ def _verify_and_score_cap002(module: Any, cap_meta: Dict[str, Any], seed_base: i
                     fl, _, fpreds = flat_steps[s_idx + la]
                     lookahead.append((la, fl, tuple(fpreds)))
 
-            nvme_reqs, pcie_reqs = policy.plan_prefetches(
+            planned = policy.plan_prefetches(
                 lookahead=tuple(lookahead),
                 vram_resident=frozenset(vram_res.keys()),
                 ram_resident=frozenset(ram_res.keys()),
                 nvme_queue_backlog_us=max(0.0, nvme_queue_free_us - comp_start),
                 pcie_queue_backlog_us=max(0.0, pcie_queue_free_us - comp_start),
             )
+            if type(planned) not in (tuple, list) or len(planned) != 2:
+                raise ValueError("plan_prefetches() must return (nvme_requests, pcie_requests)")
+            nvme_keys = _request_keys(planned[0], "NVMe")
+            pcie_keys = _request_keys(planned[1], "PCIe")
 
             # Enqueue up to 4 NVMe->DDR5 io_uring prefetches & 4 DDR5->VRAM PCIe prefetches per step
-            for nk in list(nvme_reqs)[:4]:
+            for nk in nvme_keys:
                 if nk in vram_res or nk in ram_res or nk in ram_inflight or nk in vram_inflight:
                     continue
                 st = max(comp_start, nvme_queue_free_us)
@@ -368,7 +441,7 @@ def _verify_and_score_cap002(module: Any, cap_meta: Dict[str, Any], seed_base: i
                 ram_inflight[nk] = nvme_queue_free_us
                 _insert_ram(nk)
 
-            for pk in list(pcie_reqs)[:4]:
+            for pk in pcie_keys:
                 if pk in vram_res or pk in vram_inflight:
                     continue
                 if pk in ram_res or pk in ram_inflight:
@@ -475,25 +548,21 @@ def _build_16var_primary_truth_tables() -> List[int]:
     return tables
 
 
-def _verify_and_score_cap003(
-    module: Any, cap_meta: Dict[str, Any], seed_base: int = 20261216
+def _score_cap003_netlist(
+    num_vars: int,
+    output_anf: List[List[Tuple[int, ...]]],
+    luts: List[Any],
+    out_wires: List[Any],
+    elapsed_s: float,
 ) -> Dict[str, Any]:
-    if not hasattr(module, "synthesize_lut4_netlist"):
-        raise ValueError("submission.py must define synthesize_lut4_netlist(num_vars, output_anf)")
-
-    num_vars, output_anf = _generate_cap003_anf_target(seed_base)
-    t0 = time.perf_counter()
-    luts, out_wires = module.synthesize_lut4_netlist(
-        num_vars, [list(terms) for terms in output_anf]
-    )
-    elapsed_s = time.perf_counter() - t0
+    """Verify and score a CAP-003 LUT4 netlist given as plain data (no submission code runs here)."""
     if elapsed_s > 5.0:
         raise TimeoutError(f"synthesize_lut4_netlist() exceeded 5.0s limit ({elapsed_s:.2f}s)")
 
     if not isinstance(luts, list) or not isinstance(out_wires, list) or len(out_wires) != len(output_anf):
         raise ValueError("Must return (luts: list, out_wires: list matching number of ANF outputs)")
-    if len(luts) > 2000:
-        raise ValueError(f"Too many LUT4 gates: {len(luts)} > 2000")
+    if len(luts) > CAP003_MAX_LUTS:
+        raise ValueError(f"Too many LUT4 gates: {len(luts)} > {CAP003_MAX_LUTS}")
 
     full_mask = (1 << 65536) - 1
     var_tt = _build_16var_primary_truth_tables()
@@ -570,6 +639,45 @@ def _verify_and_score_cap003(
 # ---------------------------------------------------------------------------
 # Public Dispatcher & Leaderboard Generator
 # ---------------------------------------------------------------------------
+def _evaluate_isolated(
+    capsule_id: str,
+    meta: Dict[str, Any],
+    sub_path: Path,
+    sub_bytes: bytes,
+    holdout_seed_offset: int,
+) -> Dict[str, Any]:
+    """Statically check, then run the submission out-of-process and score its output."""
+    if capsule_id not in ("CAP-001", "CAP-002", "CAP-003"):
+        raise ValueError(f"Unknown capsule_id: {capsule_id}")
+    assert_safe_submission(sub_path, max_nonempty_lines=meta.get("max_nonempty_lines", 250))
+    task: Dict[str, Any] = {
+        "capsule_id": capsule_id,
+        "source": sub_bytes.decode("utf-8"),
+        "filename": str(sub_path),
+        "module_name": f"wingnut_sub_{capsule_id.lower().replace('-', '_')}",
+    }
+    seed_base = 20261216 + holdout_seed_offset
+    try:
+        if capsule_id == "CAP-001":
+            out = _run_in_worker(task)
+            nodes = [tuple(n) for n in out["nodes"]]
+            return _score_cap001_circuit(nodes, list(out["outputs"]), float(out["elapsed_s"]))
+        if capsule_id == "CAP-002":
+            task.update(meta=meta, seed_base=seed_base)
+            return _run_in_worker(task)
+        num_vars, output_anf = _generate_cap003_anf_target(seed_base)
+        task.update(num_vars=num_vars, output_anf=[[list(m) for m in terms] for terms in output_anf])
+        out = _run_in_worker(task)
+        luts = [tuple(g) for g in out["luts"]]
+        return _score_cap003_netlist(num_vars, output_anf, luts, list(out["out_wires"]), float(out["elapsed_s"]))
+    except TimeoutError as exc:
+        raise CapsuleEvaluationError(errors.E_TIMEOUT, str(exc)) from None
+    except ValueError as exc:
+        if isinstance(exc, CapsuleEvaluationError):
+            raise
+        raise CapsuleEvaluationError(errors.E_VERIFICATION_FAILED, str(exc)) from None
+
+
 def evaluate_capsule(
     capsule_id: str,
     repo_root: Path | str = ".",
@@ -583,17 +691,9 @@ def evaluate_capsule(
         raise FileNotFoundError(f"Capsule {capsule_id} missing capsule.json or submission.py")
 
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
-    sub_sha256 = hashlib.sha256(sub_path.read_bytes()).hexdigest()
-    module = _load_submission_module(sub_path, max_lines=meta.get("max_nonempty_lines", 250))
-
-    if capsule_id == "CAP-001":
-        res = _verify_and_score_cap001(module, meta)
-    elif capsule_id == "CAP-002":
-        res = _verify_and_score_cap002(module, meta, seed_base=20261216 + holdout_seed_offset)
-    elif capsule_id == "CAP-003":
-        res = _verify_and_score_cap003(module, meta, seed_base=20261216 + holdout_seed_offset)
-    else:
-        raise ValueError(f"Unknown capsule_id: {capsule_id}")
+    sub_bytes = sub_path.read_bytes()
+    sub_sha256 = hashlib.sha256(sub_bytes).hexdigest()
+    res = _evaluate_isolated(capsule_id, meta, sub_path, sub_bytes, holdout_seed_offset)
 
     champ = float(meta["champion_score"])
     score = float(res["score"])

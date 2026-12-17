@@ -4,7 +4,7 @@ Evaluates Hypothesis H3.1 using synthetic known-answer secp256k1 test vectors
 (p = 2^256 - 2^32 - 977; ZERO real cryptographic keys or external wallet targets):
 1. Proves empirically via an executable equivalence-class canary why unnormalized
    Jacobian projective coordinates (X:Y:Z) CANNOT replace per-step canonical affine
-   x-coordinate recovery in pseudorandom functional-graph walks (such as Calc_Theory's
+   x-coordinate recovery in pseudorandom functional-graph walks (such as private-math-repo's
    kangaroo-n / SOTA+ walkers): distinct Z representations of the exact same curve
    point produce divergent partition jumps, destroying collision determinism.
 2. Implements bit-exact 4x64-bit limb schoolbook + pseudo-Mersenne reduction (`P_C = 2^32 + 977`),

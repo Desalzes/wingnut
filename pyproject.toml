@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wingnut"
+version = "0.2.0"
+description = "Falsification-first open computer architecture benchmarks: stdlib capsules, a formal hardware kernel and ECP5 RTL lowering"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "LICENSES/*"]
+# Stage 1 (capsules, wingnut_bench, wingnut_registry) is pure standard library.
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Desalzes/wingnut"
+
+[tool.setuptools.packages.find]
+include = ["wingnut_bench*", "wingnut_registry*", "experiments*"]

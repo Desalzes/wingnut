@@ -33,7 +33,7 @@ Substantial changes must be developed on feature branches and merged via pull re
 
 ## 3. Generative AI Disclosure Policy
 
-In compliance with open-source grant standards (including NLnet's Generative AI Policy and Project Cairn's `refs/notes/ai` provenance tracking):
+In compliance with open-source grant standards (including NLnet's Generative AI Policy and the private orchestration project's `refs/notes/ai` provenance tracking):
 - AI-generated RTL, simulators, or scripts are permitted **only** when paired with deterministic automated tests and passing negative controls.
 - Pull requests must state in their description which modules were AI-assisted and how functional equivalence and resource estimates were independently verified.
 - Funding applications must be authored and reviewed directly by human maintainers.

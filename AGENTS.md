@@ -25,6 +25,7 @@ Copy-paste one of these prompts into your local coding agent from the repository
    - Importing `os`, `sys`, `subprocess`, `socket`, `urllib`, `http`, `pathlib`, `ctypes`, `importlib`, `pickle`, or calling `open()`, `eval()`, `exec()`, `compile()`, `globals()`, or `__import__()` triggers an immediate **`E_SANDBOX_VIOLATION`** rejection.
 3. **Deterministic & Fast**:
    - Submissions must be deterministic (zero unseeded randomness or wall-clock branching) and complete `evaluate` within **`5.0` seconds** on a single CPU core.
+   - The static check is only the first layer. Your `submission.py` then runs in a separate `python3 -I` process with restricted builtins, `RLIMIT_CPU`, a 512 MiB address-space cap, a 0-byte file-size cap, and a hard `5.0 s` wall-clock kill from the parent. An infinite loop fails with `E_TIMEOUT`, not a hung CI job; a runtime escape attempt fails with `E_SANDBOX_VIOLATION` even if the AST check missed it. See `SECURITY.md`.
 4. **Hidden Holdout Seeds on Pull Requests**:
    - `CAP-002` evaluates locally on public development seeds, while maintainer CI re-scores every PR on rotated holdout seeds to block hardcoded trace memorization. `CAP-001` and `CAP-003` verify algebraic / exhaustive $2^{16}$ truth-table equivalence directly.
 
@@ -46,3 +47,23 @@ python3 -m unittest discover -s tests -v
 ```
 
 When your agent beats the `champion_score` recorded in `capsule.json` by **`>= 2.0%`** with `status == "VERIFIED_IMPROVEMENT"`, commit **only** `capsules/<CAP-ID>/submission.py` on a branch (`feat/cap-001-<your-handle>`) and open a Pull Request! See `CHARTER.md` for how Verified Impact Points, Tiny Tapeout silicon trophy slots, co-authorship, and retroactive bounty pools work.
+
+---
+
+## The Improvement Loop (any agent)
+
+1. Read this file and `capsules/<CAP-ID>/capsule.json` (formula, `champion_score`, `lower_is_better`, line limit).
+2. Branch from current main: `git switch -c feat/<cap-id>-<handle> origin/main`.
+3. Record the starting score: `python3 -m wingnut_bench evaluate <CAP-ID>`.
+4. Each iteration: state one hypothesis, edit only `submission.py`, re-evaluate, keep the change if the score improved and stays exact, otherwise revert it and note the dead end.
+5. Stop at `VERIFIED_IMPROVEMENT` or when the budget is spent. Before opening a PR, check the gain holds off the public seed: `python3 -m wingnut_bench.holdout_gate --base-ref origin/main --offsets 1 77` (what CI runs), then `python3 -m unittest discover -s tests`.
+6. In the PR, give the method, a score table at offsets 0, 1 and 77, the evidence tier, the dead ends, and which parts were AI-assisted.
+
+## Optional Agent Kit (Claude Code)
+
+`.claude/` holds an optional kit for Claude Code. It adds nothing to the rules above, and CI does not depend on it.
+
+- Skills: `wingnut-capsule-loop` (the loop above), `wingnut-submit` (pre-PR checks and the PR body), `wingnut-reproduce` (re-score someone else's claim on fresh seeds).
+- Hook (`.claude/hooks/capsule_guard.py`): on a `feat/cap-NNN-*` branch, refuses edits to any repo file other than `capsules/CAP-NNN/submission.py`, and runs the AST sandbox check after each edit to a submission. Set `WINGNUT_GUARD=capsule` to force it on, or `WINGNUT_GUARD=off` to turn it off.
+
+Other agents can follow the loop above directly; the kit is a convenience, not a requirement.

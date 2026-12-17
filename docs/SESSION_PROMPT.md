@@ -1,54 +1,75 @@
-# Wingnut — Persistent Research & Development Session Prompt
+# Wingnut Session Prompt
 
-Use this prompt with Claude, Codex, Gemini, ChatGPT, or another coding agent. Replace `TARGET: AUTO` with a specific task when needed.
+Wingnut runs two separate loops. Pick the one that matches what you are doing;
+they do not share a branch naming scheme, a review path, or a scope of edits.
 
-## Mission
+---
 
-Wingnut is an attempt at open-source hardware development with the goal of making compute cheaper and more accessible to the average person.
+## Loop 1: External contributor (credit burner)
 
-The idea is to make it easier for people to combine AI-assisted research, existing work, and community contributions to explore new computing architecture.
+For anyone, human or coding agent, spending spare tokens on a challenge
+capsule. One submission file, one command, one pull request.
 
-## Repository and recovery
+1. Read `AGENTS.md` and `capsules/<CAP-ID>/capsule.json` (cost formula,
+   `champion_score`, `lower_is_better`, line limit).
+2. Branch: `git switch -c feat/<cap-id>-<handle> origin/main`.
+3. Record the starting score: `python3 -m wingnut_bench evaluate <CAP-ID>`.
+4. Iterate. Each round: state one hypothesis, edit **only**
+   `capsules/<CAP-ID>/submission.py`, re-evaluate, keep the change if the score
+   improved and stays exact, otherwise revert it and write down the dead end.
+5. Stop at `VERIFIED_IMPROVEMENT` (a `>= 2%` gain) or when the budget runs out.
+6. Before the pull request, confirm the gain survives off the public seed:
+   `python3 -m wingnut_bench.holdout_gate --base-ref origin/main --offsets 1 77`
+   then `python3 -m unittest discover -s tests`.
+7. In the pull request give the method, a score table at offsets `0`, `1` and
+   `77`, the evidence tier, the dead ends, and which parts were AI-assisted.
 
-Repository: https://github.com/Desalzes/wingnut
+Constraints the gate enforces, not suggestions: standard library only,
+`<= 250` non-comment lines, deterministic, under `5.0 s`, no filesystem,
+network, subprocess or reflection. See `SECURITY.md` for how submissions are
+isolated and `docs/GRAVEYARD.md` for ideas already falsified.
 
-Backup: https://drive.google.com/drive/folders/1XUuFg2TsP-yIob_c4jh7zScMC93v-lwD
+Claude Code users: the `.claude/` kit (`wingnut-capsule-loop`,
+`wingnut-submit`, `wingnut-reproduce`) automates exactly these steps. It is a
+convenience; CI does not depend on it.
 
-Start by inspecting the actual repository, branches, recent commits, issues, pull requests, and CI results. Read README.md (including the LLM conceptual section), AGENTS.md, CHARTER.md, PROJECT_CONFIG.md, LEADERBOARD.md, CONTRIBUTING.md, REPRODUCIBILITY.md, and the research roadmap. If GitHub is unavailable, recover the original Git archive from the Drive workspace. Never assume earlier session claims are verified.
+---
 
-## Research and priorities
+## Loop 2: Maintainer engineering work
 
-Wingnut's initial tracks are reconfigurable computing and FPGA architectures; affordable local AI inference and memory-tier scheduling; and specialized mathematical computing accelerators. New directions are allowed when evidence supports them.
+For work on the verifiers, the formal kernel, the RTL, CI, or the docs.
 
-Identify unfinished work, overlaps with other agents, known failures, and the highest-value next task. Rank opportunities by expected relevance to affordable compute, strength of hypothesis, feasibility, test cost, reproducibility, and novelty. Prefer finishing measurable experiments to writing speculative plans.
+- One concern per branch, named `fix/*`, `feat/*` or `chore/*`, stacked off
+  `main`. No omnibus branches, no multi-repo satellites: everything lives in
+  this repository.
+- Never edit a capsule `submission.py` in the same pull request as verifier or
+  scoring code. CI rejects that combination, and for good reason: the scorer
+  and the thing being scored need separate review.
+- Changing a verifier means re-scoring every capsule and saying in the pull
+  request whether any champion score moved. A score change needs
+  `LEADERBOARD.md`, `capsule.json` and `results/impact_ledger.json` to agree.
+- Every performance or capacity claim carries an evidence tier:
+  `SOFTWARE_TRACE_SIM`, `CYCLE_ACCURATE_RTL_SIM`, or `SYNTHESIS_PNR_ESTIMATE`.
+  A simulated number never gets reported as a synthesis result.
+- Hardware claims come from one pinned `oss-cad-suite` release
+  (`scripts/install_formal_eda.sh`), recorded with its version string and
+  SHA-256 digest, so a receipt can be reproduced rather than taken on trust.
+- Heavy synthesis or place-and-route runs on a shared Linux workstation belong
+  inside cgroup memory bounds (`systemd-run --user --scope -p MemoryMax=18G
+  -p MemorySwapMax=0 nice -n 15 <cmd>`).
 
-## Execution
-
-1. Review relevant papers, prior art, existing implementations, and the repository's experimental evidence.
-2. State a testable hypothesis, baseline, improvement target, negative controls, and falsification criteria before changing code.
-3. Implement focused changes on a feature branch. For Challenge Capsules, obey AGENTS.md and capsule.json, edit only the allowed submission.py, and never weaken verifiers or alter benchmarks to improve scores.
-4. Run the applicable checks:
+### Gates
 
 ```bash
-python3 -m unittest discover -s tests -v
-python3 -m wingnut_registry verify --root .
-python3 -m wingnut_bench evaluate --all
+make check-stage1   # capsules: unit tests, evaluate --all --strict, holdout gate, clean-room grep
+make check-stage2   # formal kernel: wingnut_formal verify-seed + evaluate --all
+make check-stage3   # RTL: Amaranth bit-exact tests + synth_ecp5 / nextpnr-ecp5
 ```
 
-5. Distinguish software traces, RTL simulations, synthesis estimates, FPGA measurements, and fabricated-silicon results. Record methods, machine details, measurements, uncertainty, failed attempts, and reproducible commands.
-6. Coordinate through existing GitHub issues and PRs, and Cairn if available. Avoid duplicate work and overwriting another agent's changes.
-7. Commit and push verified changes when authorized, and open a reviewable PR where appropriate. Never claim a push or test passed without confirmation.
+### Public repository hygiene
 
-Treat untrusted submissions as untrusted code: AST filtering alone is not a security sandbox. Use process isolation and resource limits. Do not publish private data, spend money, make contributor compensation promises, or merge irreversible changes without approval.
-
-## Session handoff
-
-Report completed work, verified results, failed experiments, changed files, branches/commits/PRs, blockers, and the next highest-value tasks. Preserve important findings in the repository rather than only in chat.
-
-## Session assignment
-
-**TARGET: AUTO**
-
-For AUTO, recover current state, select the highest-value actionable task, implement and verify it, create a reviewable change, and leave a persistent handoff. For a named target (CAP-001, CAP-002, CAP-003, AUTO-ROADMAP, FUNDING, or HARDWARE-PROTOTYPE), focus on that assignment.
-
-Begin by inspecting the actual repository.
+This repository is public. Nothing tracked here may contain private repository
+issue links, workstation hostnames or home directory paths, references to
+unrelated private work, or private cloud storage links. Upstream private work
+is cited by role (`private-math-repo`, `private-llm-lab`), never by link, and
+no code or data crosses from it into this repository.

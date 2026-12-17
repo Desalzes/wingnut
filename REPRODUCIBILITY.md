@@ -37,7 +37,7 @@ systemd-run --user --scope -p MemoryMax=18G -p MemorySwapMax=0 nice -n 15 \
   python3 experiments/run_all_baselines.py
 ```
 
-When benchmarking against local CUDA baselines, serialize GPU execution via `flock ~/.cache/gpu.lock` and log GPU clock, driver version, power draw (`nvidia-smi --query-gpu=power.draw,clocks.sm`), and ambient warmup state.
+When benchmarking against local CUDA baselines, serialize GPU execution via `a host-wide GPU lock` and log GPU clock, driver version, power draw (`nvidia-smi --query-gpu=power.draw,clocks.sm`), and ambient warmup state.
 
 ## 4. Phase 1 Open-Source RTL & FPGA Toolchain Pinning
 

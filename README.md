@@ -41,16 +41,29 @@ To point an AI coding agent at an active challenge immediately, open your agent 
 ### Current Baselines & Repository Map
 
 - **Active Challenge Capsules** (`LEADERBOARD.md`, `AGENTS.md`):
-  - `CAP-001` (*Track 3*): 16-limb (256-bit) bilinear polynomial multiplier schedule bounded to physical signed 18-bit Lattice ECP5 `MULT18X18D` inputs (current champion: `23247.0` cost, `192` DSP18 muls).
-  - `CAP-002` (*Track 2*): Dual-queue `NVMe (io_uring) -> DDR5 -> VRAM` MoE prefetch and adaptive eviction controller across skewed, phase-shift, and uniform routing (`14.3838` weighted penalized ms/tok).
-  - `CAP-003` (*Track 1*): 16-variable multi-output degree-4 Boolean ANF -> 4-input `LUT4` DAG synthesis formally verified across all `65,536` truth-table rows (`1482.0` area-delay score).
+  - `CAP-001` (*Track 3*): 16-limb (256-bit) bilinear polynomial multiplier schedule bounded to physical signed 18-bit Lattice ECP5 `MULT18X18D` inputs (current champion: `11373.0` cost, `92` `MUL18`, down from the `23247.0` / `192` `MUL18` opening baseline).
+  - `CAP-002` (*Track 2*): Dual-queue `NVMe (io_uring) -> DDR5 -> VRAM` MoE prefetch and adaptive eviction controller across skewed, phase-shift, and uniform routing (current champion: `10.2320` weighted penalized ms/tok, from a `14.3838` opening baseline).
+  - `CAP-003` (*Track 1*): 16-variable multi-output degree-4 Boolean ANF -> 4-input `LUT4` DAG synthesis formally verified across all `65,536` truth-table rows (current champion: `559.0` area-delay score, `43` `LUT4`, from a `1482.0` opening baseline).
+
+> **`CAP-001` cost model, honestly stated** (issue
+> [#17](https://github.com/Desalzes/wingnut/issues/17)): the v1 formula is
+> `120 * dsp18_muls + 1 * add_sub_ops`, which prices a wide `ADD_P` product
+> accumulation the same as a narrow `ADD_A`/`ADD_B` limb add. Real ECP5
+> silicon prices them `21` vs. `10` `CCU2C`, a `2.10x` ratio
+> (`docs/cost-model-validation.md`). The single weight is deliberate: at the
+> current champion, `120 * 92 = 11040` of the `11373` score is DSP, so the
+> adder terms are `2.9%` of the objective and repricing every wide add at
+> `2.1x` moves the score by about `2%`. `CAP-001` is a DSP-scarcity benchmark
+> and the weight says so; the measured `10` vs. `21` `CCU2C` ratio is what
+> Stage 2 and Stage 3 capsules use for adder-dominated cost.
+
 - **Phase 0 Research Findings** (`EXECUTIVE_SUMMARY.md`, `docs/first-experiments.md`):
   - `EXP-001`: Falsified `8:1` crossbar LUT4 CGRA overlays (`0.76x` SWAR efficiency) while confirming compile-time bitstream specialization (`6.08x` SWAR on streaming batches).
   - `EXP-002`: Falsified single-queue MTP prefetching against a `>= 30%` stall-reduction bar (`19.51%` achieved due to cold-NVMe floor and mispredicted PCIe pollution), motivating `CAP-002`.
   - `EXP-003`: Proved projective Jacobian walks fail pseudorandom Z-invariance and showed a `B=256` FPGA BRAM ring + Bernstein-Yang `divsteps` cuts `secp256k1` field multiplies per step by `5.18x` vs. GPU `B=8`.
 - **Deep Documentation**: `CHARTER.md`, `CONTRIBUTING.md`, `REPRODUCIBILITY.md`, and eight technical specifications under `docs/` (`foundational-research.md`, `architecture-tracks.md`, `shared-architecture.md`, `ai-research-methodology.md`, `experimental-platform.md`, `funding-strategy.md`, `90-day-roadmap.md`, `first-experiments.md`).
-- **Ecosystem Lineage**: Linked to `https://github.com/Desalzes/Calc_Theory/issues/8`, `https://github.com/Desalzes/config-control-center/issues/13`, and `https://github.com/Desalzes/semaev-s3-zero-count`.
-- **Licensing**: `Apache-2.0` (software/simulators), `Solderpad Hardware License v2.1` (RTL/gateware), `CC-BY-4.0` (documentation).
+- **Ecosystem Lineage**: Public finite-field and Boolean ANF kernels from `https://github.com/Desalzes/semaev-s3-zero-count`. Algorithmic references from private upstream work are cited by role only; no code or data crosses from it into this repository.
+- **Licensing**: `Apache-2.0` (software, simulators, capsules), `Solderpad Hardware License v2.1` (RTL and gateware), `CC-BY-4.0` (documentation). Per-directory map and license texts: `LICENSES/README.md`.
 
 ---
 

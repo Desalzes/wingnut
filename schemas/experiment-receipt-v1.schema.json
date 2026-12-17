@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Desalzes/wingnut/schemas/experiment-receipt-v1.schema.json",
   "title": "Wingnut Experiment Verification Receipt v1",
-  "description": "Portable verification receipt aligned with Calc_Theory cert-receipt-v1 and Project Cairn Verifier provider contract.",
+  "description": "Portable verification receipt aligned with private-math-repo cert-receipt-v1 and the private orchestration project Verifier provider contract.",
   "type": "object",
   "required": [
     "schema_version",

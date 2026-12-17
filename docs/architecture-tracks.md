@@ -9,9 +9,9 @@ This document evaluates Wingnut's three research tracks on equal empirical footi
 | Dimension | Track 1: Reconfigurable Computing | Track 2: Memory-Efficient AI Inference | Track 3: Mathematical Accelerators |
 | :--- | :--- | :--- | :--- |
 | **Core Physical Lever** |Eliminating instruction-fetch overhead and unused bit slices via spatial pipelines (`II=1`) and static carry segmentation | Cutting off-chip DRAM/PCIe/NVMe bytes moved per token and replacing low-bit decompression + MACs with SRAM table lookups | Replacing `O(log p)` wide-multiplier Fermat chains (`270 fe_mul`) with deep BRAM-pipelined batch rings + multiplier-free `divsteps` |
-| **Main Competitive Threat** | `3.0x`--`3.5x` FPGA routing delay penalty + crossbar mux bloat (`EXP-001`) | Commodity GPU memory bandwidth (`448 GB/s` GDDR7 on `$450` GPU vs. `< 12 GB/s` on `$50`--`$300` FPGAs) | GPU massive warp parallelism (`52.05M inv-steps/s` already running on RTX 5060 Ti in `Calc_Theory`) |
-| **Zero-Hardware Testability** | High (`Amaranth` + `Verilator` + `Yosys` + `nextpnr-ecp5` exact LUT/Fmax reports) | High for host NVMe/PCIe runtime (`goblin-cave` + `llm-research-lab`) and RTL micro-tiles; Low for full-model FPGA tok/s | **Very High** (bit-exact mathematical oracle + full RTL fits easily on `$25`--`$55` ECP5 `LFE5U-45F`) |
-| **Direct Ecosystem Synergy** | Medium (`semaev-s3-zero-count` Boolean ANF kernels) | High (`Desalzes/llm-research-lab` local MoE benchmarks) | **Highest** (`Desalzes/Calc_Theory` `_cuda_sota.cu` & `ef003_cert` + public `semaev-s3-zero-count`) |
+| **Main Competitive Threat** | `3.0x`--`3.5x` FPGA routing delay penalty + crossbar mux bloat (`EXP-001`) | Commodity GPU memory bandwidth (`448 GB/s` GDDR7 on `$450` GPU vs. `< 12 GB/s` on `$50`--`$300` FPGAs) | GPU massive warp parallelism (`52.05M inv-steps/s` already running on RTX 5060 Ti in `private-math-repo`) |
+| **Zero-Hardware Testability** | High (`Amaranth` + `Verilator` + `Yosys` + `nextpnr-ecp5` exact LUT/Fmax reports) | High for host NVMe/PCIe runtime (a shared Linux workstation + `private-llm-lab`) and RTL micro-tiles; Low for full-model FPGA tok/s | **Very High** (bit-exact mathematical oracle + full RTL fits easily on `$25`--`$55` ECP5 `LFE5U-45F`) |
+| **Direct Ecosystem Synergy** | Medium (`semaev-s3-zero-count` Boolean ANF kernels) | High (`private-llm-lab` local MoE benchmarks) | **Highest** (`private-math-repo` `_cuda_sota.cu` & `ef003_cert` + public `semaev-s3-zero-count`) |
 | **Grant & Collaborator Pull** | Moderate (NLnet open silicon / FOSSi academic interest; crowded CGRA field) | High community stars if benchmarked honestly on local MoE; crowded ML systems field | **Highest solo-grant fit** (NLnet + EF ESP + Zcash ZCG all fund open modular/ECC/ZK hardware primitives) |
 | **Recommended Role** | **Enabling Substrate** (compile-time Amaranth specialization, not general CGRA) | **Co-Lead (Systems + Micro-Tile RTL)** | **Primary Hardware/RTL Lead** |
 
@@ -67,14 +67,14 @@ This document evaluates Wingnut's three research tracks on equal empirical footi
 
 #### `H2.2`: Dual-Queue Confidence-Gated `io_uring` (`NVMe -> DDR5`) + Preemptible PCIe (`DDR5 -> VRAM`) MoE Scheduler
 - **Problem Addressed**: Directly targets the two failure modes uncovered by falsifying `H2.1`: (1) NVMe reads and RAM->VRAM DMA contended on a single logical timeline, and (2) unthresholded speculative prefetches polluted PCIe when router confidence dipped.
-- **Existing Baseline**: `EXP-002` `reactive_lru` (`10.998 ms` stall/tok) and single-queue `mtp_lookahead_acc80` (`8.852 ms` stall/tok) -- plus real Linux `benchmarks/io_bound.py` on `goblin-cave`.
+- **Existing Baseline**: `EXP-002` `reactive_lru` (`10.998 ms` stall/tok) and single-queue `mtp_lookahead_acc80` (`8.852 ms` stall/tok) -- plus real Linux `benchmarks/io_bound.py` on a shared Linux workstation.
 - **Proposed Mechanism**: Decouple host storage I/O from GPU PCIe DMA into **two independent hardware queues** with strict admission control:
   1. `Queue A (NVMe -> DDR5 via Linux io_uring)`: Prefetches cold experts `6`--`8` layers ahead *only* into host DDR5 dynamic ring buffers (zero GPU PCIe contention).
   2. `Queue B (DDR5 -> VRAM via dedicated low-priority CUDA stream)`: Admissions gated by router top-k margin confidence `p_hat >= tau_conf` (e.g., `0.78`), preempted immediately by demand Layer-`L` misses, paired with adaptive epoch-window decay replacing static pinning.
 - **Supporting Literature**: Sieve (*arXiv:2605.11277*, dynamic expert-aware scheduling); T-MAC / `llama.cpp` MoE offloading.
 - **Expected Advantage**: `>= 35%` stall reduction on `Zipf(1.15)` traces while capping PCIe wasted bandwidth overhead below `10%` even when mean MTP accuracy drops to `55%`, and `0%` regression on uniform `Zipf(0.0)` routing.
 - **Main Technical Risk**: Linux `io_uring` NVMe submission overhead and pinned page-locked host memory (`cudaHostAlloc`) fragmentation under `MemoryMax=18G`.
-- **Cheapest Meaningful Experiment**: Extend `moe_tier_trace_sim.py` to dual-channel queues (`EXP-002b`), then validate with a 200-line Python/C++ `io_uring` + `cudaMemcpyAsync` microbenchmark transferring synthetic `2.5 MiB` blocks on `goblin-cave`.
+- **Cheapest Meaningful Experiment**: Extend `moe_tier_trace_sim.py` to dual-channel queues (`EXP-002b`), then validate with a 200-line Python/C++ `io_uring` + `cudaMemcpyAsync` microbenchmark transferring synthetic `2.5 MiB` blocks on a shared Linux workstation.
 - **Falsification Conditions**: Falsified if dual-queue confidence gating fails to beat `freq_pinned_lru` (`9.844 ms/tok`) by `>= 20%` at 70% router confidence or regresses by `> 2%` under `Zipf(0.0)` uniform routing.
 
 #### `H2.3`: Asymmetric Dual-Port BRAM/LUTRAM `LUT-GEMV` Tile for `1.58`-Bit / `2`-Bit Quantized Projections
@@ -93,7 +93,7 @@ This document evaluates Wingnut's three research tracks on equal empirical footi
 
 #### `H3.1`: Deep BRAM-Pipelined Batch-Affine Montgomery + Bernstein-Yang `divsteps` Ring (`TESTED IN EXP-003`)
 - **Problem Addressed**: Per-step canonical affine `x`-coordinate recovery is mathematically mandatory in pseudorandom functional-graph walks (`secp256k1` Pollard/kangaroo `SOTA+`), as proved by `EXP-003`'s Jacobian Z-divergence canary; yet GPU warp register limits restrict Montgomery batch size to `B = 8` (`41.375` `fe_mul`/step with a 270-mul Fermat chain).
-- **Existing Baseline**: `Calc_Theory/_cuda_sota.cu` (`B = 8`, `41.375` `fe_mul`/step, `868.9` `64x64` multiplies/step; `52.05 M inv-steps/s` on RTX 5060 Ti).
+- **Existing Baseline**: `private-math-repo/_cuda_sota.cu` (`B = 8`, `41.375` `fe_mul`/step, `868.9` `64x64` multiplies/step; `52.05 M inv-steps/s` on RTX 5060 Ti).
 - **Proposed Mechanism**: Store `B = 256` in-flight walker contexts (`1,128` bits/walker = `282 Kb` total) in dual-port FPGA BRAM FIFOs streaming at `II = 1` through a single deeply pipelined (`48`-stage) `secp256k1` pseudo-Mersenne multiplier while offloading the `1`-per-batch root inversion to a parallel constant-time **742-step Bernstein-Yang `divsteps`** shift-add unit (`0` DSP multipliers).
 - **Supporting Literature**: Montgomery (1987); Koc et al. (*IEEE Micro 1996*); Bernstein & Yang (*TCHES 2019*); Hardcaml ZPrize (*2022/2023*).
 - **Expected Advantage**: **`5.18x` reduction** in effective field multiplications per step (`7.988` vs. `41.375` `fe_mul`/step; `167.75` vs. `868.88` `64x64` multiplies/step) at `7.53%` ECP5-85F EBR utilization (`EXP-003`), avoiding all pipeline bubbles (`bubble_factor = 1.0` once `B >= 64`).
@@ -112,17 +112,17 @@ This document evaluates Wingnut's three research tracks on equal empirical footi
 - **Falsification Conditions**: Falsified if `SymbiYosys` discovers any reachable limb overflow within 8 chained operations or if `16x17` redundant representation fails to improve `Fmax / MULT18X18D` by `>= 25%` over `4x64` synthesis.
 
 #### `H3.3`: Set-Associative Run-Length Coalescing Distinguished-Point (DP) Hardware Cache Filter
-- **Problem Addressed**: In RAM-capped kangaroo/collision searches (`Calc_Theory/herd-design`), off-chip host DRAM traffic and hash-table eviction losses spike when distinguished-point density increases.
+- **Problem Addressed**: In RAM-capped kangaroo/collision searches (`private-math-repo/herd-design`), off-chip host DRAM traffic and hash-table eviction losses spike when distinguished-point density increases.
 - **Existing Baseline**: Standard direct-mapped FIFO/LRU hardware DP buffer emitting raw `(x0, x1, dist, kind)` 32-byte records over UART/PCIe/USB-FIFO.
-- **Proposed Mechanism**: Port `Calc_Theory/herd-design`'s validated **4-way set-associative run-length coalescing DP filter** (`1.426x` tail gain at `gamma = 0.5` in software) into an on-chip dual-port BRAM tag/merge table (`64`--`256 KB` EBR/BRAM) right at the output of the `B=256` FPGA batch ring, merging local collisions and dropping suboptimal duplicates on-chip before host I/O.
-- **Supporting Literature**: `Calc_Theory/herd-design` empirical records; van Oorschot & Wiener (1999) parallel collision search.
+- **Proposed Mechanism**: Port `private-math-repo/herd-design`'s validated **4-way set-associative run-length coalescing DP filter** (`1.426x` tail gain at `gamma = 0.5` in software) into an on-chip dual-port BRAM tag/merge table (`64`--`256 KB` EBR/BRAM) right at the output of the `B=256` FPGA batch ring, merging local collisions and dropping suboptimal duplicates on-chip before host I/O.
+- **Supporting Literature**: `private-math-repo/herd-design` empirical records; van Oorschot & Wiener (1999) parallel collision search.
 - **Expected Advantage**: `>= 40%` reduction in host I/O bandwidth (allowing low-pin-count USB2/SPI bridges on `$30` Colorlight ECP5 boards without host backpressure stalls) while preserving `herd-design`'s `1.426x` memory-capped retention advantage.
 - **Main Technical Risk**: 4-way tag comparison + read-modify-write replacement requires 2--3 BRAM cycles, risking backpressure stalls if burst DP emissions exceed local FIFO depth.
 - **Cheapest Meaningful Experiment**: Cycle-accurate Python/Amaranth trace test driving the 4-way BRAM filter with a recorded `SOTA+` DP emission burst trace (`dp_bits = 8..16`).
 - **Falsification Conditions**: Falsified if burst backpressure stalls the `II = 1` arithmetic ring for `> 0.5%` of cycles with a 64-entry input skid buffer, or if on-chip hit/coalesce rate falls below `15%` at `256 KB` EBR capacity.
 
 #### `H3.4`: Streaming Exact Modular / CRT Residue Pre-Filter for Rational `LDL^T` Inertia Certificates
-- **Problem Addressed**: Exact arbitrary-precision rational (`fractions.Fraction`) Bunch-Kaufman pivoted `LDL^T` PSD verification (`Calc_Theory/riemann-study/.../ef003_cert`) suffers exponential numerator/denominator bit-growth across matrix pivots.
+- **Problem Addressed**: Exact arbitrary-precision rational (`fractions.Fraction`) Bunch-Kaufman pivoted `LDL^T` PSD verification (`private-math-repo/riemann-study/.../ef003_cert`) suffers exponential numerator/denominator bit-growth across matrix pivots.
 - **Existing Baseline**: Python exact `fractions.Fraction` `ef003_cert` verifier (`20/20` reference test matrices).
 - **Proposed Mechanism**: Compute pivot determinants modulo a bank of parallel 31-bit / 61-bit primes (`Chinese Remainder Theorem` multi-modular lanes mapped 1-per-DSP chain) to reconstruct exact bounded integer Sylvester determinants without GCD fraction normalization at every inner loop step.
 - **Supporting Literature**: Exact linear algebra via multi-modular / CRT lifting (`LinBox` / Dumas et al.).

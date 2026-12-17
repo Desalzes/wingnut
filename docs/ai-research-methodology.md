@@ -30,7 +30,7 @@ Wingnut does **not** use LLM debate to guess numeric Pareto optima (such as choo
 
 ## 3. Independent Generate -- Critique -- Verify Multi-Agent Workflow
 
-Adapted from Project Cairn (`Desalzes/config-control-center`) and `fdt-cairn`'s exposure-tier isolation (`CLEAN_ROOM` vs. `AUDIT_SCOPED` + Stage-0 deterministic `Verifier`), Wingnut enforces a **four-stage separation of powers** across independent models (e.g., pairing distinct model families or isolated clean-room sessions so the generator never grades its own work):
+Adapted from the private orchestration project (`private-orchestration-repo`) and its exposure-tier isolation (`CLEAN_ROOM` vs. `AUDIT_SCOPED` + Stage-0 deterministic `Verifier`), Wingnut enforces a **four-stage separation of powers** across independent models (e.g., pairing distinct model families or isolated clean-room sessions so the generator never grades its own work):
 
 ```text
   [Stage 1: Prior-Art & Hypothesis Architect (Model A)]
@@ -45,13 +45,13 @@ Adapted from Project Cairn (`Desalzes/config-control-center`) and `fdt-cairn`'s 
          adversarial uniform workload) that MUST fail if the testbench is hollow
                             |
                             v
-  [Stage 3: Clean-Room Implementer (Model C -- Workspace Isolated via Cairn jj)]
+  [Stage 3: Clean-Room Implementer (Model C -- Workspace Isolated via colocated jj)]
      - Implements baseline + candidate simulator or Amaranth RTL + cocotb tests
      - Has NO permission to weaken Stage 1 falsification thresholds or delete
        Stage 2 negative controls
                             |
                             v
-  [Stage 4: Stage-0 Deterministic Tool Gate (Cairn Verifier -- Zero LLM Judgment)]
+  [Stage 4: Stage-0 Deterministic Tool Gate (Deterministic Verifier -- Zero LLM Judgment)]
      - Executes `unittest`, `Verilator`, `SymbiYosys`, and 5-seed `Yosys`+`nextpnr`
      - Emits SHA-256-bound `wingnut-experiment-receipt/1` JSON + SQLite WAL entry
      - Automatically labels outcome: SUPPORTED_IN_TIER | PARTIALLY_SUPPORTED | FALSIFIED

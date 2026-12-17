@@ -1,22 +1,20 @@
 # Wingnut 90-Day Execution Roadmap (December 2026 -- March 2027)
 
-This roadmap translates Wingnut's research tracks into a gated 90-day schedule optimized for a solo technical organizer supported by Project Cairn (`configctl` / `bd`) and deterministic open-source EDA verification. Every phase ends in a **binary advance-or-kill gate** before any money or external reputation is committed.
+This roadmap translates Wingnut's research tracks into a gated 90-day schedule optimized for a solo technical organizer supported by the private orchestration project (`configctl` / `bd`) and deterministic open-source EDA verification. Every phase ends in a **binary advance-or-kill gate** before any money or external reputation is committed.
 
 ---
 
 ## Phase 0 (Days 1--7): Public Repository Launch & Dual-Queue DMA Follow-Up (`$0` Spend)
 
 - **Milestone 0.1 (Day 1 -- Complete Locally, Ready to Push)**:
-  - Unpack `wingnut` into `~/projects/wingnut` on `goblin-cave`.
-  - Inspect private planning issues locally via `gh issue view 8 --repo Desalzes/Calc_Theory` and `gh issue view 13 --repo Desalzes/config-control-center` to verify alignment with any private acceptance notes.
-  - Run `./scripts/publish_github.sh` to create public `Desalzes/wingnut` and post cross-reference links on `Calc_Theory#8` and `config-control-center#13`.
-  - Register `wingnut` in Project Cairn's `~/harness/projects.toml` with colocated `jj` + `bd` task tracking.
+  - Clone `wingnut` into a local checkout on a Linux workstation.
+  - Run `./scripts/publish_github.sh` to create the public `Desalzes/wingnut` repository and push `main`.
 - **Milestone 0.2 (Days 2--4)**:
-  - Install the minimal FOSS RTL toolchain (`amaranth`, `yosys`, `verilator`, `cocotb`, `nextpnr-ecp5`, `fpga-trellis`) inside `~/projects/wingnut/.venv` + user toolchain directory.
+  - Install the minimal FOSS RTL toolchain (`amaranth`, `yosys`, `verilator`, `cocotb`, `nextpnr-ecp5`, `fpga-trellis`) inside a local `.venv` plus a user toolchain directory.
   - Add a GitHub Actions CI workflow running `python3 -m unittest discover -s tests -v`, `python3 experiments/run_all_baselines.py`, and `python3 -m wingnut_registry verify --root .` on every pull request.
 - **Milestone 0.3 (Days 5--7)**:
   - Implement `EXP-002b` testing Hypothesis **`H2.2`** (dual-queue `io_uring` `NVMe -> DDR5` + confidence-gated `DDR5 -> VRAM` PCIe prefetch with adaptive epoch decay) against `EXP-002`'s falsified single-queue baseline (`19.51%` stall reduction).
-- **Day 7 Gate**: Public repo live with CI green; `H2.2` either exceeds `>= 30%` stall reduction with `< 10%` wasted PCIe bytes and `0%` uniform-routing regression (advancing to a real Linux `io_uring` + `cudaMemcpyAsync` microbenchmark on `goblin-cave`), or MoE speculative prefetching is shelved in favor of `H2.3` (`LUT-GEMV` hardware micro-tile).
+- **Day 7 Gate**: Public repo live with CI green; `H2.2` either exceeds `>= 30%` stall reduction with `< 10%` wasted PCIe bytes and `0%` uniform-routing regression (advancing to a real Linux `io_uring` + `cudaMemcpyAsync` microbenchmark on a shared Linux workstation), or MoE speculative prefetching is shelved in favor of `H2.3` (`LUT-GEMV` hardware micro-tile).
 
 ---
 
@@ -43,9 +41,9 @@ This roadmap translates Wingnut's research tracks into a gated 90-day schedule o
 
 - **Milestone 2.1 (Days 36--48 -- `FPGA_MEASURED` Telemetry)**:
   - Bring up the **Wingnut Stream Shell** over `LiteX` USB-UART/FIFO on physical ECP5 hardware.
-  - Measure wall-clock `M inv-steps/s`, cycle-counter parity against `Verilator` (`must match to 0 cycles`), and USB/rail shunt dynamic power (`Delta_P` in Watts -> `inv-steps per Joule`), logging the repository's first `FPGA_MEASURED` receipt against `goblin-cave`'s RTX 5060 Ti (`52.05 M inv-steps/s` @ measured GPU board Watts).
+  - Measure wall-clock `M inv-steps/s`, cycle-counter parity against `Verilator` (`must match to 0 cycles`), and USB/rail shunt dynamic power (`Delta_P` in Watts -> `inv-steps per Joule`), logging the repository's first `FPGA_MEASURED` receipt against a shared Linux workstation's RTX 5060 Ti (`52.05 M inv-steps/s` @ measured GPU board Watts).
 - **Milestone 2.2 (Days 49--58 -- Real Host MoE `io_uring` Benchmark if `H2.2` Passed Day 7)**:
-  - Benchmark dual-queue `io_uring` + `cudaMemcpyAsync` expert streaming on `goblin-cave` (inside `MemoryMax=18G` and `flock ~/.cache/gpu.lock`) paired with `Desalzes/llm-research-lab`'s `io_bound.py` harness.
+  - Benchmark dual-queue `io_uring` + `cudaMemcpyAsync` expert streaming on a shared Linux workstation (inside `MemoryMax=18G` and `a host-wide GPU lock`) paired with `private-llm-lab`'s `io_bound.py` harness.
 - **Milestone 2.3 (Days 59--65 -- Technical Note & Contributor Onboarding)**:
   - Publish a crisp, reproducible benchmark report (including the `EXP-001` 8:1 CGRA falsification and `EXP-002` single-queue PCIe pollution negative findings!) and tag `3`--`5` well-scoped `"good first issue (verification/RTL)"` tickets.
   - Share technical results on **FOSSi Foundation** channels, **Amaranth/LiteX** forums, and **WOSET** / open-silicon mailing lists to recruit Collaborator Profile 1 (RTL/timing specialist).

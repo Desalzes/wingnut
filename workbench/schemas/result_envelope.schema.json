@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Desalzes/wingnut/blob/main/workbench/schemas/result_envelope.schema.json",
+  "title": "Wingnut Workbench Result Envelope",
+  "description": "Minimal machine-readable verification envelope emitted by every satellite verify.py oracle.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "packet_id",
+    "run_id",
+    "model_tier",
+    "correctness_pass",
+    "metric_score",
+    "baseline_ratio",
+    "diff_vs_champion",
+    "wiring_proxy",
+    "compute_proxy",
+    "wall_clock_sec",
+    "notes"
+  ],
+  "properties": {
+    "packet_id": {
+      "type": "string",
+      "pattern": "^[A-Z]+-[0-9]{3,}$",
+      "description": "Work packet identifier from WORK_QUEUE.yaml or satellite WORK.yaml (e.g., WP-001, SAT-001)."
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._-]+$",
+      "description": "Unique append-only run identifier matching candidates/<packet_id>/<run_id>/."
+    },
+    "model_tier": {
+      "type": "string",
+      "enum": [
+        "architect",
+        "builder",
+        "sweeper",
+        "specialist"
+      ],
+      "description": "Model capability tier that produced the candidate."
+    },
+    "correctness_pass": {
+      "type": "boolean",
+      "description": "True if and only if all deterministic functional/formal oracle checks passed with zero mismatches."
+    },
+    "metric_score": {
+      "type": "number",
+      "description": "Primary scalar objective score for the packet (higher or lower direction defined by the packet spec)."
+    },
+    "baseline_ratio": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Multiplicative ratio against the packet's pinned SWAR/CPU/GPU/RTL baseline_anchor (>1.0 indicates improvement over baseline)."
+    },
+    "diff_vs_champion": {
+      "type": "number",
+      "description": "Signed delta relative to the current recorded champion metric_score (candidate_score - champion_score)."
+    },
+    "wiring_proxy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric",
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "metric": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Hardware-in-software structural wiring/interconnect cost proxy."
+    },
+    "compute_proxy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric",
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "metric": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Hardware-in-software compute/throughput or gate-count proxy."
+    },
+    "wall_clock_sec": {
+      "type": "number",
+      "minimum": 0,
+      "description": "End-to-end oracle verification wall-clock time in seconds."
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Concise human- and machine-readable summary of verification outcome, anchor used, or failure reason."
+    }
+  }
+}

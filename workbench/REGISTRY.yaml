@@ -1,0 +1,93 @@
+schema_version: '1.0'
+hub: Desalzes/wingnut
+branch: workbench/hardware-in-software
+updated: '2026-12-16'
+licenses:
+  software: Apache-2.0
+  rtl: Solderpad SHL-2.1
+  docs: CC-BY-4.0
+lanes:
+- id: wiring-graph
+  name: Wiring & Gate-Graph IRs
+  focus: Canonical software representations of netlists, LUT4/AIG/gate DAGs, fanout cones, and wire-crossing/routing-cost
+    proxies.
+  primary_anchor: CAP-003 16-var multi-output ANF -> LUT4 DAG (champion 1482.0)
+- id: spatial-dataflow
+  name: Spatial Dataflow & Interconnects
+  focus: Compile-time specialized spatial fabrics, systolic/bilinear arrays, credit-skid buffers, and
+    routing-aware placement without slow runtime overlays.
+  primary_anchor: EXP-001 compile-time specialization (6.08x SWAR) vs falsified 8:1 LUT4 overlay (0.76x
+    SWAR)
+- id: cycle-sim
+  name: Cycle-Stepped & Event Simulators
+  focus: Deterministic cycle-accurate simulators for memory hierarchies, dual-queue io_uring/NVMe-PCIe
+    controllers, and batch-affine cryptographic pipelines.
+  primary_anchor: CAP-002 dual-queue io_uring MoE controller (champion 14.3838) & EXP-003 B=256 divsteps
+    (5.18x vs GPU B=8)
+- id: gpu-eval
+  name: GPU & SWAR Bit-Parallel Circuit Evaluators
+  focus: High-throughput 64-bit SWAR CPU and CUDA/SIMT GPU circuit evaluators executing LUT/gate DAGs
+    across full truth tables or batched traces.
+  primary_anchor: Python golden reference vs 64-bit SWAR CPU & RTX 5060 Ti 16 GB CUDA throughput
+- id: unconventional
+  name: Unconventional & Equivalence-Graph Compute Models
+  focus: E-graph datapath equality saturation (egglog), reversible/bitstream/cellular compute models evaluated
+    strictly against SWAR and synth_ecp5 anchors.
+  primary_anchor: CAP-001 signed 18-bit ECP5 MULT18X18D bilinear multiplier (champion 23247.0)
+satellites:
+- id: wingnut-wire-ir
+  repo_slug: Desalzes/wingnut-wire-ir
+  lane: wiring-graph
+  language: Python / Rust
+  status: seed
+  compute_requirement: CPU-only (<4 GiB RAM)
+  description: Minimal Wiring-Graph IR with deterministic fanout, wire-crossing, and depth proxies plus
+    zero-loss JSON/Yosys/SWAR exporters.
+  baseline_anchor: CAP-003 65,536-row LUT4 DAG (champion 1482.0)
+  graduation_path: Feeds canonical IR into CAP-003 and future CAP-004..006 capsules; exports directly
+    to Amaranth/Yosys synth_ecp5.
+- id: wingnut-swar-eval
+  repo_slug: Desalzes/wingnut-swar-eval
+  lane: gpu-eval
+  language: C++20 / CUDA / Python
+  status: seed
+  compute_requirement: CPU (AVX2/SWAR) + Optional NVIDIA RTX 5060 Ti 16 GB
+  description: Bit-parallel 64-bit SWAR and CUDA warp-level evaluator for LUT4 and gate DAGs with differential
+    verification against a Python golden reference.
+  baseline_anchor: Single-bit Python reference evaluator & 64-bit C++ SWAR CPU baseline
+  graduation_path: Becomes the fast inner-loop oracle for CAP-003 LUT4 sweeps and Wingnut high-volume
+    fuzzing.
+- id: wingnut-spatial-spec
+  repo_slug: Desalzes/wingnut-spatial-spec
+  lane: spatial-dataflow
+  language: Python / Amaranth HDL
+  status: proposed
+  compute_requirement: CPU-only (<8 GiB RAM, Yosys/nextpnr-ecp5)
+  description: Compile-time specialized spatial dataflow lowering for bilinear arithmetic and credit-skid
+    pipelines, explicitly avoiding dynamic overlay overhead.
+  baseline_anchor: EXP-001 compile-time specialization (6.08x SWAR) & CAP-001 MULT18X18D (23247.0)
+  graduation_path: Graduates to CAP-001 RTL kernels and Lattice ECP5 / Tiny Tapeout 130 nm tapeout candidates.
+- id: wingnut-cycle-trace
+  repo_slug: Desalzes/wingnut-cycle-trace
+  lane: cycle-sim
+  language: Rust / Python
+  status: proposed
+  compute_requirement: CPU-only (<16 GiB RAM)
+  description: Deterministic cycle-stepped simulator for dual-queue io_uring NVMe+PCIe MoE scheduling
+    and B=256 BRAM batch-affine divsteps pipelines.
+  baseline_anchor: CAP-002 (champion 14.3838) & EXP-003 B=256 divsteps (5.18x fe_mul/step reduction vs
+    GPU B=8)
+  graduation_path: Graduates to CAP-002 controller upgrades and cycle-accurate RTL co-simulation harnesses.
+- id: wingnut-eqsat-datapath
+  repo_slug: Desalzes/wingnut-eqsat-datapath
+  lane: unconventional
+  language: Rust (egglog) / Lean 4 / Python
+  status: proposed
+  compute_requirement: CPU-only (<16 GiB RAM; Lean 4 / Z3 / Yosys)
+  description: Out-of-TCB equality-saturation and algebraic rewrite explorer for signed 18-bit DSP multipliers
+    and LUT4 DAGs, gated by Lean 4 / Z3 equivalence proofs.
+  baseline_anchor: CAP-001 (23247.0), CAP-003 (1482.0), CAP-004 Lean 4 (1104.0), & CAP-005 ECP5 skid buffer
+    (126.0)
+  graduation_path: Graduates verified datapath rewrites into CAP-001/CAP-003 champions and wingnut_formal/
+    CAP-004..005 formal kernel capsules (wingnut-formal-seed-v1.zip).
+skeleton_version: '2.0'

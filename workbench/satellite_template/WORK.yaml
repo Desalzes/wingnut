@@ -1,0 +1,25 @@
+schema_version: "1.0"
+satellite_id: "wingnut-satellite-template"
+lane: "wiring-graph"
+updated: "2026-12-16"
+
+packets:
+  - id: "SAT-001"
+    title: "Minimize 4-Input 2-Output Shared Boolean Gate-Graph"
+    status: "ready"
+    lane: "wiring-graph"
+    tier: "sweeper"
+    needs_gpu: false
+    max_runtime_sec: 30
+    files_to_read:
+      - "AGENTS.md"
+      - "WORK.yaml"
+      - "verify.py"
+      - "candidates/README.md"
+    oracle_cmd: "python3 verify.py --candidate candidates/SAT-001/<run_id> --packet-id SAT-001 --tier sweeper"
+    baseline_anchor: "Naive 6-gate unshared netlist (6 gates, 12 wire edges, champion_score=6.0)"
+    deliverable_path: "candidates/SAT-001/<run_id>/candidate.json"
+    acceptance_criteria:
+      - "Passes exhaustive 16-row truth-table equivalence for y0=(a^b)&(c|d) and y1=(a^b)|(c&d)."
+      - "Reduces gate count below naive 6-gate baseline (baseline_ratio > 1.0) via shared subexpressions."
+      - "Produces a valid result_envelope.json via verify.py."

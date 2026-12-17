@@ -30,14 +30,29 @@ jobs:
       - name: Guard against verifier tampering in formal capsule PRs
         if: github.event_name == 'pull_request'
         run: |
-          CHANGED="$(git diff --name-only origin/${{ github.base_ref }}...HEAD)"
+          BASE="origin/${{ github.base_ref }}"
+          CHANGED="$(git diff --name-only "$BASE"...HEAD)"
           echo "Changed files:"
           echo "$CHANGED"
-          if echo "$CHANGED" | grep -q '^formal_capsules/CAP-'; then
-            if echo "$CHANGED" | grep -Ev '^formal_capsules/CAP-[0-9]{3}/(Submission\.lean|submission_amaranth\.py)$' | grep -q '.'; then
-              echo "ERROR: Formal capsule PRs may ONLY modify formal_capsules/CAP-xxx/Submission.lean or submission_amaranth.py"
-              exit 1
+          VIOLATIONS=0
+          for f in $(echo "$CHANGED" | grep -E '^formal_capsules/CAP-[0-9]{3}/' || true); do
+            # A contributor may edit a submission file of an existing capsule.
+            if echo "$f" | grep -qE '^formal_capsules/CAP-[0-9]{3}/(Submission\.lean|submission_amaranth\.py)$'; then
+              continue
             fi
+            # Seeding a brand new capsule is allowed: the whole directory is new,
+            # so there is no recorded champion or metadata to weaken. A capsule is
+            # new when its capsule.json does not exist in the base branch.
+            CAP_DIR="$(dirname "$f")"
+            if ! git cat-file -e "$BASE:$CAP_DIR/capsule.json" 2>/dev/null; then
+              echo "NEW CAPSULE (allowed): $f"
+              continue
+            fi
+            echo "ERROR: $f -- PRs against an existing formal capsule may ONLY modify its Submission.lean or submission_amaranth.py"
+            VIOLATIONS=1
+          done
+          if [ "$VIOLATIONS" -ne 0 ]; then
+            exit 1
           fi
 
       - name: Set up Python 3.11 & Yosys/Z3 packages

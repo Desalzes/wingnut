@@ -6,7 +6,7 @@
   "primary_metric": "weighted_penalized_ms_per_token",
   "formula": "0.50 * skewed_ms + 0.30 * phase_shift_ms + 0.20 * uniform_ms (where regime_ms = total_ms_per_tok + 0.35 * wasted_pcie_gib_per_100_tok)",
   "lower_is_better": true,
-  "champion_score": 14.3838,
+  "champion_score": 10.232,
   "champion_handle": "Desalzes",
   "max_nonempty_lines": 250,
   "incentive_badge": "Charter Co-Authorship + Retroactive Bounty Pool VIPs"

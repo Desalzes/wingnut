@@ -420,9 +420,14 @@ def _verify_and_score_cap002(module: Any, cap_meta: Dict[str, Any], seed_base: i
 # ---------------------------------------------------------------------------
 # CAP-003 Verifier: 16-Variable Multi-Output ANF -> LUT4 Exhaustive Synthesis
 # ---------------------------------------------------------------------------
-def _generate_cap003_anf_target() -> Tuple[int, List[List[Tuple[int, ...]]]]:
-    """Deterministic 16-variable, 6-output degree-4 algebraic ANF system (78 monomials)."""
-    rng = random.Random(20261216)
+def _generate_cap003_anf_target(seed_base: int = 20261216) -> Tuple[int, List[List[Tuple[int, ...]]]]:
+    """Deterministic 16-variable, 6-output degree-4 algebraic ANF system (78 monomials).
+
+    `seed_base` selects the instance. The default is the public development
+    system; maintainer CI re-scores pull requests on rotated holdout seeds so a
+    schedule hardcoded to one published instance cannot pass as general synthesis.
+    """
+    rng = random.Random(seed_base)
     num_vars = 16
     outputs: List[List[Tuple[int, ...]]] = []
     shared_quads = [tuple(sorted(rng.sample(range(num_vars), 4))) for _ in range(10)]
@@ -470,11 +475,13 @@ def _build_16var_primary_truth_tables() -> List[int]:
     return tables
 
 
-def _verify_and_score_cap003(module: Any, cap_meta: Dict[str, Any]) -> Dict[str, Any]:
+def _verify_and_score_cap003(
+    module: Any, cap_meta: Dict[str, Any], seed_base: int = 20261216
+) -> Dict[str, Any]:
     if not hasattr(module, "synthesize_lut4_netlist"):
         raise ValueError("submission.py must define synthesize_lut4_netlist(num_vars, output_anf)")
 
-    num_vars, output_anf = _generate_cap003_anf_target()
+    num_vars, output_anf = _generate_cap003_anf_target(seed_base)
     t0 = time.perf_counter()
     luts, out_wires = module.synthesize_lut4_netlist(
         num_vars, [list(terms) for terms in output_anf]
@@ -584,7 +591,7 @@ def evaluate_capsule(
     elif capsule_id == "CAP-002":
         res = _verify_and_score_cap002(module, meta, seed_base=20261216 + holdout_seed_offset)
     elif capsule_id == "CAP-003":
-        res = _verify_and_score_cap003(module, meta)
+        res = _verify_and_score_cap003(module, meta, seed_base=20261216 + holdout_seed_offset)
     else:
         raise ValueError(f"Unknown capsule_id: {capsule_id}")
 

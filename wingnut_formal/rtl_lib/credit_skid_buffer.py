@@ -438,7 +438,13 @@ def verify_and_synthesize_skid(
             )
             synth_ms = round((time.perf_counter() - t_syn) * 1000.0, 2)
             for cell_name in ("LUT4", "TRELLIS_FF", "PFUMX", "L6MUX21", "CCU2C", "MULT18X18D", "DP16KD"):
-                m_cell = re.search(rf"^\s*{cell_name}\s+(\d+)\s*$", syn.stdout, flags=re.MULTILINE)
+                # Yosys 'stat' prints the count first and the cell name second
+                # ("   57   LUT4"); older releases printed name-then-count. Accept both.
+                m_cell = re.search(
+                    rf"^\s*(\d+)\s+{cell_name}\s*$", syn.stdout, flags=re.MULTILINE
+                ) or re.search(
+                    rf"^\s*{cell_name}\s+(\d+)\s*$", syn.stdout, flags=re.MULTILINE
+                )
                 if m_cell:
                     ecp5_cells[cell_name] = int(m_cell.group(1))
 

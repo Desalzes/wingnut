@@ -15,4 +15,7 @@ dist/
 *.json.tmp
 results/*.sqlite-shm
 results/*.sqlite-wal
-.claude/
+.claude/*
+!.claude/settings.json
+!.claude/hooks/
+!.claude/skills/

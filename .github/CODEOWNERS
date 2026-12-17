@@ -13,3 +13,6 @@
 /capsules/*/capsule.json     @Desalzes
 /AGENTS.md                   @Desalzes
 /CHARTER.md                  @Desalzes
+/CLAUDE.md                   @Desalzes
+/.claude/                    @Desalzes
+/.gitignore                  @Desalzes

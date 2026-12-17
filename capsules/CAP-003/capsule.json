@@ -6,7 +6,7 @@
   "primary_metric": "lut4_area_delay_product",
   "formula": "lut4_count * (10 + critical_path_lut_depth) verified exhaustively across all 2^16 = 65,536 truth-table rows",
   "lower_is_better": true,
-  "champion_score": 1482.0,
+  "champion_score": 559.0,
   "champion_handle": "Desalzes",
   "max_nonempty_lines": 250,
   "incentive_badge": "Tier 1 Tiny Tapeout / ECP5 Silicon Trophy + Charter VIPs"

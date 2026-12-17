@@ -13,6 +13,13 @@ Copy-paste one of these prompts into your local coding agent from the repository
 - **Challenge `CAP-003` (Track 1 -- Multi-Output Boolean ANF -> 4-Input LUT DAG Synthesis)**:
   > *"Read `AGENTS.md` and `capsules/CAP-003/capsule.json`. Edit ONLY `capsules/CAP-003/submission.py` to synthesize an exact 4-input LUT (`LUT4`) circuit minimizing `lut4_count * critical_depth` across all 65,536 truth-table assignments. Run `python3 -m wingnut_bench evaluate CAP-003` to verify."*
 
+- **Formal Hardware Capsules (`CAP-004` Lean 4.37.0, `CAP-005` Amaranth + Yosys + Z3)**:
+  > *"Read `wingnut_formal/README.md` and `formal_capsules/CAP-004` or `CAP-005`. Edit ONLY `Submission.lean` or `submission_amaranth.py`, install the pinned toolchain with `./scripts/install_formal_eda.sh install`, and run `python3 -m wingnut_formal evaluate --all`."*
+
+Before starting any capsule, read `docs/GRAVEYARD.md`: it records what has already
+been falsified, in five lines per dead end, so you do not spend a budget
+rediscovering it.
+
 ---
 
 ## Strict Rules Enforced by `wingnut_bench` (Zero-Trust CI Gate)

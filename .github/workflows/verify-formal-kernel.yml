@@ -1,0 +1,104 @@
+name: Verify Wingnut Formal Hardware Kernel (CAP-004+)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "wingnut_formal/**"
+      - "formal_capsules/**"
+      - "scripts/install_formal_eda.sh"
+      - ".github/workflows/verify-formal-kernel.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "wingnut_formal/**"
+      - "formal_capsules/**"
+      - "scripts/install_formal_eda.sh"
+      - ".github/workflows/verify-formal-kernel.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  formal-hardware-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Guard against verifier tampering in formal capsule PRs
+        if: github.event_name == 'pull_request'
+        run: |
+          BASE="origin/${{ github.base_ref }}"
+          CHANGED="$(git diff --name-only "$BASE"...HEAD)"
+          echo "Changed files:"
+          echo "$CHANGED"
+          VIOLATIONS=0
+          for f in $(echo "$CHANGED" | grep -E '^formal_capsules/CAP-[0-9]{3}/' || true); do
+            # A contributor may edit a submission file of an existing capsule.
+            if echo "$f" | grep -qE '^formal_capsules/CAP-[0-9]{3}/(Submission\.lean|submission_amaranth\.py)$'; then
+              continue
+            fi
+            # Seeding a brand new capsule is allowed: the whole directory is new,
+            # so there is no recorded champion or metadata to weaken. A capsule is
+            # new when its capsule.json does not exist in the base branch.
+            CAP_DIR="$(dirname "$f")"
+            if ! git cat-file -e "$BASE:$CAP_DIR/capsule.json" 2>/dev/null; then
+              echo "NEW CAPSULE (allowed): $f"
+              continue
+            fi
+            echo "ERROR: $f -- PRs against an existing formal capsule may ONLY modify its Submission.lean or submission_amaranth.py"
+            VIOLATIONS=1
+          done
+          if [ "$VIOLATIONS" -ne 0 ]; then
+            exit 1
+          fi
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: pyproject.toml
+
+      - name: Install Python formal packages and zstd
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zstd
+          python3 -m pip install -q amaranth==0.5.10 z3-solver==5.5.0.0
+
+      # One pinned toolchain, verified by SHA-256 (issue #19). Never mix
+      # `apt yosys` with `yowasp-yosys`: the WASM build's /yosys-abc path breaks
+      # synth_ecp5, and distro builds report different cell counts, so the same
+      # RTL would score differently from run to run.
+      - name: Cache pinned EDA toolchain
+        id: cache-eda
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/wingnut-eda
+          key: wingnut-eda-osscad-20261216-52d40f67-lean-4.37.0-7b808df6
+
+      - name: Install and verify pinned oss-cad-suite 2026-12-16 + Lean 4.37.0
+        run: ./scripts/install_formal_eda.sh install
+
+      - name: Record exact tool versions in the run log
+        run: |
+          eval "$(./scripts/install_formal_eda.sh env)"
+          ./scripts/install_formal_eda.sh pin
+          yosys --version
+          nextpnr-ecp5 --version
+          "$LEAN_BIN" --version
+          z3 --version || python3 -c "import z3; print('z3-solver', z3.get_version_string())"
+
+      - name: Run formal kernel seed, mutant canary and capsule evaluation
+        env:
+          # A silently skipped kernel test looks exactly like a passing one.
+          WINGNUT_REQUIRE_FORMAL_TOOLCHAIN: "1"
+        run: |
+          eval "$(./scripts/install_formal_eda.sh env)"
+          python3 -m unittest tests.test_wingnut_formal_seed -v
+          python3 -m wingnut_formal verify-seed
+          python3 -m wingnut_formal evaluate --all

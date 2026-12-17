@@ -1,16 +1,23 @@
 # Verifier, scoring and record-keeping code. Changes here alter how every
 # submission is graded, so they need the maintainer's review.
-# Capsule submissions (capsules/CAP-xxx/submission.py) have no owner on purpose.
+# Capsule submissions have no owner on purpose: capsules/CAP-xxx/submission.py
+# and formal_capsules/CAP-xxx/{Submission.lean,submission_amaranth.py}.
 
 /.github/                    @Desalzes
 /wingnut_bench/              @Desalzes
+/wingnut_formal/             @Desalzes
 /wingnut_registry/           @Desalzes
 /tests/                      @Desalzes
 /experiments/                @Desalzes
 /results/                    @Desalzes
 /schemas/                    @Desalzes
 /scripts/                    @Desalzes
+/LICENSE                     @Desalzes
+/LICENSES/                   @Desalzes
+/SECURITY.md                 @Desalzes
+/pyproject.toml              @Desalzes
 /capsules/*/capsule.json     @Desalzes
+/formal_capsules/*/capsule.json @Desalzes
 /AGENTS.md                   @Desalzes
 /CHARTER.md                  @Desalzes
 /CLAUDE.md                   @Desalzes

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Wingnut: Open-Source Falsification-Driven Computing Architecture Research"
+message: "If you use Wingnut's benchmarks, verification schemas, or hardware models, please cite this repository. Verified contributors reaching the Charter co-authorship threshold are added to each release."
+type: software
+authors:
+  - alias: "Desalzes"
+    affiliation: "Wingnut Open Architecture Initiative"
+repository-code: "https://github.com/Desalzes/wingnut"
+license: Apache-2.0
+keywords:
+  - computer-architecture
+  - fpga
+  - modular-arithmetic
+  - mixture-of-experts
+  - open-source-silicon
+version: 0.2.0
+date-released: "2026-12-16"

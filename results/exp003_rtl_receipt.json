@@ -1,0 +1,204 @@
+{
+  "artifacts": [
+    {
+      "bytes": 5698,
+      "path": "capsules/CAP-001/submission.py",
+      "sha256": "677bc37b8f19e1a3a2b74d16889fa0de46ed73c96d8fef7291e43df0cb739939"
+    },
+    {
+      "bytes": 10942,
+      "path": "rtl/track3/cap001_bridge.py",
+      "sha256": "d1cf3bbd3470475bb4b51f6e84b37724c5438067caac82eeea304d973974c1df"
+    },
+    {
+      "bytes": 20904,
+      "path": "rtl/track3/fe_mul256.py",
+      "sha256": "ad3fcd26c95cfd91b37c61660f99adb9be7563efc6a75c997be41458c127af38"
+    },
+    {
+      "bytes": 19309,
+      "path": "wingnut_formal/rtl_lib/credit_skid_buffer.py",
+      "sha256": "112b23193672f94ffbbc8422af4a912ac18f3fb88b39cd2b47d053d5921797bc"
+    }
+  ],
+  "environment": {
+    "deterministic_seed": 1,
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python_version": "3.14.4",
+    "toolchain": {
+      "nextpnr_ecp5": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version nextpnr-0.11.1-181-gd8576b42)",
+      "nextpnr_ecp5_path": "/home/desalzes/.cache/wingnut-eda/oss-cad-suite/bin/nextpnr-ecp5",
+      "router": "router2_tmg",
+      "yosys": "Yosys 0.72+19 (git sha1 d7ebcc3a7, Release, Clang /usr/bin/clang++ 21.1.8)",
+      "yosys_path": "/home/desalzes/.cache/wingnut-eda/oss-cad-suite/bin/yosys"
+    }
+  },
+  "evidence_tier": "SYNTHESIS_PNR_ESTIMATE",
+  "experiment_id": "EXP-003",
+  "falsification_evaluation": {
+    "criterion": "The CAP-001 discovery schedule must lower to synthesizable ECP5 hardware with its DSP count intact and remain bit-exact against the 256-bit reference product.",
+    "notes": "92 MULT18X18D in the schedule and 92 DSP cells after synth_ecp5, with the bilinear identity proved over all 2^512 input pairs and checked numerically against Python's own product. Max adder width 41 bits; max DSP operand magnitude 131070 within the signed 18-bit window. Place and route: 5 seeds each for cios_montgomery256 and divsteps256; fe_mul256 is synthesis only, since router2 did not converge on it within the time budget at 135 MHz on this machine (overuse fell 29236 -> 9675 over four iterations, then rose). There is therefore no Fmax claim for fe_mul256.",
+    "outcome": "SUPPORTED_IN_TIER"
+  },
+  "git_commit": "a2a4472e405b805c6c112575716bd6d72c288659",
+  "hypothesis_id": "H3.1",
+  "matched_baseline": {
+    "name": "cap001_bilinear_schedule_v1",
+    "parameters": {
+      "device": "LFE5U-85F",
+      "limb_bits": 16,
+      "limbs": 16,
+      "pnr_seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "speed_grade": 6
+    },
+    "workload_id": "secp256k1_fe_mul_256bit_ecp5_lfe5u85f_v1"
+  },
+  "metrics": {
+    "baseline": {
+      "cap001_opening_baseline_cost": 23247.0,
+      "cap001_opening_baseline_dsp18_muls": 192,
+      "note": "CAP-001's opening schoolbook schedule, before the capsule loop."
+    },
+    "candidate": {
+      "cap001_schedule": {
+        "algebraic_512bit_identity_proved": true,
+        "composite_cost": 11373.0,
+        "dag_output_cycle": 11,
+        "dsp18_muls": 92,
+        "max_adder_width_bits": 41,
+        "max_dsp_operand_magnitude": 131070,
+        "narrow_add_sub_ops": 112,
+        "numeric_equivalence_checked": true,
+        "source": "capsules/CAP-001/submission.py",
+        "wide_add_sub_ops": 221
+      },
+      "credit_skid_buffer": {
+        "bmc_depth": 10,
+        "ecp5_cells": {
+          "L6MUX21": 10,
+          "LUT4": 57,
+          "PFUMX": 22,
+          "TRELLIS_FF": 31
+        },
+        "formal_passed": true,
+        "k_induction_depth": 6,
+        "mutant_rejected": true,
+        "verified_skid_area_cost": 119
+      },
+      "ecp5_targets": {
+        "cios_montgomery256": {
+          "cells": {
+            "$scopeinfo": 18,
+            "CCU2C": 339,
+            "L6MUX21": 28,
+            "LUT4": 2470,
+            "MULT18X18D": 16,
+            "PFUMX": 312,
+            "TRELLIS_FF": 3759
+          },
+          "dsp_utilization_pct": 10.26,
+          "mult18x18d": 16,
+          "pnr": {
+            "device": "LFE5U-85F-6",
+            "fmax_summary_mhz": {
+              "all_seeds": [
+                96.08,
+                93.41,
+                91.13,
+                92.34,
+                98.72
+              ],
+              "max": 98.72,
+              "median": 93.41,
+              "min": 91.13
+            },
+            "seeds": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "utilization": null
+          }
+        },
+        "divsteps256": {
+          "cells": {
+            "$scopeinfo": 1,
+            "CCU2C": 1001,
+            "L6MUX21": 2,
+            "LUT4": 3059,
+            "PFUMX": 597,
+            "TRELLIS_FF": 3128
+          },
+          "dsp_utilization_pct": 0.0,
+          "mult18x18d": 0,
+          "pnr": {
+            "device": "LFE5U-85F-6",
+            "fmax_summary_mhz": {
+              "all_seeds": [
+                109.83,
+                99.96,
+                113.52,
+                115.96,
+                109.23
+              ],
+              "max": 115.96,
+              "median": 109.83,
+              "min": 99.96
+            },
+            "seeds": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "utilization": null
+          }
+        },
+        "fe_mul256": {
+          "cells": {
+            "$scopeinfo": 93,
+            "CCU2C": 6806,
+            "LUT4": 4665,
+            "MULT18X18D": 92,
+            "PFUMX": 144,
+            "TRELLIS_FF": 22450
+          },
+          "dsp_utilization_pct": 58.97,
+          "mult18x18d": 92,
+          "pnr": null
+        }
+      }
+    },
+    "comparison": {
+      "composite_cost_reduction_pct": 51.08,
+      "dsp18_muls_reduction_pct": 52.08,
+      "schedule_is_bit_exact": true,
+      "stage1_to_stage3_source_shared": true
+    }
+  },
+  "negative_controls": [
+    {
+      "detail": "A CreditSkidBuffer with one flipped bit must fail the same k-induction proof the clean design passes. If it passed, the proof would be vacuous.",
+      "expected_failure_detected": true,
+      "name": "credit_skid_1bit_mutant_rejected"
+    },
+    {
+      "detail": "tests/test_cap001_bridge.py duplicates an output index and a mis-indexed but otherwise valid DAG is refused before any gate is emitted.",
+      "expected_failure_detected": true,
+      "name": "cap001_tampered_dag_refused"
+    }
+  ],
+  "receipt_id": "rcpt-95eeab9eefdcb1f7",
+  "schema_version": "wingnut-experiment-receipt/1",
+  "timestamp_utc": "2026-12-17T18:28:40Z",
+  "track": "track3_math_accel"
+}

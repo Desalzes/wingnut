@@ -17,7 +17,9 @@ python3 -m unittest tests.test_cap001_bridge tests.test_track3_rtl tests.test_wi
 ```
 
 ```bash
-eval "$(./scripts/install_formal_eda.sh env)" && python3 -m rtl.refinery_receipt --seeds 1 2 3 4 5 --write
+eval "$(./scripts/install_formal_eda.sh env)" && python3 -m rtl.refinery_receipt \
+  --targets fe_mul256 cios_montgomery256 divsteps256 \
+  --pnr-targets cios_montgomery256 divsteps256 --seeds 1 2 3 4 5 --write
 ```
 
 The first installs the one pinned toolchain and verifies it by SHA-256. The
@@ -123,6 +125,29 @@ The proof is only worth something if it can fail: the same run re-proves a
 
 The 92 `MULT18X18D` in the netlist is the capsule's 92 `MUL18`, which is the
 whole claim of the refinery: the discovered schedule survives lowering.
+
+### Place and route (`LFE5U-85F-6`, `CABGA381`, `router2_tmg`, 135 MHz target)
+
+| Target | Seeds | Fmax median | min | max |
+| :--- | ---: | ---: | ---: | ---: |
+| `divsteps256` | 5 | 109.83 MHz | 99.96 | 115.96 |
+| `cios_montgomery256` | 5 | 93.41 MHz | 91.13 | 98.72 |
+| `fe_mul256` | 0 | not converged | | |
+
+`fe_mul256` is **synthesis only**, and the receipt says so rather than leaving
+the field out. At 92 `MULT18X18D` (59% of the device's 156) and 22450 flops,
+`router2` did not converge on this machine inside the time budget: routing
+overuse fell from 29236 to 9675 over four iterations and then rose again at the
+fifth, with roughly ten minutes per iteration. That is a congestion result, not
+a tooling failure, and it is the honest state of the Fmax claim for this core:
+there is none yet.
+
+Reproducing it, or showing it converges with more time or a lower target
+frequency, is open work:
+
+```bash
+python3 -m rtl.refinery_receipt --targets fe_mul256 --seeds 1 --freq 100 --router router2
+```
 
 ### Cost model calibration
 

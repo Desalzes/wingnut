@@ -88,7 +88,8 @@ def stage2_credit_skid() -> Dict[str, Any]:
 
 
 def stage3_silicon(targets: List[str], seeds: List[int], speed: int, freq: int,
-                   router: str, synth_only: bool) -> Dict[str, Any]:
+                   router: str, synth_only: bool,
+                   pnr_targets: List[str] | None = None) -> Dict[str, Any]:
     from rtl.track3 import run_ecp5_pnr as pnr
 
     yosys = pnr._bin_path("yosys")
@@ -104,9 +105,10 @@ def stage3_silicon(targets: List[str], seeds: List[int], speed: int, freq: int,
     build_rel = Path("build/rtl_track3")
     out: Dict[str, Any] = {"toolchain": tools, "targets": {}}
     for target in targets:
-        synth = pnr.synthesize_target(target, build_rel, yosys)
+        synth = pnr.synthesize_target(target, build_rel, yosys, reuse_if_unchanged=True)
         entry: Dict[str, Any] = {"synthesis": synth}
-        if not synth_only:
+        do_pnr = not synth_only and (pnr_targets is None or target in pnr_targets)
+        if do_pnr:
             entry["pnr"] = pnr.pnr_target(
                 target, synth, build_rel, nextpnr, seeds, speed, freq, router
             )
@@ -136,13 +138,17 @@ def build_receipt(stage1: Dict[str, Any], stage2: Dict[str, Any], stage3: Dict[s
                 100.0 * entry["synthesis"]["mult18x18d"] / ECP5_85F_LIMITS["dsp_total"], 2
             ),
         }
-        if "pnr" in entry:
+        if entry.get("pnr"):
             rec["pnr"] = {
                 "fmax_summary_mhz": entry["pnr"].get("fmax_summary_mhz"),
                 "utilization": entry["pnr"].get("utilization"),
                 "seeds": seeds,
                 "device": f"{ECP5_85F_LIMITS['device']}-{speed}",
             }
+        else:
+            # Synthesis only. Stated rather than omitted: a reader must be able to
+            # tell "no timing data" from "timing data that happened to be good".
+            rec["pnr"] = None
         candidate["ecp5_targets"][name] = rec
 
     artifacts = []
@@ -222,14 +228,18 @@ def build_receipt(stage1: Dict[str, Any], stage2: Dict[str, Any], stage3: Dict[s
                 "The CAP-001 discovery schedule must lower to synthesizable ECP5 hardware with "
                 "its DSP count intact and remain bit-exact against the 256-bit reference product."
             ),
-            "outcome": "SUPPORTED",
+            "outcome": "SUPPORTED_IN_TIER",
             "notes": (
                 f"{stage1['dsp18_muls']} MULT18X18D in the schedule and "
                 f"{candidate['ecp5_targets'].get('fe_mul256', {}).get('mult18x18d', 'n/a')} "
                 f"DSP cells after synth_ecp5, with the bilinear identity proved over all 2^512 "
                 f"input pairs and checked numerically against Python's own product. "
                 f"Max adder width {stage1['max_adder_width_bits']} bits; max DSP operand "
-                f"magnitude {stage1['max_dsp_operand_magnitude']} within the signed 18-bit window."
+                f"magnitude {stage1['max_dsp_operand_magnitude']} within the signed 18-bit window. "
+                + ", ".join(
+                    f"{name}: {'pnr ' + str(rec['pnr']['fmax_summary_mhz']['median']) + ' MHz median' if rec.get('pnr') else 'synthesis only, no timing claim'}"
+                    for name, rec in candidate["ecp5_targets"].items()
+                )
             ),
         },
         "artifacts": artifacts,
@@ -244,6 +254,13 @@ def main() -> int:
     ap.add_argument("--freq", type=int, default=135)
     ap.add_argument("--router", default="router2_tmg", choices=["router1", "router2", "router2_tmg"])
     ap.add_argument("--synth-only", action="store_true", help="skip place and route")
+    ap.add_argument(
+        "--pnr-targets",
+        nargs="*",
+        default=None,
+        help="place and route only these targets (others are synthesis only); "
+             "use when a congested target will not converge in the time budget",
+    )
     ap.add_argument("--skip-formal", action="store_true", help="skip the Stage 2 proof (CI debug only)")
     ap.add_argument("--write", action="store_true", help=f"write {RECEIPT_REL}")
     args = ap.parse_args()
@@ -267,7 +284,7 @@ def main() -> int:
     print(f"[stage3] {'synthesizing' if args.synth_only else 'synthesizing and placing'} "
           f"{', '.join(args.targets)} ...", flush=True)
     stage3 = stage3_silicon(args.targets, args.seeds, args.speed, args.freq,
-                            args.router, args.synth_only)
+                            args.router, args.synth_only, args.pnr_targets)
 
     receipt = build_receipt(stage1, stage2, stage3, [] if args.synth_only else args.seeds, args.speed)
     text = json.dumps(receipt, indent=2, sort_keys=True) + "\n"

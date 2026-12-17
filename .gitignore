@@ -15,3 +15,4 @@ dist/
 *.json.tmp
 results/*.sqlite-shm
 results/*.sqlite-wal
+.claude/

@@ -1,0 +1,16 @@
+{
+  "capsule_id": "CAP-005",
+  "track": "track2_and_track3_stream_shell",
+  "formal_tier": "AMARANTH_YOSYS_Z3_K_INDUCTION_ECP5",
+  "title": "k-Induction Proved II=1 1-Cycle EBR Read & 2-Slot Credit-Skid Stream Controller",
+  "hypothesis_link": "H2.2 / H3.1",
+  "submission_file": "submission_amaranth.py",
+  "primary_metric": "ecp5_verified_skid_area_cost",
+  "formula": "LUT4 + 2 * TRELLIS_FF (synthesized via pinned Yosys synth_ecp5 after unbounded Z3 k-induction & 2-packet FIFO proof)",
+  "toolchain_pin": "YosysHQ oss-cad-suite 2026-12-16 (Yosys 0.72+19 git d7ebcc3a7: 57 LUT4 + 31 TRELLIS_FF)",
+  "lower_is_better": true,
+  "champion_score": 119.0,
+  "champion_handle": "Desalzes",
+  "max_nonempty_lines": 250,
+  "incentive_badge": "Tier 1 Tiny Tapeout / ECP5 Silicon Trophy + Formal Kernel VIPs"
+}

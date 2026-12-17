@@ -96,6 +96,39 @@ class SubmissionSandboxHookTests(unittest.TestCase):
         other.write_text("import os\n", encoding="utf-8")
         self.assertIsNone(guard.check_submission(str(other), self.root))
 
+    def test_formal_amaranth_and_lean_sandbox_checks(self):
+        """The guard runs the formal trust gate on formal capsule submissions."""
+        f_amar = self.root / "formal_capsules" / "CAP-998"
+        f_amar.mkdir(parents=True)
+        (f_amar / "capsule.json").write_text('{"max_nonempty_lines": 250}', encoding="utf-8")
+        sub_py = f_amar / "submission_amaranth.py"
+
+        # Importing Assume lets a submission make its own proof vacuous.
+        sub_py.write_text("from amaranth import Assume, Module\n", encoding="utf-8")
+        msg_amar = guard.check_submission(str(sub_py), self.root)
+        self.assertIsNotNone(msg_amar)
+        self.assertIn("Assume", msg_amar)
+
+        sub_py.write_text("import os\n", encoding="utf-8")
+        msg_os = guard.check_submission(str(sub_py), self.root)
+        self.assertIsNotNone(msg_os)
+        self.assertIn("os", msg_os)
+
+        f_lean = self.root / "formal_capsules" / "CAP-997"
+        f_lean.mkdir(parents=True)
+        (f_lean / "capsule.json").write_text('{"max_nonempty_lines": 250}', encoding="utf-8")
+        sub_lean = f_lean / "Submission.lean"
+
+        sub_lean.write_text("theorem bad : 1 = 1 := by sorry\n", encoding="utf-8")
+        msg_sorry = guard.check_submission(str(sub_lean), self.root)
+        self.assertIsNotNone(msg_sorry)
+        self.assertIn("sorry", msg_sorry)
+
+        sub_lean.write_text("axiom bad : 1 = 2\n", encoding="utf-8")
+        msg_ax = guard.check_submission(str(sub_lean), self.root)
+        self.assertIsNotNone(msg_ax)
+        self.assertIn("axiom", msg_ax)
+
 
 class SkillFileTests(unittest.TestCase):
     def test_each_skill_has_name_and_description(self):

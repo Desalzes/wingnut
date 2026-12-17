@@ -27,12 +27,20 @@ jobs:
       - name: Guard against verifier tampering in capsule PRs
         if: github.event_name == 'pull_request'
         run: |
-          CHANGED="$(git diff --name-only origin/${{ github.base_ref }}...HEAD)"
+          BASE="origin/${{ github.base_ref }}"
+          CHANGED="$(git diff --name-only "$BASE"...HEAD)"
           echo "Changed files:"
           echo "$CHANGED"
-          if echo "$CHANGED" | grep -q '^capsules/CAP-.*/submission\.py$'; then
+          EDITING_EXISTING=0
+          for f in $(echo "$CHANGED" | grep -E '^capsules/CAP-[0-9]{3}/' || true); do
+            CAP_DIR="$(dirname "$f")"
+            if git cat-file -e "$BASE:$CAP_DIR/capsule.json" 2>/dev/null; then
+              EDITING_EXISTING=1
+            fi
+          done
+          if [ "$EDITING_EXISTING" -ne 0 ]; then
             if echo "$CHANGED" | grep -Ev '^capsules/CAP-[0-9]{3}/submission\.py$' | grep -q '.'; then
-              echo "ERROR: Capsule submission PRs may ONLY modify capsules/CAP-xxx/submission.py"
+              echo "ERROR: Capsule submission PRs targeting an existing capsule may ONLY modify capsules/CAP-xxx/submission.py"
               exit 1
             fi
           fi

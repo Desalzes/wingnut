@@ -1,6 +1,7 @@
 """Regression controls for the instance-relative holdout gate."""
 from __future__ import annotations
 
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -31,7 +32,7 @@ class TestHoldoutGate(unittest.TestCase):
 
     def test_unchanged_submission_cannot_win_from_easier_holdout(self):
         results = self._run_case({1: 1456.0, 77: 1443.0}, {1: 1456.0, 77: 1443.0}, same_hash=True)
-        self.assertEqual(len(results), 4)
+        self.assertEqual(len(results), 6)
         self.assertTrue(all(x["status"] == "MATCHES_BASELINE" for x in results))
         self.assertTrue(all(x["relative_improvement_pct"] == 0 for x in results))
 
@@ -53,6 +54,26 @@ class TestHoldoutGate(unittest.TestCase):
         with patch.object(holdout_gate, "_base_file", return_value=b"placeholder"):
             with self.assertRaisesRegex(ValueError, "nonzero"):
                 holdout_gate.compare_holdouts(self.root, "base-sha", [0])
+
+    def test_newly_seeded_capsule_missing_from_base_is_evaluated_without_failing(self):
+        seen_offsets = []
+
+        def fake_base_file(ref, path):
+            if "CAP-006" in path:
+                raise subprocess.CalledProcessError(128, ["git", "show"])
+            return b"baseline" if path.endswith("submission.py") else b'{"champion_score": 100}'
+
+        def fake_evaluate(capsule, root, holdout_seed_offset=0):
+            if capsule == "CAP-006":
+                seen_offsets.append(holdout_seed_offset)
+            return {"candidate_score": 100.0, "submission_sha256": "same"}
+
+        with patch.object(holdout_gate, "_base_file", side_effect=fake_base_file), patch.object(
+            holdout_gate, "evaluate_capsule", side_effect=fake_evaluate
+        ):
+            results = holdout_gate.compare_holdouts(self.root, "base-sha", [1, 77])
+        self.assertEqual(seen_offsets, [1, 77])
+        self.assertEqual(len(results), 4)
 
 
 if __name__ == "__main__":

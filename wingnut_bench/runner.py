@@ -1,4 +1,4 @@
-"""Deterministic zero-trust evaluator for Wingnut Challenge Capsules (CAP-001..003).
+"""Deterministic zero-trust evaluator for Wingnut Challenge Capsules (CAP-001..003, CAP-006).
 
 Verifies:
 1. Static AST sandbox safety (`wingnut_bench.sandbox_guard`) before import.
@@ -9,6 +9,8 @@ Verifies:
      skewed, mid-stream topic shift, and uniform routing regimes with hard capacity checks.
    - CAP-003: Exhaustive 65,536-row (all 2^16 inputs) bit-parallel truth-table formal
      equivalence checking of synthesized 4-input FPGA LUT4 netlists.
+   - CAP-006: Exhaustive bit-parallel equivalence checking on MIT-licensed EPFL
+     combinational control benchmarks (ctrl, int2float, cavlc) mapped to LUT4 DAGs.
 """
 
 from __future__ import annotations
@@ -22,6 +24,12 @@ from collections import OrderedDict
 from pathlib import Path
 from typing import Any, Dict, List, Set, Tuple
 
+from .epfl_aiger import (
+    build_primary_truth_tables,
+    eval_aig_truth_tables,
+    load_binary_aig,
+    permute_aig_npn,
+)
 from .sandbox_guard import assert_safe_submission
 
 
@@ -450,67 +458,30 @@ def _generate_cap003_anf_target(seed_base: int = 20261216) -> Tuple[int, List[Li
 
 def _build_16var_primary_truth_tables() -> List[int]:
     """Construct 65,536-bit integer truth tables for primary inputs x_0..x_15."""
-    full_mask = (1 << 65536) - 1
-    tables: List[int] = []
-    for var_i in range(16):
-        block = 1 << var_i
-        period = block << 1
-        # Build 16-bit seed pattern and double up to 65,536 bits
-        pat = 0
-        if period <= 64:
-            unit = ((1 << block) - 1) << block
-            cur_len = period
-            pat = unit
-            while cur_len < 65536:
-                pat |= pat << cur_len
-                cur_len <<= 1
-        else:
-            unit = ((1 << block) - 1) << block
-            cur_len = period
-            pat = unit
-            while cur_len < 65536:
-                pat |= pat << cur_len
-                cur_len <<= 1
-        tables.append(pat & full_mask)
-    return tables
+    return build_primary_truth_tables(16)
 
 
-def _verify_and_score_cap003(
-    module: Any, cap_meta: Dict[str, Any], seed_base: int = 20261216
-) -> Dict[str, Any]:
-    if not hasattr(module, "synthesize_lut4_netlist"):
-        raise ValueError("submission.py must define synthesize_lut4_netlist(num_vars, output_anf)")
+def _verify_lut4_netlist(
+    num_vars: int,
+    golden_tt: List[int],
+    luts: Any,
+    out_wires: Any,
+    *,
+    max_luts: int = 2000,
+    var_tt: List[int] | None = None,
+) -> Tuple[int, int]:
+    """Verify a LUT4 DAG exhaustively over all 2^num_vars inputs and return (lut4_count, max_depth)."""
+    if not isinstance(luts, list) or not isinstance(out_wires, list) or len(out_wires) != len(golden_tt):
+        raise ValueError("Must return (luts: list, out_wires: list matching number of outputs)")
+    if len(luts) > max_luts:
+        raise ValueError(f"Too many LUT4 gates: {len(luts)} > {max_luts}")
 
-    num_vars, output_anf = _generate_cap003_anf_target(seed_base)
-    t0 = time.perf_counter()
-    luts, out_wires = module.synthesize_lut4_netlist(
-        num_vars, [list(terms) for terms in output_anf]
-    )
-    elapsed_s = time.perf_counter() - t0
-    if elapsed_s > 5.0:
-        raise TimeoutError(f"synthesize_lut4_netlist() exceeded 5.0s limit ({elapsed_s:.2f}s)")
+    nrows = 1 << num_vars
+    full_mask = (1 << nrows) - 1
+    base_tt = list(var_tt) if var_tt is not None else build_primary_truth_tables(num_vars)
 
-    if not isinstance(luts, list) or not isinstance(out_wires, list) or len(out_wires) != len(output_anf):
-        raise ValueError("Must return (luts: list, out_wires: list matching number of ANF outputs)")
-    if len(luts) > 2000:
-        raise ValueError(f"Too many LUT4 gates: {len(luts)} > 2000")
-
-    full_mask = (1 << 65536) - 1
-    var_tt = _build_16var_primary_truth_tables()
-
-    # Compute exact golden 65,536-bit truth tables from the ANF polynomial definition
-    golden_tt: List[int] = []
-    for terms in output_anf:
-        acc = 0
-        for mon in terms:
-            prod = full_mask
-            for v in mon:
-                prod &= var_tt[v]
-            acc ^= prod
-        golden_tt.append(acc)
-
-    # Wire 0..15 = x_0..x_15; Wire 16 = constant 0; Wire 17.. = LUT4 outputs
-    wire_tt: List[int] = list(var_tt) + [0]
+    # Wire 0..num_vars-1 = x_0..x_{num_vars-1}; Wire num_vars = constant 0; Wire num_vars+1.. = LUT4 outputs
+    wire_tt: List[int] = list(base_tt) + [0]
     wire_depth: List[int] = [0] * (num_vars + 1)
 
     for g_idx, gate in enumerate(luts):
@@ -530,10 +501,10 @@ def _verify_and_score_cap003(
         out_val = 0
         for idx16 in range(16):
             if (mask16 >> idx16) & 1:
-                m = (t0_w if (idx16 & 1) else nt0)
-                m &= (t1_w if (idx16 & 2) else nt1)
-                m &= (t2_w if (idx16 & 4) else nt2)
-                m &= (t3_w if (idx16 & 8) else nt3)
+                m = t0_w if (idx16 & 1) else nt0
+                m &= t1_w if (idx16 & 2) else nt1
+                m &= t2_w if (idx16 & 4) else nt2
+                m &= t3_w if (idx16 & 8) else nt3
                 out_val |= m
 
         wire_tt.append(out_val)
@@ -545,14 +516,48 @@ def _verify_and_score_cap003(
         if not (isinstance(w_idx, int) and 0 <= w_idx < len(wire_tt)):
             raise ValueError(f"Invalid output wire {w_idx} for output {out_i}")
         if wire_tt[w_idx] != golden_tt[out_i]:
-            diff_bit = (wire_tt[w_idx] ^ golden_tt[out_i])
+            diff_bit = wire_tt[w_idx] ^ golden_tt[out_i]
             first_bad = (diff_bit & -diff_bit).bit_length() - 1
             raise ValueError(
-                f"Formal 2^16 equivalence FAILED on output {out_i} at input vector 0x{first_bad:04x}"
+                f"Formal 2^{num_vars} equivalence FAILED on output {out_i} at input vector 0x{first_bad:04x}"
             )
         max_depth = max(max_depth, wire_depth[w_idx])
 
-    lut_count = len(luts)
+    return len(luts), max_depth
+
+
+def _verify_and_score_cap003(
+    module: Any, cap_meta: Dict[str, Any], seed_base: int = 20261216
+) -> Dict[str, Any]:
+    if not hasattr(module, "synthesize_lut4_netlist"):
+        raise ValueError("submission.py must define synthesize_lut4_netlist(num_vars, output_anf)")
+
+    num_vars, output_anf = _generate_cap003_anf_target(seed_base)
+    t0 = time.perf_counter()
+    luts, out_wires = module.synthesize_lut4_netlist(
+        num_vars, [list(terms) for terms in output_anf]
+    )
+    elapsed_s = time.perf_counter() - t0
+    if elapsed_s > 5.0:
+        raise TimeoutError(f"synthesize_lut4_netlist() exceeded 5.0s limit ({elapsed_s:.2f}s)")
+
+    full_mask = (1 << 65536) - 1
+    var_tt = _build_16var_primary_truth_tables()
+
+    # Compute exact golden 65,536-bit truth tables from the ANF polynomial definition
+    golden_tt: List[int] = []
+    for terms in output_anf:
+        acc = 0
+        for mon in terms:
+            prod = full_mask
+            for v in mon:
+                prod &= var_tt[v]
+            acc ^= prod
+        golden_tt.append(acc)
+
+    lut_count, max_depth = _verify_lut4_netlist(
+        num_vars, golden_tt, luts, out_wires, max_luts=2000, var_tt=var_tt
+    )
     area_delay_score = float(lut_count * (10 + max_depth))
     return {
         "primary_metric_name": "lut4_area_delay_product",
@@ -563,6 +568,70 @@ def _verify_and_score_cap003(
             "critical_path_lut_depth": max_depth,
             "exhaustive_65536_vectors_verified": True,
             "eval_wall_ms": round(elapsed_s * 1e3, 2),
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
+# CAP-006 Verifier: EPFL Combinational Control Benchmarks -> LUT4 DAG
+# ---------------------------------------------------------------------------
+EPFL_CAP006_CIRCUITS: Tuple[Tuple[str, Dict[str, float | int]], ...] = (
+    ("ctrl", {"lut4_count": 52, "depth": 5, "score": 780.0}),
+    ("int2float", {"lut4_count": 120, "depth": 7, "score": 2040.0}),
+    ("cavlc", {"lut4_count": 275, "depth": 8, "score": 4950.0}),
+)
+
+
+def _verify_and_score_cap006(
+    module: Any, cap_meta: Dict[str, Any], holdout_seed_offset: int = 0
+) -> Dict[str, Any]:
+    if not hasattr(module, "map_aig_to_lut4"):
+        raise ValueError("submission.py must define map_aig_to_lut4(num_inputs, and_gates, output_lits)")
+
+    epfl_dir = Path(__file__).resolve().parent / "data" / "epfl"
+    per_circuit: Dict[str, Dict[str, Any]] = {}
+    total_score = 0.0
+    total_elapsed_s = 0.0
+
+    for circuit_idx, (cname, yosys_ref) in enumerate(EPFL_CAP006_CIRCUITS):
+        n_in, and_gates, out_lits = load_binary_aig(epfl_dir / f"{cname}.aig")
+        if holdout_seed_offset != 0:
+            n_in, and_gates, out_lits = permute_aig_npn(
+                n_in,
+                and_gates,
+                out_lits,
+                seed=20261216 + holdout_seed_offset * 131 + circuit_idx,
+            )
+        golden_tt = eval_aig_truth_tables(n_in, and_gates, out_lits)
+
+        t0 = time.perf_counter()
+        luts, out_wires = module.map_aig_to_lut4(n_in, list(and_gates), list(out_lits))
+        total_elapsed_s += time.perf_counter() - t0
+        if total_elapsed_s > 5.0:
+            raise TimeoutError(f"map_aig_to_lut4() exceeded 5.0s cumulative limit ({total_elapsed_s:.2f}s)")
+
+        lut_count, max_depth = _verify_lut4_netlist(n_in, golden_tt, luts, out_wires, max_luts=2000)
+        c_score = float(lut_count * (10 + max_depth))
+        total_score += c_score
+        per_circuit[cname] = {
+            "inputs": n_in,
+            "outputs": len(out_lits),
+            "and_gates": len(and_gates),
+            "lut4_count": lut_count,
+            "critical_path_lut_depth": max_depth,
+            "area_delay_score": round(c_score, 4),
+            "yosys_0_72_abc9_reference": dict(yosys_ref),
+        }
+
+    return {
+        "primary_metric_name": "epfl_lut4_area_delay_sum",
+        "score": round(total_score, 4),
+        "lower_is_better": True,
+        "details": {
+            "circuits": per_circuit,
+            "yosys_0_72_abc9_reference_sum": 7770.0,
+            "exhaustive_all_truth_tables_verified": True,
+            "eval_wall_ms": round(total_elapsed_s * 1e3, 2),
         },
     }
 
@@ -592,6 +661,8 @@ def evaluate_capsule(
         res = _verify_and_score_cap002(module, meta, seed_base=20261216 + holdout_seed_offset)
     elif capsule_id == "CAP-003":
         res = _verify_and_score_cap003(module, meta, seed_base=20261216 + holdout_seed_offset)
+    elif capsule_id == "CAP-006":
+        res = _verify_and_score_cap006(module, meta, holdout_seed_offset=holdout_seed_offset)
     else:
         raise ValueError(f"Unknown capsule_id: {capsule_id}")
 

@@ -30,7 +30,7 @@ SUBMISSION_RE = re.compile(
     r"^(?:capsules/CAP-\d{3}/submission\.py|"
     r"formal_capsules/CAP-\d{3}/(?:Submission\.lean|submission_amaranth\.py))$"
 )
-CAPSULE_BRANCH_RE = re.compile(r"^feat/cap-\d{3}-")
+CAPSULE_BRANCH_RE = re.compile(r"^feat/cap-(\d{3})-")
 
 
 def current_branch(root: Path) -> str:
@@ -65,20 +65,28 @@ def repo_relative(file_path: str, root: Path) -> str | None:
 
 
 def check_edit(file_path: str, root: Path, branch: str, env: dict) -> str | None:
-    """Return a refusal message, or None when the edit may go ahead."""
-    if not file_path or not guard_active(branch, env):
+    """Refuse edits outside the selected capsule; fail closed on unknown scope."""
+    if not guard_active(branch, env):
         return None
+    match = CAPSULE_BRANCH_RE.match(branch)
+    target = match.group(1) if match else env.get("WINGNUT_CAPSULE_ID", "")
+    if not re.fullmatch(r"\\d{3}", target):
+        return "Wingnut capsule guard: set WINGNUT_CAPSULE_ID=NNN when forcing capsule mode outside a feat/cap-NNN-* branch."
+    if not file_path:
+        return "Wingnut capsule guard: missing target file path."
     rel = repo_relative(file_path, root)
-    if rel is None or SUBMISSION_RE.match(rel):
-        return None
-    return (
-        f"Wingnut capsule guard: refused edit to '{rel}'. On a capsule branch "
-        f"('{branch or 'WINGNUT_GUARD=capsule'}') only capsules/CAP-NNN/submission.py "
-        "or formal_capsules/CAP-NNN/{Submission.lean,submission_amaranth.py} may change; "
-        "CI rejects a capsule PR that touches anything else. "
-        "Put notes outside the repository, or set WINGNUT_GUARD=off if you are "
-        "deliberately working on the verifier in a separate PR."
-    )
+    allowed = {
+        f"capsules/CAP-{target}/submission.py",
+        f"formal_capsules/CAP-{target}/Submission.lean",
+        f"formal_capsules/CAP-{target}/submission_amaranth.py",
+    }
+    if rel not in allowed:
+        return (
+            f"Wingnut capsule guard: refused edit to '{rel or file_path}'. "
+            f"Only CAP-{target} submission files inside this repository are allowed. "
+            "Use a separate non-capsule branch for verifier changes."
+        )
+    return None
 
 
 def check_submission(file_path: str, root: Path) -> str | None:

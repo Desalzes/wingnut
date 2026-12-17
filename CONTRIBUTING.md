@@ -1,43 +1,68 @@
 # Contributing to Wingnut
 
-Wingnut is an open-source, hypothesis-driven computer architecture research repository. We welcome contributions from RTL engineers, FPGA developers, compiler writers, mathematicians, and systems researchers, as well as AI-assisted engineering workflows that satisfy our verification gates.
+Thanks for looking. Most contributions are one of two kinds:
 
-## 1. Scientific Integrity Rules
+- **A capsule improvement**: a better `capsules/CAP-xxx/submission.py` that beats the recorded champion score. This is the usual first PR. See the worked example: [docs/worked-example-capsule-pr.md](docs/worked-example-capsule-pr.md).
+- **Everything else**: a bug report, a verifier bug, docs, a new experiment or RTL. Open an issue first so we can agree on the shape before you write code.
 
-1. **No Unsupported Novelty Claims**: Before proposing an architecture or mechanism, search IEEE/ACM, arXiv, and open-source silicon repositories (`OpenTitan`, `Chipyard/Gemmini`, `FINN`, `OpenCGRA`, `Hardcaml ZPrize`). Document prior art explicitly. Never label an existing literature mechanism as an AI discovery.
-2. **Evidence Tier Separation**: Never extrapolate software benchmark timing to hardware speedup claims. Every performance statement must cite its exact `evidence_tier`:
-   - `LITERATURE_CLAIM`: Cited from peer-reviewed or vendor documentation.
-   - `ANALYTICAL_MODEL`: Closed-form arithmetic, bandwidth, or resource model.
-   - `SOFTWARE_TRACE_SIM`: Bit-exact or event-driven software simulator (`EXP-001`..`EXP-003`).
-   - `CYCLE_ACCURATE_RTL_SIM`: Verilator / CXXRTL cycle count on synthesizable RTL.
-   - `SYNTHESIS_PNR_ESTIMATE`: Post-synthesis and post-place-and-route `Yosys` + `nextpnr` / `Vivado` / `OpenROAD` LUT, DSP, BRAM, and static timing (`Fmax`) report.
-   - `FPGA_MEASURED`: Measured on physical FPGA hardware with wall-power or rail shunt telemetry.
-   - `SILICON_MEASURED`: Measured on fabricated silicon (e.g., Tiny Tapeout or MPW die).
-3. **First-Class Negative Results**: Falsified hypotheses stay in `docs/architecture-tracks.md` and `results/` with their full receipts so contributors do not repeat dead ends.
-4. **Synthetic Test Vectors Only**: All cryptographic and elliptic-curve benchmarks (`Track 3`) must use deterministic, synthetic known-answer test vectors. Never commit external keys, private datasets, or proprietary vendor netlists.
+New here? Look for issues labelled [`good first issue`](https://github.com/Desalzes/wingnut/labels/good%20first%20issue).
 
-## 2. Branch, Pull Request, and Verification Workflow
+## Setup
 
-Substantial changes must be developed on feature branches and merged via pull requests rather than pushed directly to `main`:
+Python 3.11 or newer. The capsules need nothing outside the standard library.
 
-1. Create a topic branch (`git checkout -b exp/<track>-<short-name>` or colocated `jj new main`).
-2. Register or update the target hypothesis (`H1.x`, `H2.x`, `H3.x`) in `docs/architecture-tracks.md` and `wingnut_registry` *before* tuning parameters, including an explicit quantitative falsification threshold.
-3. Implement at least one **negative control** (an injected carry leak, 1-bit arithmetic fault, cache capacity bypass, or adversarial input distribution) and verify that your test harness catches it.
-4. Run the automated verification suite locally:
-   ```bash
-   python3 -m unittest discover -s tests -v
-   python3 experiments/run_all_baselines.py
-   python3 -m wingnut_registry verify --root .
-   ```
-5. Open a pull request summarizing: (a) hypothesis tested, (b) matched baseline, (c) evidence tier, (d) quantitative result including confidence/uncertainty bounds, and (e) whether the hypothesis was supported or falsified.
+```bash
+git clone https://github.com/Desalzes/wingnut && cd wingnut
+python3 -m unittest discover -s tests
+python3 -m wingnut_bench evaluate --all
+```
 
-## 3. Generative AI Disclosure Policy
+RTL and synthesis work also needs Yosys, nextpnr and Verilator at pinned versions; you only need them if you touch that area. See `REPRODUCIBILITY.md`.
 
-In compliance with open-source grant standards (including NLnet's Generative AI Policy and Project Cairn's `refs/notes/ai` provenance tracking):
-- AI-generated RTL, simulators, or scripts are permitted **only** when paired with deterministic automated tests and passing negative controls.
-- Pull requests must state in their description which modules were AI-assisted and how functional equivalence and resource estimates were independently verified.
-- Funding applications must be authored and reviewed directly by human maintainers.
+## A capsule PR in five steps
 
-## 4. Licensing Inbound Contributions
+1. Branch from main: `git switch -c feat/cap-003-<your-handle> origin/main`.
+2. Edit **only** `capsules/CAP-xxx/submission.py`. Stdlib imports only, at most 250 non-empty lines, deterministic, under 5 seconds.
+3. Score it: `python3 -m wingnut_bench evaluate CAP-xxx`. You need `"status": "VERIFIED_IMPROVEMENT"`, which means at least 2% better than `champion_score` in `capsule.json`.
+4. Check it holds on unseen seeds, the same way CI does:
+   `python3 -m wingnut_bench.holdout_gate --base-ref origin/main --offsets 1 77`
+5. Open the PR. The template asks for the method, the score at offsets 0, 1 and 77, and what was AI-assisted.
 
-By submitting a pull request, you agree that your contributions are licensed under the repository's permissive open licenses (`Apache-2.0` for software/simulators/scripts, `SHL-2.1` for RTL/gateware, and `CC-BY-4.0` for documentation). Never copy code from non-commercial academic-only repositories (such as `CGRA-ME`) or proprietary vendor IP libraries.
+## What CI checks on every PR
+
+The `deterministic-gate` check must pass before anything merges. It:
+
+- refuses a capsule PR that changes any file other than that capsule's `submission.py`;
+- runs the unit tests and negative controls;
+- re-scores every capsule under the static sandbox;
+- re-scores your submission against main's on holdout seeds you did not tune on.
+
+If it fails, the log names the step, and you can run each step locally with the commands above. A maintainer has to approve the first CI run from a new contributor; that is a GitHub safety setting, not a judgement on your PR.
+
+## What to expect from us
+
+A maintainer replies to every new PR and issue within two days, even if the reply is just "thanks, one small ask". If a week passes with no answer, comment on the PR to ping us.
+
+## Rules for research and RTL changes
+
+These apply when a change makes a claim about hardware or performance, not to a capsule submission.
+
+1. **Prior art first.** Search IEEE/ACM, arXiv and open-source silicon (`OpenTitan`, `Chipyard/Gemmini`, `FINN`, `OpenCGRA`, `Hardcaml ZPrize`) and cite what you find. Never present a known mechanism as new.
+2. **State the evidence tier.** Every performance claim names one: `LITERATURE_CLAIM`, `ANALYTICAL_MODEL`, `SOFTWARE_TRACE_SIM`, `CYCLE_ACCURATE_RTL_SIM`, `SYNTHESIS_PNR_ESTIMATE`, `FPGA_MEASURED` or `SILICON_MEASURED`. Never turn software timing into a hardware speedup claim.
+3. **Register before tuning.** Add or update the hypothesis (`H1.x`, `H2.x`, `H3.x`) in `docs/architecture-tracks.md` and `wingnut_registry`, with a numeric threshold that would falsify it, before tuning parameters.
+4. **Add a negative control.** Inject a fault the harness should catch (a carry leak, a 1-bit arithmetic error, a capacity bypass, an adversarial input) and show that it does.
+5. **Negative results stay.** A falsified hypothesis keeps its receipts in `docs/architecture-tracks.md` and `results/`.
+6. **Synthetic test vectors only.** Never commit real keys, private datasets or proprietary vendor netlists.
+7. **Run the full suite:** `python3 -m unittest discover -s tests -v`, `python3 experiments/run_all_baselines.py`, `python3 -m wingnut_registry verify --root .`
+
+The PR then states the hypothesis, the matched baseline, the evidence tier, the result with its uncertainty, and whether the hypothesis held.
+
+## AI-assisted work
+
+AI-generated code is welcome when it comes with deterministic tests and passing negative controls. Say in the PR which parts were AI-assisted and how you checked them. Funding applications are written and reviewed by human maintainers.
+
+## Licensing
+
+By opening a PR you license your contribution under the repository's licenses: `Apache-2.0` for software, simulators and scripts, `SHL-2.1` for RTL and gateware, `CC-BY-4.0` for documentation. Do not copy code from academic-only repositories (such as `CGRA-ME`) or proprietary vendor IP.
+
+Points, co-authorship and bounties are described in `CHARTER.md`.

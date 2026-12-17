@@ -1,0 +1,44 @@
+name: RTL issue 11 verification
+on:
+  pull_request:
+    paths:
+      - 'experiments/rtl/**'
+      - '.github/workflows/rtl-issue11.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/rtl/**'
+      - '.github/workflows/rtl-issue11.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install open-source EDA tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends iverilog yosys
+      - name: Record versions
+        run: |
+          mkdir -p experiments/rtl/reports
+          python3 --version 2>&1 | tee experiments/rtl/reports/python-version.txt
+          iverilog -V 2>&1 | tee experiments/rtl/reports/iverilog-version.txt
+          vvp -V 2>&1 | tee experiments/rtl/reports/vvp-version.txt
+          yosys -V 2>&1 | tee experiments/rtl/reports/yosys-version.txt
+      - name: Exhaustive Python and RTL tests
+        run: python3 -m unittest discover -s experiments/rtl -p 'test_*.py' -v 2>&1 | tee experiments/rtl/reports/test-output.txt
+      - name: Generic Yosys synthesis
+        run: bash experiments/rtl/run_synthesis.sh
+      - name: Preserve reproducibility reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: issue11-rtl-reports
+          path: experiments/rtl/reports/
+          if-no-files-found: warn

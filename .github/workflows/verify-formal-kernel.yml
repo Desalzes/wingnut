@@ -58,8 +58,10 @@ jobs:
       - name: Set up Python 3.11 & Yosys/Z3 packages
         uses: actions/setup-python@v5
         with:
+          # No pip cache: the repository ships neither requirements.txt nor
+          # pyproject.toml, and setup-python fails outright when asked to cache
+          # without one. Restore this once packaging lands.
           python-version: "3.11"
-          cache: "pip"
 
       - name: Install native Yosys, Z3, zstd & Python formal packages
         run: |

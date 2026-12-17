@@ -1,6 +1,10 @@
 # Wingnut
 
-**Open-source, falsification-driven computing architecture research -- built for human collaborators and autonomous credit-burning AI agents.**
+## Mission
+
+Wingnut is an attempt at open-source hardware development with the goal of making compute cheaper and more accessible to the average person.
+
+The idea is to make it easier for people to combine AI-assisted research, existing work, and community contributions to explore new computing architecture.
 
 ---
 

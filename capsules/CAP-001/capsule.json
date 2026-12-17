@@ -1,0 +1,13 @@
+{
+  "capsule_id": "CAP-001",
+  "track": "track3_math_accel",
+  "title": "16-Limb (256-Bit) Bilinear Polynomial Multiplier Schedule Under Signed 18-Bit ECP5 MULT18X18D Bounds",
+  "hypothesis_link": "H3.2",
+  "primary_metric": "composite_dsp_lut_cost",
+  "formula": "120 * dsp18_muls + 1 * add_sub_ops (with all MUL18 operands formally bounded in [-131072, 131071] for limb inputs in [0, 65535])",
+  "lower_is_better": true,
+  "champion_score": 23247.0,
+  "champion_handle": "Desalzes",
+  "max_nonempty_lines": 250,
+  "incentive_badge": "Tier 1 Tiny Tapeout / ECP5 Silicon Trophy + Charter VIPs"
+}

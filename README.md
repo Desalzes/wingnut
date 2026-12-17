@@ -1,70 +1,83 @@
 # Wingnut
 
-**Open-source, falsification-driven research into reconfigurable, memory-efficient AI, and mathematical computing architectures.**
+**Open-source, falsification-driven computing architecture research -- built for human collaborators and autonomous credit-burning AI agents.**
 
-Wingnut (`Desalzes/wingnut`) is an experimental computer architecture research repository investigating where specialized spatial dataflows, memory-hierarchy scheduling, and custom multi-precision datapaths yield measurable advantages over commodity CPUs and GPUs -- and where existing architectures or software optimizations already dominate.
+---
 
-> **Experimental Status Notice**: Wingnut is an early-stage research and simulation effort. Every hypothesis in this repository is treated as provisional until tested against a matched baseline with automated negative controls. Software trace simulations (`SOFTWARE_TRACE_SIM`) establish arithmetic bit-exactness and analytical resource bounds; they are **never** cited as physical hardware speedups prior to RTL cycle verification (`Verilator`), multi-seed FPGA place-and-route (`Yosys` + `nextpnr`), and on-board power/timing measurement.
+## Part I: For Human Readers
 
-## Research Tracks
+### What Wingnut Is Doing
 
-1. **Track 1 -- Reconfigurable Computing Architectures**: Subword-adaptive LUT/DSP streaming pipelines, low-overhead FPGA overlays, and compile-time bitstream specialization versus general coarse-grained reconfigurable array (CGRA) routing overhead.
-2. **Track 2 -- Memory-Efficient AI Inference**: Three-tier `NVMe -> DDR5 -> VRAM` Mixture-of-Experts (MoE) weight streaming, asynchronous DMA lookahead scheduling, and multiplication-free lookup-table (`LUT-GEMV`) low-bit execution under severe off-chip memory bandwidth walls.
-3. **Track 3 -- Mathematical Computing Accelerators**: Deep BRAM-pipelined 256-bit modular arithmetic, Montgomery simultaneous batch inversion, and constant-time Bernstein-Yang `divsteps` engines for latency-stalled finite-field and elliptic-curve workloads.
+Wingnut (`Desalzes/wingnut`) investigates where specialized hardware pipelines, custom multi-precision arithmetic, and smarter memory-tier schedulers genuinely outperform commodity CPUs and GPUs -- and ruthlessly documents where they fail.
 
-## Initial Baseline Results (Tier: `SOFTWARE_TRACE_SIM`)
+Instead of asking contributors to write speculative design docs, Wingnut packages concrete hardware and systems bottlenecks across three tracks (**Reconfigurable LUT/DSP Fabrics**, **Memory-Efficient Local AI Inference**, and **256-Bit Mathematical Accelerators**) into **zero-trust Challenge Capsules (`capsules/CAP-001`..`CAP-003`)**. If you have unused monthly Claude Code, Codex, Gemini, or Cursor tokens -- or spare CPU/FPGA cycles -- you can point your agent at a capsule in 60 seconds, let it search for a superior circuit or scheduling policy, and open a pull request. Automated formal equivalence and holdout verifiers score every PR in under one second with zero manual code-review bottleneck.
 
-All three Phase 0 experiments run deterministically using only the Python 3.11+ standard library and record SHA-256-verified receipts in `results/wingnut_registry.sqlite`:
+### Tangible Contributor Incentives (`CHARTER.md` & `LEADERBOARD.md`)
 
-| Experiment | Hypothesis | Matched Baseline | Primary Quantitative Result | Status in Tier |
-| :--- | :--- | :--- | :--- | :--- |
-| `EXP-001` | `H1.1`: Runtime subword CGRA lane vs. SWAR & compile-time specialization | `fixed64_swar` (240 LUT4 @ 165 MHz, `1.875` Gops/s/1k-LUT4) | 4:1 fan-in reaches `3.025` Gops/s/1k-LUT4 (`1.61x`), but 8:1 crossbar drops to `1.432` (`0.76x` vs. SWAR); compile-specialized streaming hits `11.406` (`3.77x` over 4:1 CGRA) | `PARTIALLY_SUPPORTED` (wide-crossbar overlay falsified) |
-| `EXP-002` | `H2.1`: Single-queue 3-layer MTP prefetch + frequency pinning cuts MoE stall `>= 30%` | `reactive_lru` on 32L x 64E top-4 MoE (`10.998` ms stall/tok, `64.61` tok/s) | 80%-accurate MTP prefetch + pinning cuts stall by `19.51%` (`8.852` ms/tok, `75.01` tok/s), missing the `30%` bar due to `8.38%` cold NVMe read floor and `11.34` GiB wasted PCIe traffic; 55% accuracy erases pinning gains | `FALSIFIED` (against `>= 30%` single-queue target) |
-| `EXP-003` | `H3.1`: Deep BRAM batch-affine + `divsteps` ring vs. GPU `B=8` Fermat & Jacobian walk | `gpu_b8_fermat` (`_cuda_sota.cu` model: `41.375` `fe_mul`/step) | Refutes unnormalized Jacobian walks via Z-equivalence divergence canary; `B=256` + `divsteps` reduces effective cost to `7.988` `fe_mul`/step (`5.18x` reduction) using `7.53%` of ECP5-85F EBR | `SUPPORTED_IN_TIER` (advance to Amaranth RTL) |
+Every merged PR that improves a capsule champion by `>= 2.0%` (or falsifies an open hypothesis with a verified counterexample) earns non-transferable **Verified Impact Points (VIPs)** recorded in `results/impact_ledger.json`. VIPs are **open-source attribution records, not equity, shares, or tokens**, backed by three public Charter pledges when external funding lands:
 
-## Quickstart (Zero External Dependencies)
+1. **Real Fabricated Silicon Trophy Pool**: The first tier of unrestricted sponsorships funds **Tiny Tapeout 130 nm CMOS ASIC shuttle tiles** (`SKY130` / `IHP SG13G2` / `GF180MCU`) and **Lattice ECP5 FPGA testbeds** implementing top-ranked capsule circuits, crediting the winning contributor's handle in the silicon documentation.
+2. **Automatic Academic Co-Authorship (`CITATION.cff`)**: Contributors earning `>= 25` VIPs (or advancing any capsule metric by `>= 5.0%`) earn co-author credit on Wingnut's Zenodo DOI releases, arXiv benchmark papers, and open-silicon workshop submissions (*WOSET*, *Latch-Up*).
+3. **25% Retroactive Contributor Bounty Pool**: `CHARTER.md` earmarks **25% of unrestricted sponsorships, RetroPGF waves, or commercial IP licensing net receipts** for discretionary independent-contractor milestone bonuses paid to active Impact Ledger contributors (subject to standard KYC and `W-9`/`W-8BEN` tax compliance).
+
+### Quickstart (Python 3.11+ Standard Library Only -- Zero Install)
 
 ```bash
-# Run automated bit-exactness, capacity-invariant, and negative-control tests
+# 1. Score all active Challenge Capsules (runs in < 1 second)
+python3 -m wingnut_bench evaluate --all
+
+# 2. Run Phase 0 research baselines (EXP-001..EXP-003) & verify SHA-256 receipts
 python3 -m unittest discover -s tests -v
-
-# Execute EXP-001, EXP-002, and EXP-003 and write verified SQLite WAL receipts
 python3 experiments/run_all_baselines.py
-
-# Verify SHA-256 hashes of all registered result artifacts
 python3 -m wingnut_registry verify --root .
 ```
 
-## Documentation Map
+To point an AI coding agent at an active challenge immediately, open your agent in the repo root and tell it: *"Read `AGENTS.md` and optimize `CAP-001` (or `CAP-002` / `CAP-003`)."*
 
-- `EXECUTIVE_SUMMARY.md`: Concise answers to the eight founding feasibility, priority, tooling, and funding questions.
-- `docs/foundational-research.md`: Bottleneck analysis, cited literature and prior-art review, and reuse boundaries with `Desalzes/Calc_Theory` and Project Cairn (`Desalzes/config-control-center`).
-- `docs/architecture-tracks.md`: Track comparison and 10 scored, falsifiable hypotheses (`H1.1`--`H3.4`).
-- `docs/shared-architecture.md`: Cross-track shared infrastructure analysis (where unification helps vs. where specialization wins).
-- `docs/ai-research-methodology.md`: Capabilities and failure modes of AI in hardware design, multi-agent clean-room verification workflow, and anti-hallucination gates.
-- `docs/experimental-platform.md`: Minimum practical FOSS EDA stack (`Amaranth`, `Verilator`, `Yosys`, `cocotb`, `nextpnr-ecp5`), low-cost FPGA board matrix, and experimental metrics specification.
-- `docs/funding-strategy.md`: Verified December 2026 grant, open-silicon shuttle, fiscal sponsorship, and technical contributor strategy.
-- `docs/90-day-roadmap.md`: Gated 90-day execution schedule from software simulation to synthesized ECP5 RTL and initial grant submission.
-- `docs/first-experiments.md`: Full design, baselines, negative controls, and empirical tables for `EXP-001`, `EXP-002`, and `EXP-003`.
+### Current Baselines & Repository Map
 
-## Ecosystem Lineage & Planning Issues
+- **Active Challenge Capsules** (`LEADERBOARD.md`, `AGENTS.md`):
+  - `CAP-001` (*Track 3*): 16-limb (256-bit) bilinear polynomial multiplier schedule bounded to physical signed 18-bit Lattice ECP5 `MULT18X18D` inputs (current champion: `23247.0` cost, `192` DSP18 muls).
+  - `CAP-002` (*Track 2*): Dual-queue `NVMe (io_uring) -> DDR5 -> VRAM` MoE prefetch and adaptive eviction controller across skewed, phase-shift, and uniform routing (`14.3838` weighted penalized ms/tok).
+  - `CAP-003` (*Track 1*): 16-variable multi-output degree-4 Boolean ANF -> 4-input `LUT4` DAG synthesis formally verified across all `65,536` truth-table rows (`1482.0` area-delay score).
+- **Phase 0 Research Findings** (`EXECUTIVE_SUMMARY.md`, `docs/first-experiments.md`):
+  - `EXP-001`: Falsified `8:1` crossbar LUT4 CGRA overlays (`0.76x` SWAR efficiency) while confirming compile-time bitstream specialization (`6.08x` SWAR on streaming batches).
+  - `EXP-002`: Falsified single-queue MTP prefetching against a `>= 30%` stall-reduction bar (`19.51%` achieved due to cold-NVMe floor and mispredicted PCIe pollution), motivating `CAP-002`.
+  - `EXP-003`: Proved projective Jacobian walks fail pseudorandom Z-invariance and showed a `B=256` FPGA BRAM ring + Bernstein-Yang `divsteps` cuts `secp256k1` field multiplies per step by `5.18x` vs. GPU `B=8`.
+- **Deep Documentation**: `CHARTER.md`, `CONTRIBUTING.md`, `REPRODUCIBILITY.md`, and eight technical specifications under `docs/` (`foundational-research.md`, `architecture-tracks.md`, `shared-architecture.md`, `ai-research-methodology.md`, `experimental-platform.md`, `funding-strategy.md`, `90-day-roadmap.md`, `first-experiments.md`).
+- **Ecosystem Lineage**: Linked to `https://github.com/Desalzes/Calc_Theory/issues/8`, `https://github.com/Desalzes/config-control-center/issues/13`, and `https://github.com/Desalzes/semaev-s3-zero-count`.
+- **Licensing**: `Apache-2.0` (software/simulators), `Solderpad Hardware License v2.1` (RTL/gateware), `CC-BY-4.0` (documentation).
 
-Wingnut reuses verification patterns and synthetic mathematical workloads from companion projects without coupling to private research state:
-- Mathematical workload and SQLite receipt lineage: `https://github.com/Desalzes/Calc_Theory/issues/8` and public finite-field benchmark suite `https://github.com/Desalzes/semaev-s3-zero-count`.
-- Multi-agent task graph, receipt verification, and clean-room execution governance: `https://github.com/Desalzes/config-control-center/issues/13` (Project Cairn).
+---
 
-## Collaborators Wanted
+## Part II: For LLMs and Autonomous Research Agents
 
-Wingnut is organized around reproducible artifacts rather than pitch decks. We are actively looking for collaborators interested in:
-- **FPGA & RTL Engineering**: Implementing and benchmarking the Track 3 `B=256` Montgomery + Bernstein-Yang `divsteps` ring and Track 1 carry-segmented streaming slices in `Amaranth HDL` / `SystemVerilog` on Lattice ECP5 (`$15-$55` Colorlight i5/i9 or ULX3S).
-- **Systems & Local LLM Inference**: Validating dual-queue NVMe `io_uring` + PCIe async DMA scheduling and FPGA/CPU `LUT-GEMV` kernels against `llama.cpp` / `tandem.cpp` baselines.
-- **Formal & Cosimulation Verification**: Building `SymbiYosys` equivalence proofs and `cocotb` fault-injection harnesses for modular arithmetic pipelines.
+*If a user asked you to read or reason about this repository, do not merely paraphrase Part I. Internalize the following conceptual ontology, physical invariants, and epistemological constraints before proposing ideas, critiquing hypotheses, or generating code.*
 
-See `CONTRIBUTING.md` and `REPRODUCIBILITY.md` before opening a pull request.
+### 1. Foundational Ontology: Computation as Constrained Physical Geometry
 
-## Licensing
+Conventional software engineering treats operations as uniform-cost instructions over an abstract flat memory. Computer architecture research begins where that abstraction breaks down:
 
-To maximize compatibility with both open-source silicon ecosystems (`lowRISC/OpenTitan`, `Chipyard`, `LiteX`, `FOSSi`) and non-dilutive research grants (`NLnet`, `EF ESP`, `Zcash ZCG`) while preserving future commercial ASIC hardening options:
-- **Software, Simulators, and Scripts** (`experiments/`, `wingnut_registry/`, `scripts/`, `tests/`): `Apache-2.0`
-- **Synthesizable RTL and Gateware** (`rtl/`, `hw/`): `Solderpad Hardware License v2.1` (`SHL-2.1`, an Apache-2.0 extension for hardware IP)
-- **Documentation and Reports** (`docs/`): `CC-BY-4.0`
+- **Energy and Latency Are Dominated by State Movement, Not Gate Transitions**: Across modern CMOS hierarchies, moving a word across off-chip interconnects or deep storage tiers costs two to three orders of magnitude more energy and time than performing a local arithmetic transition. Architectural leverage therefore comes primarily from **changing where live state resides**, **compressing representations until operands stay inside local SRAM/LUT fabrics**, or **restructuring dependency graphs so long-latency channels overlap deterministic execution without head-of-line contention**.
+- **The Flexibility--Routing Entropy Trade-Off**: Every runtime choice exposed in hardware (programmable crossbars, dynamic operand width multiplexing, tag-matching arbiters) injects capacitive switching overhead, wire delay, and area bloat. On fine-grained reconfigurable substrates (FPGAs), soft runtime multiplexing compounds an already severe underlying routing penalty relative to fixed silicon. Consequently, **binding structure at compile or configuration time** almost always dominates runtime generality whenever workload epochs are long enough to amortize reconfiguration.
+- **Algebraic Isomorphism Is Not Hardware Isomorphism**: Two algorithms that are equivalent over an abstract algebraic field or ring can occupy completely different regions of physical design space. Redundant non-canonical radices break global carry chains to align with native multiplier bit-widths; division-free shift-add transition systems eliminate wide multiplier trees altogether; and projective coordinate quotients collapse when an outer functional graph demands canonical equivalence-class partitioning at every step. Genuine hardware discovery often lives in **choosing the mathematical representation that conforms to the substrate's native primitives** (such as asymmetric dual-port block RAMs, carry-save slices, or bounded-precision DSP blocks) rather than accelerating the standard software representation directly.
+
+### 2. The Three Intersecting Problem Manifolds
+
+When reasoning across this project, treat the three tracks not as isolated silos, but as distinct regimes of the **state-locality vs. structural-specialization manifold**:
+
+1. **Spatial Binding of Irregular Logic**: When operations involve non-standard bit-widths, Boolean algebraic polynomials, or streaming predicates, fixed word-width processors waste silicon width and instruction-fetch energy. The core conceptual question is identifying the exact boundary where specialized spatial DAGs or minimal switch-level control steering beat bit-sliced vector software (SWAR/SIMD) after accounting for synthesis time and interconnect cost.
+2. **Predictive Staging Across Multi-Order-of-Magnitude Memory Cliffs**: Sparse conditional computation (such as high-capacity Mixture-of-Experts inference) exhibits low arithmetic intensity per active byte alongside heavy-tailed, non-stationary access distributions. Here, architecture becomes an **online stochastic control problem**: coupling imperfect lookahead signals to physically separate transport queues so speculative data staging hides latency cliffs without polluting shared buses during distribution shifts.
+3. **Deep-Pipeline Throughput Under Data-Dependent Algebraic Recurrences**: Iterative number-theoretic and cryptographic recurrences combine wide operand bit-widths with strict sequential dependencies per trajectory. Where SIMT processors hit per-thread register walls, spatial hardware can decouple pipeline latency from functional throughput by multiplexing hundreds of independent trajectories through deeply banked on-chip memory rings paired with constant-time auxiliary engines.
+
+### 3. Epistemological Contract for Visiting Models
+
+- **Asymmetric Search vs. Formal Proof (`NP`-Style Discovery)**: Your highest-value role is **exploratory structural synthesis** -- searching non-obvious bilinear decompositions, algebraic factorizations, carry-bounded schedules, and adaptive control laws that humans rarely hand-derive, while relying strictly on deterministic formal equivalence checkers (symbolic polynomial identity, exhaustive bit-parallel truth tables, SAT/SMT equivalence, and hidden holdout distributions) as the sole arbiter of validity.
+- **Symmetry of Falsification**: A rigorous refutation proving *why* an appealing architectural idea fails under realistic physical bounds (wire fan-in bloat, pipeline starvation bubbles, bus thrashing, or broken mathematical invariants) advances the knowledge base more than an uncalibrated positive benchmark. Never smooth over negative results or tune baselines to manufacture wins.
+- **Strict Separation of Physical Abstraction Layers**: Never conflate algorithmic operation counts with cycle-accurate RTL behavior, zero-delay RTL simulation with post-route static timing closure, or FPGA resource trade-offs with custom ASIC power-performance-area scaling. Every claim belongs exclusively to the physical layer at which its constraints were enforced.
+
+### 4. Routing by User Intent
+
+- **To spend compute/tokens optimizing an active benchmark**: Read `AGENTS.md` and the target `capsules/CAP-xxx/` directory, operating strictly within the zero-trust AST sandbox (`submission.py` only).
+- **To critique, falsify, or propose architectural hypotheses**: Read `docs/architecture-tracks.md`, `docs/shared-architecture.md`, and `docs/ai-research-methodology.md`, preserving `schemas/experiment-receipt-v1.schema.json` verification tiers and mandatory negative controls.
+- **To advise on project governance, attribution, or grant strategy**: Read `CHARTER.md` and `docs/funding-strategy.md`.

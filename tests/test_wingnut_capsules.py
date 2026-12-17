@@ -1,0 +1,56 @@
+"""Unit tests for Wingnut zero-trust Challenge Capsules and AST sandbox guard."""
+
+from __future__ import annotations
+
+import tempfile
+import unittest
+from pathlib import Path
+
+from wingnut_bench import (
+    SandboxViolationError,
+    assert_safe_submission,
+    evaluate_all_capsules,
+    render_leaderboard_markdown,
+)
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+class TestWingnutCapsules(unittest.TestCase):
+    def test_ast_sandbox_rejects_dangerous_imports_and_builtins(self) -> None:
+        bad_snippets = [
+            "import os\nx = 1\n",
+            "from subprocess import Popen\n",
+            "x = open('/etc/passwd').read()\n",
+            "y = eval('1+1')\n",
+            "z = ().__class__.__bases__[0].__subclasses__()\n",
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "submission.py"
+            for code in bad_snippets:
+                p.write_text(code, encoding="utf-8")
+                with self.assertRaises(SandboxViolationError):
+                    assert_safe_submission(p)
+
+            p.write_text("import math\nfrom collections import deque\nx = math.gcd(12, 18)\n", encoding="utf-8")
+            assert_safe_submission(p)
+
+    def test_all_three_capsules_verify_and_match_champion_baselines(self) -> None:
+        results = evaluate_all_capsules(REPO_ROOT)
+        self.assertEqual([r["capsule_id"] for r in results], ["CAP-001", "CAP-002", "CAP-003"])
+        for res in results:
+            self.assertEqual(
+                res["status"],
+                "MATCHES_CHAMPION_BASELINE",
+                f"{res['capsule_id']} did not match champion_score: {res}",
+            )
+
+        md = render_leaderboard_markdown(REPO_ROOT)
+        self.assertIn("CAP-001", md)
+        self.assertIn("CAP-002", md)
+        self.assertIn("CAP-003", md)
+        self.assertIn("@Desalzes", md)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,21 @@
+{
+  "packet_id": "SAT-001",
+  "run_id": "example-shared-netlist",
+  "model_tier": "sweeper",
+  "correctness_pass": true,
+  "metric_score": 7.2,
+  "baseline_ratio": 1.2,
+  "diff_vs_champion": 1.2,
+  "wiring_proxy": {
+    "metric": "total_wire_edges",
+    "value": 10,
+    "unit": "edges"
+  },
+  "compute_proxy": {
+    "metric": "gate_count",
+    "value": 5,
+    "unit": "gates"
+  },
+  "wall_clock_sec": 0.000126,
+  "notes": "Passed 16/16 truth-table rows (5 gates, 10 wire edges vs 6-gate baseline)."
+}

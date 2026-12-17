@@ -1,0 +1,110 @@
+schema_version: '1.0'
+queue_name: wingnut-workbench-starter-queue
+updated: '2026-12-16'
+result_schema: workbench/schemas/result_envelope.schema.json
+packets:
+- id: WP-001
+  title: Minimal Wiring-Graph + Routing-Cost IR RFC
+  status: ready
+  lane: wiring-graph
+  tier: architect
+  needs_gpu: false
+  max_runtime_sec: 300
+  files_to_read:
+  - workbench/AGENTS.md
+  - workbench/REGISTRY.yaml
+  - workbench/GRAVEYARD.md
+  - workbench/schemas/result_envelope.schema.json
+  - workbench/satellite_template/verify.py
+  oracle_cmd: python3 workbench/satellite_template/verify.py --candidate candidates/WP-001/<run_id> --packet-id
+    WP-001 --tier architect
+  baseline_anchor: CAP-003 16-var multi-output LUT4 DAG (champion 1482.0) + Yosys JSON netlist schema
+  deliverable_path: candidates/WP-001/<run_id>/
+  acceptance_criteria:
+  - Defines a minimal, deterministic JSON/YAML Wiring-Graph IR covering LUT4/gate nodes, typed nets, fanout
+    counts, topological depth, and a wire-crossing/routing-cost proxy.
+  - Specifies lossless bidirectional mapping hooks to both 64-bit SWAR evaluators and Yosys JSON / Amaranth
+    RTL export.
+  - Includes at least one concrete toy netlist fixture verified by oracle_cmd with correctness_pass=true
+    and a valid result_envelope.json.
+  - Explicitly documents how the IR avoids EXP-001 dynamic overlay overhead by enforcing static/compile-time
+    wiring graphs.
+- id: WP-002
+  title: Bit-Parallel SWAR / CUDA Circuit Evaluator vs. Python Golden Reference
+  status: ready
+  lane: gpu-eval
+  tier: builder
+  needs_gpu: true
+  max_runtime_sec: 600
+  files_to_read:
+  - workbench/AGENTS.md
+  - workbench/GRAVEYARD.md
+  - workbench/schemas/result_envelope.schema.json
+  - workbench/satellite_template/verify.py
+  oracle_cmd: python3 workbench/satellite_template/verify.py --candidate candidates/WP-002/<run_id> --packet-id
+    WP-002 --tier builder
+  baseline_anchor: Single-bit Python golden reference (1.0x) and 64-bit CPU SWAR baseline on 65,536-row
+    CAP-003 truth tables (RTX 5060 Ti 16 GB target)
+  deliverable_path: candidates/WP-002/<run_id>/
+  acceptance_criteria:
+  - Bit-exact output match (0 bit mismatches across all 65,536 input vectors for 16-variable LUT4 DAGs)
+    against the Python golden reference.
+  - Reports wall_clock_sec, evaluations/sec (compute_proxy), wire/fanout stats (wiring_proxy), and baseline_ratio
+    >= 10.0x over Python golden reference (or >= 1.5x over CPU SWAR on RTX 5060 Ti).
+  - Runs cleanly within 600 seconds and < 8 GiB VRAM on RTX 5060 Ti 16 GB (with automatic CPU SWAR fallback
+    if CUDA is unavailable).
+  - Emits a schema-valid result_envelope.json via oracle_cmd.
+- id: WP-003
+  title: Local LUT4 DAG Rewrite & Edge-Case Fuzz Sweep
+  status: ready
+  lane: wiring-graph
+  tier: sweeper
+  needs_gpu: false
+  max_runtime_sec: 180
+  files_to_read:
+  - workbench/AGENTS.md
+  - workbench/GRAVEYARD.md
+  - workbench/satellite_template/verify.py
+  oracle_cmd: python3 workbench/satellite_template/verify.py --candidate candidates/WP-003/<run_id> --packet-id
+    WP-003 --tier sweeper
+  baseline_anchor: CAP-003 LUT4 DAG champion (1482.0) and built-in satellite_template toy netlist (baseline
+    cost 6.0)
+  deliverable_path: candidates/WP-003/<run_id>/
+  acceptance_criteria:
+  - Generates bounded local DAG mutations (node merging, dead-wire pruning, common subexpression sharing,
+    or truth-table-preserving LUT4 resynthesis) without altering functional equivalence.
+  - Every surviving candidate passes 100% exhaustive truth-table verification in oracle_cmd.
+  - Logs any high-effort falsified rewrite heuristic that worsens wiring_proxy or LUT count to workbench/GRAVEYARD.md
+    using the 5-line Failure Card.
+  - Completes within 180 seconds on CPU-only hardware and writes a schema-valid result_envelope.json.
+- id: WP-004
+  title: Formal Equivalence & synth_ecp5 Area/Depth Gate (CAP-004..005 Bridge)
+  status: ready
+  lane: unconventional
+  tier: specialist
+  needs_gpu: false
+  max_runtime_sec: 600
+  files_to_read:
+  - workbench/AGENTS.md
+  - workbench/GRAVEYARD.md
+  - workbench/schemas/result_envelope.schema.json
+  - wingnut_formal/WingnutVerifiedSuite.lean
+  - wingnut_formal/credit_skid_buffer.py
+  oracle_cmd: python3 -m pytest tests/test_wingnut_formal_seed.py && python3 workbench/satellite_template/verify.py
+    --candidate candidates/WP-004/<run_id> --packet-id WP-004 --tier specialist
+  baseline_anchor: 'CAP-004 Lean 4 4-limb MULT18X18D Karatsuba + secp256k1 P_C fold (champion 1104.0);
+    CAP-005 Amaranth II=1 EBR credit-skid buffer (champion 126.0 = 64 LUT4 + 2*31 TRELLIS_FF; wiring_proxy:
+    PFUMX+L6MUX21=40; compute_proxy: LUT4+2*FF=126)'
+  deliverable_path: candidates/WP-004/<run_id>/
+  acceptance_criteria:
+  - 'Layer 1 (CAP-004): Zero-Mathlib Lean 4.37.0 proof passes trust_gate.py (#print axioms whitelist +
+    pinned Judge type signatures), splitting algebraic multiplier rings onto grind and bounded bit-slices
+    onto bv_decide (per FAIL-003).'
+  - 'Layer 2 (CAP-005): Amaranth 0.5.10 + YoWASP Yosys 0.72 + yosys-smtbmc/Z3 5.5.0 passes split 1-inductive
+    SkidProtocolInductionHarness + 12-cycle SkidDataBmcHarness + 1-bit mutant non-vacuity canary (per
+    FAIL-004).'
+  - 'Maps synth_ecp5 cell metrics directly into result_envelope.json: wiring_proxy = {metric: ''PFUMX_plus_L6MUX21'',
+    unit: ''mux_cells''} (baseline 40) and compute_proxy = {metric: ''LUT4_plus_2xFF'', unit: ''weighted_cells''}
+    (baseline 126).'
+  - Avoids apt yosys < 0.40 and '=' in sby/abc9 scratch paths; writes a schema-valid result_envelope.json.
+skeleton_version: '2.0'

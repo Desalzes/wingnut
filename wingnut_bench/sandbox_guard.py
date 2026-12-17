@@ -71,7 +71,12 @@ def _module_valued_attrs() -> Set[str]:
     import types
 
     found: Set[str] = set()
-    for mod_name in ALLOWED_MODULES:
+    # Sorted, and each module imported explicitly rather than read off whatever
+    # the host process happens to have loaded, so the set is a function of the
+    # allowlist and the interpreter version alone. Review of PR #23 noted that
+    # an import-order-dependent security rule is fragile even when it fails
+    # closed; the literal floor below is what guarantees the names that matter.
+    for mod_name in sorted(ALLOWED_MODULES):
         try:
             mod = importlib.import_module(mod_name)
         except ImportError:  # pragma: no cover - allowlist is stdlib only

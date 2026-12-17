@@ -27,6 +27,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
 import platform
 import sys
 from pathlib import Path
@@ -87,6 +88,102 @@ def stage2_credit_skid() -> Dict[str, Any]:
     }
 
 
+#: The pre-registered `H3.1` bar, stated at `docs/90-day-roadmap.md:37` and as
+#: the `H3.2` falsification condition at `docs/architecture-tracks.md:104`.
+#: These are the numbers the gate is scored against; nothing here may be
+#: substituted for them at receipt-writing time.
+ROADMAP_GATE = {
+    "median_fmax_mhz_min": 110.0,
+    "initiation_interval_max": 4,
+    "mult18x18d_max": 156,
+    "lut4_max": 83_640,
+}
+
+
+def _portable_path(path: str) -> str:
+    """Render a tool path without the operator's home directory.
+
+    The receipt is a tracked file and `make cleanroom` rejects `/home/<user>`
+    in tracked files. Paths under the pinned EDA root are reported relative to
+    `$WINGNUT_EDA_ROOT`, which is what makes them reproducible anyway: the
+    absolute prefix is this machine's, the suffix is the pinned tree's.
+    """
+    p = str(path)
+    eda_root = os.environ.get("WINGNUT_EDA_ROOT") or str(Path.home() / ".cache/wingnut-eda")
+    if p.startswith(eda_root):
+        return "$WINGNUT_EDA_ROOT" + p[len(eda_root):]
+    home = str(Path.home())
+    if p.startswith(home):
+        return "~" + p[len(home):]
+    return p
+
+
+def _effective_ii(target: str) -> float | None:
+    """Cycles between successive operations, from the per-core telemetry.
+
+    A batch core retires `ops_per_run` operations per `ii_cycles`, so its
+    per-operation initiation interval is the quotient. Returns `None` when the
+    core is not in the telemetry table rather than guessing a value.
+    """
+    from rtl.track3 import run_ecp5_pnr as pnr
+
+    tel = pnr.CYCLE_TELEMETRY.get(target)
+    if not tel:
+        return None
+    ops = tel.get("ops_per_run") or 1
+    return tel["ii_cycles"] / ops
+
+
+def evaluate_roadmap_gate(ecp5_targets: Dict[str, Any]) -> Dict[str, Any]:
+    """Score the measured data against `ROADMAP_GATE`. Never hardcoded.
+
+    Returns one verdict per core plus an overall outcome drawn from the
+    receipt schema's own enum. A core that was synthesized but never placed
+    cannot clear a timing bar, so it is `INCONCLUSIVE` on frequency; a core
+    whose initiation interval already exceeds the bar is `FALSIFIED` on that
+    criterion whether or not it was placed, because `II` is a property of the
+    schedule rather than of the placement.
+    """
+    per_core: Dict[str, Any] = {}
+    for name, rec in ecp5_targets.items():
+        pnr_rec = rec.get("pnr")
+        median = (pnr_rec or {}).get("fmax_summary_mhz", {}).get("median")
+        ii = _effective_ii(name)
+        synth = rec.get("synthesis", {})
+        checks = {
+            "median_fmax_mhz": median,
+            "fmax_met": None if median is None else median >= ROADMAP_GATE["median_fmax_mhz_min"],
+            "initiation_interval": ii,
+            "ii_met": None if ii is None else ii <= ROADMAP_GATE["initiation_interval_max"],
+            "mult18x18d": synth.get("mult18x18d"),
+            "lut4": synth.get("yosys_cells", {}).get("LUT4"),
+        }
+        checks["fits_85f"] = (
+            checks["mult18x18d"] is not None
+            and checks["mult18x18d"] <= ROADMAP_GATE["mult18x18d_max"]
+            and (checks["lut4"] or 0) <= ROADMAP_GATE["lut4_max"]
+        )
+        if checks["ii_met"] is False or checks["fmax_met"] is False:
+            verdict = "FALSIFIED"
+        elif checks["fmax_met"] is None:
+            verdict = "INCONCLUSIVE"
+        else:
+            verdict = "SUPPORTED_IN_TIER"
+        checks["verdict"] = verdict
+        per_core[name] = checks
+
+    verdicts = {c["verdict"] for c in per_core.values()}
+    if "FALSIFIED" in verdicts:
+        outcome = "FALSIFIED"
+    elif verdicts == {"SUPPORTED_IN_TIER"}:
+        outcome = "SUPPORTED_IN_TIER"
+    elif "SUPPORTED_IN_TIER" in verdicts:
+        outcome = "PARTIALLY_SUPPORTED"
+    else:
+        outcome = "INCONCLUSIVE"
+    return {"thresholds": dict(ROADMAP_GATE), "per_core": per_core, "outcome": outcome}
+
+
 def stage3_silicon(targets: List[str], seeds: List[int], speed: int, freq: int,
                    router: str, synth_only: bool,
                    pnr_targets: List[str] | None = None) -> Dict[str, Any]:
@@ -96,9 +193,9 @@ def stage3_silicon(targets: List[str], seeds: List[int], speed: int, freq: int,
     nextpnr = pnr._bin_path("nextpnr-ecp5")
     tools = {
         "yosys": pnr._tool_version(yosys, "--version"),
-        "yosys_path": yosys,
+        "yosys_path": _portable_path(yosys),
         "nextpnr_ecp5": pnr._tool_version(nextpnr, "--version"),
-        "nextpnr_ecp5_path": nextpnr,
+        "nextpnr_ecp5_path": _portable_path(nextpnr),
         "router": router,
     }
 
@@ -150,6 +247,8 @@ def build_receipt(stage1: Dict[str, Any], stage2: Dict[str, Any], stage3: Dict[s
             # tell "no timing data" from "timing data that happened to be good".
             rec["pnr"] = None
         candidate["ecp5_targets"][name] = rec
+
+    roadmap_gate = evaluate_roadmap_gate(candidate["ecp5_targets"])
 
     artifacts = []
     for rel in (
@@ -224,11 +323,24 @@ def build_receipt(stage1: Dict[str, Any], stage2: Dict[str, Any], stage3: Dict[s
             },
         ],
         "falsification_evaluation": {
+            # The gate lives inside the falsification evaluation because that is
+            # what it is. The schema fixes the top-level keys, and it is not
+            # loosened to make room for a result: receipt-v1 already allows
+            # extra keys here.
+            "roadmap_gate": roadmap_gate,
             "criterion": (
-                "The CAP-001 discovery schedule must lower to synthesizable ECP5 hardware with "
-                "its DSP count intact and remain bit-exact against the 256-bit reference product."
+                "H3.1/H3.2, pre-registered at docs/90-day-roadmap.md:37 and "
+                "docs/architecture-tracks.md:104: post-PnR fit inside an LFE5U-85F "
+                f"(<= {ROADMAP_GATE['mult18x18d_max']} MULT18X18D, <= {ROADMAP_GATE['lut4_max']} LUT4) "
+                f"at II <= {ROADMAP_GATE['initiation_interval_max']} and 5-seed median "
+                f"Fmax >= {ROADMAP_GATE['median_fmax_mhz_min']} MHz."
             ),
-            "outcome": "SUPPORTED_IN_TIER",
+            "secondary_criterion_lowering_only": (
+                "Separately, and not a substitute for the gate above: the CAP-001 discovery "
+                "schedule must lower to synthesizable ECP5 hardware with its DSP count intact "
+                "and remain bit-exact against the 256-bit reference product."
+            ),
+            "outcome": roadmap_gate["outcome"],
             "notes": (
                 f"{stage1['dsp18_muls']} MULT18X18D in the schedule and "
                 f"{candidate['ecp5_targets'].get('fe_mul256', {}).get('mult18x18d', 'n/a')} "
@@ -240,6 +352,22 @@ def build_receipt(stage1: Dict[str, Any], stage2: Dict[str, Any], stage3: Dict[s
                     f"{name}: {'pnr ' + str(rec['pnr']['fmax_summary_mhz']['median']) + ' MHz median' if rec.get('pnr') else 'synthesis only, no timing claim'}"
                     for name, rec in candidate["ecp5_targets"].items()
                 )
+                + ". Against the pre-registered gate: "
+                + "; ".join(
+                    f"{name} {c['verdict']}"
+                    + (
+                        f", median {c['median_fmax_mhz']} MHz vs {ROADMAP_GATE['median_fmax_mhz_min']} MHz bar"
+                        if c["median_fmax_mhz"] is not None
+                        else ", never placed so no median Fmax exists"
+                    )
+                    + (
+                        f", II {c['initiation_interval']:.6g} vs {ROADMAP_GATE['initiation_interval_max']} bar"
+                        if c["initiation_interval"] is not None
+                        else ", II not in the telemetry table"
+                    )
+                    for name, c in roadmap_gate["per_core"].items()
+                )
+                + ". The initiation interval, not the frequency, is what decides this gate."
             ),
         },
         "artifacts": artifacts,

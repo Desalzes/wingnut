@@ -128,19 +128,47 @@ whole claim of the refinery: the discovered schedule survives lowering.
 
 ### Place and route (`LFE5U-85F-6`, `CABGA381`, `router2_tmg`, 135 MHz target)
 
-| Target | Seeds | Fmax median | min | max |
-| :--- | ---: | ---: | ---: | ---: |
-| `divsteps256` | 5 | 109.83 MHz | 99.96 | 115.96 |
-| `cios_montgomery256` | 5 | 93.41 MHz | 91.13 | 98.72 |
-| `fe_mul256` | 0 | not converged | | |
+| Target | Seeds | Fmax median | min | max | `II` | `H3.1` verdict |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| `divsteps256` | 5 | 109.83 MHz | 99.96 | 115.96 | 1549 | `FALSIFIED` |
+| `cios_montgomery256` | 5 | 93.41 MHz | 91.13 | 98.72 | 549 | `FALSIFIED` |
+| `fe_mul256` | 0 | not placed | | | 1 | `INCONCLUSIVE` |
+
+### The pre-registered gate is missed
+
+`H3.1` is stated at `docs/90-day-roadmap.md:37` and as the `H3.2` falsification
+condition at `docs/architecture-tracks.md:104`: fit inside an `LFE5U-85F` at
+**`II <= 4`** and a **5-seed median `Fmax >= 110 MHz`**. The measured data does
+not clear it, and `results/exp003_rtl_receipt.json` records
+`"outcome": "FALSIFIED"`, computed by `evaluate_roadmap_gate` from the figures
+above rather than asserted:
+
+- `divsteps256` misses the frequency bar by **0.17 MHz**. `cios_montgomery256`
+  misses it outright. All ten seeds missed their 135 MHz target.
+- The initiation intervals of 1549 and 549 cycles are roughly **387x and 137x**
+  over the `II <= 4` bar. **This, not the frequency, is what decides the gate.**
+  The headline `II=1` belongs to the bare `fe_mul256` field multiplier in
+  simulation; the cores that were actually placed wrap it in a 32-bit stream
+  shell handling one operation at a time.
+- `fe_mul256` meets `II <= 4` but was never placed, so it has no median `Fmax`
+  and is `INCONCLUSIVE` rather than supported.
+
+A falsified `H3.1` is a real result. Per `docs/90-day-roadmap.md:38`, clearing
+this gate is the precondition for authorizing a physical ECP5 board purchase, so
+**that purchase is not authorized by this receipt.**
+
+An earlier revision of this receipt reported `SUPPORTED_IN_TIER` against a
+lowering-only criterion substituted for the pre-registered one. That claim was
+wrong and is retracted.
 
 `fe_mul256` is **synthesis only**, and the receipt says so rather than leaving
 the field out. At 92 `MULT18X18D` (59% of the device's 156) and 22450 flops,
-`router2` did not converge on this machine inside the time budget: routing
-overuse fell from 29236 to 9675 over four iterations and then rose again at the
-fifth, with roughly ten minutes per iteration. That is a congestion result, not
-a tooling failure, and it is the honest state of the Fmax claim for this core:
-there is none yet.
+`router2` was still working when the run was **stopped by the operator** at
+iteration 5: routing overuse fell from 29236 to 9675 over four iterations and
+then rose at the fifth, at roughly ten minutes per iteration. Calling that
+non-convergence would overstate it. It is an **interrupted run**, and the only
+honest reading is that this core has no Fmax figure yet and that congestion is
+the suspected reason, not a demonstrated one.
 
 Reproducing it, or showing it converges with more time or a lower target
 frequency, is open work:

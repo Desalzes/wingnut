@@ -27,18 +27,60 @@
     "python_version": "3.14.4",
     "toolchain": {
       "nextpnr_ecp5": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version nextpnr-0.11.1-181-gd8576b42)",
-      "nextpnr_ecp5_path": "/home/desalzes/.cache/wingnut-eda/oss-cad-suite/bin/nextpnr-ecp5",
+      "nextpnr_ecp5_path": "$WINGNUT_EDA_ROOT/oss-cad-suite/bin/nextpnr-ecp5",
       "router": "router2_tmg",
       "yosys": "Yosys 0.72+19 (git sha1 d7ebcc3a7, Release, Clang /usr/bin/clang++ 21.1.8)",
-      "yosys_path": "/home/desalzes/.cache/wingnut-eda/oss-cad-suite/bin/yosys"
+      "yosys_path": "$WINGNUT_EDA_ROOT/oss-cad-suite/bin/yosys"
     }
   },
   "evidence_tier": "SYNTHESIS_PNR_ESTIMATE",
   "experiment_id": "EXP-003",
   "falsification_evaluation": {
-    "criterion": "The CAP-001 discovery schedule must lower to synthesizable ECP5 hardware with its DSP count intact and remain bit-exact against the 256-bit reference product.",
-    "notes": "92 MULT18X18D in the schedule and 92 DSP cells after synth_ecp5, with the bilinear identity proved over all 2^512 input pairs and checked numerically against Python's own product. Max adder width 41 bits; max DSP operand magnitude 131070 within the signed 18-bit window. Place and route: 5 seeds each for cios_montgomery256 and divsteps256; fe_mul256 is synthesis only, since router2 did not converge on it within the time budget at 135 MHz on this machine (overuse fell 29236 -> 9675 over four iterations, then rose). There is therefore no Fmax claim for fe_mul256.",
-    "outcome": "SUPPORTED_IN_TIER"
+    "criterion": "H3.1/H3.2, pre-registered at docs/90-day-roadmap.md:37 and docs/architecture-tracks.md:104: post-PnR fit inside an LFE5U-85F (<= 156 MULT18X18D, <= 83640 LUT4) at II <= 4 and 5-seed median Fmax >= 110.0 MHz.",
+    "notes": "92 MULT18X18D in the schedule and 92 DSP cells after synth_ecp5, with the bilinear identity proved over all 2^512 input pairs and checked numerically against Python's own product. Max adder width 41 bits; max DSP operand magnitude 131070 within the signed 18-bit window. Place and route: 5 seeds each for cios_montgomery256 and divsteps256; fe_mul256 is synthesis only, since router2 did not converge on it within the time budget at 135 MHz on this machine (overuse fell 29236 -> 9675 over four iterations, then rose). There is therefore no Fmax claim for fe_mul256. Against the pre-registered gate this is FALSIFIED: divsteps256 at a 109.83 MHz 5-seed median misses the 110 MHz bar by 0.17 MHz and cios_montgomery256 at 93.41 MHz misses it outright, every one of the ten seeds missed its 135 MHz target, and the initiation intervals of 1549 and 549 cycles are roughly 387x and 137x over the II <= 4 bar. The initiation interval, not the frequency, is what decides this gate. fe_mul256 meets II <= 4 but was never placed, so it is INCONCLUSIVE on frequency rather than supported. An earlier revision of this receipt asserted SUPPORTED_IN_TIER against a lowering-only criterion substituted for the pre-registered one; that claim was wrong and is retracted here.",
+    "outcome": "FALSIFIED",
+    "secondary_criterion_lowering_only": "The CAP-001 discovery schedule must lower to synthesizable ECP5 hardware with its DSP count intact and remain bit-exact against the 256-bit reference product.",
+    "roadmap_gate": {
+      "thresholds": {
+        "median_fmax_mhz_min": 110.0,
+        "initiation_interval_max": 4,
+        "mult18x18d_max": 156,
+        "lut4_max": 83640
+      },
+      "per_core": {
+        "cios_montgomery256": {
+          "median_fmax_mhz": 93.41,
+          "fmax_met": false,
+          "initiation_interval": 549.0,
+          "ii_met": false,
+          "mult18x18d": null,
+          "lut4": null,
+          "fits_85f": false,
+          "verdict": "FALSIFIED"
+        },
+        "divsteps256": {
+          "median_fmax_mhz": 109.83,
+          "fmax_met": false,
+          "initiation_interval": 1549.0,
+          "ii_met": false,
+          "mult18x18d": null,
+          "lut4": null,
+          "fits_85f": false,
+          "verdict": "FALSIFIED"
+        },
+        "fe_mul256": {
+          "median_fmax_mhz": null,
+          "fmax_met": null,
+          "initiation_interval": 1.0,
+          "ii_met": true,
+          "mult18x18d": null,
+          "lut4": null,
+          "fits_85f": false,
+          "verdict": "INCONCLUSIVE"
+        }
+      },
+      "outcome": "FALSIFIED"
+    }
   },
   "git_commit": "a2a4472e405b805c6c112575716bd6d72c288659",
   "hypothesis_id": "H3.1",

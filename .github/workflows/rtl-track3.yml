@@ -1,0 +1,95 @@
+name: RTL Track 3 verification
+on:
+  pull_request:
+    paths:
+      - 'rtl/**'
+      - 'capsules/CAP-001/submission.py'
+      - 'tests/test_track3_rtl.py'
+      - 'tests/test_cap001_bridge.py'
+      - 'scripts/install_formal_eda.sh'
+      - '.github/workflows/rtl-track3.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'rtl/**'
+      - 'capsules/CAP-001/submission.py'
+      - 'tests/test_track3_rtl.py'
+      - 'tests/test_cap001_bridge.py'
+      - 'scripts/install_formal_eda.sh'
+      - '.github/workflows/rtl-track3.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-track3-rtl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: pyproject.toml
+
+      - name: Install Amaranth, Z3 and jsonschema
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install amaranth==0.5.10 z3-solver==5.5.0.0 jsonschema
+
+      # Same pinned toolchain, same cache key as the formal kernel job. Cell
+      # counts and Fmax are only comparable against the binary that produced
+      # them, which is why YoWASP is no longer used for synthesis (issue #19).
+      - name: Cache pinned EDA toolchain
+        id: cache-eda
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/wingnut-eda
+          key: wingnut-eda-osscad-20261216-52d40f67-lean-4.37.0-7b808df6
+
+      - name: Install and verify pinned oss-cad-suite 2026-12-16
+        run: ./scripts/install_formal_eda.sh install
+
+      - name: Validate the CAP-001 to RTL bridge
+        run: |
+          python3 -m unittest tests.test_cap001_bridge -v
+          python3 -m rtl.track3.cap001_bridge
+
+      - name: Run cycle-accurate Track 3 RTL test suite
+        run: python3 -m unittest tests.test_track3_rtl -v
+
+      - name: Validate the committed Track 3 ECP5 receipt against the schema
+        run: |
+          python3 - <<'PY'
+          import json, jsonschema
+          schema = json.load(open('schemas/experiment-receipt-v1.schema.json'))
+          receipt = json.load(open('results/exp003_rtl_receipt.json'))
+          jsonschema.validate(receipt, schema)
+          assert receipt['evidence_tier'] == 'SYNTHESIS_PNR_ESTIMATE', receipt['evidence_tier']
+          tools = receipt['environment']['toolchain']
+          assert 'd7ebcc3a7' in tools['yosys'], f"receipt not from the pinned Yosys: {tools['yosys']}"
+          print('Receipt schema valid:', receipt['receipt_id'], '|', tools['yosys'])
+          PY
+
+      - name: Synthesize all Track 3 cores for ECP5-85F with the pinned Yosys
+        run: |
+          eval "$(./scripts/install_formal_eda.sh env)"
+          python3 -m rtl.track3.run_ecp5_pnr --synth-only
+
+      - name: Smoke PnR on divsteps256 and cios_montgomery256 (seed 1)
+        run: |
+          eval "$(./scripts/install_formal_eda.sh env)"
+          python3 -m rtl.track3.run_ecp5_pnr \
+            --targets divsteps256 cios_montgomery256 --seeds 1 --router router1
+
+      - name: Upload synthesis and smoke PnR artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: track3-rtl-ecp5-reports
+          path: build/rtl_track3/
+          if-no-files-found: warn

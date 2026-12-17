@@ -13,6 +13,14 @@ license-files = ["LICENSE", "LICENSES/*"]
 # Stage 1 (capsules, wingnut_bench, wingnut_registry) is pure standard library.
 dependencies = []
 
+# Stage 1 needs none of these. Stage 2 (formal kernel) and Stage 3 (ECP5
+# lowering) need them plus the pinned oss-cad-suite from
+# scripts/install_formal_eda.sh, which pip cannot provide.
+[project.optional-dependencies]
+formal = ["amaranth==0.5.10", "z3-solver==5.5.0.0"]
+rtl = ["amaranth==0.5.10", "jsonschema"]
+dev = ["amaranth==0.5.10", "z3-solver==5.5.0.0", "jsonschema"]
+
 [project.urls]
 Repository = "https://github.com/Desalzes/wingnut"
 

@@ -1,0 +1,50 @@
+name: RTL Track 3 verification
+on:
+  pull_request:
+    paths:
+      - 'rtl/track3/**'
+      - 'tests/test_track3_rtl.py'
+      - '.github/workflows/rtl-track3.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'rtl/track3/**'
+      - 'tests/test_track3_rtl.py'
+      - '.github/workflows/rtl-track3.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-track3-rtl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Amaranth and YoWASP ECP5 EDA toolchain
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install amaranth==0.5.10 yowasp-yosys yowasp-nextpnr-ecp5 jsonschema
+      - name: Run cycle-accurate Track 3 RTL test suite
+        run: python3 -m unittest tests/test_track3_rtl.py -v
+      - name: Validate Track 3 ECP5 PnR receipt schema
+        run: |
+          python3 -c "import json, jsonschema; s=json.load(open('schemas/experiment-receipt-v1.schema.json')); r=json.load(open('results/exp003_rtl_receipt.json')); jsonschema.validate(r, s); print('Receipt schema valid:', r['receipt_id'])"
+      - name: Synthesize all 4 Track 3 cores for ECP5-85F
+        run: python3 rtl/track3/run_ecp5_pnr.py --synth-only
+      - name: Smoke PnR on divsteps256 and cios_montgomery256 (seed 1)
+        run: |
+          yowasp-nextpnr-ecp5 --85k --package CABGA381 --speed 6 --freq 135 --router router1 --timing-allow-fail --lpf-allow-unconstrained --seed 1 --json build/rtl_track3/divsteps256.json --report build/rtl_track3/divsteps256_s1_ci.json
+          yowasp-nextpnr-ecp5 --85k --package CABGA381 --speed 6 --freq 135 --router router1 --timing-allow-fail --lpf-allow-unconstrained --seed 1 --json build/rtl_track3/cios_montgomery256.json --report build/rtl_track3/cios_montgomery256_s1_ci.json
+      - name: Upload synthesis and smoke PnR artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: track3-rtl-ecp5-reports
+          path: build/rtl_track3/
+          if-no-files-found: warn

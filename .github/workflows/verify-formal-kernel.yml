@@ -1,0 +1,74 @@
+name: Verify Wingnut Formal Hardware Kernel (CAP-004+)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "wingnut_formal/**"
+      - "formal_capsules/**"
+      - ".github/workflows/verify-formal-kernel.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "wingnut_formal/**"
+      - "formal_capsules/**"
+      - ".github/workflows/verify-formal-kernel.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  formal-hardware-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Guard against verifier tampering in formal capsule PRs
+        if: github.event_name == 'pull_request'
+        run: |
+          CHANGED="$(git diff --name-only origin/${{ github.base_ref }}...HEAD)"
+          echo "Changed files:"
+          echo "$CHANGED"
+          if echo "$CHANGED" | grep -q '^formal_capsules/CAP-'; then
+            if echo "$CHANGED" | grep -Ev '^formal_capsules/CAP-[0-9]{3}/(Submission\.lean|submission_amaranth\.py)$' | grep -q '.'; then
+              echo "ERROR: Formal capsule PRs may ONLY modify formal_capsules/CAP-xxx/Submission.lean or submission_amaranth.py"
+              exit 1
+            fi
+          fi
+
+      - name: Set up Python 3.11 & Yosys/Z3 packages
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install native Yosys, Z3, zstd & Python formal packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zstd yosys z3
+          python3 -m pip install -q amaranth==0.5.10 z3-solver==5.5.0.0 yowasp-yosys==0.72.0.0.post1310
+
+      - name: Cache & Install Prebuilt Zero-Mathlib Lean 4.37.0
+        id: cache-lean
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/wingnut-lean-4.37.0
+          key: lean-4.37.0-linux-x86_64
+
+      - name: Unpack Lean 4.37.0 if cache miss
+        if: steps.cache-lean.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.cache/wingnut-lean-4.37.0
+          curl -sL https://github.com/leanprover/lean4/releases/download/v4.37.0/lean-4.37.0-linux.tar.zst \
+            | tar --zstd -xf - -C ~/.cache/wingnut-lean-4.37.0
+
+      - name: Run Wingnut Formal Kernel Seed & Mutant Canary Gate
+        env:
+          LEAN_BIN: ${{ runner.os == 'Linux' && format('{0}/.cache/wingnut-lean-4.37.0/lean-4.37.0-linux/bin/lean', env.HOME) || 'lean' }}
+        run: |
+          python3 -m wingnut_formal verify-seed
+          python3 -m wingnut_formal evaluate --all

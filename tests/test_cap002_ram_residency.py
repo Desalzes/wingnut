@@ -52,6 +52,8 @@ class TestCap002RamResidency(unittest.TestCase):
             vram_res=vram_res,
             ram_cap=1,
             policy=_EvictFirst(),
+            # Stand-in for the nested bounds-checking helper next to _insert_ram.
+            _as_key=lambda obj: obj if type(obj) is tuple and len(obj) == 2 else None,
         )
         insert = _load_ram_insert(env)
         insert(new)
@@ -87,6 +89,8 @@ class TestCap002RamResidency(unittest.TestCase):
             vram_res=OrderedDict([(key, None)]),
             ram_cap=1,
             policy=_EvictFirst(),
+            # Stand-in for the nested bounds-checking helper next to _insert_ram.
+            _as_key=lambda obj: obj if type(obj) is tuple and len(obj) == 2 else None,
         )
         _load_ram_insert(env)(key)
         self.assertNotIn(key, ram_res)

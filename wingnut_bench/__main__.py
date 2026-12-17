@@ -7,7 +7,8 @@ import json
 import sys
 from pathlib import Path
 
-from .runner import evaluate_all_capsules, evaluate_capsule, render_leaderboard_markdown
+from .errors import CapsuleEvaluationError
+from .runner import evaluate_capsule, render_leaderboard_markdown
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -30,14 +31,32 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "evaluate":
         if args.all:
-            results = evaluate_all_capsules(root, holdout_seed_offset=args.holdout_offset)
+            caps_dir = root / "capsules"
+            cap_ids = sorted(p.name for p in caps_dir.iterdir() if p.is_dir() and (p / "capsule.json").exists())
         elif args.capsule_id:
-            results = [evaluate_capsule(args.capsule_id, root, holdout_seed_offset=args.holdout_offset)]
+            cap_ids = [args.capsule_id]
         else:
             parser.error("Provide a capsule_id (e.g. CAP-001) or --all")
             return 2
 
+        results = []
+        rejected = False
+        for cap_id in cap_ids:
+            try:
+                results.append(evaluate_capsule(cap_id, root, holdout_seed_offset=args.holdout_offset))
+            except CapsuleEvaluationError as exc:
+                rejected = True
+                results.append({
+                    "capsule_id": cap_id,
+                    "status": "REJECTED",
+                    "error_code": exc.code,
+                    "error": exc.detail,
+                })
+                print(f"ERROR: {cap_id} rejected with {exc.code}: {exc.detail}", file=sys.stderr)
+
         print(json.dumps(results if args.all else results[0], indent=2))
+        if rejected:
+            return 1
         if args.strict:
             for r in results:
                 if r["status"] == "REGRESSION_VS_CHAMPION":

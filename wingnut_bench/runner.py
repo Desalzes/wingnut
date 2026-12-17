@@ -279,6 +279,9 @@ def _verify_and_score_cap002(module: Any, cap_meta: Dict[str, Any], seed_base: i
                 if victim not in ram_res:
                     victim = next(iter(ram_res))
                 del ram_res[victim]
+                # Evicted entries cannot remain eligible for DDR5 hits. The
+                # NVMe queue clock still accounts for the already-issued I/O.
+                ram_inflight.pop(victim, None)
             ram_res[k] = None
 
         def _insert_vram(k: Tuple[int, int]) -> None:

@@ -13,7 +13,6 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List
 
-from .rtl_lib.credit_skid_buffer import VerifiedCreditSkidBuffer, verify_and_synthesize_skid
 from .trust_gate import (
     ALLOWED_LEAN_STANDARD_AXIOMS,
     FormalTrustViolationError,
@@ -37,6 +36,10 @@ def verify_seed_suite(repo_root: Path | str = ".") -> Dict[str, Any]:
             "WingnutFormal.cap003_fused_quad_xor_lut4_equiv",
         ],
     )
+
+    # Layer 2 (Amaranth/Yosys/Z3) is an optional dependency: import it only when a
+    # Layer 2 check actually runs, so Layer 1 (Lean) works on a bare stdlib install.
+    from .rtl_lib.credit_skid_buffer import VerifiedCreditSkidBuffer, verify_and_synthesize_skid
 
     clean_rtl = verify_and_synthesize_skid(
         lambda: VerifiedCreditSkidBuffer(width=8, inject_bug=False),
@@ -163,6 +166,8 @@ def _evaluate_cap005(cap_dir: Path, meta: Dict[str, Any]) -> Dict[str, Any]:
 
     if not hasattr(mod, "SubmissionSkidController"):
         raise ValueError("submission_amaranth.py must define class SubmissionSkidController(Elaboratable)")
+
+    from .rtl_lib.credit_skid_buffer import verify_and_synthesize_skid
 
     res = verify_and_synthesize_skid(
         lambda: mod.SubmissionSkidController(width=8),

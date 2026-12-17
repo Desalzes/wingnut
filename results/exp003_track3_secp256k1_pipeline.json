@@ -1,0 +1,98 @@
+{
+  "batch_ring_sweep": [
+    {
+      "batch_size_b": 1,
+      "ecp5_85f_ebr_utilization_pct": 0.029,
+      "ecp5_dsp18_ops_per_step": 75900.0,
+      "effective_fe_mul_cycles_per_step": 275.0,
+      "inverter": "fermat_270_chain",
+      "mul64_ops_per_step": 5775.0,
+      "pipeline_bubble_factor": 1.0,
+      "raw_fe_muls_per_step": 275.0,
+      "ring_state_bram_kbits": 1.1
+    },
+    {
+      "batch_size_b": 8,
+      "ecp5_85f_ebr_utilization_pct": 0.235,
+      "ecp5_dsp18_ops_per_step": 11419.5,
+      "effective_fe_mul_cycles_per_step": 41.375,
+      "inverter": "fermat_270_chain",
+      "mul64_ops_per_step": 868.88,
+      "pipeline_bubble_factor": 1.0,
+      "raw_fe_muls_per_step": 41.375,
+      "ring_state_bram_kbits": 8.81
+    },
+    {
+      "batch_size_b": 16,
+      "ecp5_85f_ebr_utilization_pct": 0.471,
+      "ecp5_dsp18_ops_per_step": 7917.8,
+      "effective_fe_mul_cycles_per_step": 28.6875,
+      "inverter": "bernstein_yang_divsteps",
+      "mul64_ops_per_step": 602.44,
+      "pipeline_bubble_factor": 3.0,
+      "raw_fe_muls_per_step": 9.5625,
+      "ring_state_bram_kbits": 17.62
+    },
+    {
+      "batch_size_b": 64,
+      "ecp5_85f_ebr_utilization_pct": 1.883,
+      "ecp5_dsp18_ops_per_step": 2243.4,
+      "effective_fe_mul_cycles_per_step": 8.1281,
+      "inverter": "bernstein_yang_divsteps",
+      "mul64_ops_per_step": 170.69,
+      "pipeline_bubble_factor": 1.0,
+      "raw_fe_muls_per_step": 8.1281,
+      "ring_state_bram_kbits": 70.5
+    },
+    {
+      "batch_size_b": 128,
+      "ecp5_85f_ebr_utilization_pct": 3.766,
+      "ecp5_dsp18_ops_per_step": 2201.5,
+      "effective_fe_mul_cycles_per_step": 7.9766,
+      "inverter": "bernstein_yang_divsteps",
+      "mul64_ops_per_step": 167.51,
+      "pipeline_bubble_factor": 1.0,
+      "raw_fe_muls_per_step": 7.9766,
+      "ring_state_bram_kbits": 141.0
+    },
+    {
+      "batch_size_b": 256,
+      "ecp5_85f_ebr_utilization_pct": 7.532,
+      "ecp5_dsp18_ops_per_step": 2204.8,
+      "effective_fe_mul_cycles_per_step": 7.9883,
+      "inverter": "bernstein_yang_divsteps",
+      "mul64_ops_per_step": 167.75,
+      "pipeline_bubble_factor": 1.0,
+      "raw_fe_muls_per_step": 7.9883,
+      "ring_state_bram_kbits": 282.0
+    },
+    {
+      "batch_size_b": 512,
+      "ecp5_85f_ebr_utilization_pct": 15.064,
+      "ecp5_dsp18_ops_per_step": 2206.4,
+      "effective_fe_mul_cycles_per_step": 7.9941,
+      "inverter": "bernstein_yang_divsteps",
+      "mul64_ops_per_step": 167.88,
+      "pipeline_bubble_factor": 1.0,
+      "raw_fe_muls_per_step": 7.9941,
+      "ring_state_bram_kbits": 564.0
+    }
+  ],
+  "bit_exact_verification": {
+    "field_and_inversion_checks": 21,
+    "measured_b16_fermat_fe_muls_per_step": 24.6875,
+    "sota_plus_batch16_matches_single_affine": true
+  },
+  "comparisons": {
+    "fe_mul_reduction_factor_b256_vs_gpu_b8": 5.1794,
+    "fpga_b256_divsteps_fe_muls_per_step": 7.9883,
+    "gpu_b8_fermat_fe_muls_per_step": 41.375,
+    "starved_b16_bubble_inflated_fe_muls_per_step": 28.6875
+  },
+  "jacobian_equivalence_canary": {
+    "post_step_points_diverged": true,
+    "rep_a_jump_idx": 0,
+    "rep_b_jump_idx": 8,
+    "same_initial_curve_point": true
+  }
+}

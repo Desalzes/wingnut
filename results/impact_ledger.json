@@ -1,0 +1,16 @@
+{
+  "schema_version": "wingnut-impact-ledger/1",
+  "governance_doc": "CHARTER.md",
+  "legal_notice": "Verified Impact Points (VIPs) are non-transferable open-source engineering attribution records, NOT equity, shares, tokens, or securities.",
+  "entries": [
+    {
+      "entry_id": "vip-20261216-0001",
+      "github_handle": "Desalzes",
+      "category": "FOUNDING_BASELINES_AND_FALSIFICATIONS",
+      "reference": "EXP-001..EXP-003 & CAP-001..CAP-003",
+      "vips_awarded": 25,
+      "summary": "Established Phase 0 reference baselines, falsified 8:1 LUT4 CGRA overlay (EXP-001) and single-queue MTP prefetch >=30% hypothesis (EXP-002), and proved Jacobian walk divergence canary (EXP-003).",
+      "timestamp_utc": "2026-12-16T23:59:00Z"
+    }
+  ]
+}

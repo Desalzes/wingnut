@@ -45,3 +45,7 @@ jobs:
 
       - name: Evaluate all Challenge Capsules under strict AST sandbox
         run: python3 -m wingnut_bench evaluate --all --strict
+
+      - name: Verify holdout improvements against same-seed base submissions
+        if: github.event_name == 'pull_request'
+        run: python3 -m wingnut_bench.holdout_gate --base-ref "${{ github.event.pull_request.base.sha }}" --offsets 1 77

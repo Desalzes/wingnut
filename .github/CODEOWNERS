@@ -1,0 +1,15 @@
+# Verifier, scoring and record-keeping code. Changes here alter how every
+# submission is graded, so they need the maintainer's review.
+# Capsule submissions (capsules/CAP-xxx/submission.py) have no owner on purpose.
+
+/.github/                    @Desalzes
+/wingnut_bench/              @Desalzes
+/wingnut_registry/           @Desalzes
+/tests/                      @Desalzes
+/experiments/                @Desalzes
+/results/                    @Desalzes
+/schemas/                    @Desalzes
+/scripts/                    @Desalzes
+/capsules/*/capsule.json     @Desalzes
+/AGENTS.md                   @Desalzes
+/CHARTER.md                  @Desalzes

@@ -17,15 +17,15 @@ Permissive (`Apache-2.0` software / `Solderpad SHL-2.1` RTL) two-layer formal ve
 Requirements are declared in `pyproject.toml` (`[project.optional-dependencies]`, `formal`):
 
 ```bash
-# 1. Install Python formal packages + pinned YosysHQ oss-cad-suite (2026-12-16)
+# 1. Python formal packages
 python3 -m pip install amaranth==0.5.10 z3-solver==5.5.0.0
-mkdir -p ~/opt && curl -sL https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-16/oss-cad-suite-linux-x64-20261216.tgz | tar -xzf - -C ~/opt
 
-# 2. Fetch prebuilt Zero-Mathlib Lean 4.37.0 Linux binary (~22s)
-mkdir -p ~/.cache/wingnut-lean
-curl -sL https://github.com/leanprover/lean4/releases/download/v4.37.0/lean-4.37.0-linux.tar.zst \
-  | tar --zstd -xf - -C ~/.cache/wingnut-lean
-export LEAN_BIN="$HOME/.cache/wingnut-lean/lean-4.37.0-linux/bin/lean"
+# 2. The one pinned EDA toolchain, verified by SHA-256 (see scripts/install_formal_eda.sh):
+#    YosysHQ oss-cad-suite 2026-12-16 + Lean 4.37.0. Do not install Yosys any other
+#    way: apt and YoWASP builds report different cell counts, which is what made
+#    CAP-005's champion score unreproducible (issue #19).
+./scripts/install_formal_eda.sh install
+eval "$(./scripts/install_formal_eda.sh env)"
 
 # 3. Verify Layer 1 + Layer 2 + 1-Bit Mutant Non-Vacuity Canary (< 2.5s total)
 python3 -m wingnut_formal verify-seed

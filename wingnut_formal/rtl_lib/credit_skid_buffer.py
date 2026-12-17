@@ -303,12 +303,22 @@ def _find_formal_yosys_tools() -> Tuple[str, str]:
 
 
 def _find_native_yosys_for_synth(fallback: str) -> str:
+    """Locate a native Yosys for synth_ecp5, preferring the pinned oss-cad-suite.
+
+    CAP-005's score is a cell count, so it is only meaningful alongside the
+    exact binary that produced it (issue #19). scripts/install_formal_eda.sh
+    installs that binary; YOSYS_BIN still overrides for a deliberate experiment.
+    """
     env_yosys = os.environ.get("YOSYS_BIN")
     if env_yosys and Path(env_yosys).exists():
         return env_yosys
-    oss_yosys = Path.home() / "opt" / "oss-cad-suite" / "bin" / "yosys"
-    if oss_yosys.exists():
-        return str(oss_yosys)
+    pinned_root = Path(os.environ.get("WINGNUT_EDA_ROOT", str(Path.home() / ".cache" / "wingnut-eda")))
+    for candidate in (
+        pinned_root / "oss-cad-suite" / "bin" / "yosys",
+        Path.home() / "opt" / "oss-cad-suite" / "bin" / "yosys",
+    ):
+        if candidate.exists():
+            return str(candidate)
     return shutil.which("yosys") or fallback
 
 

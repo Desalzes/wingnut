@@ -38,6 +38,28 @@ python3 -m wingnut_registry verify --root .
 
 To point an AI coding agent at an active challenge immediately, open your agent in the repo root and tell it: *"Read `AGENTS.md` and optimize `CAP-001` (or `CAP-002` / `CAP-003`)."*
 
+### The three stages, and the gate on each
+
+Wingnut is one monorepo with three stages. A result only moves to the next stage
+when the gate on its own stage passes.
+
+| Stage | What it is | Gate | Needs |
+| :--- | :--- | :--- | :--- |
+| **1. Discovery capsules** | `capsules/` + `wingnut_bench/`: agents search for better schedules, scored out-of-process on rotated holdout seeds | `make check-stage1` | nothing but `python3` |
+| **2. Formal hardware kernel** | `wingnut_formal/` + `formal_capsules/`: Lean 4.37 proofs and Amaranth designs closed by unbounded Z3 k-induction, each with a 1-bit mutant that must be rejected | `make check-stage2` | Amaranth, Z3, pinned `oss-cad-suite` |
+| **3. Physical lowering** | `rtl/`: Stage 1 winners lowered to synthesizable Amaranth and placed on an `LFE5U-85F` for real cell counts and timing | `make check-stage3` | pinned `oss-cad-suite` |
+
+```bash
+./scripts/install_formal_eda.sh install   # one pinned toolchain, SHA-256 verified
+make check-all                            # all three gates in order
+```
+
+The bridge between Stage 1 and Stage 3 is `rtl/track3/cap001_bridge.py`: the RTL
+loads `capsules/CAP-001/submission.py` itself, proves the bilinear identity and
+the signed 18-bit DSP bounds, and only then emits gates. There is no
+hand-transcribed second copy of the winning schedule to fall out of step.
+`docs/hdl-refinery-walkthrough.md` reproduces the whole path in three commands.
+
 ### Current Baselines & Repository Map
 
 - **Active Challenge Capsules** (`LEADERBOARD.md`, `AGENTS.md`):

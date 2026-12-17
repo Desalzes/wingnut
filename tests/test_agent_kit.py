@@ -28,9 +28,12 @@ class CapsuleEditGuardTests(unittest.TestCase):
     def test_submission_allowed_on_capsule_branch(self):
         self.assertIsNone(self.check(ROOT / "capsules/CAP-001/submission.py"))
         self.assertIsNone(self.check("capsules/CAP-002/submission.py"))
+        self.assertIsNone(self.check(ROOT / "formal_capsules/CAP-004/Submission.lean", branch="feat/cap-004-alice"))
+        self.assertIsNone(self.check(ROOT / "formal_capsules/CAP-005/submission_amaranth.py", branch="feat/cap-005-alice"))
 
     def test_verifier_and_capsule_json_refused_on_capsule_branch(self):
         for rel in ("wingnut_bench/runner.py", "capsules/CAP-001/capsule.json",
+                    "formal_capsules/CAP-005/capsule.json", "wingnut_formal/runner.py",
                     "tests/test_wingnut_capsules.py", "AGENTS.md"):
             with self.subTest(rel=rel):
                 msg = self.check(ROOT / rel)

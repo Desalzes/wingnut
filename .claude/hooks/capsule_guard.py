@@ -23,7 +23,13 @@ import subprocess
 import sys
 from pathlib import Path
 
-SUBMISSION_RE = re.compile(r"^capsules/CAP-\d{3}/submission\.py$")
+STDLIB_SUBMISSION_RE = re.compile(r"^capsules/CAP-\d{3}/submission\.py$")
+FORMAL_AMARANTH_RE = re.compile(r"^formal_capsules/CAP-\d{3}/submission_amaranth\.py$")
+FORMAL_LEAN_RE = re.compile(r"^formal_capsules/CAP-\d{3}/Submission\.lean$")
+SUBMISSION_RE = re.compile(
+    r"^(?:capsules/CAP-\d{3}/submission\.py|"
+    r"formal_capsules/CAP-\d{3}/(?:Submission\.lean|submission_amaranth\.py))$"
+)
 CAPSULE_BRANCH_RE = re.compile(r"^feat/cap-\d{3}-")
 
 
@@ -68,7 +74,8 @@ def check_edit(file_path: str, root: Path, branch: str, env: dict) -> str | None
     return (
         f"Wingnut capsule guard: refused edit to '{rel}'. On a capsule branch "
         f"('{branch or 'WINGNUT_GUARD=capsule'}') only capsules/CAP-NNN/submission.py "
-        "may change; CI rejects a capsule PR that touches anything else. "
+        "or formal_capsules/CAP-NNN/{Submission.lean,submission_amaranth.py} may change; "
+        "CI rejects a capsule PR that touches anything else. "
         "Put notes outside the repository, or set WINGNUT_GUARD=off if you are "
         "deliberately working on the verifier in a separate PR."
     )
@@ -78,21 +85,42 @@ def check_submission(file_path: str, root: Path) -> str | None:
     rel = repo_relative(file_path, root) if file_path else None
     if rel is None or not SUBMISSION_RE.match(rel):
         return None
-    sys.path.insert(0, str(root))
-    try:
-        from wingnut_bench.sandbox_guard import validate_submission_file
-    except ImportError:
-        return None
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
     meta_path = root / Path(rel).parent / "capsule.json"
     max_lines = 250
     try:
         max_lines = int(json.loads(meta_path.read_text(encoding="utf-8")).get("max_nonempty_lines", 250))
     except (OSError, ValueError):
         pass
-    violations = validate_submission_file(root / rel, max_nonempty_lines=max_lines)
-    if not violations:
+
+    if STDLIB_SUBMISSION_RE.match(rel):
+        try:
+            from wingnut_bench.sandbox_guard import validate_submission_file
+        except ImportError:
+            return None
+        violations = validate_submission_file(root / rel, max_nonempty_lines=max_lines)
+        if not violations:
+            return None
+        return "Wingnut sandbox check failed for " + rel + ":\n  " + "\n  ".join(violations)
+
+    try:
+        from wingnut_formal.trust_gate import (
+            FormalTrustViolationError,
+            assert_safe_amaranth_submission,
+            assert_safe_lean_source,
+        )
+    except ImportError:
         return None
-    return "Wingnut sandbox check failed for " + rel + ":\n  " + "\n  ".join(violations)
+
+    try:
+        if FORMAL_AMARANTH_RE.match(rel):
+            assert_safe_amaranth_submission(root / rel, max_nonempty_lines=max_lines)
+        elif FORMAL_LEAN_RE.match(rel):
+            assert_safe_lean_source(root / rel, max_nonempty_lines=max_lines)
+    except FormalTrustViolationError as exc:
+        return f"Wingnut formal sandbox check failed for {rel}:\n  {exc}"
+    return None
 
 
 def main(argv: list[str]) -> int:

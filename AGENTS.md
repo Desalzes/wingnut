@@ -25,6 +25,7 @@ Copy-paste one of these prompts into your local coding agent from the repository
    - Importing `os`, `sys`, `subprocess`, `socket`, `urllib`, `http`, `pathlib`, `ctypes`, `importlib`, `pickle`, or calling `open()`, `eval()`, `exec()`, `compile()`, `globals()`, or `__import__()` triggers an immediate **`E_SANDBOX_VIOLATION`** rejection.
 3. **Deterministic & Fast**:
    - Submissions must be deterministic (zero unseeded randomness or wall-clock branching) and complete `evaluate` within **`5.0` seconds** on a single CPU core.
+   - The static check is only the first layer. Your `submission.py` then runs in a separate `python3 -I` process with restricted builtins, `RLIMIT_CPU`, a 512 MiB address-space cap, a 0-byte file-size cap, and a hard `5.0 s` wall-clock kill from the parent. An infinite loop fails with `E_TIMEOUT`, not a hung CI job; a runtime escape attempt fails with `E_SANDBOX_VIOLATION` even if the AST check missed it. See `SECURITY.md`.
 4. **Hidden Holdout Seeds on Pull Requests**:
    - `CAP-002` evaluates locally on public development seeds, while maintainer CI re-scores every PR on rotated holdout seeds to block hardcoded trace memorization. `CAP-001` and `CAP-003` verify algebraic / exhaustive $2^{16}$ truth-table equivalence directly.
 

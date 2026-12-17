@@ -1,0 +1,282 @@
+[
+  {
+    "artifacts": [
+      {
+        "bytes": 2365,
+        "path": "results/exp001_track1_bit_adaptive.json",
+        "sha256": "1d8f1ca17321a1581fd149a3c395e2b58e0256d6a3cd23811ad40b7e743f1116"
+      }
+    ],
+    "environment": {
+      "deterministic_seed": 20261216,
+      "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+      "python_version": "3.11.2"
+    },
+    "evidence_tier": "SOFTWARE_TRACE_SIM",
+    "experiment_id": "EXP-001",
+    "falsification_evaluation": {
+      "criterion": "Runtime CGRA overlay must maintain >= 1.50x Gops/s/1k-LUT4 over SWAR at fan-in >= 8.",
+      "notes": "Low-fan-in (4:1) runtime segmentation reaches 1.6134x LUT efficiency vs SWAR, but 8:1 crossbar fan-in drops to 0.7636x (<1.50x threshold), falsifying wide-crossbar runtime CGRAs while compile-time specialized pipelines reach 11.4057 Gops/s/1k-LUT4 on streaming batches.",
+      "outcome": "PARTIALLY_SUPPORTED"
+    },
+    "git_commit": "81e5fad2e164b8b7caa8e94ba51273ae14c272aa",
+    "hypothesis_id": "H1.1",
+    "matched_baseline": {
+      "name": "fixed64_swar",
+      "parameters": {
+        "batch_items_per_kernel": 16384,
+        "kernels": 4
+      },
+      "workload_id": "irregular_subword_suite_v1"
+    },
+    "metrics": {
+      "baseline": {
+        "efficiency_gops_s_per_1k_lut4": 1.875,
+        "fmax_assumed_mhz": 165.0,
+        "lut4_breakdown": {
+          "carry_gate_lut4": 0,
+          "datapath_lut4": 168,
+          "routing_mux_lut4": 72,
+          "total_lut4": 240
+        },
+        "throughput_gops_s": 0.45,
+        "total_subword_ops": 3932160,
+        "wall_time_ms": 8.7381
+      },
+      "candidate": {
+        "compile_specialized": {
+          "efficiency_gops_s_per_1k_lut4": 0.3327,
+          "fmax_assumed_mhz": 185.0,
+          "lut4_breakdown": {
+            "carry_gate_lut4": 0,
+            "datapath_lut4": 144,
+            "routing_mux_lut4": 16,
+            "total_lut4": 160
+          },
+          "throughput_gops_s": 0.0532,
+          "total_subword_ops": 3932160,
+          "wall_time_ms": 73.8598
+        },
+        "runtime_cgra_fanin4": {
+          "efficiency_gops_s_per_1k_lut4": 3.0251,
+          "fmax_assumed_mhz": 135.0,
+          "lut4_breakdown": {
+            "carry_gate_lut4": 86,
+            "datapath_lut4": 168,
+            "routing_mux_lut4": 256,
+            "total_lut4": 510
+          },
+          "throughput_gops_s": 1.5428,
+          "total_subword_ops": 3932160,
+          "wall_time_ms": 2.5487
+        },
+        "runtime_cgra_fanin8": {
+          "efficiency_gops_s_per_1k_lut4": 1.4317,
+          "fmax_assumed_mhz": 112.0,
+          "lut4_breakdown": {
+            "carry_gate_lut4": 86,
+            "datapath_lut4": 168,
+            "routing_mux_lut4": 640,
+            "total_lut4": 894
+          },
+          "throughput_gops_s": 1.28,
+          "total_subword_ops": 3932160,
+          "wall_time_ms": 3.0721
+        }
+      },
+      "comparison": {
+        "cgra_fanin4_vs_swar_lut_efficiency_ratio": 1.6134,
+        "cgra_fanin4_vs_unpacked64_lut_efficiency_ratio": 3.0802,
+        "cgra_fanin8_vs_swar_lut_efficiency_ratio": 0.7636,
+        "compile_specialized_large_batch_4m_eff_gops_1klut": 11.4057,
+        "compile_specialized_large_vs_cgra_fanin4_ratio": 3.7703,
+        "compile_specialized_small_batch_16k_eff_gops_1klut": 0.3327
+      }
+    },
+    "negative_controls": [
+      {
+        "detail": "Injected unsegmented 64-bit carry produced 90 mismatches.",
+        "expected_failure_detected": true,
+        "name": "carry_leak_across_subword_boundary"
+      }
+    ],
+    "receipt_id": "rcpt-310b4b1f95e20fdb",
+    "schema_version": "wingnut-experiment-receipt/1",
+    "timestamp_utc": "2026-12-17T00:43:29.979760+00:00",
+    "track": "track1_reconfigurable"
+  },
+  {
+    "artifacts": [
+      {
+        "bytes": 6717,
+        "path": "results/exp002_track2_moe_streaming.json",
+        "sha256": "ca74c2b14bc6bffd4085642f3399e801e93b470382d0b768c52962504fc68ada"
+      }
+    ],
+    "environment": {
+      "deterministic_seed": 20261216,
+      "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+      "python_version": "3.11.2"
+    },
+    "evidence_tier": "SOFTWARE_TRACE_SIM",
+    "experiment_id": "EXP-002",
+    "falsification_evaluation": {
+      "criterion": "Must reduce per-token memory stall latency by >= 30% on Zipf(1.15) held-out trace.",
+      "notes": "FALSIFIED against the >=30% target: 80%-accurate 3-layer MTP prefetch + pinning achieved 19.51% stall reduction (1.161x tok/s), bottlenecked by the 8.38% cold NVMe miss floor (75 us + 5.8 GB/s) and 11.34 GiB of mispredicted PCIe traffic; at 55% draft accuracy, PCIe queue pollution erased almost all pinning gains.",
+      "outcome": "FALSIFIED"
+    },
+    "git_commit": "81e5fad2e164b8b7caa8e94ba51273ae14c272aa",
+    "hypothesis_id": "H2.1",
+    "matched_baseline": {
+      "name": "reactive_lru",
+      "parameters": {
+        "eval_tokens": 160,
+        "ram_mib": 2560.0,
+        "vram_mib": 1280.0
+      },
+      "workload_id": "moe_32L_64E_top4_2p5mib_goblin_cave_v1"
+    },
+    "metrics": {
+      "baseline": {
+        "avg_stall_ms_per_token": 10.9982,
+        "avg_total_ms_per_token": 15.4782,
+        "capacity_invariant_ok": true,
+        "effective_tokens_per_sec": 64.6069,
+        "max_ram_experts": 1024,
+        "max_vram_experts": 512,
+        "nvme_gib_moved": 4.0405,
+        "nvme_miss_rate": 0.0808,
+        "pcie_gib_moved": 19.8389,
+        "policy": "reactive_lru",
+        "prefetched_hidden_ms": 0.0,
+        "ram_capacity_experts": 1024,
+        "ram_hit_rate": 0.316,
+        "tokens_evaluated": 160,
+        "total_expert_accesses": 20480,
+        "vram_capacity_experts": 512,
+        "vram_hit_rate": 0.6032,
+        "wasted_prefetch_mib": 0.0
+      },
+      "candidate": {
+        "avg_stall_ms_per_token": 8.8521,
+        "avg_total_ms_per_token": 13.3321,
+        "capacity_invariant_ok": true,
+        "effective_tokens_per_sec": 75.0067,
+        "max_ram_experts": 1024,
+        "max_vram_experts": 512,
+        "nvme_gib_moved": 4.1919,
+        "nvme_miss_rate": 0.0838,
+        "pcie_gib_moved": 26.2964,
+        "policy": "mtp_lookahead_prefetch",
+        "prefetched_hidden_ms": 135.99,
+        "ram_capacity_experts": 1024,
+        "ram_hit_rate": 0.2153,
+        "tokens_evaluated": 160,
+        "total_expert_accesses": 20480,
+        "vram_capacity_experts": 512,
+        "vram_hit_rate": 0.7008,
+        "wasted_prefetch_mib": 11610.0
+      },
+      "comparison": {
+        "coarse_10mib_stall_reduction_mtp80_vs_lru": 0.1274,
+        "skewed_stall_reduction_mtp80_vs_lru": 0.1951,
+        "skewed_stall_reduction_pinned_vs_lru": 0.1049,
+        "skewed_tok_s_speedup_mtp80_vs_lru": 1.161,
+        "uniform_stall_reduction_pinned_vs_lru": -0.0696
+      }
+    },
+    "negative_controls": [
+      {
+        "detail": "Disabled LRU eviction triggered capacity violation (max_vram=1324 > 512).",
+        "expected_failure_detected": true,
+        "name": "cache_capacity_eviction_bypass_trap"
+      },
+      {
+        "detail": "Under uniform Zipf(0.0) routing, static frequency pinning degraded stall latency by -6.96%.",
+        "expected_failure_detected": true,
+        "name": "adversarial_uniform_routing_pinning_collapse"
+      }
+    ],
+    "receipt_id": "rcpt-ffc4e91eb7fdca50",
+    "schema_version": "wingnut-experiment-receipt/1",
+    "timestamp_utc": "2026-12-17T00:43:30.387640+00:00",
+    "track": "track2_memory_ai"
+  },
+  {
+    "artifacts": [
+      {
+        "bytes": 3171,
+        "path": "results/exp003_track3_secp256k1_pipeline.json",
+        "sha256": "7ee274471c6b4afc34fec0fdea3bfc4057ffd4638e8002d2985d0a2c155431c6"
+      }
+    ],
+    "environment": {
+      "deterministic_seed": 20261216,
+      "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+      "python_version": "3.11.2"
+    },
+    "evidence_tier": "SOFTWARE_TRACE_SIM",
+    "experiment_id": "EXP-003",
+    "falsification_evaluation": {
+      "criterion": "Must achieve >= 4.0x reduction in effective fe_mul cycles/step at B=256 vs B=8 while keeping EBR < 15%.",
+      "notes": "Refuted naive Jacobian shortcut via Z-invariance canary; deep BRAM ring (B=256 + divsteps) cuts effective fe_mul/step from 41.375 to 7.9883 (5.1794x reduction) using only 7.532% of ECP5-85F EBR.",
+      "outcome": "SUPPORTED_IN_TIER"
+    },
+    "git_commit": "81e5fad2e164b8b7caa8e94ba51273ae14c272aa",
+    "hypothesis_id": "H3.1",
+    "matched_baseline": {
+      "name": "gpu_b8_fermat_sota_plus",
+      "parameters": {
+        "baseline_batch_b": 8,
+        "prime": "2^256 - 2^32 - 977"
+      },
+      "workload_id": "secp256k1_synthetic_sota_plus_step_v1"
+    },
+    "metrics": {
+      "baseline": {
+        "batch_size_b": 8,
+        "ecp5_85f_ebr_utilization_pct": 0.235,
+        "ecp5_dsp18_ops_per_step": 11419.5,
+        "effective_fe_mul_cycles_per_step": 41.375,
+        "inverter": "fermat_270_chain",
+        "mul64_ops_per_step": 868.88,
+        "pipeline_bubble_factor": 1.0,
+        "raw_fe_muls_per_step": 41.375,
+        "ring_state_bram_kbits": 8.81
+      },
+      "candidate": {
+        "batch_size_b": 256,
+        "ecp5_85f_ebr_utilization_pct": 7.532,
+        "ecp5_dsp18_ops_per_step": 2204.8,
+        "effective_fe_mul_cycles_per_step": 7.9883,
+        "inverter": "bernstein_yang_divsteps",
+        "mul64_ops_per_step": 167.75,
+        "pipeline_bubble_factor": 1.0,
+        "raw_fe_muls_per_step": 7.9883,
+        "ring_state_bram_kbits": 282.0
+      },
+      "comparison": {
+        "fe_mul_reduction_factor_b256_vs_gpu_b8": 5.1794,
+        "fpga_b256_divsteps_fe_muls_per_step": 7.9883,
+        "gpu_b8_fermat_fe_muls_per_step": 41.375,
+        "starved_b16_bubble_inflated_fe_muls_per_step": 28.6875
+      }
+    },
+    "negative_controls": [
+      {
+        "detail": "Equivalent projective representations (Z=1 vs Z=7) diverged on step 1, refuting naive Jacobian walks.",
+        "expected_failure_detected": true,
+        "name": "jacobian_unnormalized_walk_divergence_canary"
+      },
+      {
+        "detail": "1-bit LSB fault in reduced product detected against exact mod-p oracle.",
+        "expected_failure_detected": true,
+        "name": "pseudo_mersenne_1bit_fault_injection"
+      }
+    ],
+    "receipt_id": "rcpt-fc90454d558a35d0",
+    "schema_version": "wingnut-experiment-receipt/1",
+    "timestamp_utc": "2026-12-17T00:43:30.408466+00:00",
+    "track": "track3_math_accel"
+  }
+]

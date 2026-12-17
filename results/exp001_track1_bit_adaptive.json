@@ -1,0 +1,82 @@
+{
+  "architectures": {
+    "compile_specialized": {
+      "efficiency_gops_s_per_1k_lut4": 0.3327,
+      "fmax_assumed_mhz": 185.0,
+      "lut4_breakdown": {
+        "carry_gate_lut4": 0,
+        "datapath_lut4": 144,
+        "routing_mux_lut4": 16,
+        "total_lut4": 160
+      },
+      "throughput_gops_s": 0.0532,
+      "total_subword_ops": 3932160,
+      "wall_time_ms": 73.8598
+    },
+    "fixed64_swar": {
+      "efficiency_gops_s_per_1k_lut4": 1.875,
+      "fmax_assumed_mhz": 165.0,
+      "lut4_breakdown": {
+        "carry_gate_lut4": 0,
+        "datapath_lut4": 168,
+        "routing_mux_lut4": 72,
+        "total_lut4": 240
+      },
+      "throughput_gops_s": 0.45,
+      "total_subword_ops": 3932160,
+      "wall_time_ms": 8.7381
+    },
+    "fixed64_unpacked": {
+      "efficiency_gops_s_per_1k_lut4": 0.9821,
+      "fmax_assumed_mhz": 165.0,
+      "lut4_breakdown": {
+        "carry_gate_lut4": 0,
+        "datapath_lut4": 168,
+        "routing_mux_lut4": 0,
+        "total_lut4": 168
+      },
+      "throughput_gops_s": 0.165,
+      "total_subword_ops": 3932160,
+      "wall_time_ms": 23.8313
+    },
+    "runtime_cgra_fanin4": {
+      "efficiency_gops_s_per_1k_lut4": 3.0251,
+      "fmax_assumed_mhz": 135.0,
+      "lut4_breakdown": {
+        "carry_gate_lut4": 86,
+        "datapath_lut4": 168,
+        "routing_mux_lut4": 256,
+        "total_lut4": 510
+      },
+      "throughput_gops_s": 1.5428,
+      "total_subword_ops": 3932160,
+      "wall_time_ms": 2.5487
+    },
+    "runtime_cgra_fanin8": {
+      "efficiency_gops_s_per_1k_lut4": 1.4317,
+      "fmax_assumed_mhz": 112.0,
+      "lut4_breakdown": {
+        "carry_gate_lut4": 86,
+        "datapath_lut4": 168,
+        "routing_mux_lut4": 640,
+        "total_lut4": 894
+      },
+      "throughput_gops_s": 1.28,
+      "total_subword_ops": 3932160,
+      "wall_time_ms": 3.0721
+    }
+  },
+  "comparisons": {
+    "cgra_fanin4_vs_swar_lut_efficiency_ratio": 1.6134,
+    "cgra_fanin4_vs_unpacked64_lut_efficiency_ratio": 3.0802,
+    "cgra_fanin8_vs_swar_lut_efficiency_ratio": 0.7636,
+    "compile_specialized_large_batch_4m_eff_gops_1klut": 11.4057,
+    "compile_specialized_large_vs_cgra_fanin4_ratio": 3.7703,
+    "compile_specialized_small_batch_16k_eff_gops_1klut": 0.3327
+  },
+  "functional_verification": {
+    "bit_exact_pass": true,
+    "checks_executed": 160,
+    "mismatches": 0
+  }
+}

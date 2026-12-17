@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.gemini-inbox/
+*.vcd
+*.fst
+*.bit
+*.svf
+*.asc
+*.json.tmp
+results/*.sqlite-shm
+results/*.sqlite-wal

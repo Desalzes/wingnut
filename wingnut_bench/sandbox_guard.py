@@ -57,6 +57,55 @@ BANNED_DUNDER_ATTRS: Set[str] = {
 
 # Frame, generator, coroutine, traceback and code-object introspection. Any of
 # these hands untrusted code a path back to the evaluator's globals or builtins.
+def _module_valued_attrs() -> Set[str]:
+    """Attribute names on the allowlisted modules that are themselves modules.
+
+    Computed rather than listed, so the rule tracks the standard library
+    instead of tracking what the author thought of. `dataclasses` imports
+    `sys`, `typing` imports `sys` and more, and each is reachable as a plain
+    non-dunder attribute; `ALLOWED_MODULES` is about import targets and says
+    nothing about attribute traversal. Anything already allowlisted stays
+    allowed, so `collections.abc` is unaffected.
+    """
+    import importlib
+    import types
+
+    found: Set[str] = set()
+    for mod_name in ALLOWED_MODULES:
+        try:
+            mod = importlib.import_module(mod_name)
+        except ImportError:  # pragma: no cover - allowlist is stdlib only
+            continue
+        for attr in dir(mod):
+            # `_is_dunder` is defined further down the file; this predicate
+            # runs at import time, so spell the same test inline.
+            if (attr.startswith("__") and attr.endswith("__")) or attr in ALLOWED_MODULES:
+                continue
+            if isinstance(getattr(mod, attr, None), types.ModuleType):
+                found.add(attr)
+    return found
+
+
+#: Names that must never be reached as an attribute, however they are spelled.
+#: The computed set closes the hole that was actually exploited; the literal
+#: floor keeps the rule meaningful if a future interpreter stops re-exporting
+#: these, and covers the modules an attacker would pivot to next.
+BANNED_MODULE_ATTRS: Set[str] = _module_valued_attrs() | {
+    "sys",
+    "os",
+    "subprocess",
+    "io",
+    "builtins",
+    "importlib",
+    "ctypes",
+    "socket",
+    "runpy",
+    "posix",
+    "nt",
+    "marshal",
+    "modules",
+}
+
 BANNED_INTROSPECTION_ATTRS: Set[str] = {
     "gi_frame",
     "gi_code",
@@ -131,6 +180,15 @@ def validate_submission_file(path: Path | str, max_nonempty_lines: int = 250) ->
                 violations.append(f"Line {node.lineno}: Disallowed dunder attribute '{node.attr}'")
             elif node.attr in BANNED_INTROSPECTION_ATTRS:
                 violations.append(f"Line {node.lineno}: Disallowed introspection attribute '{node.attr}'")
+            elif node.attr in BANNED_MODULE_ATTRS:
+                # An allowlisted module re-exports the real interpreter state as
+                # an ordinary attribute: `dataclasses.sys` *is* `sys`, and from
+                # there `sys.modules["os"]` needs no import and no banned builtin
+                # name. Dunder rules do not see this because nothing is a dunder.
+                violations.append(
+                    f"Line {node.lineno}: Disallowed module attribute '{node.attr}' "
+                    f"(an allowed module must not be used to reach another module)"
+                )
         elif isinstance(node, ast.Name):
             # Any reference, not only a direct call: `imp = __import__` and
             # `[open][0](...)` alias a banned builtin without calling it by name.

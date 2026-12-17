@@ -62,12 +62,50 @@ def _tripwire(name: str):
 _real_import = builtins.__import__
 
 
+class _RestrictedModule:
+    """An allowlisted module with its module-valued attributes removed.
+
+    Defence in depth behind the static guard's `BANNED_MODULE_ATTRS`. The
+    static rule refuses the *spelling* `dataclasses.sys`; this refuses the
+    *reach*, so a vector the AST pass does not anticipate still finds nothing
+    on the far side. The real module is untouched: only the submission's view
+    of it is wrapped, because the evaluator itself still needs a working
+    `dataclasses`.
+    """
+
+    __slots__ = ("_wn_mod", "_wn_name")
+
+    def __init__(self, mod, name: str):
+        object.__setattr__(self, "_wn_mod", mod)
+        object.__setattr__(self, "_wn_name", name)
+
+    def __getattr__(self, attr):
+        value = getattr(object.__getattribute__(self, "_wn_mod"), attr)
+        # A submodule of an allowed package stays allowed (`collections.abc`);
+        # a sibling module re-exported as an attribute does not (`dataclasses.sys`).
+        if isinstance(value, types.ModuleType) and value.__name__.split(".")[0] not in ALLOWED_MODULES:
+            owner = object.__getattribute__(self, "_wn_name")
+            _tripped.append(f"{owner}.{attr}")
+            raise SandboxRuntimeViolation(
+                f"attribute '{attr}' of '{owner}' resolves to module "
+                f"'{value.__name__}', which is not allowed"
+            )
+        return value
+
+    def __setattr__(self, attr, value):
+        raise SandboxRuntimeViolation("submissions may not mutate an imported module")
+
+    def __dir__(self):
+        return dir(object.__getattribute__(self, "_wn_mod"))
+
+
 def _guarded_import(name, globals=None, locals=None, fromlist=(), level=0):
     root = name.split(".")[0]
     if level != 0 or root not in ALLOWED_MODULES:
         _tripped.append(f"import {name}")
         raise SandboxRuntimeViolation(f"import of '{name}' is not allowed")
-    return _real_import(name, globals, locals, fromlist, level)
+    mod = _real_import(name, globals, locals, fromlist, level)
+    return _RestrictedModule(mod, name)
 
 
 def _safe_builtins() -> dict:

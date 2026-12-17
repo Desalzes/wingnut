@@ -131,6 +131,58 @@ class TestEvaluateCapsuleRejections(unittest.TestCase):
         err = self._eval_with("CAP-001", _cap001_source("return [], [0] * 31"))
         self.assertEqual(err.code, errors.E_VERIFICATION_FAILED)
 
+    # --- Module-attribute pivot. Reported on PR #23 and reproduced end to end:
+    # an allowlisted module re-exports the real `sys`, and from `sys.modules`
+    # the already-imported `os` and `builtins` are reachable without any import
+    # and without naming a banned builtin. Every vector below reads a file; a
+    # regression here is an arbitrary-read hole, not a style issue.
+
+    def test_module_attribute_pivot_to_sys_is_rejected(self) -> None:
+        for owner in ("dataclasses", "typing"):
+            with self.subTest(owner=owner):
+                err = self._eval_with(
+                    "CAP-001",
+                    f"import {owner}\n"
+                    + _cap001_source(f"_ = {owner}.sys.modules\n    return [], [0] * 31"),
+                )
+                self.assertEqual(err.code, errors.E_SANDBOX_VIOLATION)
+
+    def test_module_attribute_pivot_cannot_read_files(self) -> None:
+        err = self._eval_with(
+            "CAP-001",
+            "import dataclasses\n"
+            + _cap001_source(
+                "_f = dataclasses.sys.modules['builtins'].open('/etc/hostname')\n"
+                "    return [], [0] * 31"
+            ),
+        )
+        self.assertEqual(err.code, errors.E_SANDBOX_VIOLATION)
+
+    def test_banned_module_attrs_is_computed_not_just_listed(self) -> None:
+        # The literal floor alone would go stale; the computed half is what
+        # makes the rule track the standard library.
+        from wingnut_bench.sandbox_guard import _module_valued_attrs
+
+        computed = _module_valued_attrs()
+        self.assertIn("sys", computed, "dataclasses/typing no longer re-export sys")
+
+    def test_allowlisted_module_use_still_works(self) -> None:
+        # The fix must not cost contributors the allowlist they are promised:
+        # a dataclass, collections.abc and math all stay available.
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "submission.py"
+            p.write_text(
+                "import collections, dataclasses, math\n"
+                "from collections import abc\n"
+                "@dataclasses.dataclass\n"
+                "class P:\n"
+                "    x: int\n"
+                "def solve():\n"
+                "    return [P(3).x, math.gcd(12, 18), isinstance([], abc.Sequence)]\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(validate_submission_file(p), [])
+
 
 if __name__ == "__main__":
     unittest.main()

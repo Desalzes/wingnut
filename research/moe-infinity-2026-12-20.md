@@ -167,3 +167,7 @@ The pinned CostFit and CostFit3 docs describe a recent-switch mass that decays p
 - Calibrate both device transfer links locally before interpreting any modeled latency as throughput.
 
 **Disposition:** do not promote any tested eviction-only variant or CostFit as a CAP-002 dependency. Keep upstream methods as independent baselines and the migration-accounting idea as a research candidate. No external writes. Receipt evidence tier SOFTWARE_TRACE_SIM.
+
+## CostFit decay correction — follow-up
+
+See [candidate fix, regression tests, patch, and receipts](costfit-decay-fix/README.md). Pinned main still exhibits non-decay. Minimal corrected recurrence passes targeted half-life checks in five policy variants and 30/30 synthetic before/after policy-trace replays; no hit-rate improvement demonstrated. Maintainer intent and real-trace stability still need confirmation. Upstream FOLLOW (PR #348) already solves the single-residency lazy migration problem; benchmark it before pursuing our own migration-aware approach. No upstream writes.

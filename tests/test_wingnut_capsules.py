@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -65,6 +66,18 @@ class TestWingnutCapsules(unittest.TestCase):
         self.assertIn("Note on rewards", md)
         self.assertNotIn("CHARTER.md", md)
         self.assertNotIn("VIPs", md)
+        self.assertEqual(md, (REPO_ROOT / "LEADERBOARD.md").read_text(encoding="utf-8"))
+
+        data = json.loads((REPO_ROOT / "results" / "leaderboard.json").read_text(encoding="utf-8"))
+        research = data["research_contributions"]
+        self.assertIn("## Research Contributions", md)
+        for record in research:
+            self.assertIn(record["summary"], md)
+            self.assertIn(record["reference"], md)
+        records = sum(e["github_handle"] == "Desalzes" for e in data["entries"])
+        rank_table = md.split("## Contributors", 1)[1].split("## Research Contributions", 1)[0]
+        des_row = next(row for row in rank_table.splitlines() if "`@Desalzes`" in row)
+        self.assertEqual(int(des_row.split("|")[4].strip()), records)
 
 
 if __name__ == "__main__":

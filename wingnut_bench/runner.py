@@ -685,5 +685,20 @@ def render_leaderboard_markdown(repo_root: Path | str = ".") -> str:
         gain_str = f"+{best_gain:.1f}%" if best_gain > 0 else "Baseline"
         lines.append(f"| {rank} | `@{handle}` | **{int(crowns)}** | {int(records)} | {gain_str} |")
 
+    research = lb_data.get("research_contributions", [])
+    if research:
+        lines.extend([
+            "",
+            "## Research Contributions",
+            "",
+            "Verified findings and verifier fixes are credited separately from capsule rankings.",
+            "",
+        ])
+        for entry in sorted(research, key=lambda e: (e["timestamp_utc"], e["record_id"])):
+            lines.append(
+                f"- `@{entry['github_handle']}` — {entry['summary']} "
+                f"({entry['reference']})."
+            )
+
     lines.append("")
     return "\n".join(lines)

@@ -1,7 +1,7 @@
 # External Research Queue — Public Hardware & Agentic Optimization Repositories
 
 **Intake:** 2026-12-20  
-**Status:** OPEN — initial discovery only; no independent reproduction or integration completed.  
+**Status:** OPEN — EXT-008 independent software reproductions complete; other intake entries pending. No external integration completed.  
 **Scope:** All Wingnut tracks, shared verification infrastructure, contributor experience, funding and upstream collaboration.
 
 ## Objective

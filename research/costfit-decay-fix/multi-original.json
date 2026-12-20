@@ -1,0 +1,134 @@
+{
+  "upstream_pin": "a306c25df26f0669d3d3636cf1e417e48bf057c1",
+  "generator_sha256": "c32409c8856f3339b70b64d9dc713e33ca1aa6cbe1ff92b0ee9536c730e9189b",
+  "accesses": 64000,
+  "capacity": 64,
+  "opt_hits": 54492,
+  "policies": {
+    "costfit": {
+      "hits": 46671,
+      "misses": 17329,
+      "switches": [
+        [
+          16384,
+          "s3fifo",
+          1.0
+        ],
+        [
+          24576,
+          "lcnu",
+          1.999978847050492
+        ],
+        [
+          32768,
+          "s3fifo",
+          2.999936541598923
+        ],
+        [
+          45056,
+          "lcnu",
+          3.999873084092731
+        ]
+      ],
+      "final_mass": 3.999873084092731,
+      "decision_digest": "0c55800288f0041a883e0ff001dc9a5d79c8ed1ca628e0a7e54630ee6f2b8cea",
+      "fallbacks": null
+    },
+    "costfit3": {
+      "hits": 47029,
+      "misses": 16971,
+      "switches": [
+        [
+          16384,
+          "s3fifo",
+          1.0
+        ],
+        [
+          24576,
+          "rothead",
+          1.999978847050492
+        ]
+      ],
+      "final_mass": 1.999978847050492,
+      "decision_digest": "6a5bb406a420a1d87f6fc58c517bb164813bad3c514f9ffa8d2c667703139768",
+      "fallbacks": null
+    },
+    "shared_costfit": {
+      "hits": 46671,
+      "misses": 17329,
+      "switches": [
+        [
+          16384,
+          "s3fifo",
+          1.0
+        ],
+        [
+          24576,
+          "lcnu",
+          1.999978847050492
+        ],
+        [
+          32768,
+          "s3fifo",
+          2.999936541598923
+        ],
+        [
+          45056,
+          "lcnu",
+          3.999873084092731
+        ]
+      ],
+      "final_mass": 3.999873084092731,
+      "decision_digest": "0c55800288f0041a883e0ff001dc9a5d79c8ed1ca628e0a7e54630ee6f2b8cea",
+      "fallbacks": null
+    },
+    "shared_costfit3": {
+      "hits": 47029,
+      "misses": 16971,
+      "switches": [
+        [
+          16384,
+          "s3fifo",
+          1.0
+        ],
+        [
+          24576,
+          "rothead",
+          1.999978847050492
+        ]
+      ],
+      "final_mass": 1.999978847050492,
+      "decision_digest": "6a5bb406a420a1d87f6fc58c517bb164813bad3c514f9ffa8d2c667703139768",
+      "fallbacks": null
+    },
+    "follow": {
+      "hits": 46926,
+      "misses": 17074,
+      "switches": [
+        [
+          16384,
+          "s3fifo",
+          1.0
+        ],
+        [
+          24576,
+          "lcnu",
+          1.999978847050492
+        ],
+        [
+          32768,
+          "s3fifo",
+          2.999936541598923
+        ],
+        [
+          45056,
+          "lcnu",
+          3.999873084092731
+        ]
+      ],
+      "final_mass": 3.999873084092731,
+      "decision_digest": "32adfe95b9e47db5233caf9b2b6a24d79cadc5da7a11aa646ecb7315c7c181cd",
+      "fallbacks": 0
+    }
+  }
+}

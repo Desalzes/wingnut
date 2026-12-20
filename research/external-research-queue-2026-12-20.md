@@ -78,6 +78,8 @@ For **every** repository below:
 
 - **EXT-008 — INVESTIGATING:** [Pinned MoE-Infinity review and CPU-only comparison](moe-infinity-2026-12-20.md) completed. Exact upstream demand baselines validated; tested two-tier adapter underperforms current champion. Matched eviction-only ablation also rejected all variants; exact CostFit/CostFit3 replay found small hit gains with unmodeled switching residency changes. Next: migration-accounted switching, switch-mass semantic audit, realistic routing.
 
+- **EXT-008 — REGRESSION CANDIDATE:** [Cache wrapper residency and keys audit](cache-wrapper-residency-fix/README.md): six broken keys interfaces, four variants reporting incorrect active residency; narrow patch eliminated all mismatches on a matched 64k trace with 8/8 unchanged decision digests. Independent of the CostFit decay fix. Review mutator contracts and full upstream tests before contribution.
+
 ## Suggested investigation order
 
 1. EXT-001/002/003: agentic hardware optimization and sustainable challenge/community architecture.

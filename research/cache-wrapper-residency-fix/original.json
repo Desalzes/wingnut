@@ -1,0 +1,219 @@
+{
+  "upstream_pin": "a306c25df26f0669d3d3636cf1e417e48bf057c1",
+  "variant": "original",
+  "accesses": 64000,
+  "capacity": 64,
+  "source_sha256": {
+    "policies.py": "29cee2deac521e5082c6e910b011ad0d3af4d26720135bb9d1a0e82666a15315",
+    "policies_costfit.py": "3121d056d855ceb751dc02a12bf432dda421a12da7ca8e2f73a928456654167f",
+    "policies_costfit3.py": "25689559e331c8cdaaec977532aacdf8708bb7bfd51a5822d357aae64d801066",
+    "policies_decayfit.py": "2974d39f47dead8b6804cead6d96735ecd18fef7e8c80c52b2d3b48823a3f21d",
+    "policies_follow.py": "fb0ea6a2120c65bad112b5bd763fab92210b07cec12d42bb633e49a22564567c",
+    "policies_hotfit.py": "d4dbdf97ca9854a88bf9b8307f3e297308828a0023c41cce30c9bf9e311ee4f9",
+    "policies_rothead.py": "423121851b57a3ce9130f8de7aebf71970c0e9be9a9ea2388d8ed5873f1eeff7",
+    "policies_shadowfit.py": "43219ea5504ef7e2181b5d8bb3b9be4d4ad39a089dc86742e1aa135f71b18b70",
+    "policies_shared_costfit.py": "e50379fce3934eec7d0048b2adc8e7099ea32dba573cae8c526548eaf9b27bed"
+  },
+  "generator_sha256": "c32409c8856f3339b70b64d9dc713e33ca1aa6cbe1ff92b0ee9536c730e9189b",
+  "results": {
+    "rothead": {
+      "first_public": [],
+      "first_active": [
+        [
+          0,
+          51
+        ]
+      ],
+      "keys_error": null,
+      "keys_value": null,
+      "mismatches": 64000,
+      "max_hidden": 64,
+      "hits": 47488,
+      "misses": 16512,
+      "switches": 5,
+      "choice_counts": {
+        "lcnu": 28671,
+        "s3fifo": 35329
+      },
+      "decision_digest": "394e32b604e196de33d5e44575bc8501154242de6270c1244d3a74a9457dc2b0"
+    },
+    "hotfit": {
+      "first_public": [],
+      "first_active": [
+        [
+          0,
+          51
+        ]
+      ],
+      "keys_error": null,
+      "keys_value": null,
+      "mismatches": 64000,
+      "max_hidden": 64,
+      "hits": 47488,
+      "misses": 16512,
+      "switches": 5,
+      "choice_counts": {
+        "lcnu": 28671,
+        "s3fifo": 35329
+      },
+      "decision_digest": "394e32b604e196de33d5e44575bc8501154242de6270c1244d3a74a9457dc2b0"
+    },
+    "shadowfit": {
+      "first_public": [
+        [
+          0,
+          51
+        ]
+      ],
+      "first_active": [
+        [
+          0,
+          51
+        ]
+      ],
+      "keys_error": "'LayerCycleNextUsePolicy' object has no attribute 'keys'",
+      "keys_value": null,
+      "mismatches": 0,
+      "max_hidden": 0,
+      "hits": 47688,
+      "misses": 16312,
+      "switches": 0,
+      "choice_counts": {
+        "lcnu": 64000
+      },
+      "decision_digest": "fbd2da4d7db3cc4d93e089e70352a3d635ae11ae4851eccfff8534f02bfc132d"
+    },
+    "decayfit": {
+      "first_public": [
+        [
+          0,
+          51
+        ]
+      ],
+      "first_active": [
+        [
+          0,
+          51
+        ]
+      ],
+      "keys_error": "'LayerCycleNextUsePolicy' object has no attribute 'keys'",
+      "keys_value": null,
+      "mismatches": 0,
+      "max_hidden": 0,
+      "hits": 46773,
+      "misses": 17227,
+      "switches": 4,
+      "choice_counts": {
+        "lcnu": 39424,
+        "s3fifo": 24576
+      },
+      "decision_digest": "8d30ae938bdfe27a76ba6cc9b9d003cc61280d33d8b9067c8c432bfed7fea0d5"
+    },
+    "costfit": {
+      "first_public": [
+        [
+          0,
+          51
+        ]
+      ],
+      "first_active": [
+        [
+          0,
+          51
+        ]
+      ],
+      "keys_error": "'LayerCycleNextUsePolicy' object has no attribute 'keys'",
+      "keys_value": null,
+      "mismatches": 0,
+      "max_hidden": 0,
+      "hits": 46671,
+      "misses": 17329,
+      "switches": 4,
+      "choice_counts": {
+        "lcnu": 43520,
+        "s3fifo": 20480
+      },
+      "decision_digest": "0c55800288f0041a883e0ff001dc9a5d79c8ed1ca628e0a7e54630ee6f2b8cea"
+    },
+    "costfit3": {
+      "first_public": [
+        [
+          0,
+          51
+        ]
+      ],
+      "first_active": [
+        [
+          0,
+          51
+        ]
+      ],
+      "keys_error": "'LayerCycleNextUsePolicy' object has no attribute 'keys'",
+      "keys_value": null,
+      "mismatches": 39425,
+      "max_hidden": 64,
+      "hits": 47029,
+      "misses": 16971,
+      "switches": 2,
+      "choice_counts": {
+        "lcnu": 16383,
+        "s3fifo": 8192,
+        "rothead": 39425
+      },
+      "decision_digest": "6a5bb406a420a1d87f6fc58c517bb164813bad3c514f9ffa8d2c667703139768"
+    },
+    "shared_costfit": {
+      "first_public": [
+        [
+          0,
+          51
+        ]
+      ],
+      "first_active": [
+        [
+          0,
+          51
+        ]
+      ],
+      "keys_error": "'SharedLCNU' object has no attribute 'keys'",
+      "keys_value": null,
+      "mismatches": 0,
+      "max_hidden": 0,
+      "hits": 46671,
+      "misses": 17329,
+      "switches": 4,
+      "choice_counts": {
+        "lcnu": 43520,
+        "s3fifo": 20480
+      },
+      "decision_digest": "0c55800288f0041a883e0ff001dc9a5d79c8ed1ca628e0a7e54630ee6f2b8cea"
+    },
+    "shared_costfit3": {
+      "first_public": [
+        [
+          0,
+          51
+        ]
+      ],
+      "first_active": [
+        [
+          0,
+          51
+        ]
+      ],
+      "keys_error": "'SharedLCNU' object has no attribute 'keys'",
+      "keys_value": null,
+      "mismatches": 39425,
+      "max_hidden": 64,
+      "hits": 47029,
+      "misses": 16971,
+      "switches": 2,
+      "choice_counts": {
+        "lcnu": 16383,
+        "s3fifo": 8192,
+        "rothead": 39425
+      },
+      "decision_digest": "6a5bb406a420a1d87f6fc58c517bb164813bad3c514f9ffa8d2c667703139768"
+    }
+  }
+}

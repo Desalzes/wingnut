@@ -1,0 +1,38 @@
+--- a/benchmarks/cache_simulator/research/policies_costfit.py
++++ b/benchmarks/cache_simulator/research/policies_costfit.py
+@@ -82,6 +82,7 @@
+     def on_access(self, key: Key) -> bool:
+         hit = False
+         d = self._decay
++        self._sw_mass *= d
+         for name, pol in self._inners.items():
+             h = pol.on_access(key)
+             m = self._mass[name]
+@@ -106,7 +107,7 @@
+         if ri is not None and rc is not None and rc - ri >= barrier:
+             self.choice = chg
+             self.switches += 1
+-            self._sw_mass = self._sw_mass * self._decay + 1.0
++            self._sw_mass += 1.0
+ 
+     def _rate(self, name: str):
+         hm, am = self._mass[name]
+--- a/benchmarks/cache_simulator/research/policies_costfit3.py
++++ b/benchmarks/cache_simulator/research/policies_costfit3.py
+@@ -81,6 +81,7 @@
+     def on_access(self, key: Key) -> bool:
+         hit = False
+         d = self._decay
++        self._sw_mass *= d
+         for name, pol in self._inners.items():
+             h = pol.on_access(key)
+             m = self._mass[name]
+@@ -117,7 +118,7 @@
+             self.choice = chg
+             self.switches += 1
+             self.choice_switches[chg] += 1
+-            self._sw_mass = self._sw_mass * self._decay + 1.0
++            self._sw_mass += 1.0
+ 
+     def _rate(self, name: str):
+         hm, am = self._mass[name]

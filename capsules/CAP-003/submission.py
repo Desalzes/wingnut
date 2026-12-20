@@ -1,278 +1,280 @@
-# CAP-003: runtime mixed-depth multi-output ANF -> LUT4 DAG synthesis.
+# CAP-003: runtime algebraic cofactor & mixed-depth multi-output LUT4 synthesis.
 #
-# Synthesizes any degree-<=4 multi-output Algebraic Normal Form (ANF) system at run time
-# with zero precomputed instance tables, combining four hardware-level LUT4 properties:
-# 1. Non-fragmenting Depth-1 multi-monomial packing (same-signature merging, disjoint
-#    output-cover partitioning, fanout-preserving subset packing, and spare-pin linear
-#    piggybacking into unused LUT4 inputs).
-# 2. Mixed-depth functional inlining and prefix factoring: low-fanout degree-2/3 terms
-#    and sub-product-factored degree-4 terms are folded directly into Depth-2/3 LUT4
-#    truth tables whenever pin slack permits, eliminating standalone Depth-1 LUTs.
-# 3. Strict Depth-<=3 cross-output subsum sharing with optional 3/4-pin compression stones.
-# 4. GF(2) 3-of-4 differential reuse ((a ^ b ^ c ^ d) ^ d = a ^ b ^ c), allowing an
-#    output with spare collector pins to reuse an existing Depth-2 LUT via 1-wire XOR
-#    cancellation at zero additional LUT cost.
+# Synthesizes general multi-output Algebraic Normal Form (ANF) Boolean systems into
+# bounded-depth 4-input LUT4 DAGs at run time with zero instance-specific tables:
+# 1. Algebraic 5-variable cofactor factoring (x_v * (c_1 ^ c_2)) and shared degree-3
+#    kernel extraction (w_K * x_r), lowering 5-variable monomial pairs and shared
+#    degree-4 quads into a single Depth-1 LUT4 plus a 2-pin Depth-2 product.
+# 2. Multi-output Depth-1 cut packing with spare-pin linear variable piggybacking.
+# 3. Depth-2 cross-output XOR sharing with GF(2) 3-of-4 differential cancellation
+#    ((a ^ b ^ c ^ d) ^ d = a ^ b ^ c) and exact O(1) mixed-weight pin budgeting.
+# 4. Bit-parallel truth-table LUT contraction across fanout-1 and fanout-2 cones.
 
 from __future__ import annotations
+from functools import reduce
 from itertools import combinations
-from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
+from typing import Dict, Iterable, List, Sequence, Set, Tuple
 
-Gate = Tuple[int, int, int, int, int]
-Item = Tuple[int, ...]
-
-
-def _xor_of_products(products: Sequence[Sequence[int]]) -> int:
-    mask = 0
-    for prod in products:
-        want = sum(1 << p for p in prod)
-        mask ^= sum(1 << r for r in range(16) if (r & want) == want)
-    return mask
+Gate, Mon, _CM = Tuple[int, int, int, int, int], Tuple[int, ...], (0xAAAA, 0xCCCC, 0xF0F0, 0xFF00)
 
 
-def _emit(gates: List[Gate], memo: Dict[Tuple[Item, ...], int], nv: int, items: Iterable[Item]) -> int:
-    odd: Set[Item] = set()
-    for it in items:
-        odd.symmetric_difference_update((tuple(sorted(set(it))),))
-    norm = tuple(sorted(odd))
+class _RNG:
+    def __init__(self, seed: int) -> None:
+        self.s = seed
+
+    def rand(self) -> float:
+        self.s = (1664525 * self.s + 1013904223) & 0xFFFFFFFF
+        return self.s / 4294967296.0
+
+
+def _norm_row(terms: Iterable[Sequence[int]]) -> List[Mon]:
+    return sorted(reduce(lambda s, m: s ^ {tuple(sorted(set(m)))}, terms, set()))
+
+
+def _eval16(t0: int, t1: int, t2: int, t3: int, m: int) -> int:
+    n0, n1, n2, n3 = 0xFFFF ^ t0, 0xFFFF ^ t1, 0xFFFF ^ t2, 0xFFFF ^ t3
+    b, c = (n0 & n1, t0 & n1, n0 & t1, t0 & t1), (n2 & n3, t2 & n3, n2 & t3, t2 & t3)
+    return reduce(lambda a, r: a | (b[r & 3] & c[r >> 2]), [r for r in range(16) if (m >> r) & 1], 0)
+
+
+def _emit_poly(gates: List[Gate], memo: Dict[Tuple[Mon, ...], int], nv: int, prods: Iterable[Sequence[int]]) -> int:
+    norm = tuple(_norm_row(prods))
     if not norm or (len(norm) == 1 and len(norm[0]) == 1):
         return norm[0][0] if norm else nv
     if norm not in memo:
-        pins = sorted({w for it in norm for w in it}, reverse=True)
-        slot, pad = {w: i for i, w in enumerate(pins)}, pins + [nv] * (4 - len(pins))
-        gates.append((pad[0], pad[1], pad[2], pad[3], _xor_of_products([tuple(slot[w] for w in it) for it in norm])))
+        pins = sorted({w for pr in norm for w in pr})
+        idx, pad = {w: i for i, w in enumerate(pins)}, pins + [nv] * (4 - len(pins))
+        mask = reduce(lambda a, w: a ^ sum(1 << r for r in range(16) if (r & w) == w), (sum(1 << idx[u] for u in pr) for pr in norm), 0)
+        gates.append((pad[0], pad[1], pad[2], pad[3], mask))
         memo[norm] = nv + len(gates)
     return memo[norm]
 
 
-def _pack_d2(items_set: Set[Item], budget: int) -> Tuple[bool, List[Tuple[Item, ...]], Tuple[Item, ...]]:
-    if budget < 0 or not items_set:
-        return budget >= 0, [], ()
-    all_pins = {w for it in items_set for w in it}
-    if len(all_pins) <= budget:
-        return True, [], tuple(sorted(items_set))
-    multi = sorted([it for it in items_set if len(it) > 1], key=lambda it: (-len(it), it))
-    singles = sorted([it for it in items_set if len(it) == 1])
-    if budget == 0 or len(multi) > 10:
-        return False, [], ()
-    m_pins = [frozenset(it) for it in multi]
-    for max_d in range(1, budget + 1):
-        rem_cap = budget - max_d
-        if len(all_pins) > 4 * max_d + rem_cap:
-            continue
-        caps = [4] * max_d + ([rem_cap] if rem_cap > 0 else [])
-        nb = len(caps)
-        bins_p, bins_i, sol = [frozenset() for _ in range(nb)], [[] for _ in range(nb)], []
-
-        def dfs(idx: int) -> bool:
-            if idx == len(multi):
-                used = frozenset().union(*bins_p)
-                if sum(1 for (w,) in singles if w not in used) > sum(caps[i] - len(bins_p[i]) for i in range(nb)):
-                    return False
-                rb, rbp = [list(b) for b in bins_i], [set(bp) for bp in bins_p]
-                order_b = ([nb - 1] + list(range(max_d))) if rem_cap > 0 else list(range(max_d))
-                for (w,) in singles:
-                    if not any(w in rbp[i] and (rb[i].append((w,)) or True) for i in order_b):
-                        i = next(j for j in range(nb) if len(rbp[j]) < caps[j])
-                        rbp[i].add(w)
-                        rb[i].append((w,))
-                sol.append(([tuple(rb[i]) for i in range(max_d) if rb[i]], tuple(rb[max_d]) if rem_cap > 0 else ()))
-                return True
-            ps, it, tried_e = m_pins[idx], multi[idx], False
-            for i in range(nb):
-                bp, is_d2 = bins_p[i], i < max_d
-                if (not is_d2 or bp or not tried_e) and len(bp | ps) <= caps[i]:
-                    bins_p[i] = bp | ps
-                    bins_i[i].append(it)
-                    if dfs(idx + 1):
-                        return True
-                    bins_i[i].pop()
-                    bins_p[i] = bp
-                tried_e = tried_e or (is_d2 and not bp)
-            return False
-
-        if dfs(0):
-            return True, sol[0][0], sol[0][1]
-    return False, [], ()
-
-
-def _min_d2(items_set: Set[Item], budget: int) -> int:
-    if budget < 0 or not items_set:
-        return 99 if budget < 0 else 0
-    if all(len(it) == 1 for it in items_set):
-        return 0 if len(items_set) <= budget else (99 if len(items_set) > 4 * budget else (len(items_set) - budget + 2) // 3)
-    ok, grps, _ = _pack_d2(items_set, budget)
-    return len(grps) if ok else 99
-
-
-def _fallback(nv: int, output_anf: Sequence[Sequence[Item]]) -> Tuple[List[Gate], List[int]]:
+def _fallback(nv: int, clean_rows: Sequence[Sequence[Mon]]) -> Tuple[List[Gate], List[int]]:
     gates, memo, wires, outs = [], {}, {}, []
-    for mon in {tuple(m) for terms in output_anf for m in terms if len(m) > 1}:
+    for mon in sorted({m for r in clean_rows for m in r if len(m) > 1}):
         cur = list(mon)
         while len(cur) > 4:
-            cur = [_emit(gates, memo, nv, [tuple(cur[:4])])] + cur[4:]
-        wires[mon] = _emit(gates, memo, nv, [tuple(cur)])
-    for terms in output_anf:
-        lay = [nv] if not terms else [wires[tuple(m)] if len(m) > 1 else m[0] for m in terms]
+            cur = [_emit_poly(gates, memo, nv, [cur[:4]])] + cur[4:]
+        wires[mon] = _emit_poly(gates, memo, nv, [cur])
+    for r in clean_rows:
+        lay = [wires[m] if len(m) > 1 else m[0] for m in r if m]
         while len(lay) > 1:
-            lay = [_emit(gates, memo, nv, [(w,) for w in lay[i : i + 4]]) for i in range(0, len(lay), 4)]
-        outs.append(lay[0])
+            lay = [_emit_poly(gates, memo, nv, [(w,) for w in lay[i : i + 4]]) for i in range(0, len(lay), 4)]
+        if () in r:
+            gates.append((lay[0] if lay else nv, nv, nv, nv, 0x5555 if lay else 0xFFFF))
+        outs.append((nv + len(gates)) if () in r else (lay[0] if lay else nv))
     return gates, outs
 
 
-def _run_mode(nv: int, output_anf: Sequence[Sequence[Item]], mab: int, ex1: bool, smp: int) -> Optional[Tuple[List[Gate], List[int]]]:
-    n_out, d1_gates = len(output_anf), []
-    out_rem = [set(tuple(m) for m in terms) for terms in output_anf]
-    mm_map = lambda: {m: sum(1 << o for o in range(n_out) if m in out_rem[o]) for m in set().union(*out_rem)}
-    drop = lambda mons, msk: [out_rem[o].difference_update(mons) for o in range(n_out) if (msk >> o) & 1]
+def _min_d2(n1: int, n2: int, slots: int) -> int:
+    if slots < 0 or (n1 == 0 and n2 == 0):
+        return 99 if slots < 0 else 0
+    return next((d for d in range(max(0, (n1 + 2 * n2 - slots + 2) // 3), slots + 1) if n2 <= 2 * d + (slots - d) // 2), 99)
+
+
+def _compact(nv: int, net: Tuple[List[Gate], List[int]]) -> Tuple[int, Tuple[List[Gate], List[int]]]:
+    gates, outputs = net
+    nodes, out_set = {nv + i + 1: (g[:4], g[4]) for i, g in enumerate(gates)}, set(outputs)
     while True:
-        mm = mm_map()
-        non1, best_act, best_val = sorted([m for m in mm if len(m) > 1], key=lambda m: (-len(m), m)), None, (0, 0)
-        for i, m1 in enumerate(non1):
-            msk1, s1 = mm[m1], set(m1)
-            for m2 in non1[i + 1 :]:
-                if mm[m2] == msk1 and len(s1 | set(m2)) <= 4:
-                    pack, u = [m1, m2], s1 | set(m2)
-                    for m3 in non1[i + 1 :]:
-                        if m3 not in pack and mm[m3] == msk1 and len(u | set(m3)) <= 4:
-                            pack, u = pack + [m3], u | set(m3)
-                    if ((len(pack) - 1) * 1000 + msk1.bit_count() * (len(pack) - 1), -len(u)) > best_val:
-                        best_val, best_act = ((len(pack) - 1) * 1000 + msk1.bit_count() * (len(pack) - 1), -len(u)), [(set(pack), msk1)]
-            cands = [m for m in non1 if m != m1 and (mm[m] & ~msk1) == 0 and len(s1 | set(m)) <= 4]
-            for a, c1 in enumerate(cands):
-                for c2 in cands[a + 1 :]:
-                    if (mm[c1] ^ mm[c2]) == msk1 and (1000 + msk1.bit_count(), 0) > best_val:
-                        best_val, best_act = (1000 + msk1.bit_count(), 0), [({m1, c1}, mm[c1]), ({m1, c2}, mm[c2])]
-            for ms in non1:
-                if ms != m1 and (msk1 & ~mm[ms]) == 0 and msk1 != mm[ms] and len(s1 | set(ms)) <= 4:
-                    val = (msk1.bit_count() * 10 + 4 - len(ms), 0) if msk1.bit_count() >= mab else ((50, 0) if msk1.bit_count() == 1 and len(ms) == 2 and mm[ms].bit_count() == 2 else (0, 0))
-                    if val > best_val:
-                        best_val, best_act = val, [({m1, ms}, msk1)]
-        if best_act is None:
+        consumers: Dict[int, List[int]] = {w: [] for w in nodes}
+        for w, (pins, _) in nodes.items():
+            for x in [u for u in set(pins) if u in consumers]:
+                consumers[x].append(w)
+        changed = False
+        for fo in (0, 1, 2):
+            for x in [u for u in sorted(nodes) if u not in out_set and len(consumers[u]) == fo]:
+                if fo == 0:
+                    del nodes[x]
+                    changed = True
+                    break
+                xp, xm = nodes[x]
+                xr, ok, upd = set(xp) - {nv}, True, []
+                for w in consumers[x]:
+                    wp, wm = nodes[w]
+                    cut = sorted((set(wp) - {x, nv}) | xr)
+                    if len(cut) > 4:
+                        ok = False
+                        break
+                    pos, pad = {v: _CM[i] for i, v in enumerate(cut)}, cut + [nv] * (4 - len(cut))
+                    yt = _eval16(pos.get(xp[0], 0), pos.get(xp[1], 0), pos.get(xp[2], 0), pos.get(xp[3], 0), xm)
+                    wt = [yt if v == x else pos.get(v, 0) for v in wp]
+                    upd.append((w, ((pad[0], pad[1], pad[2], pad[3]), _eval16(wt[0], wt[1], wt[2], wt[3], wm))))
+                if ok:
+                    nodes.update(upd)
+                    del nodes[x]
+                    changed = True
+                    break
+            if changed:
+                break
+        if not changed:
             break
-        for gset, gmsk in best_act:
-            d1_gates.append([gset, gmsk])
-            drop(gset, gmsk)
-    mm = mm_map()
-    for m in sorted([m for m in mm if len(m) > 1], key=lambda m: (-len(m), m)):
-        d1_gates.append([{m}, mm[m]])
-        drop((m,), mm[m])
-    for allow_new in (False, True):
+    remap, res, depth = {i: i for i in range(nv + 1)}, [], [0] * (nv + 1)
+    for w, (p, mask) in sorted(nodes.items()):
+        q = (remap[p[0]], remap[p[1]], remap[p[2]], remap[p[3]])
+        remap[w] = nv + len(res) + 1
+        res.append((q[0], q[1], q[2], q[3], mask))
+        depth.append(1 + max(depth[q[0]], depth[q[1]], depth[q[2]], depth[q[3]]))
+    return len(res) * (10 + max((depth[remap[x]] for x in outputs), default=0)), (res, [remap[x] for x in outputs])
+
+
+def synthesize_lut4_netlist(num_vars: int, output_anf: List[List[Tuple[int, ...]]]) -> Tuple[List[Gate], List[int]]:
+    if not output_anf:
+        return [], []
+    clean_rows = [_norm_row(row) for row in output_anf]
+    if any(len(m) == 0 or len(m) > 4 for r in clean_rows for m in r):
+        return _fallback(num_vars, clean_rows)
+    n_out, terms = len(clean_rows), [tuple((m,) for m in r) for r in clean_rows]
+    mon = sorted({x for r in terms for x in r})
+    if len(mon) <= 4:
+        return _fallback(num_vars, clean_rows)
+    support = {x: set(x[0]) for x in mon}
+    packs = [(p, frozenset(p), len(p) - 1) for p in sorted({p for r in terms for k in range(2, 5) for p in combinations(r, k) if len(set().union(*(support[x] for x in p))) <= 4})]
+    non1, m_outs = [x for x in mon if len(x[0]) > 1], {x: {i for i, r in enumerate(terms) if x in r} for x in mon}
+    cof_packs = [(v, x1, x2, tuple(sorted((tuple(u for u in x1[0] if u != v), tuple(u for u in x2[0] if u != v))))) for v in range(num_vars) for a, x1 in enumerate([x for x in non1 if v in x[0]]) for x2 in [x for x in non1 if v in x[0]][a + 1 :] if len(support[x1] | support[x2]) == 5 and (m_outs[x1] & m_outs[x2])]
+    quads, triples, kern_map = [x for x in non1 if len(x[0]) == 4], {x[0] for x in non1 if len(x[0]) == 3}, {}
+    for a, q1 in enumerate(quads):
+        for sub in [s for s in combinations(q1[0], 3) if s in triples]:
+            kern_map.setdefault(sub, set()).add(q1)
+        for q2 in [q for q in quads[a + 1 :] if len(support[q1] & support[q]) == 3]:
+            kern_map.setdefault(tuple(sorted(support[q1] & support[q2])), set()).update((q1, q2))
+    kern_list = sorted((K, sorted(qs)) for K, qs in kern_map.items())
+
+    def plan_d1(rng: _RNG, strength: float, weight: float, mode: int):
+        rows, used = [set(r) for r in terms], [set() for _ in terms]
+        for K, qs in (kern_list if mode in (1, 3) else ()):
+            act_q = [q for q in qs if any(q in r for r in rows)] if rng.rand() < 0.55 else []
+            for q in (act_q if (K in triples and act_q) or len(act_q) >= 2 else ()):
+                for i in [i for i in range(n_out) if q in rows[i]]:
+                    rows[i].remove(q)
+                    used[i].add(("M", (K,), next(u for u in q[0] if u not in K)))
         while True:
-            mm, hit = mm_map(), False
-            for m1 in sorted([m for m in mm if len(m) == 1], key=lambda m: (-mm[m].bit_count(), m)):
-                elig = [g for g in d1_gates if (not ex1 or g[1] == mm[m1]) and (g[1] & ~mm[m1]) == 0 and ((len({u for mon in g[0] for u in mon} | {m1[0]}) <= 4) if allow_new else (m1[0] in {u for mon in g[0] for u in mon}))]
-                if elig:
-                    bg = max(elig, key=lambda g: g[1].bit_count())
-                    bg[0].add(m1)
-                    drop((m1,), bg[1])
+            freq: Dict[Tuple[Mon, ...], int] = {}
+            for x in (x for r in rows for x in r):
+                freq[x] = freq.get(x, 0) + 1
+            best, score = None, -1e9
+            for p, ps, pm1 in packs:
+                outs = [i for i, r in enumerate(rows) if ps <= r]
+                if outs:
+                    val = sum(1 for x in p if len(x[0]) > 1 and freq[x] == len(outs)) - 1 + len(outs) * pm1 * weight + rng.rand() * strength
+                    if val > score:
+                        score, best = val, ("P", p, outs)
+            for v, x1, x2, cblk in (cof_packs if mode in (2, 3) else ()):
+                outs = [i for i, r in enumerate(rows) if x1 in r and x2 in r]
+                if outs:
+                    lo, f1, f2 = len(outs), freq.get(x1, 0), freq.get(x2, 0)
+                    val = (f1 == lo) + (f2 == lo) - 1 + (0.45 if (f1 - lo == 1 and len(x1[0]) == 2) or (f2 - lo == 1 and len(x2[0]) == 2) else 0.0) + lo * 0.08 * weight + rng.rand() * strength
+                    if val > score:
+                        score, best = val, ("C", (v, x1, x2, cblk), outs)
+            if best is None or score < 0.15:
+                break
+            for i in best[2]:
+                rows[i].difference_update(best[1] if best[0] == "P" else best[1][1:3])
+                used[i].add(("B", tuple(sorted(m for x in best[1] for m in x))) if best[0] == "P" else ("M", best[1][3], best[1][0]))
+        out_rows, do_lp = [used[i] | {("B", x) for x in rows[i]} for i in range(n_out)], rng.rand() < 0.5
+        while do_lp:
+            b_msk: Dict[Tuple, int] = {}
+            for i, r in enumerate(out_rows):
+                for it in r:
+                    b_msk[it] = b_msk.get(it, 0) | (1 << i)
+            hit = False
+            for lit in sorted([it for it in b_msk if it[0] == "B" and len(it[1]) == 1 and len(it[1][0]) == 1], key=lambda z: -b_msk[z].bit_count()):
+                v, lmsk = lit[1][0][0], b_msk[lit]
+                cands = [((v in {u for m in git[1] for u in m}, gmsk.bit_count(), rng.rand()), git, gmsk) for git, gmsk in b_msk.items() if git[0] == "B" and git != lit and not (len(git[1]) == 1 and len(git[1][0]) == 1) and (gmsk & ~lmsk) == 0 and len({u for m in git[1] for u in m} | {v}) <= 4]
+                if cands:
+                    _, git, gmsk = max(cands)
+                    for i in [i for i in range(n_out) if (gmsk >> i) & 1]:
+                        out_rows[i].difference_update((git, lit))
+                        out_rows[i].add(("B", tuple(sorted(set(git[1]) ^ {(v,)}))))
                     hit = True
                     break
             if not hit:
                 break
+        return out_rows
 
-    def score_d3(active: Sequence[bool]):
-        per_out, pure_d1, d1_w, next_w = [set(out_rem[o]) for o in range(n_out)], {}, {}, nv + 1
-        for idx, (gm, gmsk) in enumerate(d1_gates):
-            if active[idx]:
-                d1_w[idx], next_w = next_w, next_w + 1
-                if len(gm) == 1:
-                    pure_d1[next(iter(gm))] = d1_w[idx]
-                for o in [o for o in range(n_out) if (gmsk >> o) & 1]:
-                    per_out[o].add((d1_w[idx],))
-        for idx, (gm, gmsk) in enumerate(d1_gates):
-            if not active[idx]:
-                for m in gm:
-                    subs = [tuple(sorted((pure_d1[sub],) + tuple(v for v in m if v not in sub))) for r in (3, 2) if len(m) > r for sub in combinations(m, r) if sub in pure_d1]
-                    for o in [o for o in range(n_out) if (gmsk >> o) & 1]:
-                        per_out[o].symmetric_difference_update((subs[0] if subs else tuple(m),))
-        coll_u, cur_cnt = [[] for _ in range(n_out)], [_min_d2(per_out[o], 4) for o in range(n_out)]
-        if any(c >= 99 for c in cur_cnt):
-            return None
-        sh_d2, stones = [], 0
+    def groups_d2(rows, rng: _RNG, strength: float, weight: float, use_diff: bool):
+        left, assigned = [set(r) for r in rows], [[] for _ in rows]
         while True:
-            i_outs = {it: sum(1 << o for o in range(n_out) if len(coll_u[o]) < 4 and it in per_out[o]) for it in set().union(*per_out)}
-            sh_it = sorted([it for it, msk in i_outs.items() if msk & (msk - 1)], key=lambda it: (-len(it), it))
-            masks = {i_outs[sh_it[i]] & i_outs[sh_it[j]] for i in range(len(sh_it)) for j in range(i, len(sh_it)) if (i_outs[sh_it[i]] & i_outs[sh_it[j]]) & ((i_outs[sh_it[i]] & i_outs[sh_it[j]]) - 1)}
-            cands = {tuple(sorted(c)) for msk in masks for r in (4, 3, 2) for c in combinations([it for it in sh_it if (i_outs[it] & msk) == msk][:9], r) if len({w for it in c for w in it}) <= 4}
-            best_c, best_sc = None, (-1, 0, 0, 0)
-            for S in cands:
-                S_set, saved, acts, slack = set(S), 0, [], 0
-                for o in range(n_out):
-                    nb, diff = 3 - len(coll_u[o]), S_set - per_out[o]
-                    if nb >= 0 and (not diff or (len(S) >= 3 and len(diff) == 1 and len(next(iter(diff))) == 1)):
-                        nr = (per_out[o] - S_set) | diff
-                        nd = _min_d2(nr, nb)
-                        if (nd <= cur_cnt[o] if not diff else nd < cur_cnt[o]):
-                            saved, slack = saved + cur_cnt[o] - nd, slack + 4 * nb - sum(len(it) for it in nr)
-                            acts.append((o, diff, nd))
-                ns, ps = saved - 1, sum(len(it) for it in S)
-                if len(acts) >= 2 and (ns >= 1 or (ns == 0 and ps >= smp and stones < 2)) and (ns, len(acts), len(acts) * (ps - 1), slack) > best_sc:
-                    best_sc, best_c = (ns, len(acts), len(acts) * (ps - 1), slack), (S, acts, ns)
-            if best_c is None:
+            cands = set()
+            for a, b in combinations(range(n_out), 2):
+                ov = sorted(left[a] & left[b])
+                cands.update(g for k in range(2, min(4, len(ov)) + 1) for g in combinations(ov, k) if sum(1 if x[0] == "B" else 2 for x in g) <= 4)
+                if use_diff and len(ov) >= 3:
+                    ex_ab = ([x for x in sorted(left[a] - left[b]) if x[0] == "B"][:4], [x for x in sorted(left[b] - left[a]) if x[0] == "B"][:4])
+                    cands.update(tuple(sorted(base + (ex,))) for base in combinations([x for x in ov if x[0] == "B"], 3) for exs in ex_ab for ex in exs)
+            if not cands:
                 break
-            S, acts, ns = best_c
-            stones, w_sh, next_w = stones + int(ns == 0), next_w, next_w + 1
-            sh_d2.append((S, w_sh))
-            for o, diff, nd in acts:
-                per_out[o], cur_cnt[o] = (per_out[o] - set(S)) | diff, nd
-                coll_u[o].append(w_sh)
-        cur_plan, pool_d2, pmap = [_pack_d2(per_out[o], 4 - len(coll_u[o]))[1:] for o in range(n_out)], list(sh_d2), {}
-        for gt in (tuple(sorted(g)) for o in range(n_out) for g in cur_plan[o][0]):
-            if gt not in pmap:
-                pmap[gt], next_w = next_w, next_w + 1
-                pool_d2.append((gt, pmap[gt]))
-        for o in range(n_out):
-            while len(coll_u[o]) < 4 and cur_plan[o][0]:
-                old_d, own, hit = len(cur_plan[o][0]), {tuple(sorted(g)) for g in cur_plan[o][0]}, False
-                for S, wu in pool_d2:
-                    diff = set(S) - per_out[o]
-                    if wu not in coll_u[o] and S not in own and (not diff or (len(diff) == 1 and len(next(iter(diff))) == 1)):
-                        ok, grps, di = _pack_d2((per_out[o] - set(S)) | diff, 3 - len(coll_u[o]))
-                        if ok and len(grps) < old_d:
-                            per_out[o], cur_plan[o], hit = (per_out[o] - set(S)) | diff, (grps, di), True
-                            coll_u[o].append(wu)
-                            break
-                if not hit:
-                    break
-        w2s = {w: S for S, w in pool_d2}
-        live_d2 = {tuple(sorted(g)) for o in range(n_out) for g in cur_plan[o][0]} | {w2s[w] for o in range(n_out) for w in coll_u[o]}
-        d3 = sum(1 for o in range(n_out) if len(coll_u[o]) + len(cur_plan[o][0]) + len(cur_plan[o][1]) > 1 or (len(cur_plan[o][1]) == 1 and len(cur_plan[o][1][0]) > 1))
-        return sum(active) + len(live_d2) + d3, d1_w, pool_d2, coll_u, cur_plan
+            cur_n2 = [sum(1 for x in left[i] if x[0] == "M") for i in range(n_out)]
+            cur_n1, cur_sl = [len(left[i]) - cur_n2[i] for i in range(n_out)], [4 - len(assigned[i]) for i in range(n_out)]
+            cur_bef, act_i, best, val = [_min_d2(cur_n1[i], cur_n2[i], cur_sl[i]) for i in range(n_out)], [i for i in range(n_out) if cur_sl[i] > 0], None, -1e9
+            for g in sorted(cands):
+                gs, g2 = set(g), sum(1 for x in g if x[0] == "M")
+                g1, gp, elig, saving = len(g) - g2, len(g) + g2, [], 0
+                for i in act_i:
+                    df = gs - left[i]
+                    aft = _min_d2(cur_n1[i] - g1, cur_n2[i] - g2, cur_sl[i] - 1) if not df else (_min_d2(cur_n1[i] - 2, cur_n2[i], cur_sl[i] - 1) if use_diff and gp == 4 and len(g) == 4 and len(df) == 1 and next(iter(df))[0] == "B" else 99)
+                    if aft < 99 and (aft <= cur_bef[i] if not df else aft < cur_bef[i]):
+                        saving += cur_bef[i] - aft
+                        elig.append((i, df))
+                if len(elig) >= 2:
+                    sc = saving - 1 + weight * (len(elig) - 1) + 0.07 * gp + strength * rng.rand()
+                    if sc > val:
+                        val, best = sc, (g, elig)
+            if best is None or val < 0.35:
+                break
+            for i, diff in best[1]:
+                left[i] = (left[i] - set(best[0])) | diff
+                assigned[i].append(best[0])
+        freq: Dict[Tuple, int] = {}
+        for x in [x for r in left for x in r] + [x for g in {g for row in assigned for g in row} for x in g]:
+            freq[x] = freq.get(x, 0) + 1
+        directs: List[Tuple] = [() for _ in range(n_out)]
+        for i, r in enumerate(left):
+            rest, slots = sorted(r, key=lambda x: (0 if x[0] == "M" else 1, x)), 4 - len(assigned[i])
+            needed = _min_d2(sum(1 for x in rest if x[0] == "B"), sum(1 for x in rest if x[0] == "M"), slots)
+            if needed >= 99:
+                return None
+            for j in range(needed):
+                tn2, cands_p = sum(1 for x in rest if x[0] == "M"), []
+                for g in (g for k in range(1, min(4, len(rest)) + 1) for g in combinations(rest, k)):
+                    g2 = sum(1 for x in g if x[0] == "M")
+                    gp = len(g) + g2
+                    if 2 <= gp <= 4 and _min_d2(len(rest) - tn2 - (len(g) - g2), tn2 - g2, slots - 1) <= needed - j - 1:
+                        cands_p.append(((any(x[0] == "B" and freq.get(x, 0) == 1 and len({v for m in x[1] for v in m}) <= 5 - gp for x in g), -gp, rng.rand()), g))
+                if not cands_p:
+                    return None
+                g = max(cands_p)[1]
+                assigned[i].append(g)
+                slots, rest = slots - 1, [x for x in rest if x not in set(g)]
+            directs[i] = tuple(rest)
+        return assigned, directs
 
-    act = [True] * len(d1_gates)
-    best = score_d3(act)
-    if best is None:
-        return None
-    order, imp = sorted(range(len(d1_gates)), key=lambda i: (d1_gates[i][1].bit_count(), max(len(m) for m in d1_gates[i][0]), len(d1_gates[i][0]))), True
-    while imp:
-        imp = False
-        for i in [i for i in order if act[i] and d1_gates[i][1].bit_count() < 5]:
-            act[i] = False
-            res = score_d3(act)
-            if res is not None and res[0] < best[0]:
-                best, imp = res, True
-            else:
-                act[i] = True
-    rem_c = [i for i in order if act[i] and d1_gates[i][1].bit_count() <= 2][:6]
-    for a_i, idx1 in enumerate(rem_c):
-        for idx2 in (rem_c[a_i + 1 :] if act[idx1] else ()):
-            if act[idx2]:
-                act[idx1] = act[idx2] = False
-                res = score_d3(act)
-                if res is not None and res[0] < best[0]:
-                    best = res
-                    break
-                act[idx1] = act[idx2] = True
-    gates, memo, s2r = [], {}, {v: v for v in range(nv + 1)}
-    for idx in [i for i in range(len(d1_gates)) if act[i]]:
-        s2r[best[1][idx]] = _emit(gates, memo, nv, [tuple(m) for m in d1_gates[idx][0]])
-    for S, sw in [p for p in best[2] if any(p[1] in best[3][o] for o in range(n_out))]:
-        s2r[sw] = _emit(gates, memo, nv, [tuple(s2r[w] for w in it) for it in S])
-    return gates, [_emit(gates, memo, nv, [(s2r[w],) for w in best[3][o]] + [tuple(s2r[w] for w in it) for it in best[4][o][1]] + [(_emit(gates, memo, nv, [tuple(s2r[w] for w in it) for it in g]),) for g in best[4][o][0]]) for o in range(n_out)]
+    def build(pd2) -> Tuple[List[Gate], List[int]]:
+        gates, memo, bw, mids = [], {}, {}, {}
+        ip = lambda x: (bw.setdefault(x[1], _emit_poly(gates, memo, num_vars, x[1])),) if x[0] == "B" else (bw.setdefault(x[1], _emit_poly(gates, memo, num_vars, x[1])), x[2])
+        return gates, [_emit_poly(gates, memo, num_vars, [(mids.setdefault(g, _emit_poly(gates, memo, num_vars, [ip(x) for x in g])),) for g in pd2[0][i]] + [ip(x) for x in pd2[1][i]]) for i in range(n_out)]
 
-
-def synthesize_lut4_netlist(num_vars: int, output_anf: List[List[Tuple[int, ...]]]) -> Tuple[List[Gate], List[int]]:
-    if any(len(m) > 4 for terms in output_anf for m in terms) or not output_anf:
-        return _fallback(num_vars, output_anf)
-    valid = [r for r in (_run_mode(num_vars, output_anf, mab, ex1, smp) for mab, ex1, smp in ((2, False, 3), (1, True, 3))) if r is not None]
-    return min(valid, key=lambda r: len(r[0])) if valid else _fallback(num_vars, output_anf)
+    best, cost, sl, seen = None, 10**9, [], set()
+    for t in range(220):
+        rng = _RNG(t + 1)
+        rows = plan_d1(rng, (t % 7) * 0.35, 0.12 + (t % 11) * 0.055, t % 4)
+        pd2 = groups_d2(rows, rng, (t % 8) * 0.26, (t % 9) * 0.2, t % 3 == 1)
+        if pd2 is not None:
+            c, net = _compact(num_vars, build(pd2))
+            sl.append((c, t, rows))
+            if c < cost:
+                cost, best = c, net
+    for _, t, rows in sorted(sl, key=lambda z: z[0]):
+        sig = tuple(tuple(sorted(r)) for r in rows)
+        if sig not in seen:
+            seen.add(sig)
+            for j in range(20):
+                rng = _RNG(1000 + t * 20 + j)
+                pd2 = groups_d2(rows, rng, (j % 6) * 0.6, (j % 5) * 0.22, j % 3 == 1)
+                if pd2 is not None:
+                    c, net = _compact(num_vars, build(pd2))
+                    if c < cost:
+                        cost, best = c, net
+            if len(seen) > 12:
+                break
+    return best if best is not None else _fallback(num_vars, clean_rows)

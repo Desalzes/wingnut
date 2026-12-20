@@ -75,3 +75,40 @@ Current issue sample (read-only, titles inspected 2026-12-20):
 ## Disposition and next action
 
 CANDIDATE for independent baseline and methodology reuse; not approved as a production dependency. Start CPU-only simulator reproduction and compare latest costfit/LCNU policies before tuning Wingnut. Keep this as an explicitly separate experiment and preserve negative findings. Use `PROJECT_CONFIG.md` resource rules and receipt schema for actual results. No numerical claims in this note are local verification receipts.
+
+## Executed follow-up — 2026-12-20 (software trace simulation)
+
+**Reproduction artifacts:** [script](compare_cap002.py), [full results and source hashes](moe-infinity-cap002-comparison-2026-12-20.json), [experimental receipt](moe-infinity-cap002-comparison-receipt-2026-12-20.json). Wingnut source pinned to main commit `9592579f5d6e73439f65a3a52d1e566721c9de05`; upstream pin unchanged. CPU only, Python 3.12.16, no external datasets. Run with these checkouts using `python research/compare_cap002.py --wingnut /path/to/wingnut --upstream /path/to/MoE-Infinity`. The script imports the selected upstream policy and OPT implementations and evaluates the two exact Wingnut simulator functions independently; it does not modify or replace the verifier. No dependencies or upstream files are vendored.
+
+### Check 1: exact upstream demand-only policies
+
+Verified upstream Belady against independent exhaustive minimum-miss search on 400 small cases (including capacity 0). LRU loses to OPT on a cyclic negative-control trace. Default upstream LCNU shared-prefix cache decisions were invariant to a changed future suffix in a targeted check. All online demand hits <= OPT for all 27 CAP-derived workload/capacity cells.
+
+Single-tier hit percentages, averaging 3 public seed bases, capacity 288 (initially empty, not Wingnut's tier initialization):
+
+| Regime | LRU | LFU | upstream LCNU | offline OPT |
+|---|---:|---:|---:|---:|
+| Skewed | 57.14 | 66.64 | 62.77 | 77.03 |
+| Phase shift | 46.47 | 50.38 | 50.96 | 70.98 |
+| Uniform | 22.50 | 23.08 | 23.42 | 56.33 |
+
+LFU wins stable skew; LCNU edges LFU under phase shift. OPT is a future-aware bound only, not implementable online. Full results include 96 and 576 capacity sweeps. These hit rates are not directly comparable to dual-tier latency.
+
+### Check 2: two-tier Wingnut simulator comparison
+
+Existing champion reproduces its published **10.232** exactly on the public default seed. The comparator uses the unchanged evaluator and the same noisy lookahead for prefetch-enabled policies. Three declared public seed bases 20261216, 20261220, 20261224; no official held-out/secret seeds accessed.
+
+| Policy | 20261216 | 20261220 | 20261224 | Mean weighted penalized ms/token |
+|---|---:|---:|---:|---:|
+| Current champion | 10.2320 | 10.1561 | 10.0834 | 10.1572 |
+| LRU demand only | 14.3838 | 14.4617 | 14.4873 | 14.4443 |
+| LCNU-inspired two-tier demand | 14.1085 | 14.3503 | 14.0302 | 14.1630 |
+| LCNU-inspired + fixed overlap-window prefetch | 13.9030 | 14.1035 | 13.7398 | 13.9154 |
+
+The adapters are **independent approximations**, not exact MoE-Infinity runtime ports: layer-batch observation occurs after demand, externally managed two-tier residency, fixed prior and shared victim score, with predeclared per-step window budget. No kNN, probation buffer, dynamic telemetry, native runtime, or later costfit policy was ported. The LCNU+window comparator is **37.0% worse** than the current champion in mean modeled score. Relative to its own demand-only adapter it reduces the weighted score by ~1.75%, but uniform mean penalized ms/token worsens from 21.4357 to 23.4739 (~9.5%), making it unsuitable to promote. It is not a claim the champion beats upstream's full production system. The draft forecasts are synthetic and generated from future true routes with noise; compare like-for-like only within the benchmark.
+
+No changes to capsule submissions, verifier, champion, or registry. The receipt is a secondary research comparison linked to EXP-002/H2.2, not a new official champion or registered experiment. Falsified only the tested candidate's improvement criterion, not the general hypothesis. All measurements are SOFTWARE_TRACE_SIM, not tokens/sec, hardware timing or proof of superiority.
+
+### Next action
+
+Maintain exact upstream LCNU and OPT single-tier baselines; investigate recent costfit and prefetch admission implementation, then test matched ablations (e.g. champion's same prefetch logic with only victim selection altered), held-out trace comparison, and actual consumer system calibration. Do not promote the weaker adapter. A full study of native upstream runtime and independent dual-tier realistic routing remains open.

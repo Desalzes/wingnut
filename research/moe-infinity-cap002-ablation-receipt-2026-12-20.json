@@ -1,0 +1,111 @@
+{
+  "schema_version": "wingnut-experiment-receipt/1",
+  "receipt_id": "EXP-002-ext008-eviction-ablation-20261220",
+  "experiment_id": "EXP-002",
+  "hypothesis_id": "H2.2",
+  "track": "track2_memory_ai",
+  "evidence_tier": "SOFTWARE_TRACE_SIM",
+  "timestamp_utc": "2026-12-20T18:13:09Z",
+  "git_commit": "9592579f5d6e73439f65a3a52d1e566721c9de05",
+  "environment": {
+    "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "platform": "Linux x86_64",
+    "deterministic_seed": 20261216,
+    "toolchain": {
+      "upstream_commit": "a306c25df26f0669d3d3636cf1e417e48bf057c1",
+      "seed_bases": [
+        20261216,
+        20261220,
+        20261224
+      ],
+      "wingnut_source_sha256": {
+        "wingnut_runner.py": "e92a93c54131246e6da8411cbccd96bdcff31e95dc968e4bf5d252460079bef5",
+        "champion.py": "60b99bcca27719d30d387a7bda13a283ca0d2cd7ce023cbd662a558d2ef4877d",
+        "capsule.json": "a698fa1f1d5718b804bb642dd48b03ca0b1d68ef9d5b8034efa9e07a50992de0"
+      },
+      "costfit_source_sha256": {
+        "wingnut_runner.py": "e92a93c54131246e6da8411cbccd96bdcff31e95dc968e4bf5d252460079bef5",
+        "policies.py": "29cee2deac521e5082c6e910b011ad0d3af4d26720135bb9d1a0e82666a15315",
+        "belady_cache_simulator.py": "654d1c98be7a22779c3915bc7d75e104d80e9a12d32e0653bf95659f4f965372",
+        "policies_costfit.py": "3121d056d855ceb751dc02a12bf432dda421a12da7ca8e2f73a928456654167f",
+        "policies_costfit3.py": "25689559e331c8cdaaec977532aacdf8708bb7bfd51a5822d357aae64d801066",
+        "policies_rothead.py": "423121851b57a3ce9130f8de7aebf71970c0e9be9a9ea2388d8ed5873f1eeff7",
+        "policies_shared_costfit.py": "e50379fce3934eec7d0048b2adc8e7099ea32dba573cae8c526548eaf9b27bed"
+      }
+    }
+  },
+  "matched_baseline": {
+    "name": "CAP-002 champion, prefetch logic unchanged",
+    "workload_id": "CAP-002 public synthetic routing regimes",
+    "parameters": {
+      "layers": 24,
+      "experts_per_layer": 48,
+      "top_k": 4,
+      "tokens": 96,
+      "vram_experts": 288,
+      "ram_experts": 576,
+      "seed_bases": [
+        20261216,
+        20261220,
+        20261224
+      ],
+      "costfit_capacity": 288
+    }
+  },
+  "metrics": {
+    "baseline": {
+      "champion_mean_score": 10.157166666666667,
+      "upstream_lcnu_hits": 37920
+    },
+    "candidate": {
+      "vram_lcnu_mean": 10.264366666666666,
+      "ram_lcnu_mean": 10.477266666666667,
+      "both_lcnu_mean": 10.564433333333334,
+      "costfit_hits": 37974,
+      "costfit_switch_events": 2,
+      "costfit_new_residents_at_switch": 90
+    },
+    "comparison": {
+      "vram_relative_regression_pct": 1.0554124345699911,
+      "ram_relative_regression_pct": 3.1514694058382364,
+      "both_relative_regression_pct": 4.009648359942908,
+      "costfit_extra_hits": 54,
+      "accesses": 82944,
+      "notes": "CostFit trace shadow statistics are separate from CAP-002 latency and do not model migration."
+    }
+  },
+  "negative_controls": [
+    {
+      "name": "Stripped recency guard/protection on victim-ranking trap",
+      "expected_failure_detected": true,
+      "detail": "Naive victim selected forbidden tail entry; original guard/protection preserved in tested hybrids."
+    }
+  ],
+  "falsification_evaluation": {
+    "criterion": "Ablation mean score at least 2% lower than champion, no uniform mean regression.",
+    "outcome": "FALSIFIED",
+    "notes": "All three variants regressed relative to champion. Identity matched all regime metrics. Exact upstream CostFit and shared-state variants showed aggregate parity and limited single-tier gains; no physical migration modeled."
+  },
+  "artifacts": [
+    {
+      "path": "research/ablate_cap002.py",
+      "sha256": "85ea23926c24ea9e84f31fbf0175b4c52f36999b8faeb4cc941cee880db0d557",
+      "bytes": 6310
+    },
+    {
+      "path": "research/moe-infinity-cap002-ablation-2026-12-20.json",
+      "sha256": "b5719f37ffb2ba16a8edef043aeaade57aed091a161889771b409bf7cf8e3fb4",
+      "bytes": 16189
+    },
+    {
+      "path": "research/compare_costfit.py",
+      "sha256": "40e33ce934edb75c08860a0ca23912b64cab0940c1779db0766408a32d251117",
+      "bytes": 4524
+    },
+    {
+      "path": "research/moe-infinity-costfit-comparison-2026-12-20.json",
+      "sha256": "582fd4592063458e7cdcedb5569f90791a251a2669fe89141dfbe2364262f35a",
+      "bytes": 13448
+    }
+  ]
+}

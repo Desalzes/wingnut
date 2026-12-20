@@ -1,0 +1,125 @@
+{
+  "schema_version": "wingnut-experiment-receipt/1",
+  "receipt_id": "EXP-002-ext008-costfit-decay-20261220",
+  "experiment_id": "EXP-002",
+  "hypothesis_id": "H2.2",
+  "track": "track2_memory_ai",
+  "evidence_tier": "SOFTWARE_TRACE_SIM",
+  "timestamp_utc": "2026-12-20T18:22:16Z",
+  "git_commit": null,
+  "environment": {
+    "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "platform": "Linux x86_64",
+    "deterministic_seed": 0,
+    "toolchain": {
+      "upstream_commit": "a306c25df26f0669d3d3636cf1e417e48bf057c1",
+      "original_source_sha256": {
+        "benchmarks/cache_simulator/belady_cache_simulator.py": "654d1c98be7a22779c3915bc7d75e104d80e9a12d32e0653bf95659f4f965372",
+        "benchmarks/cache_simulator/policies.py": "29cee2deac521e5082c6e910b011ad0d3af4d26720135bb9d1a0e82666a15315",
+        "benchmarks/cache_simulator/research/policies_costfit.py": "3121d056d855ceb751dc02a12bf432dda421a12da7ca8e2f73a928456654167f",
+        "benchmarks/cache_simulator/research/policies_costfit3.py": "25689559e331c8cdaaec977532aacdf8708bb7bfd51a5822d357aae64d801066",
+        "benchmarks/cache_simulator/research/policies_follow.py": "fb0ea6a2120c65bad112b5bd763fab92210b07cec12d42bb633e49a22564567c",
+        "benchmarks/cache_simulator/research/policies_rothead.py": "423121851b57a3ce9130f8de7aebf71970c0e9be9a9ea2388d8ed5873f1eeff7",
+        "benchmarks/cache_simulator/research/policies_shared_costfit.py": "e50379fce3934eec7d0048b2adc8e7099ea32dba573cae8c526548eaf9b27bed"
+      },
+      "candidate_source_sha256": {
+        "benchmarks/cache_simulator/belady_cache_simulator.py": "654d1c98be7a22779c3915bc7d75e104d80e9a12d32e0653bf95659f4f965372",
+        "benchmarks/cache_simulator/policies.py": "29cee2deac521e5082c6e910b011ad0d3af4d26720135bb9d1a0e82666a15315",
+        "benchmarks/cache_simulator/research/policies_costfit.py": "d282c753524a9e0740c784b1d95901ed27825d06bb1de50046d5be8214f82978",
+        "benchmarks/cache_simulator/research/policies_costfit3.py": "e009cd5c4f0cd671e58226ac54107a892596fc2c2627076c4359394203d53bad",
+        "benchmarks/cache_simulator/research/policies_follow.py": "fb0ea6a2120c65bad112b5bd763fab92210b07cec12d42bb633e49a22564567c",
+        "benchmarks/cache_simulator/research/policies_rothead.py": "423121851b57a3ce9130f8de7aebf71970c0e9be9a9ea2388d8ed5873f1eeff7",
+        "benchmarks/cache_simulator/research/policies_shared_costfit.py": "e50379fce3934eec7d0048b2adc8e7099ea32dba573cae8c526548eaf9b27bed"
+      }
+    }
+  },
+  "matched_baseline": {
+    "name": "Pinned CostFit family and FOLLOW, original vs minimal patch",
+    "workload_id": "Controlled half-life idle test and six synthetic trace workloads",
+    "parameters": {
+      "half_life": 32768,
+      "base_margin": 0.005,
+      "gamma": 0.0025,
+      "resegment": 4096,
+      "policies": 5,
+      "synthetic_accesses_per_policy_per_version": 283024
+    }
+  },
+  "metrics": {
+    "baseline": {
+      "switch_mass_at_zero_one_two_half_lives": [
+        1,
+        1,
+        1
+      ],
+      "barrier_after_two_half_lives": 0.0075,
+      "challenger_switched_at_0_006": false
+    },
+    "candidate": {
+      "switch_mass_at_zero_one_two_half_lives": [
+        1,
+        0.5,
+        0.25
+      ],
+      "barrier_after_two_half_lives": 0.005625,
+      "challenger_switched_at_0_006": true
+    },
+    "comparison": {
+      "families_targeted": 5,
+      "synthetic_policy_trace_pairs": 30,
+      "decision_digest_matches": 30,
+      "unique_trace_accesses": 283024,
+      "total_replay_accesses": 2830240,
+      "performance_improvement_demonstrated": false
+    }
+  },
+  "negative_controls": [
+    {
+      "name": "Original pinned implementation fails documented half-life decay",
+      "expected_failure_detected": true,
+      "detail": "Original mass stays 1 after 65536 equal-rate accesses. Corrected falls to 0.25 and accepts a scripted 0.6 percentage-point challenger; original refuses."
+    }
+  ],
+  "falsification_evaluation": {
+    "criterion": "Corrected controller implements per-access geometric decay, preserves shared-state parity and FOLLOW residency invariants, and leaves sampled trace results unchanged.",
+    "outcome": "SUPPORTED_IN_TIER",
+    "notes": "All 5 targeted controllers and 30 sampled synthetic policy/trace comparisons passed. Does not demonstrate throughput or real-trace improvement; original real-trace experiments may not reproduce after change. This is a linked secondary research receipt, not a new official EXP-002 verdict."
+  },
+  "artifacts": [
+    {
+      "path": "research/costfit-decay-fix/audit_costfit_decay.py",
+      "sha256": "027d95e5277c2756e2b9e3268c556469507e195483158e156ff75d20e61ddfc6",
+      "bytes": 5292
+    },
+    {
+      "path": "research/costfit-decay-fix/audit_costfit_multiswitch.py",
+      "sha256": "a68ce697c71f8e43382325b017557944aaf81468304bf22f5240d8bd297ce927",
+      "bytes": 1817
+    },
+    {
+      "path": "research/costfit-decay-fix/costfit-switch-mass-decay.patch",
+      "sha256": "2999b1f97da03ed37713099a7c428397aa08352bd31999b57e9ff0fad2af53dc",
+      "bytes": 1372
+    },
+    {
+      "path": "research/costfit-decay-fix/original.json",
+      "sha256": "bfcd0a68d34c59a31676a1388835d040db66d473de9bbaf30ea02f96664f1fa6",
+      "bytes": 12584
+    },
+    {
+      "path": "research/costfit-decay-fix/corrected.json",
+      "sha256": "6eea04449818adceea23293b8b695e8a916176c24117d611da5903f2a9df7eff",
+      "bytes": 13255
+    },
+    {
+      "path": "research/costfit-decay-fix/multi-original.json",
+      "sha256": "35c532c59d8e01f8d43d5d2bc7050fca7aa243af203ce7bd342d00423b48b437",
+      "bytes": 2803
+    },
+    {
+      "path": "research/costfit-decay-fix/multi-corrected.json",
+      "sha256": "f7c794792a925517756bc7e5bd7d19480beae43a176918e056e1d2a415c32b09",
+      "bytes": 2810
+    }
+  ]
+}

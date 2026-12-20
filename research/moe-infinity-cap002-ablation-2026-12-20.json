@@ -1,0 +1,516 @@
+{
+  "wingnut_commit": "9592579f5d6e73439f65a3a52d1e566721c9de05",
+  "upstream_rule_source": "a306c25df26f0669d3d3636cf1e417e48bf057c1",
+  "source_sha256": {
+    "wingnut_runner.py": "e92a93c54131246e6da8411cbccd96bdcff31e95dc968e4bf5d252460079bef5",
+    "champion.py": "60b99bcca27719d30d387a7bda13a283ca0d2cd7ce023cbd662a558d2ef4877d",
+    "capsule.json": "a698fa1f1d5718b804bb642dd48b03ca0b1d68ef9d5b8034efa9e07a50992de0"
+  },
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "x86_64",
+  "seeds": [
+    20261216,
+    20261220,
+    20261224
+  ],
+  "negative_control": "PASS: stripped guard/protection selects forbidden trap",
+  "criteria": "mean score >=2% lower than champion AND no uniform mean regression; exploratory seeds only",
+  "results": [
+    {
+      "seed": 20261216,
+      "policy": "champion",
+      "primary_metric_name": "weighted_penalized_ms_per_token",
+      "score": 10.232,
+      "lower_is_better": true,
+      "details": {
+        "regimes": {
+          "skewed": {
+            "stall_ms_per_tok": 3.9949,
+            "total_ms_per_tok": 7.2349,
+            "wasted_pcie_gib_per_100_tok": 1.1876,
+            "useful_vram_prefetches": 1916,
+            "penalized_ms": 7.6506
+          },
+          "phase_shift": {
+            "stall_ms_per_tok": 6.648,
+            "total_ms_per_tok": 9.888,
+            "wasted_pcie_gib_per_100_tok": 1.0554,
+            "useful_vram_prefetches": 2555,
+            "penalized_ms": 10.2574
+          },
+          "uniform": {
+            "stall_ms_per_tok": 13.1108,
+            "total_ms_per_tok": 16.3508,
+            "wasted_pcie_gib_per_100_tok": 0.8469,
+            "useful_vram_prefetches": 3935,
+            "penalized_ms": 16.6472
+          }
+        },
+        "eval_wall_ms": 1600.59
+      }
+    },
+    {
+      "seed": 20261216,
+      "policy": "identity_control",
+      "primary_metric_name": "weighted_penalized_ms_per_token",
+      "score": 10.232,
+      "lower_is_better": true,
+      "details": {
+        "regimes": {
+          "skewed": {
+            "stall_ms_per_tok": 3.9949,
+            "total_ms_per_tok": 7.2349,
+            "wasted_pcie_gib_per_100_tok": 1.1876,
+            "useful_vram_prefetches": 1916,
+            "penalized_ms": 7.6506
+          },
+          "phase_shift": {
+            "stall_ms_per_tok": 6.648,
+            "total_ms_per_tok": 9.888,
+            "wasted_pcie_gib_per_100_tok": 1.0554,
+            "useful_vram_prefetches": 2555,
+            "penalized_ms": 10.2574
+          },
+          "uniform": {
+            "stall_ms_per_tok": 13.1108,
+            "total_ms_per_tok": 16.3508,
+            "wasted_pcie_gib_per_100_tok": 0.8469,
+            "useful_vram_prefetches": 3935,
+            "penalized_ms": 16.6472
+          }
+        },
+        "eval_wall_ms": 1883.54
+      }
+    },
+    {
+      "seed": 20261216,
+      "policy": "lcnu_vram_only",
+      "primary_metric_name": "weighted_penalized_ms_per_token",
+      "score": 10.3341,
+      "lower_is_better": true,
+      "details": {
+        "regimes": {
+          "skewed": {
+            "stall_ms_per_tok": 4.1806,
+            "total_ms_per_tok": 7.4206,
+            "wasted_pcie_gib_per_100_tok": 1.1698,
+            "useful_vram_prefetches": 2194,
+            "penalized_ms": 7.83
+          },
+          "phase_shift": {
+            "stall_ms_per_tok": 6.6373,
+            "total_ms_per_tok": 9.8773,
+            "wasted_pcie_gib_per_100_tok": 1.0096,
+            "useful_vram_prefetches": 2719,
+            "penalized_ms": 10.2307
+          },
+          "uniform": {
+            "stall_ms_per_tok": 13.2236,
+            "total_ms_per_tok": 16.4636,
+            "wasted_pcie_gib_per_100_tok": 0.8163,
+            "useful_vram_prefetches": 3914,
+            "penalized_ms": 16.7493
+          }
+        },
+        "eval_wall_ms": 1699.25
+      }
+    },
+    {
+      "seed": 20261216,
+      "policy": "lcnu_ram_only",
+      "primary_metric_name": "weighted_penalized_ms_per_token",
+      "score": 10.5548,
+      "lower_is_better": true,
+      "details": {
+        "regimes": {
+          "skewed": {
+            "stall_ms_per_tok": 4.5456,
+            "total_ms_per_tok": 7.7856,
+            "wasted_pcie_gib_per_100_tok": 1.1241,
+            "useful_vram_prefetches": 1884,
+            "penalized_ms": 8.179
+          },
+          "phase_shift": {
+            "stall_ms_per_tok": 6.7473,
+            "total_ms_per_tok": 9.9873,
+            "wasted_pcie_gib_per_100_tok": 1.0681,
+            "useful_vram_prefetches": 2523,
+            "penalized_ms": 10.3611
+          },
+          "uniform": {
+            "stall_ms_per_tok": 13.2476,
+            "total_ms_per_tok": 16.4876,
+            "wasted_pcie_gib_per_100_tok": 0.8494,
+            "useful_vram_prefetches": 3980,
+            "penalized_ms": 16.7849
+          }
+        },
+        "eval_wall_ms": 1688.14
+      }
+    },
+    {
+      "seed": 20261216,
+      "policy": "lcnu_both",
+      "primary_metric_name": "weighted_penalized_ms_per_token",
+      "score": 10.6482,
+      "lower_is_better": true,
+      "details": {
+        "regimes": {
+          "skewed": {
+            "stall_ms_per_tok": 4.6757,
+            "total_ms_per_tok": 7.9157,
+            "wasted_pcie_gib_per_100_tok": 1.1164,
+            "useful_vram_prefetches": 2172,
+            "penalized_ms": 8.3065
+          },
+          "phase_shift": {
+            "stall_ms_per_tok": 6.8799,
+            "total_ms_per_tok": 10.1199,
+            "wasted_pcie_gib_per_100_tok": 1.0401,
+            "useful_vram_prefetches": 2692,
+            "penalized_ms": 10.4839
+          },
+          "uniform": {
+            "stall_ms_per_tok": 13.2188,
+            "total_ms_per_tok": 16.4588,
+            "wasted_pcie_gib_per_100_tok": 0.8291,
+            "useful_vram_prefetches": 3962,
+            "penalized_ms": 16.7489
+          }
+        },
+        "eval_wall_ms": 1820.76
+      }
+    },
+    {
+      "seed": 20261220,
+      "policy": "champion",
+      "primary_metric_name": "weighted_penalized_ms_per_token",
+      "score": 10.1561,
+      "lower_is_better": true,
+      "details": {
+        "regimes": {
+          "skewed": {
+            "stall_ms_per_tok": 4.1874,
+            "total_ms_per_tok": 7.4274,
+            "wasted_pcie_gib_per_100_tok": 1.03,
+            "useful_vram_prefetches": 1895,
+            "penalized_ms": 7.7879
+          },
+          "phase_shift": {
+            "stall_ms_per_tok": 6.1613,
+            "total_ms_per_tok": 9.4013,
+            "wasted_pcie_gib_per_100_tok": 1.1826,
+            "useful_vram_prefetches": 2552,
+            "penalized_ms": 9.8152
+          },
+          "uniform": {
+            "stall_ms_per_tok": 12.9875,
+            "total_ms_per_tok": 16.2275,
+            "wasted_pcie_gib_per_100_tok": 1.03,
+            "useful_vram_prefetches": 3969,
+            "penalized_ms": 16.588
+          }
+        },
+        "eval_wall_ms": 1511.11
+      }
+    },
+    {
+      "seed": 20261220,
+      "policy": "identity_control",
+      "primary_metric_name": "weighted_penalized_ms_per_token",
+      "score": 10.1561,
+      "lower_is_better": true,
+      "details": {
+        "regimes": {
+          "skewed": {
+            "stall_ms_per_tok": 4.1874,
+            "total_ms_per_tok": 7.4274,
+            "wasted_pcie_gib_per_100_tok": 1.03,
+            "useful_vram_prefetches": 1895,
+            "penalized_ms": 7.7879
+          },
+          "phase_shift": {
+            "stall_ms_per_tok": 6.1613,
+            "total_ms_per_tok": 9.4013,
+            "wasted_pcie_gib_per_100_tok": 1.1826,
+            "useful_vram_prefetches": 2552,
+            "penalized_ms": 9.8152
+          },
+          "uniform": {
+            "stall_ms_per_tok": 12.9875,
+            "total_ms_per_tok": 16.2275,
+            "wasted_pcie_gib_per_100_tok": 1.03,
+            "useful_vram_prefetches": 3969,
+            "penalized_ms": 16.588
+          }
+        },
+        "eval_wall_ms": 1650.43
+      }
+    },
+    {
+      "seed": 20261220,
+      "policy": "lcnu_vram_only",
+      "primary_metric_name": "weighted_penalized_ms_per_token",
+      "score": 10.2896,
+      "lower_is_better": true,
+      "details": {
+        "regimes": {
+          "skewed": {
+            "stall_ms_per_tok": 4.3169,
+            "total_ms_per_tok": 7.5569,
+            "wasted_pcie_gib_per_100_tok": 1.0122,
+            "useful_vram_prefetches": 2173,
+            "penalized_ms": 7.9111
+          },
+          "phase_shift": {
+            "stall_ms_per_tok": 6.4634,
+            "total_ms_per_tok": 9.7034,
+            "wasted_pcie_gib_per_100_tok": 1.2156,
+            "useful_vram_prefetches": 2764,
+            "penalized_ms": 10.1288
+          },
+          "uniform": {
+            "stall_ms_per_tok": 12.8864,
+            "total_ms_per_tok": 16.1264,
+            "wasted_pcie_gib_per_100_tok": 1.002,
+            "useful_vram_prefetches": 3907,
+            "penalized_ms": 16.4771
+          }
+        },
+        "eval_wall_ms": 1753.36
+      }
+    },
+    {
+      "seed": 20261220,
+      "policy": "lcnu_ram_only",
+      "primary_metric_name": "weighted_penalized_ms_per_token",
+      "score": 10.6104,
+      "lower_is_better": true,
+      "details": {
+        "regimes": {
+          "skewed": {
+            "stall_ms_per_tok": 4.6563,
+            "total_ms_per_tok": 7.8963,
+            "wasted_pcie_gib_per_100_tok": 1.063,
+            "useful_vram_prefetches": 1813,
+            "penalized_ms": 8.2683
+          },
+          "phase_shift": {
+            "stall_ms_per_tok": 6.7978,
+            "total_ms_per_tok": 10.0378,
+            "wasted_pcie_gib_per_100_tok": 1.2156,
+            "useful_vram_prefetches": 2515,
+            "penalized_ms": 10.4632
+          },
+          "uniform": {
+            "stall_ms_per_tok": 13.0753,
+            "total_ms_per_tok": 16.3153,
+            "wasted_pcie_gib_per_100_tok": 1.0605,
+            "useful_vram_prefetches": 4028,
+            "penalized_ms": 16.6864
+          }
+        },
+        "eval_wall_ms": 1836.35
+      }
+    },
+    {
+      "seed": 20261220,
+      "policy": "lcnu_both",
+      "primary_metric_name": "weighted_penalized_ms_per_token",
+      "score": 10.6893,
+      "lower_is_better": true,
+      "details": {
+        "regimes": {
+          "skewed": {
+            "stall_ms_per_tok": 4.7627,
+            "total_ms_per_tok": 8.0027,
+            "wasted_pcie_gib_per_100_tok": 1.0427,
+            "useful_vram_prefetches": 2086,
+            "penalized_ms": 8.3676
+          },
+          "phase_shift": {
+            "stall_ms_per_tok": 6.9259,
+            "total_ms_per_tok": 10.1659,
+            "wasted_pcie_gib_per_100_tok": 1.2156,
+            "useful_vram_prefetches": 2740,
+            "penalized_ms": 10.5914
+          },
+          "uniform": {
+            "stall_ms_per_tok": 13.0419,
+            "total_ms_per_tok": 16.2819,
+            "wasted_pcie_gib_per_100_tok": 1.0249,
+            "useful_vram_prefetches": 3991,
+            "penalized_ms": 16.6406
+          }
+        },
+        "eval_wall_ms": 1874.97
+      }
+    },
+    {
+      "seed": 20261224,
+      "policy": "champion",
+      "primary_metric_name": "weighted_penalized_ms_per_token",
+      "score": 10.0834,
+      "lower_is_better": true,
+      "details": {
+        "regimes": {
+          "skewed": {
+            "stall_ms_per_tok": 4.0066,
+            "total_ms_per_tok": 7.2466,
+            "wasted_pcie_gib_per_100_tok": 1.0808,
+            "useful_vram_prefetches": 1860,
+            "penalized_ms": 7.6249
+          },
+          "phase_shift": {
+            "stall_ms_per_tok": 6.2091,
+            "total_ms_per_tok": 9.4491,
+            "wasted_pcie_gib_per_100_tok": 1.0757,
+            "useful_vram_prefetches": 2574,
+            "penalized_ms": 9.8256
+          },
+          "uniform": {
+            "stall_ms_per_tok": 13.0535,
+            "total_ms_per_tok": 16.2935,
+            "wasted_pcie_gib_per_100_tok": 0.9232,
+            "useful_vram_prefetches": 4017,
+            "penalized_ms": 16.6166
+          }
+        },
+        "eval_wall_ms": 1681.89
+      }
+    },
+    {
+      "seed": 20261224,
+      "policy": "identity_control",
+      "primary_metric_name": "weighted_penalized_ms_per_token",
+      "score": 10.0834,
+      "lower_is_better": true,
+      "details": {
+        "regimes": {
+          "skewed": {
+            "stall_ms_per_tok": 4.0066,
+            "total_ms_per_tok": 7.2466,
+            "wasted_pcie_gib_per_100_tok": 1.0808,
+            "useful_vram_prefetches": 1860,
+            "penalized_ms": 7.6249
+          },
+          "phase_shift": {
+            "stall_ms_per_tok": 6.2091,
+            "total_ms_per_tok": 9.4491,
+            "wasted_pcie_gib_per_100_tok": 1.0757,
+            "useful_vram_prefetches": 2574,
+            "penalized_ms": 9.8256
+          },
+          "uniform": {
+            "stall_ms_per_tok": 13.0535,
+            "total_ms_per_tok": 16.2935,
+            "wasted_pcie_gib_per_100_tok": 0.9232,
+            "useful_vram_prefetches": 4017,
+            "penalized_ms": 16.6166
+          }
+        },
+        "eval_wall_ms": 1819.27
+      }
+    },
+    {
+      "seed": 20261224,
+      "policy": "lcnu_vram_only",
+      "primary_metric_name": "weighted_penalized_ms_per_token",
+      "score": 10.1694,
+      "lower_is_better": true,
+      "details": {
+        "regimes": {
+          "skewed": {
+            "stall_ms_per_tok": 4.1501,
+            "total_ms_per_tok": 7.3901,
+            "wasted_pcie_gib_per_100_tok": 1.0554,
+            "useful_vram_prefetches": 2086,
+            "penalized_ms": 7.7595
+          },
+          "phase_shift": {
+            "stall_ms_per_tok": 6.3046,
+            "total_ms_per_tok": 9.5446,
+            "wasted_pcie_gib_per_100_tok": 1.0478,
+            "useful_vram_prefetches": 2758,
+            "penalized_ms": 9.9113
+          },
+          "uniform": {
+            "stall_ms_per_tok": 13.0005,
+            "total_ms_per_tok": 16.2405,
+            "wasted_pcie_gib_per_100_tok": 0.974,
+            "useful_vram_prefetches": 3951,
+            "penalized_ms": 16.5814
+          }
+        },
+        "eval_wall_ms": 1980.01
+      }
+    },
+    {
+      "seed": 20261224,
+      "policy": "lcnu_ram_only",
+      "primary_metric_name": "weighted_penalized_ms_per_token",
+      "score": 10.2666,
+      "lower_is_better": true,
+      "details": {
+        "regimes": {
+          "skewed": {
+            "stall_ms_per_tok": 4.3705,
+            "total_ms_per_tok": 7.6105,
+            "wasted_pcie_gib_per_100_tok": 1.1037,
+            "useful_vram_prefetches": 1836,
+            "penalized_ms": 7.9968
+          },
+          "phase_shift": {
+            "stall_ms_per_tok": 6.2939,
+            "total_ms_per_tok": 9.5339,
+            "wasted_pcie_gib_per_100_tok": 1.0427,
+            "useful_vram_prefetches": 2566,
+            "penalized_ms": 9.8989
+          },
+          "uniform": {
+            "stall_ms_per_tok": 12.9375,
+            "total_ms_per_tok": 16.1775,
+            "wasted_pcie_gib_per_100_tok": 0.9003,
+            "useful_vram_prefetches": 4000,
+            "penalized_ms": 16.4926
+          }
+        },
+        "eval_wall_ms": 1882.23
+      }
+    },
+    {
+      "seed": 20261224,
+      "policy": "lcnu_both",
+      "primary_metric_name": "weighted_penalized_ms_per_token",
+      "score": 10.3558,
+      "lower_is_better": true,
+      "details": {
+        "regimes": {
+          "skewed": {
+            "stall_ms_per_tok": 4.4952,
+            "total_ms_per_tok": 7.7352,
+            "wasted_pcie_gib_per_100_tok": 1.0605,
+            "useful_vram_prefetches": 2053,
+            "penalized_ms": 8.1064
+          },
+          "phase_shift": {
+            "stall_ms_per_tok": 6.4099,
+            "total_ms_per_tok": 9.6499,
+            "wasted_pcie_gib_per_100_tok": 1.0223,
+            "useful_vram_prefetches": 2741,
+            "penalized_ms": 10.0077
+          },
+          "uniform": {
+            "stall_ms_per_tok": 12.9257,
+            "total_ms_per_tok": 16.1657,
+            "wasted_pcie_gib_per_100_tok": 0.9588,
+            "useful_vram_prefetches": 3952,
+            "penalized_ms": 16.5013
+          }
+        },
+        "eval_wall_ms": 1959.81
+      }
+    }
+  ],
+  "identity_control": "PASS: exact score and all regime metrics for all seeds"
+}

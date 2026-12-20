@@ -1,0 +1,64 @@
+--- a/benchmarks/cache_simulator/research/policies_costfit.py
++++ b/benchmarks/cache_simulator/research/policies_costfit.py
+@@ -68,7 +68,7 @@
+ 
+     @property
+     def keys(self) -> set:
+-        return self._inners[self.choice].keys
++        return set(self.resident)
+ 
+     def bind_trace(self, accesses) -> None:  # pragma: no cover - unused online
+         for p in self._inners.values():
+--- a/benchmarks/cache_simulator/research/policies_costfit3.py
++++ b/benchmarks/cache_simulator/research/policies_costfit3.py
+@@ -67,7 +67,7 @@
+ 
+     @property
+     def keys(self) -> set:
+-        return self._inners[self.choice].keys
++        return set(self.resident)
+ 
+     def bind_trace(self, accesses) -> None:  # pragma: no cover - unused online
+         for p in self._inners.values():
+--- a/benchmarks/cache_simulator/research/policies_shadowfit.py
++++ b/benchmarks/cache_simulator/research/policies_shadowfit.py
+@@ -54,7 +54,7 @@
+ 
+     @property
+     def keys(self) -> set:
+-        return self._inners[self.choice].keys
++        return set(self.resident)
+ 
+     def bind_trace(self, accesses) -> None:  # pragma: no cover - unused online
+         for p in self._inners.values():
+--- a/benchmarks/cache_simulator/research/policies_decayfit.py
++++ b/benchmarks/cache_simulator/research/policies_decayfit.py
+@@ -60,7 +60,7 @@
+ 
+     @property
+     def keys(self) -> set:
+-        return self._inners[self.choice].keys
++        return set(self.resident)
+ 
+     def bind_trace(self, accesses) -> None:  # pragma: no cover - unused online
+         for p in self._inners.values():
+--- a/benchmarks/cache_simulator/research/policies_rothead.py
++++ b/benchmarks/cache_simulator/research/policies_rothead.py
+@@ -82,6 +82,7 @@
+                 self.switches += 1
+                 self.choice = new
+         inner = self.lcnu if self.choice == "lcnu" else self.s3fifo
++        self.resident = inner.resident
+         base = lc_h0 if self.choice == "lcnu" else s3_h0
+         hit = inner.hits > base
+         if hit:
+--- a/benchmarks/cache_simulator/research/policies_hotfit.py
++++ b/benchmarks/cache_simulator/research/policies_hotfit.py
+@@ -89,6 +89,7 @@
+                 self.switches += 1
+                 self.choice = new
+         inner = self.lcnu if self.choice == "lcnu" else self.s3fifo
++        self.resident = inner.resident
+         base = lc_h0 if self.choice == "lcnu" else s3_h0
+         hit = inner.hits > base
+         if hit:

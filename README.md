@@ -8,7 +8,7 @@ The idea is to make it easier for people to combine AI-assisted research, existi
 
 ---
 
-## Part I: For Human Readers
+## Part I: Basic Overview
 
 ### What Wingnut Is Doing
 

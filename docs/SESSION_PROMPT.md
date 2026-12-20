@@ -14,7 +14,7 @@ Repository: https://github.com/Desalzes/wingnut
 
 Backup: https://drive.google.com/drive/folders/1XUuFg2TsP-yIob_c4jh7zScMC93v-lwD
 
-Start by inspecting the actual repository, branches, recent commits, issues, pull requests, and CI results. Read README.md (including the LLM conceptual section), AGENTS.md, CHARTER.md, PROJECT_CONFIG.md, LEADERBOARD.md, CONTRIBUTING.md, REPRODUCIBILITY.md, and the research roadmap. If GitHub is unavailable, recover the original Git archive from the Drive workspace. Never assume earlier session claims are verified.
+Start by inspecting the actual repository, branches, recent commits, issues, pull requests, and CI results. Read README.md (including the LLM conceptual section), AGENTS.md, PROJECT_CONFIG.md, LEADERBOARD.md, CONTRIBUTING.md, REPRODUCIBILITY.md, and the research roadmap. If GitHub is unavailable, recover the original Git archive from the Drive workspace. Never assume earlier session claims are verified.
 
 ## Research and priorities
 

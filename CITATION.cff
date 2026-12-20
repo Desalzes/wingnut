@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "Wingnut: Open-Source Falsification-Driven Computing Architecture Research"
-message: "If you use Wingnut's benchmarks, verification schemas, or hardware models, please cite this repository. Verified contributors reaching the Charter co-authorship threshold are added to each release."
+message: "If you use Wingnut's benchmarks, verification schemas, or hardware models, please cite this repository."
 type: software
 authors:
   - alias: "Desalzes"

@@ -1,0 +1,68 @@
+{
+  "schema_version": "wingnut-leaderboard/1",
+  "entries": [
+    {
+      "record_id": "rec-20261216-0001",
+      "capsule_id": "CAP-001",
+      "github_handle": "Desalzes",
+      "score": 23247.0,
+      "prev_score": null,
+      "improvement_pct": null,
+      "summary": "Initial baseline schedule",
+      "timestamp_utc": "2026-12-16T23:59:00Z"
+    },
+    {
+      "record_id": "rec-20261216-0002",
+      "capsule_id": "CAP-002",
+      "github_handle": "Desalzes",
+      "score": 14.3838,
+      "prev_score": null,
+      "improvement_pct": null,
+      "summary": "Initial baseline controller",
+      "timestamp_utc": "2026-12-16T23:59:00Z"
+    },
+    {
+      "record_id": "rec-20261216-0003",
+      "capsule_id": "CAP-003",
+      "github_handle": "Desalzes",
+      "score": 1482.0,
+      "prev_score": null,
+      "improvement_pct": null,
+      "summary": "Initial baseline LUT4 DAG",
+      "timestamp_utc": "2026-12-16T23:59:00Z"
+    },
+    {
+      "record_id": "rec-20261217-0001",
+      "capsule_id": "CAP-001",
+      "github_handle": "Desalzes",
+      "score": 11373.0,
+      "prev_score": 23247.0,
+      "improvement_pct": 51.078,
+      "summary": "Depth-limited subtractive Karatsuba schedule: 192 -> 92 MUL18 DSP multiplications, composite cost 23247.0 -> 11373.0 (-51.08%), formal 512-bit bilinear identity proved, max DSP operand 131070 within the signed 18-bit MULT18X18D window. Established that at most 2 nested difference levels fit the operand bound, ruling out Toom-3 and textbook depth-4 Karatsuba arithmetically.",
+      "timestamp_utc": "2026-12-17T03:14:46Z",
+      "reference": "CAP-001 PR #2 (commit 79252e1)"
+    },
+    {
+      "record_id": "rec-20261217-0002",
+      "capsule_id": "CAP-002",
+      "github_handle": "Desalzes",
+      "score": 10.232,
+      "prev_score": 14.3838,
+      "improvement_pct": 28.864,
+      "summary": "Online calibrated confidence-gated NVMe/PCIe prefetch with decayed-LFU eviction: 14.3838 -> 10.2320 weighted penalized ms/token (-28.9%) on the corrected simulator from PR #6, holding 28.9-30.3% across seed offsets 0, 7 and 31. All three routing regimes improve, including the uniform regime that regressed under falsified H2.1.",
+      "timestamp_utc": "2026-12-17T03:30:00Z",
+      "reference": "CAP-002 PR #3 (commit 462ada2)"
+    },
+    {
+      "record_id": "rec-20261217-0003",
+      "capsule_id": "CAP-003",
+      "github_handle": "Desalzes",
+      "score": 559.0,
+      "prev_score": 1482.0,
+      "improvement_pct": 62.281,
+      "summary": "Cross-output subfunction sharing LUT4 synthesis: 114 -> 43 LUT4 at depth 3, area-delay 1482.0 -> 559.0 (-62.28%), exhaustively verified over all 65,536 input assignments. Generalizes to 56-57 LUT4 on rotated holdout instances (PR #8) against a 111-114 LUT4 baseline.",
+      "timestamp_utc": "2026-12-17T03:31:00Z",
+      "reference": "CAP-003 PR #4 (commit 86bb3ae)"
+    }
+  ]
+}

@@ -21,7 +21,7 @@ def main(argv: list[str] | None = None) -> int:
     eval_p.add_argument("--holdout-offset", type=int, default=0, help="Seed offset for CI holdout evaluation")
     eval_p.add_argument("--strict", action="store_true", help="Fail non-zero on any regression vs champion")
 
-    lb_p = sub.add_parser("render-leaderboard", help="Regenerate LEADERBOARD.md from capsule baselines & ledger")
+    lb_p = sub.add_parser("render-leaderboard", help="Regenerate LEADERBOARD.md from capsule baselines & leaderboard log")
     lb_p.add_argument("--root", default=".", help="Repository root")
     lb_p.add_argument("--write", action="store_true", help="Write output directly to LEADERBOARD.md")
 

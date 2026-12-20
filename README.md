@@ -16,13 +16,11 @@ Wingnut (`Desalzes/wingnut`) investigates where specialized hardware pipelines, 
 
 Instead of asking contributors to write speculative design docs, Wingnut packages concrete hardware and systems bottlenecks across three tracks (**Reconfigurable LUT/DSP Fabrics**, **Memory-Efficient Local AI Inference**, and **256-Bit Mathematical Accelerators**) into **zero-trust Challenge Capsules (`capsules/CAP-001`..`CAP-003`)**. If you have unused monthly Claude Code, Codex, Gemini, or Cursor tokens -- or spare CPU/FPGA cycles -- you can point your agent at a capsule in 60 seconds, let it search for a superior circuit or scheduling policy, and open a pull request. Automated formal equivalence and holdout verifiers score every PR in under one second with zero manual code-review bottleneck.
 
-### Tangible Contributor Incentives (`CHARTER.md` & `LEADERBOARD.md`)
+### Leaderboard & Future Rewards (`LEADERBOARD.md`)
 
-Every merged PR that improves a capsule champion by `>= 2.0%` (or falsifies an open hypothesis with a verified counterexample) earns non-transferable **Verified Impact Points (VIPs)** recorded in `results/impact_ledger.json`. VIPs are **open-source attribution records, not equity, shares, or tokens**, backed by three public Charter pledges when external funding lands:
+Every merged PR that beats a capsule's current champion by `>= 2.0%` is logged in `results/leaderboard.json` and credited on [`LEADERBOARD.md`](LEADERBOARD.md) alongside your GitHub handle and verified score.
 
-1. **Real Fabricated Silicon Trophy Pool**: The first tier of unrestricted sponsorships funds **Tiny Tapeout 130 nm CMOS ASIC shuttle tiles** (`SKY130` / `IHP SG13G2` / `GF180MCU`) and **Lattice ECP5 FPGA testbeds** implementing top-ranked capsule circuits, crediting the winning contributor's handle in the silicon documentation.
-2. **Automatic Academic Co-Authorship (`CITATION.cff`)**: Contributors earning `>= 25` VIPs (or advancing any capsule metric by `>= 5.0%`) earn co-author credit on Wingnut's Zenodo DOI releases, arXiv benchmark papers, and open-silicon workshop submissions (*WOSET*, *Latch-Up*).
-3. **25% Retroactive Contributor Bounty Pool**: `CHARTER.md` earmarks **25% of unrestricted sponsorships, RetroPGF waves, or commercial IP licensing net receipts** for discretionary independent-contractor milestone bonuses paid to active Impact Ledger contributors (subject to standard KYC and `W-9`/`W-8BEN` tax compliance).
+Right now Wingnut is purely an open benchmark and scoreboard--there are no bounties, points, or funding pledges attached. If the project gets enough real traffic and active contributors, I plan to add a concrete reward system later.
 
 ### Quickstart (Python 3.11+ Standard Library Only -- Zero Install)
 
@@ -41,14 +39,14 @@ To point an AI coding agent at an active challenge immediately, open your agent 
 ### Current Baselines & Repository Map
 
 - **Active Challenge Capsules** (`LEADERBOARD.md`, `AGENTS.md`):
-  - `CAP-001` (*Track 3*): 16-limb (256-bit) bilinear polynomial multiplier schedule bounded to physical signed 18-bit Lattice ECP5 `MULT18X18D` inputs (current champion: `23247.0` cost, `192` DSP18 muls).
-  - `CAP-002` (*Track 2*): Dual-queue `NVMe (io_uring) -> DDR5 -> VRAM` MoE prefetch and adaptive eviction controller across skewed, phase-shift, and uniform routing (`14.3838` weighted penalized ms/tok).
-  - `CAP-003` (*Track 1*): 16-variable multi-output degree-4 Boolean ANF -> 4-input `LUT4` DAG synthesis formally verified across all `65,536` truth-table rows (`1482.0` area-delay score).
+  - `CAP-001` (*Track 3*): 16-limb (256-bit) bilinear polynomial multiplier schedule bounded to physical signed 18-bit Lattice ECP5 `MULT18X18D` inputs (current champion: `11373.0` cost, `92` DSP18 muls).
+  - `CAP-002` (*Track 2*): Dual-queue `NVMe (io_uring) -> DDR5 -> VRAM` MoE prefetch and adaptive eviction controller across skewed, phase-shift, and uniform routing (`10.2320` weighted penalized ms/tok).
+  - `CAP-003` (*Track 1*): 16-variable multi-output degree-4 Boolean ANF -> 4-input `LUT4` DAG synthesis formally verified across all `65,536` truth-table rows (`559.0` area-delay score).
 - **Phase 0 Research Findings** (`EXECUTIVE_SUMMARY.md`, `docs/first-experiments.md`):
   - `EXP-001`: Falsified `8:1` crossbar LUT4 CGRA overlays (`0.76x` SWAR efficiency) while confirming compile-time bitstream specialization (`6.08x` SWAR on streaming batches).
   - `EXP-002`: Falsified single-queue MTP prefetching against a `>= 30%` stall-reduction bar (`19.51%` achieved due to cold-NVMe floor and mispredicted PCIe pollution), motivating `CAP-002`.
   - `EXP-003`: Proved projective Jacobian walks fail pseudorandom Z-invariance and showed a `B=256` FPGA BRAM ring + Bernstein-Yang `divsteps` cuts `secp256k1` field multiplies per step by `5.18x` vs. GPU `B=8`.
-- **Deep Documentation**: `CHARTER.md`, `CONTRIBUTING.md`, `REPRODUCIBILITY.md`, and eight technical specifications under `docs/` (`foundational-research.md`, `architecture-tracks.md`, `shared-architecture.md`, `ai-research-methodology.md`, `experimental-platform.md`, `funding-strategy.md`, `90-day-roadmap.md`, `first-experiments.md`).
+- **Deep Documentation**: `CONTRIBUTING.md`, `REPRODUCIBILITY.md`, and eight technical specifications under `docs/` (`foundational-research.md`, `architecture-tracks.md`, `shared-architecture.md`, `ai-research-methodology.md`, `experimental-platform.md`, `funding-strategy.md`, `90-day-roadmap.md`, `first-experiments.md`).
 - **Ecosystem Lineage**: Linked to `https://github.com/Desalzes/Calc_Theory/issues/8`, `https://github.com/Desalzes/config-control-center/issues/13`, and `https://github.com/Desalzes/semaev-s3-zero-count`.
 - **Licensing**: `Apache-2.0` (software/simulators), `Solderpad Hardware License v2.1` (RTL/gateware), `CC-BY-4.0` (documentation).
 
@@ -84,4 +82,4 @@ When reasoning across this project, treat the three tracks not as isolated silos
 
 - **To spend compute/tokens optimizing an active benchmark**: Read `AGENTS.md` and the target `capsules/CAP-xxx/` directory, operating strictly within the zero-trust AST sandbox (`submission.py` only).
 - **To critique, falsify, or propose architectural hypotheses**: Read `docs/architecture-tracks.md`, `docs/shared-architecture.md`, and `docs/ai-research-methodology.md`, preserving `schemas/experiment-receipt-v1.schema.json` verification tiers and mandatory negative controls.
-- **To advise on project governance, attribution, or grant strategy**: Read `CHARTER.md` and `docs/funding-strategy.md`.
+- **To advise on grant strategy or research roadmap**: Read `docs/funding-strategy.md` and `docs/90-day-roadmap.md`.

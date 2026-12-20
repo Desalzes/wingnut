@@ -600,16 +600,12 @@ def evaluate_capsule(
     rel_gain = (champ - score) / champ if res["lower_is_better"] else (score - champ) / champ
     if rel_gain >= 0.02:
         status = "VERIFIED_IMPROVEMENT"
-        vips_earned = min(100, int(10 + 250 * rel_gain))
     elif abs(rel_gain) <= 1e-6:
         status = "MATCHES_CHAMPION_BASELINE"
-        vips_earned = 0
     elif rel_gain > 0:
         status = "MARGINAL_GAIN_BELOW_2PCT_THRESHOLD"
-        vips_earned = 0
     else:
         status = "REGRESSION_VS_CHAMPION"
-        vips_earned = 0
 
     return {
         "capsule_id": capsule_id,
@@ -620,7 +616,6 @@ def evaluate_capsule(
         "candidate_score": score,
         "relative_improvement_pct": round(rel_gain * 100.0, 3),
         "status": status,
-        "estimated_vips_if_merged": vips_earned,
         "evaluation": res,
     }
 
@@ -635,48 +630,60 @@ def evaluate_all_capsules(repo_root: Path | str = ".", holdout_seed_offset: int 
 def render_leaderboard_markdown(repo_root: Path | str = ".") -> str:
     root = Path(repo_root).resolve()
     evals = evaluate_all_capsules(root)
-    ledger_path = root / "results" / "impact_ledger.json"
-    ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.exists() else {"entries": []}
+    lb_path = root / "results" / "leaderboard.json"
+    lb_data = json.loads(lb_path.read_text(encoding="utf-8")) if lb_path.exists() else {"entries": []}
 
     lines = [
-        "# Wingnut Challenge Capsule Leaderboard & Impact Ledger",
+        "# Wingnut Challenge Capsule Leaderboard",
         "",
-        "Spend spare AI coding-agent tokens (`Claude Code`, `Codex`, `Gemini CLI`, `Cursor`) or local compute advancing open hardware architecture benchmarks. Every pull request modifying `capsules/CAP-xxx/submission.py` is scored deterministically from scratch under `wingnut_bench`'s AST sandbox and formal/holdout verifiers (`AGENTS.md`, `CHARTER.md`).",
+        "Spend spare AI coding-agent tokens (`Claude Code`, `Codex`, `Gemini CLI`, `Cursor`) or local compute advancing open hardware architecture benchmarks. Every pull request modifying `capsules/CAP-xxx/submission.py` is scored deterministically from scratch under `wingnut_bench`'s AST sandbox and formal/holdout verifiers (`AGENTS.md`).",
+        "",
+        "> **Note on rewards:** Right now Wingnut is an open benchmark and scoreboard--there are no bounties, points, or funding pledges attached. Every merged improvement is permanently credited on this leaderboard and in git history. If the project gets enough real traffic and active contributors, I plan to add a concrete reward system later.",
         "",
         "## Active Challenge Capsules",
         "",
-        "| Capsule | Track | Challenge & Physical Constraint | Objective Metric (Lower = Better) | Current Champion Score | Champion Holder | Prize / Incentive Tier |",
-        "| :--- | :--- | :--- | :--- | :---: | :--- | :--- |",
+        "| Capsule | Track | Challenge & Physical Constraint | Objective Metric (Lower = Better) | Best Score | Champion |",
+        "| :--- | :--- | :--- | :--- | :---: | :--- |",
     ]
+    active_crowns: Dict[str, int] = {}
     for ev in evals:
         meta = json.loads((root / "capsules" / ev["capsule_id"] / "capsule.json").read_text(encoding="utf-8"))
+        champ_handle = meta["champion_handle"]
+        active_crowns[champ_handle] = active_crowns.get(champ_handle, 0) + 1
         lines.append(
             f"| `{ev['capsule_id']}` | `{ev['track']}` | {ev['title']} | `{ev['evaluation']['primary_metric_name']}` | "
-            f"**{ev['champion_score']}** | `@{meta['champion_handle']}` | {meta['incentive_badge']} |"
+            f"**{ev['champion_score']}** | `@{champ_handle}` |"
         )
 
     lines.extend(
         [
             "",
-            "## Verified Contributor Impact Ledger",
+            "## Contributors",
             "",
-            "*Non-transferable open-source engineering attribution records (`CHARTER.md` -- not equity, shares, or tokens).*",
-            "",
-            "| Contributor | Verified Impact Points (VIPs) | Merged Records / Falsifications | Co-Authorship Eligible (`>= 25` VIPs) |",
-            "| :--- | :---: | :---: | :---: |",
+            "| Rank | Contributor | Active Crowns | Merged Records | Best Single Gain |",
+            "| :---: | :--- | :---: | :---: | :---: |",
         ]
     )
-    totals: Dict[str, List[int]] = {}
-    for entry in ledger.get("entries", []):
-        h = entry["github_handle"]
-        if h not in totals:
-            totals[h] = [0, 0]
-        totals[h][0] += int(entry["vips_awarded"])
-        totals[h][1] += 1
+    stats: Dict[str, List[float]] = {}
+    for handle, crowns in active_crowns.items():
+        stats[handle] = [float(crowns), 0.0, 0.0]
 
-    for handle, (vips, cnt) in sorted(totals.items(), key=lambda kv: (-kv[1][0], kv[0])):
-        elig = "Yes" if vips >= 25 else f"In progress ({vips}/25)"
-        lines.append(f"| `@{handle}` | **{vips}** | {cnt} | {elig} |")
+    for entry in lb_data.get("entries", []):
+        h = entry["github_handle"]
+        if h not in stats:
+            stats[h] = [float(active_crowns.get(h, 0)), 0.0, 0.0]
+        stats[h][1] += 1.0
+        gain = entry.get("improvement_pct")
+        if gain is not None and float(gain) > stats[h][2]:
+            stats[h][2] = float(gain)
+
+    ranked = sorted(
+        stats.items(),
+        key=lambda kv: (-int(kv[1][0]), -int(kv[1][1]), -kv[1][2], kv[0]),
+    )
+    for rank, (handle, (crowns, records, best_gain)) in enumerate(ranked, start=1):
+        gain_str = f"+{best_gain:.1f}%" if best_gain > 0 else "Baseline"
+        lines.append(f"| {rank} | `@{handle}` | **{int(crowns)}** | {int(records)} | {gain_str} |")
 
     lines.append("")
     return "\n".join(lines)

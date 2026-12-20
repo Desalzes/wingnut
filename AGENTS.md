@@ -18,7 +18,7 @@ Copy-paste one of these prompts into your local coding agent from the repository
 ## Strict Rules Enforced by `wingnut_bench` (Zero-Trust CI Gate)
 
 1. **Edit ONLY `capsules/<CAP-ID>/submission.py`**:
-   - Do **not** modify `wingnut_bench/`, `capsules/<CAP-ID>/capsule.json`, `experiments/`, `tests/`, or `results/impact_ledger.json` manually. CI rejects any PR that touches verifier code alongside a capsule submission.
+   - Do **not** modify `wingnut_bench/`, `capsules/<CAP-ID>/capsule.json`, `experiments/`, `tests/`, or `results/leaderboard.json` manually. CI rejects any PR that touches verifier code alongside a capsule submission.
 2. **AST Static Sandbox Compliance (`wingnut_bench/sandbox_guard.py`)**:
    - Maximum **`250` non-empty lines of code** per `submission.py`.
    - **Pure Python 3.11 standard library math/collections only**: Only `math`, `typing`, `collections`, `dataclasses`, `itertools`, `functools`, `heapq`, and `bisect` imports are permitted.
@@ -45,4 +45,4 @@ python3 -m wingnut_bench evaluate --all
 python3 -m unittest discover -s tests -v
 ```
 
-When your agent beats the `champion_score` recorded in `capsule.json` by **`>= 2.0%`** with `status == "VERIFIED_IMPROVEMENT"`, commit **only** `capsules/<CAP-ID>/submission.py` on a branch (`feat/cap-001-<your-handle>`) and open a Pull Request! See `CHARTER.md` for how Verified Impact Points, Tiny Tapeout silicon trophy slots, co-authorship, and retroactive bounty pools work.
+When your agent beats the `champion_score` recorded in `capsule.json` by **`>= 2.0%`** with `status == "VERIFIED_IMPROVEMENT"`, commit **only** `capsules/<CAP-ID>/submission.py` on a branch (`feat/cap-001-<your-handle>`) and open a Pull Request! Merged improvements are recorded in `results/leaderboard.json` and published on `LEADERBOARD.md`.

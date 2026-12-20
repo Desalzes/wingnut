@@ -1,0 +1,26 @@
+name: Capsule proposal
+description: Propose a new deterministic architecture challenge or improvement.
+title: "[Capsule] "
+body:
+  - type: input
+    id: capsule_id
+    attributes:
+      label: Capsule ID
+      description: Existing CAP-xxx, or proposed unused CAP-xxx (subject to maintainer assignment).
+      placeholder: CAP-004
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis and prior art
+      description: Describe the problem, relevant sources, physical constraints, and proposed approach.
+    validations:
+      required: true
+  - type: textarea
+    id: scoring
+    attributes:
+      label: Deterministic scoring and falsification
+      description: Specify the matched baseline, objective metric, verifier, negative control, and holdout strategy.
+    validations:
+      required: true

@@ -74,6 +74,10 @@ For **every** repository below:
 | EXT-023 | [Gemmini](https://github.com/ucb-bar/gemmini) | Systolic array, banked scratchpad, DMA, dataflow choices and Chisel/Chipyard evaluation; compare alternative designs under equivalent budgets. | P1 |
 | EXT-024 | [TinyGPU v2](https://github.com/pongsagon/tt_um_pongsagon_tinygpu_v2) | Example of a small graphics core going from FPGA prototype to reported fabricated ASIC; examine documentation, testability and physical constraints, not graphics acceleration claims for AI. | P2 |
 
+## Progress
+
+- **EXT-008 — INVESTIGATING:** [Pinned MoE-Infinity source review](moe-infinity-2026-12-20.md) completed. Strong comparator candidate; CPU-only reproduction and later costfit experiments remain pending.
+
 ## Suggested investigation order
 
 1. EXT-001/002/003: agentic hardware optimization and sustainable challenge/community architecture.

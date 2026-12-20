@@ -1,215 +1,216 @@
-"""CAP-003: cross-output shared-subfunction LUT4 synthesis for a 6-output ANF system.
+"""Generic multi-output LUT4 synthesis without instance-specific tables.
 
-Three structural ideas, all exploiting that a LUT4 computes ANY function of 4 wires:
-
-1. Monomial *packing* (depth 1). Several ANF monomials whose variables together span
-   at most 4 distinct inputs are XORed inside ONE LUT4, e.g.
-   `x0&x8&x9&x10 ^ x0&x8` or `x2&x14 ^ x12&x14`. When the set of outputs needing one
-   monomial equals the set needing the other, the pack *replaces* both AND gates,
-   so it removes a LUT and also removes a term slot from every output that uses it.
-2. Cross-output *subsum sharing* (depth 2). A 4-input XOR of packed monomials that
-   appears in several outputs is built once and fanned out to all of them.
-3. A single depth-3 collector LUT4 per output XORs at most 4 depth-<=2 wires. With
-   4 collector pins x 4 pins per depth-2 XOR, 16 term slots are reachable at depth 3,
-   which is exactly the per-output term count, so packing is what buys the slack that
-   subsum sharing needs.
-
-The plan below was derived offline (exhaustive block-partition search plus a
-branch-and-bound maximum-weight packing for the shared subsums) and is replayed here
-deterministically. It is validated against the ANF actually handed to us; if anything
-fails to match, we fall back to the generic shared-monomial + 4-ary XOR tree synthesis,
-which is correct for any degree-<=4 ANF system.
+Pack XORs of monomials into four-variable cuts, share intermediate XORs,
+and contract single-fanout LUTs. A bounded deterministic multistart search
+ranks complete networks by the capsule's area/depth objective.
 """
+from itertools import combinations
 
-from __future__ import annotations
+# A local deterministic tie-break stream; no dependency on the instance seed.
+class RNG:
+    def __init__(self, seed):
+        self.s = seed
+    def rand(self):
+        self.s = (1664525 * self.s + 1013904223) & 0xffffffff
+        return self.s / 4294967296
 
-from typing import Dict, List, Sequence, Tuple
-
-Gate = Tuple[int, int, int, int, int]
-
-# Monomial packs: each entry is (monomials sharing one LUT4, outputs using that LUT4).
-_PACKS: Tuple[Tuple[Tuple[Tuple[int, ...], ...], Tuple[int, ...]], ...] = (
-    (((0, 8, 9, 10), (0, 8)), (0, 4, 5)),
-    (((1, 5, 12), (2, 12)), (0, 1)),
-    (((0, 2, 5), (2, 12)), (3, 5)),
-    (((2, 14), (12, 14)), (1, 2, 3, 5)),
-    (((4, 5, 13), (5, 7, 13)), (0, 1, 3)),
-    (((5, 7, 13), (4,)), (4, 5)),
-    (((2, 11, 12), (5, 11)), (0, 2)),
-    (((4, 6, 7), (2,)), (2,)),
-    (((4, 7), (1,)), (1, 4)),
-)
-
-# Shared depth-2 subsums: (outputs, blocks). Each block is one depth-1 wire, named by
-# the monomial pack (or lone monomial) that produces it.
-_SHARED: Tuple[Tuple[Tuple[int, ...], Tuple[Tuple[Tuple[int, ...], ...], ...]], ...] = (
-    ((1, 2, 3), (((0, 1, 9),), ((0, 1, 13, 15),), ((1, 4, 7, 8),), ((2, 14), (12, 14)))),
-    ((0, 3), (((2, 7, 13, 15),), ((3, 9, 14, 15),), ((4, 5, 13), (5, 7, 13)), ((6, 7, 15),))),
-    ((2, 4), (((2, 7, 11, 14),), ((3, 9, 14, 15),), ((3, 11),), ((6, 8, 14),))),
-    ((4, 5), (((0, 1, 9),), ((0, 5, 11, 13),), ((4,), (5, 7, 13)), ((6, 7, 15),))),
-    ((0, 5), (((0, 8), (0, 8, 9, 10)), ((2, 6, 9, 13),), ((5,),))),
-)
-
-
-def _norm(monomials: Sequence[Tuple[int, ...]]) -> Tuple[Tuple[int, ...], ...]:
-    """Canonical key for a depth-1 block, so pack and subsum tables always agree."""
-    return tuple(sorted(monomials))
-
-
-def _prod_mask(pins: Sequence[int]) -> int:
-    """LUT4 mask of the AND of the given pin positions."""
-    want = 0
-    for p in pins:
-        want |= 1 << p
-    acc = 0
-    for row in range(16):
-        if (row & want) == want:
-            acc |= 1 << row
-    return acc
-
-
-def _xor_of_products(products: Sequence[Sequence[int]]) -> int:
-    mask = 0
-    for prod in products:
-        mask ^= _prod_mask(prod)
-    return mask
-
-
-class _Builder:
-    """Accumulates LUT4 gates; wire 0..nv-1 are inputs, wire nv is constant 0."""
-
-    def __init__(self, num_vars: int) -> None:
-        self.num_vars = num_vars
-        self.zero = num_vars
-        self.gates: List[Gate] = []
-
-    def emit(self, pins: Sequence[int], products: Sequence[Sequence[int]]) -> int:
-        pad = list(pins) + [self.zero] * (4 - len(pins))
-        self.gates.append(
-            (pad[0], pad[1], pad[2], pad[3], _xor_of_products(products))
-        )
-        return self.num_vars + len(self.gates)
-
-    def block(self, monomials: Sequence[Tuple[int, ...]]) -> int:
-        """One LUT4 computing the XOR of monomials spanning at most 4 variables."""
-        variables = sorted({v for mon in monomials for v in mon})
-        slot = {v: i for i, v in enumerate(variables)}
-        products = [tuple(slot[v] for v in mon) for mon in monomials]
-        return self.emit(variables, products)
-
-    def xor(self, wires: Sequence[int]) -> int:
-        return self.emit(list(wires), [(i,) for i in range(len(wires))])
-
-
-def _fallback(
-    num_vars: int, output_anf: Sequence[Sequence[Tuple[int, ...]]]
-) -> Tuple[List[Gate], List[int]]:
-    """Generic synthesis: one AND LUT4 per distinct monomial, then 4-ary XOR trees."""
-    net = _Builder(num_vars)
-    wires: Dict[Tuple[int, ...], int] = {}
-    for terms in output_anf:
-        for mon in terms:
-            key = tuple(mon)
-            if len(key) > 1 and key not in wires:
-                wires[key] = net.block([key])
-    out_wires: List[int] = []
-    for terms in output_anf:
-        layer = [wires[tuple(m)] if len(m) > 1 else m[0] for m in terms]
-        while len(layer) > 1:
-            nxt: List[int] = []
-            for i in range(0, len(layer), 4):
-                chunk = layer[i : i + 4]
-                nxt.append(chunk[0] if len(chunk) == 1 else net.xor(chunk))
-            layer = nxt
-        out_wires.append(layer[0])
-    return net.gates, out_wires
-
-
-def _plan_blocks(
-    output_anf: Sequence[Sequence[Tuple[int, ...]]],
-) -> List[List[Tuple[Tuple[int, ...], ...]]]:
-    """Per-output list of depth-1 blocks, or [] if the plan does not fit this ANF."""
-    n_out = len(output_anf)
-    if n_out != 6:
-        return []
-    want = [{tuple(m) for m in terms} for terms in output_anf]
-    blocks: List[List[Tuple[Tuple[int, ...], ...]]] = [[] for _ in range(n_out)]
-    taken: List[set] = [set() for _ in range(n_out)]
-    for monomials, outs in _PACKS:
-        if len({v for mon in monomials for v in mon}) > 4:
-            return []
-        for o in outs:
-            for mon in monomials:
-                if mon not in want[o] or mon in taken[o]:
-                    return []
-                taken[o].add(mon)
-            blocks[o].append(_norm(monomials))
-    for o in range(n_out):
-        for mon in sorted(want[o] - taken[o], key=lambda m: (len(m), m)):
-            blocks[o].append((mon,))
-    return blocks
-
-
-def _group(
-    out_idx: int,
-    blocks: Sequence[Tuple[Tuple[int, ...], ...]],
-    wire_of: Dict[Tuple[Tuple[int, ...], ...], int],
-) -> List[List[int]]:
-    """Partition one output's depth-1 wires into at most 4 collector inputs."""
-    groups: List[List[int]] = []
-    used: set = set()
-    for outs, parts in _SHARED:
-        if out_idx not in outs:
-            continue
-        keys = [_norm(part) for part in parts]
-        for key in keys:
-            if key not in blocks or key in used:
-                return []
-            used.add(key)
-        groups.append([wire_of[k] for k in keys])
-    rest = [wire_of[b] for b in blocks if b not in used]
-    room = 3 - len(groups)
-    while rest and room > 0:
-        groups.append(rest[:4])
-        rest = rest[4:]
-        room -= 1
-    groups.extend([r] for r in rest)
-    return groups if len(groups) <= 4 else []
-
-
-def synthesize_lut4_netlist(
-    num_vars: int,
-    output_anf: List[List[Tuple[int, ...]]],
-) -> Tuple[List[Tuple[int, int, int, int, int]], List[int]]:
-    blocks = _plan_blocks(output_anf) if num_vars == 16 else []
-    if not blocks:
-        return _fallback(num_vars, output_anf)
-
-    net = _Builder(num_vars)
-    wire_of: Dict[Tuple[Tuple[int, ...], ...], int] = {}
-    for per_out in blocks:
-        for block in per_out:
-            if block in wire_of:
+def _plan(terms, packs, rng, strength, weight):
+    rows = [set(row) for row in terms]
+    used = [set() for row in rows]
+    while True:
+        freq = {}
+        for row in rows:
+            for x in row:
+                freq[x] = freq.get(x, 0) + 1
+        best = None
+        score = -1e9
+        for p in packs:
+            ps = set(p)
+            outs = [i for i,row in enumerate(rows) if ps <= row]
+            if not outs:
                 continue
-            if len(block) == 1 and len(block[0]) == 1:
-                wire_of[block] = block[0][0]  # a bare input needs no LUT
-            else:
-                wire_of[block] = net.block(block)
+            # Saved nonlinear LUTs and saved collector inputs.
+            freed = sum(1 for x in p if len(x[0]) > 1 and freq[x] == len(outs))
+            value = freed - 1 + len(outs)*(len(p)-1)*weight
+            value += rng.rand()*strength
+            if value > score:
+                score = value
+                best = (p, outs)
+        if best is None or score < 0.15:
+            break
+        p, outs = best
+        merged = tuple(sorted(m for x in p for m in x))
+        for i in outs:
+            rows[i].difference_update(p)
+            used[i].add(merged)
+    return [rows[i] | used[i] for i in range(len(rows))]
 
-    shared: Dict[Tuple[int, ...], int] = {}
-    out_wires: List[int] = []
-    for o, per_out in enumerate(blocks):
-        groups = _group(o, per_out, wire_of)
-        if not groups:
-            return _fallback(num_vars, output_anf)
-        collector: List[int] = []
-        for grp in groups:
-            if len(grp) == 1:
-                collector.append(grp[0])
+def _groups(rows,rng,strength,weight):
+    left = [set(r) for r in rows]
+    assigned = [[] for r in rows]
+    while True:
+        cands = set()
+        for a,b in combinations(left,2):
+            overlap = sorted(a & b)
+            for k in range(2,min(4,len(overlap))+1):
+                cands.update(combinations(overlap,k))
+        best = None
+        val = -1e9
+        for g in sorted(cands):
+            gs = set(g)
+            eligible = [i for i,r in enumerate(left) if gs <= r and len(r)-len(g) <= 4*(3-len(assigned[i]))]
+            if len(eligible) < 2:
                 continue
-            key = tuple(sorted(grp))
-            if key not in shared:
-                shared[key] = net.xor(grp)
-            collector.append(shared[key])
-        out_wires.append(net.xor(collector) if len(collector) > 1 else collector[0])
-    return net.gates, out_wires
+            # Account for groups that don't actually reduce private gates.
+            saving = 0
+            for i in eligible:
+                slots = 4-len(assigned[i])
+                n = len(left[i])
+                before = max(0,(n-slots+2)//3)
+                after = max(0,(n-len(g)-(slots-1)+2)//3)
+                saving += before-after
+            score = saving-1 + weight*(len(eligible)-1) + 0.07*len(g) + strength*rng.rand()
+            if score > val:
+                val,best=score,(g,eligible)
+        if best is None or val < 0.35:
+            break
+        g,eligible = best
+        for i in eligible:
+            left[i].difference_update(g)
+            assigned[i].append(g)
+    freq={}
+    for r in left:
+        for x in r:
+            freq[x]=freq.get(x,0)+1
+    for g in {g for row in assigned for g in row}:
+        for x in g:
+            freq[x]=freq.get(x,0)+1
+    for i,r in enumerate(left):
+        rest=sorted(r)
+        slots=4-len(assigned[i])
+        needed=max(0,(len(rest)-slots+2)//3)
+        for j in range(needed):
+            # Spend spare collector pins to use smaller LUT cuts when that
+            # enables single-use monomial gates to fold into their consumer.
+            lower=max(2,len(rest)-((needed-j-1)*4+slots-needed))
+            candidates=[]
+            for k in range(lower,min(4,len(rest))+1):
+                for g in combinations(rest,k):
+                    expandable=[x for x in g if freq[x]==1 and len(set(v for m in x for v in m))<=5-k]
+                    merit=(bool(expandable),-k,rng.rand())
+                    candidates.append((merit,g))
+            g=max(candidates)[1]
+            assigned[i].append(g)
+            rest=[x for x in rest if x not in g]
+        assigned[i].extend((x,) for x in rest)
+    return assigned
+
+def _build(n,groups):
+    gates=[]
+    def emit(pins,mask):
+        p=list(pins)+[n]*(4-len(pins))
+        gates.append(tuple(p+[mask]))
+        return n+len(gates)
+    def block(b):
+        pins=sorted({v for m in b for v in m})
+        if len(b)==1 and len(b[0])==1:
+            return pins[0]
+        masks=[sum(1<<pins.index(v) for v in m) for m in b]
+        mask=sum(1<<r for r in range(16) if sum(r&m==m for m in masks)%2)
+        return emit(pins,mask)
+    def xor(w):
+        if len(w)==1:
+            return w[0]
+        return emit(w,sum(1<<r for r in range(16) if (r&((1<<len(w))-1)).bit_count()%2))
+    wires={}
+    mids={}
+    outputs=[]
+    for row in groups:
+        for g in row:
+            for b in g:
+                if b not in wires:
+                    wires[b]=block(b)
+            if g not in mids:
+                mids[g]=xor([wires[b] for b in g])
+        outputs.append(xor([mids[g] for g in row]))
+    return gates,outputs
+
+def _compact(n,net):
+    """Contract single-fanout LUTs if the combined cut still has <=4 inputs."""
+    gates,outputs=net
+    nodes={n+i+1:(tuple(g[:4]),g[4]) for i,g in enumerate(gates)}
+    for w in sorted(nodes):
+        pins,mask=nodes[w]
+        while True:
+            refs={}
+            for q,m in nodes.values():
+                for x in set(q):
+                    refs[x]=refs.get(x,0)+1
+            for x in outputs:
+                refs[x]=refs.get(x,0)+1
+            changed=False
+            for x in sorted(set(pins)):
+                if x not in nodes or refs[x]!=1:
+                    continue
+                xp,xm=nodes[x]
+                cut=sorted((set(pins)-{x,n}) | (set(xp)-{n}))
+                if len(cut)>4:
+                    continue
+                newmask=0
+                for r in range(16):
+                    def bit(v):
+                        return 0 if v==n else (r>>cut.index(v))&1
+                    y=(xm>>sum(bit(v)<<i for i,v in enumerate(xp)))&1
+                    idx=sum((y if v==x else bit(v))<<i for i,v in enumerate(pins))
+                    newmask|=((mask>>idx)&1)<<r
+                pins=tuple(cut+[n]*(4-len(cut)))
+                mask=newmask
+                del nodes[x]
+                nodes[w]=(pins,mask)
+                changed=True
+                break
+            if not changed:
+                break
+    remap={i:i for i in range(n+1)}
+    result=[]
+    depth=[0]*(n+1)
+    for w,(pins,mask) in sorted(nodes.items()):
+        p=tuple(remap[x] for x in pins)
+        remap[w]=n+len(result)+1
+        result.append(p+(mask,))
+        depth.append(1+max(depth[x] for x in p))
+    out=[remap[x] for x in outputs]
+    return len(result)*(10+max(depth[x] for x in out)),(result,out)
+
+def synthesize_lut4_netlist(num_vars,output_anf):
+    terms=[tuple((m,) for m in sorted(set(row))) for row in output_anf]
+    mon=sorted(set(x for row in terms for x in row))
+    support={x:set(x[0]) for x in mon}
+    packs=[]
+    for row in terms:
+        for k in range(2,5):
+            for p in combinations(row,k):
+                if len(set().union(*(support[x] for x in p)))<=4:
+                    packs.append(p)
+    packs=sorted(set(packs))
+    best=None
+    cost=10**9
+    # First explore diverse packings, then revisit the strongest ten with
+    # different depth-two sharing and grouping priorities.
+    shortlist=[]
+    for t in range(100):
+        rng=RNG(t+1)
+        rows=_plan(terms,packs,rng,(t%7)*0.35,0.12+(t%11)*0.055)
+        groups=_groups(rows,rng,(t%8)*0.26,(t%9)*0.2)
+        c,net=_compact(num_vars,_build(num_vars,groups))
+        shortlist.append((c,t,rows))
+        if c<cost:
+            cost,best=c,net
+    for _,t,rows in sorted(shortlist)[:10]:
+        for j in range(20):
+            rng=RNG(1000+t*20+j)
+            groups=_groups(rows,rng,(j%6)*0.6,(j%5)*0.22)
+            c,net=_compact(num_vars,_build(num_vars,groups))
+            if c<cost:
+                cost,best=c,net
+    return best

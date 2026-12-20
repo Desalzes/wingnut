@@ -62,6 +62,9 @@ class TestWingnutCapsules(unittest.TestCase):
         self.assertIn("CAP-002", md)
         self.assertIn("CAP-003", md)
         self.assertIn("@Desalzes", md)
+        self.assertIn("Note on rewards", md)
+        self.assertNotIn("CHARTER.md", md)
+        self.assertNotIn("VIPs", md)
 
 
 if __name__ == "__main__":

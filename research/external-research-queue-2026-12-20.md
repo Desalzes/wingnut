@@ -76,7 +76,7 @@ For **every** repository below:
 
 ## Progress
 
-- **EXT-008 — INVESTIGATING:** [Pinned MoE-Infinity review and CPU-only comparison](moe-infinity-2026-12-20.md) completed. Exact upstream demand baselines validated; tested two-tier adapter underperforms current champion. Next: matched ablation, later costfit experiments and realistic routing.
+- **EXT-008 — INVESTIGATING:** [Pinned MoE-Infinity review and CPU-only comparison](moe-infinity-2026-12-20.md) completed. Exact upstream demand baselines validated; tested two-tier adapter underperforms current champion. Matched eviction-only ablation also rejected all variants; exact CostFit/CostFit3 replay found small hit gains with unmodeled switching residency changes. Next: migration-accounted switching, switch-mass semantic audit, realistic routing.
 
 ## Suggested investigation order
 

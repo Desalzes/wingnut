@@ -80,6 +80,8 @@ For **every** repository below:
 
 - **EXT-008 — REGRESSION CANDIDATE:** [Cache wrapper residency and keys audit](cache-wrapper-residency-fix/README.md): six broken keys interfaces, four variants reporting incorrect active residency; narrow patch eliminated all mismatches on a matched 64k trace with 8/8 unchanged decision digests. Independent of the CostFit decay fix. Review mutator contracts and full upstream tests before contribution.
 
+- **EXT-008 — MIGRATION REPLAY COMPLETE:** [Migration-accounted replay](cache-migration-audit/README.md) evaluated six policies on 12 synthetic workloads. CostFit's 54 fewer Wingnut misses became 35 extra loads; FOLLOW had zero migration and saved only 48 loads, and fixed LCNU won all three independent longer traces. RotHead credited one nonresident hit; nested CostFit3 switches exceeded its outer count by four. Keep as independent demand-only baselines; reject shadow-hit-only comparison as physical performance. Next: causal migration-aware/lazy adaptation or EXT-009 KTransformers.
+
 ## Suggested investigation order
 
 1. EXT-001/002/003: agentic hardware optimization and sustainable challenge/community architecture.

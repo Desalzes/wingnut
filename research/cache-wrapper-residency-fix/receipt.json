@@ -1,0 +1,124 @@
+{
+  "schema_version": "wingnut-experiment-receipt/1",
+  "receipt_id": "EXP-002-ext008-residency-regression-20261220",
+  "experiment_id": "EXP-002",
+  "hypothesis_id": "H2.2",
+  "track": "track2_memory_ai",
+  "evidence_tier": "SOFTWARE_TRACE_SIM",
+  "timestamp_utc": "2026-12-20T18:27:32Z",
+  "git_commit": null,
+  "environment": {
+    "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "deterministic_seed": 1,
+    "toolchain": {
+      "upstream_commit": "a306c25df26f0669d3d3636cf1e417e48bf057c1",
+      "original_hashes": {
+        "policies.py": "29cee2deac521e5082c6e910b011ad0d3af4d26720135bb9d1a0e82666a15315",
+        "policies_costfit.py": "3121d056d855ceb751dc02a12bf432dda421a12da7ca8e2f73a928456654167f",
+        "policies_costfit3.py": "25689559e331c8cdaaec977532aacdf8708bb7bfd51a5822d357aae64d801066",
+        "policies_decayfit.py": "2974d39f47dead8b6804cead6d96735ecd18fef7e8c80c52b2d3b48823a3f21d",
+        "policies_follow.py": "fb0ea6a2120c65bad112b5bd763fab92210b07cec12d42bb633e49a22564567c",
+        "policies_hotfit.py": "d4dbdf97ca9854a88bf9b8307f3e297308828a0023c41cce30c9bf9e311ee4f9",
+        "policies_rothead.py": "423121851b57a3ce9130f8de7aebf71970c0e9be9a9ea2388d8ed5873f1eeff7",
+        "policies_shadowfit.py": "43219ea5504ef7e2181b5d8bb3b9be4d4ad39a089dc86742e1aa135f71b18b70",
+        "policies_shared_costfit.py": "e50379fce3934eec7d0048b2adc8e7099ea32dba573cae8c526548eaf9b27bed"
+      },
+      "corrected_hashes": {
+        "policies.py": "29cee2deac521e5082c6e910b011ad0d3af4d26720135bb9d1a0e82666a15315",
+        "policies_costfit.py": "20d6700b18f07d02d082f4985370cc63bdba3105e16e2251094dd589c266139b",
+        "policies_costfit3.py": "c3aa95478fc6b1bcd135df7d982174e6fa81763909ea5751a0dd612bad9d1052",
+        "policies_decayfit.py": "b9153cb17765f4fe7f22b8bf1d435155ccf5c1dd9cf366bc53ae5bce3004d36f",
+        "policies_follow.py": "fb0ea6a2120c65bad112b5bd763fab92210b07cec12d42bb633e49a22564567c",
+        "policies_hotfit.py": "81793a89c5034dde53713f38f897f29ab607315021fd3d953594edda5bbfcac4",
+        "policies_rothead.py": "429552660ebaa271ff1fcff5a937183b0924a8480a04566fe120d68b18521337",
+        "policies_shadowfit.py": "d7e6625fcb022ca08de63d53411d76dd569b1e3b0de5e2395d71f14c4d39175e",
+        "policies_shared_costfit.py": "e50379fce3934eec7d0048b2adc8e7099ea32dba573cae8c526548eaf9b27bed"
+      },
+      "generator_sha256": "c32409c8856f3339b70b64d9dc713e33ca1aa6cbe1ff92b0ee9536c730e9189b"
+    }
+  },
+  "matched_baseline": {
+    "name": "Pinned upstream demand-only wrappers",
+    "workload_id": "upstream gen_regime_flip",
+    "parameters": {
+      "accesses": 64000,
+      "capacity": 64,
+      "num_layers": 8,
+      "prior": 0.0625,
+      "segment": 12288,
+      "rotate_p": 1.0
+    }
+  },
+  "metrics": {
+    "baseline": {
+      "residency_mismatches": {
+        "rothead": 64000,
+        "hotfit": 64000,
+        "shadowfit": 0,
+        "decayfit": 0,
+        "costfit": 0,
+        "costfit3": 39425,
+        "shared_costfit": 0,
+        "shared_costfit3": 39425
+      },
+      "keys_failures": 6
+    },
+    "candidate": {
+      "residency_mismatches": {
+        "rothead": 0,
+        "hotfit": 0,
+        "shadowfit": 0,
+        "decayfit": 0,
+        "costfit": 0,
+        "costfit3": 0,
+        "shared_costfit": 0,
+        "shared_costfit3": 0
+      },
+      "keys_failures": 0
+    },
+    "comparison": {
+      "matching_decision_digests": 8,
+      "variants": 8
+    }
+  },
+  "negative_controls": [
+    {
+      "name": "Unpatched upstream wrappers",
+      "expected_failure_detected": true,
+      "detail": "Six keys interfaces raise AttributeError and four public residency views diverge from active leaves."
+    }
+  ],
+  "falsification_evaluation": {
+    "criterion": "Candidate reports actual demand-only resident state and keys with no changed hit/choice sequences on matched trace.",
+    "outcome": "SUPPORTED_IN_TIER",
+    "notes": "Secondary software regression only; not a verdict on H2.2, hardware performance or full upstream compatibility."
+  },
+  "artifacts": [
+    {
+      "path": "research/cache-wrapper-residency-fix/README.md",
+      "sha256": "e31b8e31892678878627e69c4977da6099ec448be02aa0219cacb33612ac53cb",
+      "bytes": 3600
+    },
+    {
+      "path": "research/cache-wrapper-residency-fix/audit_residency.py",
+      "sha256": "c1e062db1f50a482bb3460f942aa815f742f28f423b6e9d82b17c0fc7ae988fd",
+      "bytes": 4124
+    },
+    {
+      "path": "research/cache-wrapper-residency-fix/cache-wrapper-residency.patch",
+      "sha256": "952d64d06096c135cb5732be288ffeab7a0ac43033d9239706206eab2392d62a",
+      "bytes": 2438
+    },
+    {
+      "path": "research/cache-wrapper-residency-fix/original.json",
+      "sha256": "45b0216b8364a6268778ec233727ac09e5748170c71f9578b54dd86dee5f2c9a",
+      "bytes": 5518
+    },
+    {
+      "path": "research/cache-wrapper-residency-fix/corrected.json",
+      "sha256": "5dc58b43efca195487202fef72b01c4b020fe56c920c64b04a562aad80016ac5",
+      "bytes": 5613
+    }
+  ]
+}

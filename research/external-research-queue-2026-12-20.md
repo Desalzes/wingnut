@@ -76,7 +76,7 @@ For **every** repository below:
 
 ## Progress
 
-- **EXT-008 — INVESTIGATING:** [Pinned MoE-Infinity source review](moe-infinity-2026-12-20.md) completed. Strong comparator candidate; CPU-only reproduction and later costfit experiments remain pending.
+- **EXT-008 — INVESTIGATING:** [Pinned MoE-Infinity review and CPU-only comparison](moe-infinity-2026-12-20.md) completed. Exact upstream demand baselines validated; tested two-tier adapter underperforms current champion. Next: matched ablation, later costfit experiments and realistic routing.
 
 ## Suggested investigation order
 

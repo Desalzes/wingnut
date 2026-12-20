@@ -112,3 +112,58 @@ No changes to capsule submissions, verifier, champion, or registry. The receipt 
 ### Next action
 
 Maintain exact upstream LCNU and OPT single-tier baselines; investigate recent costfit and prefetch admission implementation, then test matched ablations (e.g. champion's same prefetch logic with only victim selection altered), held-out trace comparison, and actual consumer system calibration. Do not promote the weaker adapter. A full study of native upstream runtime and independent dual-tier realistic routing remains open.
+
+## Follow-up: matched eviction ablation and exact CostFit replay (2026-12-20)
+
+**Executed:** [ablation script](ablate_cap002.py), [ablation raw results](moe-infinity-cap002-ablation-2026-12-20.json), [CostFit replay script](compare_costfit.py), [CostFit raw results](moe-infinity-costfit-comparison-2026-12-20.json), [receipt](moe-infinity-cap002-ablation-receipt-2026-12-20.json). Same pinned Wingnut and upstream source as the first comparison. CPU-only Python 3.12.16. Source hashes are in each result. Run from the branch holding these scripts with `python research/ablate_cap002.py --wingnut /path/to/pinned-wingnut` and `python research/compare_costfit.py --wingnut /path/to/pinned-wingnut --upstream /path/to/pinned-moe-infinity`. Review source before importing it; the measured run used minimal exported, inspected upstream modules. No verifier or capsule modifications.
+
+### A. Matched ablation: change only victim ranking
+
+After the previous experiment confounded prefetch and eviction, retain the exact champion's inherited prefetch method, calibration, drift state, and queue logic. Adapt the upstream LCNU expected-next-use ranking to layer-batch observations, with champion recency guard and strongly protected forecast keys, on VRAM only, RAM only, or both. The shadow LCNU state is independent and observes the same events. It is not an exact upstream runtime port. Identity control disables both rank overrides; all three seeds reproduced every baseline regime metric exactly. Negative control removes guard/protection and detects an intentionally forbidden eviction. No parameter fitting after results.
+
+| Variant | Weighted penalized ms/token | Relative to champion | Uniform penalized ms/token |
+|---|---:|---:|---:|
+| Champion / identity | 10.1572 | reference | 16.6173 |
+| LCNU-inspired VRAM only | 10.2644 | +1.06% | 16.6026 |
+| LCNU-inspired RAM only | 10.4773 | +3.15% | 16.6546 |
+| LCNU-inspired both tiers | 10.5644 | +4.01% | 16.6303 |
+
+Three public seed bases, no official holdouts. VRAM-only gives slight uniform improvement but worsens overall; all candidates fail the exploratory >=2% improvement criterion and lose overall on every seed. Retain champion. Primary bottleneck appears not to be addressed by directly swapping in this eviction formulation; avoid treating the benchmark as proof about physical hardware. This does not isolate the cause of the regression beyond victim-ranking intervention.
+
+### B. CostFit / CostFit3: exact upstream code audit
+
+Pinned sources:
+- [CostFit](https://github.com/EfficientMoE/MoE-Infinity/blob/a306c25df26f0669d3d3636cf1e417e48bf057c1/benchmarks/cache_simulator/research/policies_costfit.py)
+- [CostFit3](https://github.com/EfficientMoE/MoE-Infinity/blob/a306c25df26f0669d3d3636cf1e417e48bf057c1/benchmarks/cache_simulator/research/policies_costfit3.py)
+- [RotHead](https://github.com/EfficientMoE/MoE-Infinity/blob/a306c25df26f0669d3d3636cf1e417e48bf057c1/benchmarks/cache_simulator/research/policies_rothead.py)
+- [Shared-state implementation](https://github.com/EfficientMoE/MoE-Infinity/blob/a306c25df26f0669d3d3636cf1e417e48bf057c1/benchmarks/cache_simulator/research/policies_shared_costfit.py) and [ADDENDUM26](https://github.com/EfficientMoE/MoE-Infinity/blob/a306c25df26f0669d3d3636cf1e417e48bf057c1/benchmarks/cache_simulator/research/ADDENDUM26.md).
+
+These are shadow-cache policy arbiters: evaluate competing logical caches concurrently, choose a policy according to a decaying hit-rate score and switch barrier. CostFit3 adds RotHead; shared-state implementations reduce duplicate per-key metadata at the cost of extra indirection. Upstream explicitly discloses that physical migration is not modeled.
+
+Exact source replay on the same nine 9,216-access traces, initially empty single-tier cache, capacity 288; **82,944 expert accesses** in total.
+
+| Policy | Aggregate demand hit rate | Observed active-policy switches | Newly resident keys at switches |
+|---|---:|---:|---:|
+| LCNU | 45.7176% | 0 | 0 |
+| S3FIFO | 45.0485% | 0 | 0 |
+| CostFit | 45.7827% | 2 | 90 |
+| CostFit3 | 45.7827% | 2 | 90 |
+| Shared CostFit | 45.7827% | 2 | 90 |
+| Shared CostFit3 | 45.7827% | 2 | 90 |
+| Offline OPT | 68.1110% | n/a | n/a |
+
+Shared-state versions reproduced aggregate hit/miss/switch/incoming counts and the pre-access membership check in 18 paired cells. This is aggregate parity, not full decision sequence parity. No CostFit hit was credited absent from the resolved active inner cache immediately before access on these traces.
+
+CostFit gains **54 hits** over LCNU (+0.0651 percentage points); both observed switches occur in skewed traces. At switches, the incoming shadow cache has 39 and 51 keys absent from the outgoing cache's post-access resident set. If realized by explicitly materializing the entire incoming set using CAP-002's 2.5 MiB expert assumption, the gross staging requirement is 225 MiB, or 90 transfers at a single-tier abstraction; actual source tier, residency, shared data, overlapped or lazy migration may change the cost. This is not an actual hardware measurement or proof the policy loses under a physically implemented switch. The two unmodeled migration events already exceed the extra hits in count, so naively optimizing hit-rate alone is questionable.
+
+### Potential upstream contribution: switch-mass semantics
+
+The pinned CostFit and CostFit3 docs describe a recent-switch mass that decays per access at the scoreboard's half-life. The implementation updates this mass only in the successful switching branch, using one decay multiplication per switch. There is no decay on ordinary accesses or no-switch arbitration. A targeted forced-switch test confirms the mass remains unchanged after ten no-switch arbitrations. This is a **source/doc semantic discrepancy**, not a validated performance bug. Before submitting upstream, check the latest branch, open issues/PRs and intended policy definitions. Proposed minimal regression: after a forced switch, feed a long stationary interval with no switches, then check whether the effective barrier returns toward the base margin as described. If intended, lazily decay using elapsed access count for equivalent per-access behavior, benchmark against pinned original, include tests and documentation. Do not open an upstream issue until scope and expected semantics are confirmed.
+
+### Next queued research
+
+- Implement residency-aware shadow switching in a separate experimental comparator: active physical cache stays fixed; shadow candidates may propose a new ranking, but no free shadow cache transfer. Charge actual migration or perform lazy admission; evaluate modeled latency, waste, bytes, and phase sensitivity. Compare against unchanged champion and no-switch baseline. Use longer causal real-model routing traces when available.
+- Verify the switch-mass discrepancy on the latest upstream revision and compare original vs explained behavior without tuning on public challenge seeds.
+- Calibrate both device transfer links locally before interpreting any modeled latency as throughput.
+
+**Disposition:** do not promote any tested eviction-only variant or CostFit as a CAP-002 dependency. Keep upstream methods as independent baselines and the migration-accounting idea as a research candidate. No external writes. Receipt evidence tier SOFTWARE_TRACE_SIM.

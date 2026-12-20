@@ -1,0 +1,38 @@
+name: Experiment record
+description: Record a reproducible result, including negative results.
+title: "[Experiment] "
+body:
+  - type: input
+    id: hypothesis_id
+    attributes:
+      label: Hypothesis or experiment ID
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Evidence tier
+      options:
+        - LITERATURE_CLAIM
+        - ANALYTICAL_MODEL
+        - SOFTWARE_TRACE_SIM
+        - CYCLE_ACCURATE_RTL_SIM
+        - SYNTHESIS_PNR_ESTIMATE
+        - FPGA_MEASURED
+        - SILICON_MEASURED
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Reproduction method
+      description: Commit, commands, parameters, matched baseline and negative controls.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Result and falsification decision
+      description: Metrics, uncertainty, receipt links and whether the hypothesis was supported or falsified.
+    validations:
+      required: true

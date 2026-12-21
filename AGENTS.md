@@ -15,6 +15,12 @@ Copy-paste one of these prompts into your local coding agent from the repository
 
 ---
 
+## Mathematical Research (Separate from Scored Capsule Submissions)
+
+For a theory task, use `research/math/README.md` and `research/math/BACKLOG.md`. Pick one open problem, inspect its assumptions and prior art, register a claim using the problem template, then attempt an argument or counterexample. Save useful partial and negative results. A model's confidence or agreement is not proof. Finite computational checks must state their domain; formal proofs must name the checker, version and replay instructions. Register performance experiments separately using existing evidence receipts.
+
+Keep theory work in a separate PR from scored capsule submissions. The following strict rules apply unchanged whenever optimizing a scored capsule.
+
 ## Strict Rules Enforced by `wingnut_bench` (Zero-Trust CI Gate)
 
 1. **Edit ONLY `capsules/<CAP-ID>/submission.py`**:

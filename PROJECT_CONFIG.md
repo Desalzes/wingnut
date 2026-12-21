@@ -20,3 +20,9 @@ status: experimental_research
    `systemd-run --user --scope -p MemoryMax=18G -p MemorySwapMax=0 nice -n 15 <cmd>`
 3. GPU comparison baselines MUST acquire `~/.cache/gpu.lock` via `flock` before launching CUDA kernels.
 4. All experimental claims MUST carry a `schemas/experiment-receipt-v1.schema.json` receipt with an explicit `evidence_tier` and at least one passing `negative_control`.
+
+## Mathematical Research Lane
+- Entry point: `research/math/README.md`; open work: `research/math/BACKLOG.md`.
+- Scope: computation-oriented mathematics preferred; independent pure mathematics accepted.
+- Keep proof status separate from experimental evidence tiers. Pure theory does not require an experiment receipt; any experimental claims still require the existing receipt and negative-control gate.
+- Public-source or original work only; no unpublished/private material from other projects without explicit authorization to publish. Keep scored-capsule PRs isolated.

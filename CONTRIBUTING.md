@@ -1,6 +1,6 @@
 # Contributing to Wingnut
 
-Wingnut is an open-source, hypothesis-driven computer architecture research repository. We welcome contributions from RTL engineers, FPGA developers, compiler writers, mathematicians, and systems researchers, as well as AI-assisted engineering workflows that satisfy our verification gates.
+Wingnut is an open-source, hypothesis-driven computational research repository spanning mathematics, algorithms, systems and computer architecture. We welcome contributions from RTL engineers, FPGA developers, compiler writers, mathematicians, and systems researchers, as well as AI-assisted engineering workflows that satisfy our verification gates.
 
 ## 1. Scientific Integrity Rules
 
@@ -18,7 +18,7 @@ Wingnut is an open-source, hypothesis-driven computer architecture research repo
 
 ## 2. Branch, Pull Request, and Verification Workflow
 
-Substantial changes must be developed on feature branches and merged via pull requests rather than pushed directly to `main`:
+Substantial changes must be developed on feature branches and merged via pull requests rather than pushed directly to `main`. For architectural experiments, use the workflow below:
 
 1. Create a topic branch (`git checkout -b exp/<track>-<short-name>` or colocated `jj new main`).
 2. Register or update the target hypothesis (`H1.x`, `H2.x`, `H3.x`) in `docs/architecture-tracks.md` and `wingnut_registry` *before* tuning parameters, including an explicit quantitative falsification threshold.
@@ -30,6 +30,16 @@ Substantial changes must be developed on feature branches and merged via pull re
    python3 -m wingnut_registry verify --root .
    ```
 5. Open a pull request summarizing: (a) hypothesis tested, (b) matched baseline, (c) evidence tier, (d) quantitative result including confidence/uncertainty bounds, and (e) whether the hypothesis was supported or falsified.
+
+### Mathematical theory contributions
+
+Use the [math research program](research/math/README.md), [backlog](research/math/BACKLOG.md) and [problem template](research/math/PROBLEM_TEMPLATE.md). The theory lane is open to computation-focused and pure mathematics.
+
+- State precise definitions, hypotheses, quantifiers, domain, sources and the claim under investigation.
+- Distinguish conjectures, proof attempts, counterexamples, finite checks, independently reviewed arguments and machine-checked proofs. State checker versions, dependencies and replay commands where applicable.
+- Preserve failed arguments; an exhaustive check over a bounded domain is not a proof of an unbounded claim. AI-generated reasoning is provisional until independently checked.
+- A pure proof need not have a hardware benchmark or experimental receipt. Any empirical or performance claim still follows the existing evidence-tier, negative-control and receipt policies.
+- Keep mathematical research PRs separate from scored capsule submissions and follow the same licensing, synthetic-only and AI disclosure rules.
 
 ## 3. Generative AI Disclosure Policy
 

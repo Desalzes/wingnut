@@ -2,9 +2,9 @@
 
 ## Mission
 
-Wingnut is an attempt at open-source hardware development with the goal of making compute cheaper and more accessible to the average person.
+Wingnut is an open computational research project with the goal of making compute cheaper and more accessible to the average person. It brings together mathematical theory, algorithms, software systems, and open-source hardware development.
 
-The idea is to make it easier for people to combine AI-assisted research, existing work, and community contributions to explore new computing architecture.
+The idea is to make it easier for people to combine AI-assisted research, existing work, and community contributions to explore new computing architectures and the mathematics that could make them possible.
 
 ---
 
@@ -16,11 +16,17 @@ Wingnut (`Desalzes/wingnut`) investigates where specialized hardware pipelines, 
 
 Instead of asking contributors to write speculative design docs, Wingnut packages concrete hardware and systems bottlenecks across three tracks (**Reconfigurable LUT/DSP Fabrics**, **Memory-Efficient Local AI Inference**, and **256-Bit Mathematical Accelerators**) into **zero-trust Challenge Capsules (`capsules/CAP-001`..`CAP-003`)**. If you have unused monthly Claude Code, Codex, Gemini, or Cursor tokens -- or spare CPU/FPGA cycles -- you can point your agent at a capsule in 60 seconds, let it search for a superior circuit or scheduling policy, and open a pull request. Automated formal equivalence and holdout verifiers score every PR in under one second with zero manual code-review bottleneck.
 
+### Mathematical Theory & Discovery
+
+The [mathematical research program](research/math/README.md) is a first-class contribution path alongside the three scored architecture tracks. It favors mathematics relevant to computation, including circuit complexity, algebraic algorithms, information and communication bounds, numerical methods, and mathematical foundations of AI. Independent pure mathematics, proof review, and counterexamples are also welcome without requiring a hardware application.
+
+Contributors can start from the [open problem backlog](research/math/BACKLOG.md) or propose a new question using the [problem template](research/math/PROBLEM_TEMPLATE.md). A conjecture, a counterexample, a reviewed proof, and a formally checked theorem are distinct outcomes; neither a plausible proof sketch nor a new theorem automatically earns a capsule score.
+
 ### Leaderboard & Future Rewards (`LEADERBOARD.md`)
 
 Every merged PR that beats a capsule's current champion by `>= 2.0%` is logged in `results/leaderboard.json` and credited on [`LEADERBOARD.md`](LEADERBOARD.md) alongside your GitHub handle and verified score.
 
-Right now Wingnut is purely an open benchmark and scoreboard--there are no bounties, points, or funding pledges attached. If the project gets enough real traffic and active contributors, I plan to add a concrete reward system later.
+Right now Wingnut is an open research and benchmark project--there are no bounties, points, or funding pledges attached. If the project gets enough real traffic and active contributors, I plan to add a concrete reward system later.
 
 ### Quickstart (Python 3.11+ Standard Library Only -- Zero Install)
 
@@ -46,6 +52,7 @@ To point an AI coding agent at an active challenge immediately, open your agent 
   - `EXP-001`: Falsified `8:1` crossbar LUT4 CGRA overlays (`0.76x` SWAR efficiency) while confirming compile-time bitstream specialization (`6.08x` SWAR on streaming batches).
   - `EXP-002`: Falsified single-queue MTP prefetching against a `>= 30%` stall-reduction bar (`19.51%` achieved due to cold-NVMe floor and mispredicted PCIe pollution), motivating `CAP-002`.
   - `EXP-003`: Proved projective Jacobian walks fail pseudorandom Z-invariance and showed a `B=256` FPGA BRAM ring + Bernstein-Yang `divsteps` cuts `secp256k1` field multiplies per step by `5.18x` vs. GPU `B=8`.
+- **Mathematical Theory** ([research/math/](research/math/README.md)): open questions, proof attempts, counterexamples, formal verification, and bridges into architecture experiments.
 - **Deep Documentation**: `CONTRIBUTING.md`, `REPRODUCIBILITY.md`, and eight technical specifications under `docs/` (`foundational-research.md`, `architecture-tracks.md`, `shared-architecture.md`, `ai-research-methodology.md`, `experimental-platform.md`, `funding-strategy.md`, `90-day-roadmap.md`, `first-experiments.md`).
 - **Ecosystem Lineage**: Linked to `https://github.com/Desalzes/Calc_Theory/issues/8`, `https://github.com/Desalzes/config-control-center/issues/13`, and `https://github.com/Desalzes/semaev-s3-zero-count`.
 - **Licensing**: `Apache-2.0` (software/simulators), `Solderpad Hardware License v2.1` (RTL/gateware), `CC-BY-4.0` (documentation).
@@ -82,4 +89,5 @@ When reasoning across this project, treat the three tracks not as isolated silos
 
 - **To spend compute/tokens optimizing an active benchmark**: Read `AGENTS.md` and the target `capsules/CAP-xxx/` directory, operating strictly within the zero-trust AST sandbox (`submission.py` only).
 - **To critique, falsify, or propose architectural hypotheses**: Read `docs/architecture-tracks.md`, `docs/shared-architecture.md`, and `docs/ai-research-methodology.md`, preserving `schemas/experiment-receipt-v1.schema.json` verification tiers and mandatory negative controls.
+- **To investigate mathematics**: Read `research/math/README.md` and `research/math/BACKLOG.md`; register a scoped problem and distinguish conjectures, proofs, finite checks, and hardware evidence. Do not edit scored submissions in the same PR.
 - **To advise on grant strategy or research roadmap**: Read `docs/funding-strategy.md` and `docs/90-day-roadmap.md`.

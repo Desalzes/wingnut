@@ -2,9 +2,9 @@ name: Verify Experiments and Challenge Capsules
 
 on:
   push:
-    branches: [main]
+    branches: [main, fix/capsule-hook-scope-2026-12-17]
   pull_request:
-    branches: [main]
+    branches: [main, fix/hardening-and-public-hygiene]
 
 permissions:
   contents: read

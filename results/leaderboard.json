@@ -74,6 +74,17 @@
       "summary": "General-purpose LUT4 synthesis replaced public-instance replay with monomial packing, XOR grouping, cut contraction and bounded multistart search. Public score 559 -> 546 (43 -> 42 LUT4, depth 3); same-seed holdouts at offsets 1 and 77 improved 22.807% and 25.000%, respectively. All cases passed exhaustive 65,536-input truth-table verification.",
       "timestamp_utc": "2026-12-20T19:25:11Z",
       "reference": "CAP-003 PR #34 (commit 30aa49c)"
+    },
+    {
+      "record_id": "rec-20261220-0002",
+      "capsule_id": "CAP-003",
+      "github_handle": "Desalzes",
+      "score": 533.0,
+      "prev_score": 546.0,
+      "improvement_pct": 2.381,
+      "summary": "Runtime 5-variable algebraic cofactor factoring, shared degree-3 kernel extraction and spare-pin linear piggybacking. Public score 546 -> 533 (42 -> 41 LUT4, depth 3); same-seed holdouts at offsets 1 and 77 improved 572 -> 546 (4.545%) and 546 -> 533 (2.381%), respectively. All cases passed exhaustive 65,536-input truth-table verification.",
+      "timestamp_utc": "2026-12-20T21:01:59Z",
+      "reference": "CAP-003 PR #35 (commit 5e4a8bb)"
     }
   ],
   "research_contributions": [

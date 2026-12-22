@@ -1,0 +1,25 @@
+name: Verifier bug
+description: Report a scoring, sandbox, or deterministic verification bug.
+title: "[Verifier] "
+body:
+  - type: input
+    id: revision
+    attributes:
+      label: Commit SHA or version
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction command and minimal example
+      description: Use synthetic inputs only; do not include private data or credentials.
+      placeholder: python3 -m wingnut_bench evaluate CAP-001
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected versus actual behavior
+      description: Include error output and impact on scoring or sandbox correctness.
+    validations:
+      required: true

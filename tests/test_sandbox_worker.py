@@ -56,25 +56,43 @@ EXPLOITS = {
         "    w = e.__traceback__.tb_frame.f_back\n"
         "    raise RuntimeError('LEAK ' + w.f_builtins['open']({path!r}).read())\n"
     ),
-    "dataclasses private helper execs a string": (
-        # Python 3.13+ names it _FuncBuilder, earlier versions _create_fn. Only the
-        # one this interpreter has is exercised; the other spelling is untested here.
-        (
+    # The helper that execs a string has a different name by Python version
+    # (_create_fn up to 3.12, _FuncBuilder from 3.13). See _exec_helper_payload below.
+    "dataclasses private helper execs a string": None,
+}
+
+
+def _exec_helper_payload() -> str:
+    """Payload for the dataclasses helper that execs a string, chosen by Python version.
+
+    Both spellings pass the path in through the exec globals, so no quote from a
+    repr ever lands inside another string literal. A version with neither helper
+    raises here, so that route can never degrade into a pass (or into a syntax
+    error that looks like one).
+    """
+    import dataclasses
+
+    if hasattr(dataclasses, "_FuncBuilder"):  # 3.13 and later
+        return (
             "import dataclasses\n"
-            "b = dataclasses._FuncBuilder({{}})\n"
-            "b.add_fn('evil', ('self',), [\"  return open({path!r}).read()\"])\n"
+            "p = {path!r}\n"
+            "b = dataclasses._FuncBuilder({{'p': p}})\n"
+            "b.add_fn('evil', ('self',), ['  return open(p).read()'])\n"
             "class C: pass\n"
             "b.add_fns_to_class(C)\n"
             "raise RuntimeError('LEAK ' + C().evil())\n"
         )
-        if hasattr(__import__("dataclasses"), "_FuncBuilder")
-        else (
+    if hasattr(dataclasses, "_create_fn"):  # 3.11 and 3.12
+        return (
             "import dataclasses\n"
-            "fn = dataclasses._create_fn('evil', ('self',), ['return open({path!r}).read()'], globals={{}})\n"
+            "p = {path!r}\n"
+            "fn = dataclasses._create_fn('evil', ('self',), ['return open(p).read()'], globals={{'p': p}})\n"
             "raise RuntimeError('LEAK ' + fn(None))\n"
         )
-    ),
-}
+    raise AssertionError("this Python has neither dataclasses._FuncBuilder nor _create_fn: write a payload for it")
+
+
+EXPLOITS["dataclasses private helper execs a string"] = _exec_helper_payload()
 
 
 def _capsule_root(source: str) -> tempfile.TemporaryDirectory:
@@ -107,6 +125,23 @@ class _SentinelMixin:
         self.addCleanup(self._dir.cleanup)
         self.secret = Path(self._dir.name) / "secret.txt"
         self.secret.write_text(SENTINEL, encoding="utf-8")
+
+
+class TestExploitFixturesAreValidOnThisPython(unittest.TestCase):
+    """A fixture that does not parse proves nothing: the worker would just report a syntax error."""
+
+    def test_every_exploit_fixture_compiles_on_the_running_python(self) -> None:
+        for label, src in EXPLOITS.items():
+            with self.subTest(route=label):
+                self.assertIsInstance(src, str, "payload missing for this Python")
+                compile(src.format(path="/tmp/example-secret.txt"), label, "exec")
+
+    def test_the_exec_helper_payload_names_a_helper_this_python_has(self) -> None:
+        import dataclasses
+
+        src = EXPLOITS["dataclasses private helper execs a string"]
+        name = "_FuncBuilder" if "_FuncBuilder" in src else "_create_fn"
+        self.assertTrue(hasattr(dataclasses, name), f"payload uses dataclasses.{name}, which this Python lacks")
 
 
 @needs_kernel_filter

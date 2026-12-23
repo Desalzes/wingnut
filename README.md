@@ -41,7 +41,7 @@ To point an AI coding agent at an active challenge immediately, open your agent 
 ### Current Baselines & Repository Map
 
 - **Active Challenge Capsules** (`LEADERBOARD.md`, `AGENTS.md`):
-  - `CAP-001` (*Track 3*): 16-limb (256-bit) bilinear polynomial multiplier schedule bounded to physical signed 18-bit Lattice ECP5 `MULT18X18D` inputs (current champion: `11373.0` cost, `92` DSP18 muls).
+  - `CAP-001` (*Track 3*): 16-limb (256-bit) bilinear polynomial multiplier schedule bounded to physical signed 18-bit Lattice ECP5 `MULT18X18D` inputs (current champion: `11616.1` cost, `92` DSP18 muls).
   - `CAP-002` (*Track 2*): Dual-queue `NVMe (io_uring) -> DDR5 -> VRAM` MoE prefetch and adaptive eviction controller across skewed, phase-shift, and uniform routing (`10.2320` weighted penalized ms/tok).
   - `CAP-003` (*Track 1*): 16-variable multi-output degree-4 Boolean ANF -> 4-input `LUT4` DAG synthesis formally verified across all `65,536` truth-table rows (`533.0` area-delay score).
 - **Phase 0 Research Findings** (`EXECUTIVE_SUMMARY.md`, `docs/first-experiments.md`):

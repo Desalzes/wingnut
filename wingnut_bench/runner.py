@@ -136,6 +136,12 @@ def _load_submission_module(sub_path: Path, max_lines: int = 250) -> Any:
 
 # ---------------------------------------------------------------------------
 # CAP-001 Verifier: 16-Limb (256-Bit) -> Signed 18x18 DSP Bilinear Circuit
+# Cost weights. A wide product add (ADD_P/SUB_P, ~40-bit) is priced at 2.1x a narrow limb add
+# (ADD_A/SUB_A/ADD_B/SUB_B, ~18-bit). The 2.1 is 21 CCU2C / 10 CCU2C from
+# docs/cost-model-validation.md and was NOT re-measured; it needs the pinned synthesis toolchain.
+CAP001_DSP_WEIGHT = 120.0
+CAP001_NARROW_ADD_WEIGHT = 1.0
+CAP001_WIDE_ADD_WEIGHT = 2.1
 # ---------------------------------------------------------------------------
 def _verify_and_score_cap001(module: Any, cap_meta: Dict[str, Any]) -> Dict[str, Any]:
     if not hasattr(module, "build_mul16_circuit"):
@@ -173,6 +179,8 @@ def _score_cap001_circuit(nodes: Any, outputs: Any, elapsed_s: float) -> Dict[st
 
     dsp18_muls = 0
     add_sub_ops = 0
+    narrow_add_ops = 0
+    wide_add_ops = 0
     max_dsp_input_mag = 0
 
     for idx, node in enumerate(nodes):
@@ -192,12 +200,14 @@ def _score_cap001_circuit(nodes: Any, outputs: Any, elapsed_s: float) -> Dict[st
             sgn = 1 if op == "ADD_A" else -1
             wires.append(("A", tuple(vu[k] + sgn * vv[k] for k in range(16))))
             add_sub_ops += 1
+            narrow_add_ops += 1
         elif op in ("ADD_B", "SUB_B"):
             if ku != "B" or kv != "B":
                 raise ValueError(f"Node {idx} ({op}) requires two B-linear wires")
             sgn = 1 if op == "ADD_B" else -1
             wires.append(("B", tuple(vu[k] + sgn * vv[k] for k in range(16))))
             add_sub_ops += 1
+            narrow_add_ops += 1
         elif op == "MUL18":
             if ku != "A" or kv != "B":
                 raise ValueError(f"Node {idx} (MUL18) requires (A-wire, B-wire), got ({ku}, {kv})")
@@ -228,6 +238,7 @@ def _score_cap001_circuit(nodes: Any, outputs: Any, elapsed_s: float) -> Dict[st
             sgn = 1 if op == "ADD_P" else -1
             wires.append(("P", tuple(vu[k] + sgn * vv[k] for k in range(256))))
             add_sub_ops += 1
+            wide_add_ops += 1
         else:
             raise ValueError(f"Unsupported op '{op}' at node {idx}")
 
@@ -248,7 +259,11 @@ def _score_cap001_circuit(nodes: Any, outputs: Any, elapsed_s: float) -> Dict[st
                         f"expected {expected}, got {actual}"
                     )
 
-    composite_cost = float(120 * dsp18_muls + add_sub_ops)
+    composite_cost = (
+        CAP001_DSP_WEIGHT * dsp18_muls
+        + CAP001_NARROW_ADD_WEIGHT * narrow_add_ops
+        + CAP001_WIDE_ADD_WEIGHT * wide_add_ops
+    )
     return {
         "primary_metric_name": "composite_dsp_lut_cost",
         "score": round(composite_cost, 4),
@@ -256,6 +271,8 @@ def _score_cap001_circuit(nodes: Any, outputs: Any, elapsed_s: float) -> Dict[st
         "details": {
             "dsp18_muls": dsp18_muls,
             "add_sub_ops": add_sub_ops,
+            "narrow_add_ops": narrow_add_ops,
+            "wide_add_ops": wide_add_ops,
             "max_dsp_input_magnitude": max_dsp_input_mag,
             "formal_512bit_identity_proved": True,
             "eval_wall_ms": round(elapsed_s * 1e3, 2),
@@ -892,6 +909,24 @@ def render_leaderboard_markdown(repo_root: Path | str = ".") -> str:
             lines.append(
                 f"- `@{entry['github_handle']}` — {entry['summary']} "
                 f"({entry['reference']})."
+            )
+
+    restatements = lb_data.get("restatements", [])
+    if restatements:
+        lines.extend([
+            "",
+            "## Restated Scores",
+            "",
+            "Scores below were restated after a verifier correction. The original records above and in "
+            "`results/leaderboard.json` are kept unchanged; the figures that were published then are shown here.",
+            "",
+        ])
+        for entry in sorted(restatements, key=lambda e: (e["date"], e["capsule_id"])):
+            lines.append(
+                f"- `{entry['capsule_id']}` ({entry['date']}): {entry['summary']} "
+                f"Champion {entry['old_champion_score']} -> {entry['new_champion_score']}; "
+                f"baseline {entry['old_baseline_score']} -> {entry['new_baseline_score']}. "
+                f"({entry['reference']})"
             )
 
     lines.append("")

@@ -104,5 +104,17 @@
       "summary": "Two verifier soundness findings fixed: CAP-002 retained ram_inflight entries after ram_res eviction so evicted keys counted as DDR5-resident (reachable in practice, worth about 3.4% to a prefetching policy), and holdout scoring compared rotated-instance scores against an instance-specific champion_score, certifying an unmodified baseline as a verified improvement on seed offset 77.",
       "timestamp_utc": "2026-12-17T03:20:00Z"
     }
+  ],
+  "restatements": [
+    {
+      "capsule_id": "CAP-001",
+      "date": "2026-12-23",
+      "summary": "The cost model now prices a wide product add (ADD_P/SUB_P) at 2.1 and a narrow limb add at 1, instead of 1 for both (issue #17). The 2.1 is the 21/10 CCU2C ratio from docs/cost-model-validation.md and was not re-measured. The ordering of existing entries is unchanged.",
+      "old_champion_score": 11373.0,
+      "new_champion_score": 11616.1,
+      "old_baseline_score": 23247.0,
+      "new_baseline_score": 23457.1,
+      "reference": "CAP-001 issue #17"
+    }
   ]
 }

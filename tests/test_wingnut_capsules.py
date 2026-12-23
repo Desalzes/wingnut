@@ -79,6 +79,17 @@ class TestWingnutCapsules(unittest.TestCase):
         des_row = next(row for row in rank_table.splitlines() if "`@Desalzes`" in row)
         self.assertEqual(int(des_row.split("|")[4].strip()), records)
 
+    def test_cap001_prices_wide_adds_above_narrow_adds(self) -> None:
+        """Issue #17: a wide product add (ADD_P/SUB_P) costs 2.1, a narrow limb add costs 1."""
+        meta = json.loads((REPO_ROOT / "capsules" / "CAP-001" / "capsule.json").read_text(encoding="utf-8"))
+        self.assertIn("2.1 * wide_add_ops", meta["formula"])
+        res = [r for r in evaluate_all_capsules(REPO_ROOT) if r["capsule_id"] == "CAP-001"][0]
+        d = res["evaluation"]["details"]
+        self.assertEqual(d["add_sub_ops"], d["narrow_add_ops"] + d["wide_add_ops"])
+        self.assertGreater(d["wide_add_ops"], 0)
+        self.assertAlmostEqual(res["candidate_score"], 120 * d["dsp18_muls"] + d["narrow_add_ops"] + 2.1 * d["wide_add_ops"], places=4)
+        self.assertEqual(res["champion_score"], meta["champion_score"])
+
 
 if __name__ == "__main__":
     unittest.main()

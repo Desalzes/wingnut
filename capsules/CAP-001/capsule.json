@@ -4,9 +4,9 @@
   "title": "16-Limb (256-Bit) Bilinear Polynomial Multiplier Schedule Under Signed 18-Bit ECP5 MULT18X18D Bounds",
   "hypothesis_link": "H3.2",
   "primary_metric": "composite_dsp_lut_cost",
-  "formula": "120 * dsp18_muls + 1 * add_sub_ops (with all MUL18 operands formally bounded in [-131072, 131071] for limb inputs in [0, 65535])",
+  "formula": "120 * dsp18_muls + 1 * narrow_add_ops + 2.1 * wide_add_ops, where narrow adds are ADD_A/SUB_A/ADD_B/SUB_B and wide adds are ADD_P/SUB_P (with all MUL18 operands formally bounded in [-131072, 131071] for limb inputs in [0, 65535])",
   "lower_is_better": true,
-  "champion_score": 11373.0,
+  "champion_score": 11616.1,
   "champion_handle": "Desalzes",
   "max_nonempty_lines": 250
 }

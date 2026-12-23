@@ -13,6 +13,10 @@
 composite_dsp_lut_cost = 120 * dsp18_muls + 1 * add_sub_ops
 ```
 
+> **Update, 2026-12-23:** this describes the model as it stood when it was measured. The scorer now
+> prices a wide add (`ADD_P` / `SUB_P`) at `2.1` and a narrow add at `1` (issue #17). The `2.1` is the
+> 21 / 10 `CCU2C` ratio below and was not re-measured. The findings below are left as written.
+
 The weight `120` and the flat price of `1` per addition were asserted when the capsule
 was written. Neither had been checked against a synthesis tool, so a 51% capsule win
 could in principle have been an artifact of the scoring rather than a real area saving.

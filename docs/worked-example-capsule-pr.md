@@ -1,6 +1,6 @@
 # Worked example: a CAP-003 improvement, from issue to merged PR
 
-This walks one typical change end to end. The capsule is `CAP-003`: synthesize a 6-output Boolean function of 16 inputs as a network of 4-input lookup tables (LUT4s), as small and shallow as possible. The baseline numbers below are real output from main; the "after" numbers are an illustration of what a passing change looks like.
+This walks one typical change end to end. The capsule is `CAP-003`: synthesize a 6-output Boolean function of 16 inputs as a network of 4-input lookup tables (LUT4s), as small and shallow as possible. The baseline numbers below are real output from main (commit `aad7b59`); the "after" numbers are arithmetic for one fewer LUT4 at depth 3, an illustration of what a passing change looks like, not a measured result.
 
 ## 1. Pick or open an issue
 
@@ -16,26 +16,26 @@ python3 -m wingnut_bench evaluate CAP-003
 Main gives:
 
 ```json
-"champion_score": 559.0,
-"candidate_score": 559.0,
+"champion_score": 533.0,
+"candidate_score": 533.0,
 "status": "MATCHES_CHAMPION_BASELINE",
-"details": { "lut4_count": 43, "critical_path_lut_depth": 3, "exhaustive_65536_vectors_verified": true }
+"details": { "lut4_count": 41, "critical_path_lut_depth": 3, "exhaustive_65536_vectors_verified": true }
 ```
 
-The score is `lut4_count * (10 + depth)` = 43 x 13 = 559, lower is better. Merging needs at least 2% better, so 547.8 or less. Removing one LUT at the same depth gives 42 x 13 = 546, a 2.3% gain, which clears it.
+The score is `lut4_count * (10 + depth)` = 41 x 13 = 533, lower is better. Merging needs at least 2% better, so 522.34 or less. Removing one LUT at the same depth gives 40 x 13 = 520, a 2.4% gain, which clears it.
 
 ## 3. Record the holdout baseline too
 
-CI does not only score the public instance. It re-scores your submission and main's on hidden variants of the problem (seed offsets 1 and 77) and requires your version to be at least 2% better on **every** one. Run it before you start, so you know the numbers to beat:
+CI does not only score the public instance (offset 0). `wingnut_bench.holdout_gate` also scores your submission and main's on two more instances of the same problem family, made by adding the seed offsets 1 and 77 to the public seed, and requires your version to be at least 2% better on **every** one. The offsets are not secret: they are printed in the command below and in `.github/workflows/verify-capsules.yml`. What you cannot do is tune to them by hand, because the instances differ from the public one. Run it before you start, so you know the numbers to beat:
 
 ```bash
 python3 -m wingnut_bench.holdout_gate --base-ref origin/main --offsets 1 77
 ```
 
-On main, CAP-003 scores 741 at offset 1 and 728 at offset 77. Those are higher than 559 because the current submission carries a plan derived offline for the public instance; on any other instance that plan does not match and the code falls back to a generic synthesizer. So:
+On main, CAP-003 scores 546 at offset 1 (42 LUT4) and 533 at offset 77 (41 LUT4), against 533 on the public instance. The current submission has no instance-specific tables: it synthesizes whatever ANF system it is given, with a seeded, bounded search, so its result varies a little from instance to instance. So:
 
-- a change that only edits the hard-coded plan improves offset 0 and leaves 1 and 77 unchanged, and **CI fails it**;
-- a change to the generic path is what moves all three.
+- a change that only helps the public instance (for example by special-casing its structure or tuning a search seed to it) improves offset 0 and leaves 1 and 77 unchanged, and **CI fails it**, because the gate requires at least 2% on both offsets;
+- one LUT4 at depth 3 is 13 points, about 2.4%, so a real general improvement has to remove a LUT4 on each of the three instances.
 
 This is the most common reason a first capsule PR fails.
 
@@ -77,9 +77,9 @@ The PR template asks for this; an example of a filled-in body:
 >
 > | Offset | main | this PR | gain |
 > |---|---|---|---|
-> | 0 (public) | 559 | 546 | 2.3% |
-> | 1 | 741 | 702 | 5.3% |
-> | 77 | 728 | 689 | 5.4% |
+> | 0 (public) | 533 | 520 | 2.4% |
+> | 1 | 546 | 533 | 2.4% |
+> | 77 | 533 | 520 | 2.4% |
 >
 > **Evidence tier.** `SOFTWARE_TRACE_SIM`: exhaustive truth-table check over all 65,536 inputs.
 >

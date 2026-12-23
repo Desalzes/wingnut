@@ -38,6 +38,14 @@ def compare_holdouts(root: Path, base_ref: str, offsets: list[int]) -> list[dict
                     raise ValueError("Holdout offsets must be nonzero")
                 baseline = evaluate_capsule(capsule, tmp, holdout_seed_offset=offset)
                 candidate = evaluate_capsule(capsule, root, holdout_seed_offset=offset)
+                # A score from an unsandboxed run is not a verified one, so the gate
+                # refuses to compare it rather than let it through on its number.
+                for label, scored in (("baseline", baseline), ("candidate", candidate)):
+                    if not scored.get("containment", {}).get("enforced"):
+                        raise ValueError(
+                            f"{capsule} {label} at offset {offset} was not scored under containment; "
+                            "the holdout gate refuses unsandboxed results"
+                        )
                 base_score = baseline["candidate_score"]
                 score = candidate["candidate_score"]
                 if base_score <= 0:
@@ -47,6 +55,7 @@ def compare_holdouts(root: Path, base_ref: str, offsets: list[int]) -> list[dict
                     "capsule_id": capsule,
                     "offset": offset,
                     "base_ref": base_ref,
+                    "containment_enforced": True,
                     "baseline_submission_sha256": baseline["submission_sha256"],
                     "candidate_submission_sha256": candidate["submission_sha256"],
                     "baseline_score": base_score,

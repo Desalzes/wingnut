@@ -67,8 +67,13 @@ for _codec in sorted(set(encodings.aliases.aliases.values()) | {"idna", "punycod
         pass
 
 
+import _imp  # noqa: E402
+
+
 def _audit(event, args):
-    """Refuse to open a file named like a pseudo-filename, e.g. `<string>`.
+    """Refuse two things that would otherwise end in a kernel kill misread as an escape.
+
+    First, opening a file named like a pseudo-filename, e.g. `<string>`.
 
     When text compiled in file mode has a syntax error, CPython opens the file named
     by the code's filename to quote the offending line, and for exec'd text that name
@@ -80,6 +85,19 @@ def _audit(event, args):
     """
     if event == "open" and args and isinstance(args[0], str) and args[0].startswith("<") and args[0].endswith(">"):
         raise OSError("pseudo-filename")
+    if event == "import" and args and isinstance(args[0], str):
+        # CPython raises this event only for a module that is not in sys.modules yet,
+        # before it looks on disk. Everything the scorer allows is preloaded above,
+        # so what reaches here would be read from disk, which the kernel filter would
+        # answer with a kill that reads as a security violation. Refuse it with an
+        # ordinary ImportError instead. Builtin and frozen modules need no disk.
+        name = args[0]
+        if not (_imp.is_builtin(name) or _imp.is_frozen(name)):
+            raise ModuleNotFoundError(
+                f"module '{name}' is not available inside the scoring sandbox "
+                "(only modules the scorer preloaded can be imported)",
+                name=name,
+            )
 
 
 class SandboxRuntimeViolation(Exception):

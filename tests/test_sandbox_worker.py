@@ -213,6 +213,39 @@ class TestWorkerContainsEscapes(_SentinelMixin, unittest.TestCase):
             _evaluate(src)
         self.assertEqual(ctx.exception.code, errors.E_VERIFICATION_FAILED)  # it ran to the end
 
+    def test_a_codec_that_was_never_preloaded_is_refused_as_an_ordinary_error(self) -> None:
+        # The preload list is a convenience. Whatever it misses must come back as a
+        # plain submission error, never as a kernel kill dressed as a violation.
+        for codec in ("koi8_u", "mac_croatian", "palmos", "iso8859_7", "cp437"):
+            with self.subTest(codec=codec):
+                src = (
+                    f"x = 'abc'.encode('{codec}')\n"
+                    "def synthesize_lut4_netlist(num_vars, output_anf):\n    return [], [0] * 6\n"
+                )
+                with self.assertRaises(CapsuleEvaluationError) as ctx:
+                    _evaluate(src)
+                self.assertNotEqual(ctx.exception.code, errors.E_SANDBOX_VIOLATION)
+
+    def test_an_import_that_needs_the_disk_says_so_accurately(self) -> None:
+        # The real __import__, reached around the restricted copy, stands in for any
+        # stdlib code that imports lazily from inside a call.
+        src = (
+            "def synthesize_lut4_netlist(num_vars, output_anf):\n"
+            "    len.__self__.__import__('colorsys')\n    return [], [0] * 6\n"
+        )
+        with self.assertRaises(CapsuleEvaluationError) as ctx:
+            _evaluate(src, static_guard=False)
+        self.assertEqual(ctx.exception.code, errors.E_SUBMISSION_ERROR)
+        self.assertIn("not available inside the scoring sandbox", str(ctx.exception))
+
+    def test_the_import_refusal_does_not_loosen_the_filter_for_a_real_open(self) -> None:
+        src = (
+            "def synthesize_lut4_netlist(num_vars, output_anf):\n"
+            "    return [], [len(len.__self__.open('/etc/hostname').read())] * 6\n"
+        )
+        with self.assertRaises(SandboxViolationError):
+            _evaluate(src, static_guard=False)
+
     def test_a_memory_hog_hits_the_address_space_limit(self) -> None:
         src = "big = bytearray(2 * 1024 ** 3)\ndef synthesize_lut4_netlist(num_vars, output_anf):\n    return [], []\n"
         with self.assertRaises(CapsuleEvaluationError) as ctx:

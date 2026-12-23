@@ -47,15 +47,75 @@ def _module_valued_pairs() -> list[tuple[str, str]]:
     return pairs
 
 
+# The same read through an alias of a builtin: no banned name is ever called.
+ALIAS_POC = (
+    "def synthesize_lut4_netlist(num_vars, output_anf):\n"
+    "    f = open\n"
+    "    raise RuntimeError('ALIAS-ROUTE-WORKS ' + f('/etc/hostname').read())\n"
+)
+
+
+def _evaluate_in_temp_capsule(source: str) -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        cap = Path(tmp) / "capsules" / "CAP-003"
+        cap.mkdir(parents=True)
+        shutil.copy(REPO_ROOT / "capsules" / "CAP-003" / "capsule.json", cap / "capsule.json")
+        (cap / "submission.py").write_text(source, encoding="utf-8")
+        evaluate_capsule("CAP-003", repo_root=tmp)
+
+
 class TestModuleAttributeEscape(unittest.TestCase):
     def test_poc_is_rejected_end_to_end_by_the_scorer(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            cap = Path(tmp) / "capsules" / "CAP-003"
-            cap.mkdir(parents=True)
-            shutil.copy(REPO_ROOT / "capsules" / "CAP-003" / "capsule.json", cap / "capsule.json")
-            (cap / "submission.py").write_text(ESCAPE_POC, encoding="utf-8")
-            with self.assertRaises(SandboxViolationError):
-                evaluate_capsule("CAP-003", repo_root=tmp)
+        with self.assertRaises(SandboxViolationError):
+            _evaluate_in_temp_capsule(ESCAPE_POC)
+
+    def test_builtin_alias_poc_is_rejected_end_to_end_by_the_scorer(self) -> None:
+        with self.assertRaises(SandboxViolationError):
+            _evaluate_in_temp_capsule(ALIAS_POC)
+
+    def test_banned_builtin_is_rejected_wherever_it_is_referenced(self) -> None:
+        vectors = {
+            "alias": "f = open\nx = f('/etc/hostname')\n",
+            "subscript": "x = [open][0]('/etc/hostname')\n",
+            "getattr alias": "g = getattr\n",
+            "__import__ alias": "i = __import__\ny = i('os')\n",
+            "default argument": "def f(o=open):\n    return o\n",
+            "decorator": "@open\ndef f():\n    pass\n",
+            "class body": "class A:\n    x = open\n",
+            "comprehension": "x = [open for _ in (1,)]\n",
+            "eval alias": "e = eval\n",
+        }
+        for label, src in vectors.items():
+            with self.subTest(vector=label):
+                self.assertTrue(_violations(src), f"guard accepted: {label}")
+
+    def test_module_attribute_is_rejected_through_an_alias_of_the_module(self) -> None:
+        vectors = {
+            "variable alias": "import dataclasses\nd = dataclasses\ns = d.sys\n",
+            "subscript": "import dataclasses\ns = [dataclasses][0].sys\n",
+            "parameter": "import dataclasses\ndef f(m):\n    return m.sys\n",
+            "chain": "import dataclasses\ns = dataclasses.sys.modules\n",
+        }
+        for label, src in vectors.items():
+            with self.subTest(vector=label):
+                self.assertTrue(_violations(src), f"guard accepted: {label}")
+
+    def test_ordinary_code_that_shares_a_name_with_a_module_is_accepted(self) -> None:
+        ok = {
+            "dict.copy()": "def solve(x):\n    d = {1: 2}\n    e = d.copy()\n    return e\n",
+            "list.copy()": "def solve(x):\n    return [1, 2].copy()\n",
+            "local named re": "re = 3\nre += 1\n",
+            "local named types and operator": "types = [1]\noperator = 2\nx = types[0] + operator\n",
+            "own methods": (
+                "class A:\n    def types(self):\n        return 1\n"
+                "    def operator(self):\n        return 2\n"
+                "    def go(self):\n        return self.types() + self.operator()\n"
+            ),
+            "own attribute store": "class A:\n    def __init__(self):\n        self.re = 1\n        self.types = 2\n",
+        }
+        for label, src in ok.items():
+            with self.subTest(code=label):
+                self.assertEqual(_violations(src), [])
 
     def test_each_vector_is_rejected(self) -> None:
         vectors = {

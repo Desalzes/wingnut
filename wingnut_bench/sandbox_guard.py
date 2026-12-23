@@ -101,6 +101,13 @@ def validate_submission_file(path: Path | str, max_nonempty_lines: int = 250) ->
     except SyntaxError as exc:
         return [f"SyntaxError: {exc}"]
 
+    # `d.copy()` and `self.re = 1` cannot hand a module to the submission: calling
+    # a module raises TypeError and a store reads nothing. Every other read of a
+    # module-valued name is refused whatever its base, so `m = dataclasses; m.sys`
+    # is caught as well as `dataclasses.sys`.
+    call_or_store = {id(n.func) for n in ast.walk(tree) if isinstance(n, ast.Call)}
+    call_or_store |= {id(n) for n in ast.walk(tree) if isinstance(n, ast.Attribute) and not isinstance(n.ctx, ast.Load)}
+
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
@@ -118,19 +125,20 @@ def validate_submission_file(path: Path | str, max_nonempty_lines: int = 250) ->
                             f"Line {node.lineno}: Disallowed from-import of module attribute "
                             f"'{alias.name}' from '{node.module}'"
                         )
-        elif isinstance(node, ast.Call):
-            if isinstance(node.func, ast.Name) and node.func.id in BANNED_CALL_NAMES:
-                violations.append(f"Line {node.lineno}: Disallowed builtin call '{node.func.id}()'")
         elif isinstance(node, ast.Attribute):
             if node.attr in BANNED_DUNDER_ATTRS:
                 violations.append(f"Line {node.lineno}: Disallowed dunder attribute '{node.attr}'")
-            elif node.attr in BANNED_MODULE_ATTRS:
+            elif node.attr in BANNED_MODULE_ATTRS and id(node) not in call_or_store:
                 violations.append(
                     f"Line {node.lineno}: Disallowed module attribute '{node.attr}' "
                     "(an allowed module must not be used to reach another module)"
                 )
         elif isinstance(node, ast.Name):
-            if node.id in BANNED_DUNDER_ATTRS:
+            # Any reference, not only a call: `f = open`, `[open][0]` and
+            # `g = getattr` alias a banned builtin without calling it by name.
+            if node.id in BANNED_CALL_NAMES:
+                violations.append(f"Line {node.lineno}: Disallowed builtin reference '{node.id}'")
+            elif node.id in BANNED_DUNDER_ATTRS:
                 violations.append(f"Line {node.lineno}: Disallowed dunder identifier '{node.id}'")
 
     return violations

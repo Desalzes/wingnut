@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -19,20 +20,28 @@ def _base_file(ref: str, path: str) -> bytes:
     return subprocess.check_output(["git", "show", f"{ref}:{path}"])
 
 
+def _base_files(ref: str, folder: str) -> list[str]:
+    """Names of the files directly inside a capsule folder at the base revision."""
+    out = subprocess.check_output(["git", "ls-tree", "--name-only", f"{ref}:{folder}"], text=True)
+    return [n for n in out.splitlines() if n]
+
+
 def compare_holdouts(root: Path, base_ref: str, offsets: list[int]) -> list[dict]:
     """Score each candidate and its base submission on the same seeded instance."""
     results = []
     for capsule in ("CAP-002", "CAP-003"):
-        capdir = root / "capsules" / capsule
-        baseline_source = _base_file(base_ref, f"capsules/{capsule}/submission.py")
-        # A fixed public champion_score is deliberately NOT used for the gate.
-        # Baseline metadata comes from the base revision for reproducibility.
-        baseline_meta = _base_file(base_ref, f"capsules/{capsule}/capsule.json")
+        # The baseline is graded by the BASE revision's own referee and metadata, never the
+        # candidate's, so the whole capsule folder comes from the base ref. A fixed public
+        # champion_score is deliberately NOT used for the gate.
         with tempfile.TemporaryDirectory(prefix="wingnut-holdout-") as tmp:
             baseline_dir = Path(tmp) / "capsules" / capsule
             baseline_dir.mkdir(parents=True)
-            (baseline_dir / "submission.py").write_bytes(baseline_source)
-            (baseline_dir / "capsule.json").write_bytes(baseline_meta)
+            for name in _base_files(base_ref, f"capsules/{capsule}"):
+                (baseline_dir / name).write_bytes(_base_file(base_ref, f"capsules/{capsule}/{name}"))
+            if not (baseline_dir / "referee.py").exists():
+                # Only a base revision from before referees moved into capsule folders lacks one.
+                # Grade its submission with the candidate's referee so both sides share a grader.
+                shutil.copyfile(root / "capsules" / capsule / "referee.py", baseline_dir / "referee.py")
             for offset in offsets:
                 if offset == 0:
                     raise ValueError("Holdout offsets must be nonzero")

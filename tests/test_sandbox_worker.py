@@ -100,6 +100,7 @@ def _capsule_root(source: str) -> tempfile.TemporaryDirectory:
     cap = Path(tmp.name) / "capsules" / "CAP-003"
     cap.mkdir(parents=True)
     shutil.copy(REPO_ROOT / "capsules" / "CAP-003" / "capsule.json", cap / "capsule.json")
+    shutil.copy(REPO_ROOT / "capsules" / "CAP-003" / "referee.py", cap / "referee.py")
     (cap / "submission.py").write_text(source, encoding="utf-8")
     return tmp
 
@@ -324,12 +325,12 @@ class TestWorkerContainsEscapes(_SentinelMixin, unittest.TestCase):
             _evaluate(src)
         self.assertEqual(ctx.exception.code, errors.E_VERIFICATION_FAILED)  # it ran and returned data
 
-    def test_a_capsule_the_scorer_does_not_know_is_still_refused(self) -> None:
+    def test_a_capsule_folder_without_a_referee_is_refused(self) -> None:
         with _capsule_root("x = 1\n") as root:
             (Path(root) / "capsules" / "CAP-009").mkdir()
             shutil.copy(Path(root) / "capsules" / "CAP-003" / "capsule.json", Path(root) / "capsules" / "CAP-009" / "capsule.json")
             shutil.copy(Path(root) / "capsules" / "CAP-003" / "submission.py", Path(root) / "capsules" / "CAP-009" / "submission.py")
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(FileNotFoundError, "no referee.py"):
                 evaluate_capsule("CAP-009", repo_root=root)
 
 
@@ -476,6 +477,8 @@ class TestContainmentIsRecordedOnEveryResult(unittest.TestCase):
             return {"candidate_score": 90.0, "submission_sha256": "x", "containment": {"enforced": False}}
 
         with mock.patch.object(holdout_gate, "_base_file", return_value=b"{}"), mock.patch.object(
+            holdout_gate, "_base_files", return_value=["submission.py", "capsule.json", "referee.py"]
+        ), mock.patch.object(
             holdout_gate, "evaluate_capsule", side_effect=fake_evaluate
         ):
             with self.assertRaisesRegex(ValueError, "not scored under containment"):

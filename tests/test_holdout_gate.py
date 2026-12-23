@@ -19,6 +19,8 @@ class TestHoldoutGate(unittest.TestCase):
             return {"candidate_score": score, "submission_sha256": "same" if same_hash else ("base" if is_baseline else "candidate"),
                     "containment": {"enforced": True}}
         with patch.object(holdout_gate, "_base_file", side_effect=fake_base_file), patch.object(
+            holdout_gate, "_base_files", return_value=["submission.py", "capsule.json", "referee.py"]
+        ), patch.object(
             holdout_gate, "evaluate_capsule", side_effect=fake_evaluate
         ):
             return holdout_gate.compare_holdouts(self.root, "base-sha", [1, 77])
@@ -51,7 +53,9 @@ class TestHoldoutGate(unittest.TestCase):
             self._run_case({1: 0.0, 77: 100.0}, {1: 0.0, 77: 99.0})
 
     def test_public_offset_is_rejected(self):
-        with patch.object(holdout_gate, "_base_file", return_value=b"placeholder"):
+        with patch.object(holdout_gate, "_base_file", return_value=b"placeholder"), patch.object(
+            holdout_gate, "_base_files", return_value=["submission.py", "capsule.json", "referee.py"]
+        ):
             with self.assertRaisesRegex(ValueError, "nonzero"):
                 holdout_gate.compare_holdouts(self.root, "base-sha", [0])
 

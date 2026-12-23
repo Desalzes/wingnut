@@ -1,6 +1,6 @@
 """CAP-002 regression: evicted DDR5 entries must not retain stale DMA residency.
 
-This isolates the real nested _insert_ram function from runner.py using the AST,
+This isolates the real nested _insert_ram function from capsules/CAP-002/referee.py using the AST,
 without loading or executing any contributor submission.
 """
 from __future__ import annotations
@@ -11,7 +11,7 @@ from collections import OrderedDict
 from pathlib import Path
 from typing import Dict, Tuple
 
-RUNNER = Path(__file__).resolve().parents[1] / "wingnut_bench" / "runner.py"
+RUNNER = Path(__file__).resolve().parents[1] / "capsules" / "CAP-002" / "referee.py"
 
 
 def _load_ram_insert(environment: dict):

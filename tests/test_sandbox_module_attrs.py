@@ -60,6 +60,7 @@ def _evaluate_in_temp_capsule(source: str) -> None:
         cap = Path(tmp) / "capsules" / "CAP-003"
         cap.mkdir(parents=True)
         shutil.copy(REPO_ROOT / "capsules" / "CAP-003" / "capsule.json", cap / "capsule.json")
+        shutil.copy(REPO_ROOT / "capsules" / "CAP-003" / "referee.py", cap / "referee.py")
         (cap / "submission.py").write_text(source, encoding="utf-8")
         evaluate_capsule("CAP-003", repo_root=tmp)
 

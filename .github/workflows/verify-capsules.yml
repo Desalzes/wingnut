@@ -36,6 +36,11 @@ jobs:
               exit 1
             fi
           fi
+          # A referee is the grader. A PR that changes one is a verifier change, never a
+          # submission, so it is announced here and left to the maintainer to review and merge.
+          if echo "$CHANGED" | grep -Eq '^capsules/CAP-[0-9]{3}/(referee\.py|capsule\.json)$'; then
+            echo "::warning::This PR changes a capsule referee or capsule.json (grading code). Maintainer review required."
+          fi
 
       - name: Run unit tests and negative-control suite
         run: python3 -m unittest discover -s tests -v

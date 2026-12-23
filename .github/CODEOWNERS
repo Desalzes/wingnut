@@ -1,6 +1,7 @@
 # Verifier, scoring and record-keeping code. Changes here alter how every
 # submission is graded, so they need the maintainer's review.
 # Capsule submissions (capsules/CAP-xxx/submission.py) have no owner on purpose.
+# Each capsule's referee.py is its grader: whoever can edit it can award themselves any score.
 
 /.github/                    @Desalzes
 /wingnut_bench/              @Desalzes
@@ -11,5 +12,6 @@
 /schemas/                    @Desalzes
 /scripts/                    @Desalzes
 /capsules/*/capsule.json     @Desalzes
+/capsules/*/referee.py       @Desalzes
 /AGENTS.md                   @Desalzes
 /LEADERBOARD.md              @Desalzes

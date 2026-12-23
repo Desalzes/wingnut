@@ -7,6 +7,8 @@ and banned imports before a contributor `submission.py` is ever imported.
 from __future__ import annotations
 
 import ast
+import importlib
+import types
 from pathlib import Path
 from typing import List, Set
 
@@ -47,7 +49,35 @@ BANNED_DUNDER_ATTRS: Set[str] = {
     "__builtins__",
     "__loader__",
     "__spec__",
+    # Generic attribute lookup on a module object: `mod.__dict__["sys"]` and
+    # `mod.__getattribute__("sys")` reach the same objects as `mod.sys` while
+    # naming no banned attribute, so they would sidestep BANNED_MODULE_ATTRS.
+    "__dict__",
+    "__getattribute__",
 }
+
+
+def _module_valued_attrs() -> Set[str]:
+    """Names on the allowlisted modules that are themselves module objects.
+
+    `ALLOWED_MODULES` limits what a submission may *import*, not what it may
+    reach by attribute: `dataclasses.sys` is the real `sys`, and from there
+    `sys.modules["builtins"].open` needs no import and names no banned builtin.
+    The set is computed from the allowlist and the running interpreter, so an
+    alias a later Python adds is covered without editing this file.
+    """
+    found: Set[str] = set()
+    for mod_name in sorted(ALLOWED_MODULES):
+        mod = importlib.import_module(mod_name)
+        for attr in dir(mod):
+            if (attr.startswith("__") and attr.endswith("__")) or attr in ALLOWED_MODULES:
+                continue  # dunders have their own rule; allowlisted modules are importable anyway
+            if isinstance(getattr(mod, attr, None), types.ModuleType):
+                found.add(attr)
+    return found
+
+
+BANNED_MODULE_ATTRS: Set[str] = _module_valued_attrs()
 
 
 class SandboxViolationError(ValueError):
@@ -81,12 +111,24 @@ def validate_submission_file(path: Path | str, max_nonempty_lines: int = 250) ->
             mod = (node.module or "").split(".")[0]
             if node.level != 0 or mod not in ALLOWED_MODULES:
                 violations.append(f"Line {node.lineno}: Disallowed from-import '{node.module}'")
+            else:
+                for alias in node.names:
+                    if alias.name in BANNED_MODULE_ATTRS or alias.name == "*":
+                        violations.append(
+                            f"Line {node.lineno}: Disallowed from-import of module attribute "
+                            f"'{alias.name}' from '{node.module}'"
+                        )
         elif isinstance(node, ast.Call):
             if isinstance(node.func, ast.Name) and node.func.id in BANNED_CALL_NAMES:
                 violations.append(f"Line {node.lineno}: Disallowed builtin call '{node.func.id}()'")
         elif isinstance(node, ast.Attribute):
             if node.attr in BANNED_DUNDER_ATTRS:
                 violations.append(f"Line {node.lineno}: Disallowed dunder attribute '{node.attr}'")
+            elif node.attr in BANNED_MODULE_ATTRS:
+                violations.append(
+                    f"Line {node.lineno}: Disallowed module attribute '{node.attr}' "
+                    "(an allowed module must not be used to reach another module)"
+                )
         elif isinstance(node, ast.Name):
             if node.id in BANNED_DUNDER_ATTRS:
                 violations.append(f"Line {node.lineno}: Disallowed dunder identifier '{node.id}'")

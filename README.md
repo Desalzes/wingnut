@@ -50,7 +50,7 @@ To point an AI coding agent at an active challenge immediately, open your agent 
   - `EXP-003`: Proved projective Jacobian walks fail pseudorandom Z-invariance and showed a `B=256` FPGA BRAM ring + Bernstein-Yang `divsteps` cuts `secp256k1` field multiplies per step by `5.18x` vs. GPU `B=8`.
 - **Deep Documentation**: `CONTRIBUTING.md`, `REPRODUCIBILITY.md`, and eight technical specifications under `docs/` (`foundational-research.md`, `architecture-tracks.md`, `shared-architecture.md`, `ai-research-methodology.md`, `experimental-platform.md`, `funding-strategy.md`, `90-day-roadmap.md`, `first-experiments.md`).
 - **Ecosystem Lineage**: Linked to `https://github.com/Desalzes/Calc_Theory/issues/8`, `https://github.com/Desalzes/config-control-center/issues/13`, and `https://github.com/Desalzes/semaev-s3-zero-count`.
-- **Licensing**: `Apache-2.0` (software/simulators), `Solderpad Hardware License v2.1` (RTL/gateware), `CC-BY-4.0` (documentation).
+- **Licensing**: `Apache-2.0` (software/simulators), `Solderpad Hardware License v2.1` (RTL/gateware), `CC-BY-4.0` (documentation). `LICENSING.md` maps licences to paths; full texts are in `LICENSES/`.
 
 ---
 

@@ -63,6 +63,6 @@ AI-generated code is welcome when it comes with deterministic tests and passing 
 
 ## Licensing
 
-By opening a PR you license your contribution under the repository's licenses: `Apache-2.0` for software, simulators and scripts, `SHL-2.1` for RTL and gateware, `CC-BY-4.0` for documentation. Do not copy code from academic-only repositories (such as `CGRA-ME`) or proprietary vendor IP.
+By opening a PR you license your contribution under the repository's licenses: `Apache-2.0` for software, simulators and scripts, `SHL-2.1` for RTL and gateware, `CC-BY-4.0` for documentation. `LICENSING.md` says which licence covers which path, and the full text of each one is in `LICENSES/`. Do not copy code from academic-only repositories (such as `CGRA-ME`) or proprietary vendor IP.
 
 Points, co-authorship and bounties are described in `CHARTER.md`.

@@ -54,6 +54,34 @@ for _mod in sorted(ALLOWED_MODULES) + [
     __import__(_mod)
 
 
+# A codec module is imported from disk the first time it is used, and that open is
+# a forbidden syscall once the filter is on: `'x'.encode('cp1252')` would kill a
+# harmless submission. Load every standard codec now (about 60 ms).
+import codecs  # noqa: E402
+import encodings.aliases  # noqa: E402
+
+for _codec in sorted(set(encodings.aliases.aliases.values()) | {"idna", "punycode", "unicode_escape", "raw_unicode_escape", "utf_8_sig"}):
+    try:
+        codecs.lookup(_codec)
+    except LookupError:
+        pass
+
+
+def _audit(event, args):
+    """Refuse to open a file named like a pseudo-filename, e.g. `<string>`.
+
+    When text compiled in file mode has a syntax error, CPython opens the file named
+    by the code's filename to quote the offending line, and for exec'd text that name
+    is `<string>`. The open is only a courtesy and its failure is ignored, but with
+    the kernel filter on the syscall itself kills the worker, so a typo inside
+    exec'd text read as an escape attempt. CPython raises this audit event before it
+    makes the syscall and clears whatever the hook raises, so the SyntaxError comes
+    through intact. No real file is named `<...>`, so nothing legitimate is refused.
+    """
+    if event == "open" and args and isinstance(args[0], str) and args[0].startswith("<") and args[0].endswith(">"):
+        raise OSError("pseudo-filename")
+
+
 class SandboxRuntimeViolation(Exception):
     """Raised when a submission reaches a blocked builtin or import at runtime."""
 
@@ -247,6 +275,7 @@ def main() -> int:
     warnings.simplefilter("ignore")
     try:
         code = _compile_submission(task["source"], task["filename"])
+        sys.addaudithook(_audit)
         try:
             containment = _seccomp.install()
         except _seccomp.IsolationUnavailable as exc:

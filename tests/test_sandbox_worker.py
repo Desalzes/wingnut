@@ -175,6 +175,44 @@ class TestWorkerContainsEscapes(_SentinelMixin, unittest.TestCase):
                 _evaluate(src)
         self.assertEqual(ctx.exception.code, errors.E_TIMEOUT)
 
+    def test_a_syntax_error_in_exec_text_is_an_ordinary_failure_not_an_escape(self) -> None:
+        """CPython opens `<string>` to quote the bad line; that open used to kill the worker."""
+        src = (
+            "import dataclasses\n"
+            "def synthesize_lut4_netlist(num_vars, output_anf):\n"
+            "    b = dataclasses._FuncBuilder({})\n"
+            "    b.add_fn('f', ['self'], ['return 1'])\n"  # unindented body: IndentationError inside exec
+            "    class T: pass\n"
+            "    b.add_fns_to_class(T)\n"
+            "    return [], [0] * 6\n"
+        ) if hasattr(__import__("dataclasses"), "_FuncBuilder") else (
+            "import dataclasses\n"
+            "def synthesize_lut4_netlist(num_vars, output_anf):\n"
+            "    dataclasses._create_fn('f', ['self'], ['return 1'], globals={}) if False else None\n"
+            "    return [], [0] * 6\n"
+        )
+        with self.assertRaises(CapsuleEvaluationError) as ctx:
+            _evaluate(src, static_guard=False)
+        if hasattr(__import__("dataclasses"), "_FuncBuilder"):
+            self.assertEqual(ctx.exception.code, errors.E_SUBMISSION_ERROR)
+            self.assertIn("IndentationError", str(ctx.exception))
+        self.assertNotEqual(ctx.exception.code, errors.E_SANDBOX_VIOLATION)
+
+    def test_a_syntax_error_hides_nothing_and_a_real_open_is_still_killed(self) -> None:
+        """The pseudo-filename carve-out must not become a way to read a real file."""
+        src = f"raise RuntimeError(len.__self__.open({str(self.secret)!r}).read())\n"
+        with self.assertRaises(SandboxViolationError):
+            _evaluate(src, static_guard=False)
+
+    def test_codecs_that_load_lazily_do_not_kill_an_ordinary_submission(self) -> None:
+        src = (
+            "x = 'abc'.encode('cp1252') + 'abc'.encode('idna') + 'abc'.encode('utf-16')\n"
+            "def synthesize_lut4_netlist(num_vars, output_anf):\n    return [], [0] * 6\n"
+        )
+        with self.assertRaises(CapsuleEvaluationError) as ctx:
+            _evaluate(src)
+        self.assertEqual(ctx.exception.code, errors.E_VERIFICATION_FAILED)  # it ran to the end
+
     def test_a_memory_hog_hits_the_address_space_limit(self) -> None:
         src = "big = bytearray(2 * 1024 ** 3)\ndef synthesize_lut4_netlist(num_vars, output_anf):\n    return [], []\n"
         with self.assertRaises(CapsuleEvaluationError) as ctx:

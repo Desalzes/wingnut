@@ -94,8 +94,10 @@ def _run_in_worker(task: Dict[str, Any], timeout_s: Optional[float] = None) -> D
         if rc == -signal.SIGSYS:
             _raise_evaluation_error(
                 errors.E_SANDBOX_VIOLATION,
-                "the kernel killed the worker for a forbidden system call "
-                "(opening a path, starting a program, networking or changing a file)",
+                "the kernel killed the worker for a forbidden system call while it was running the "
+                "submission (opening a path, starting a program, networking or changing a file). "
+                "Code that does one of those is the usual cause. If yours does not, this is a bug in "
+                "the scorer: report it with the submission",
             )
         if rc in (-getattr(signal, "SIGXCPU", 24), -signal.SIGKILL):
             raise CapsuleEvaluationError(errors.E_TIMEOUT, f"worker hit its CPU limit (exit {rc})")

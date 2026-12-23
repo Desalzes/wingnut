@@ -12,6 +12,8 @@ import types
 from pathlib import Path
 from typing import List, Set
 
+from .errors import E_SANDBOX_VIOLATION, CapsuleEvaluationError
+
 ALLOWED_MODULES: Set[str] = {
     "math",
     "typing",
@@ -80,8 +82,11 @@ def _module_valued_attrs() -> Set[str]:
 BANNED_MODULE_ATTRS: Set[str] = _module_valued_attrs()
 
 
-class SandboxViolationError(ValueError):
+class SandboxViolationError(CapsuleEvaluationError, ValueError):
     """Raised when a capsule submission violates static AST safety rules."""
+
+    def __init__(self, message: str) -> None:
+        super().__init__(E_SANDBOX_VIOLATION, message)
 
 
 def validate_submission_file(path: Path | str, max_nonempty_lines: int = 250) -> List[str]:

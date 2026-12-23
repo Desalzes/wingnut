@@ -16,13 +16,87 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import os
 import random
+import signal
+import subprocess
+import sys
 import time
 from collections import OrderedDict
 from pathlib import Path
-from typing import Any, Dict, List, Set, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
-from .sandbox_guard import assert_safe_submission
+from . import errors
+from .errors import CapsuleEvaluationError
+from .sandbox_guard import SandboxViolationError, assert_safe_submission
+
+CAP001_MAX_NODES = 4000
+CAP003_MAX_LUTS = 2000
+# Wall-clock ceiling for one worker, startup included. The 5.0 s budgets inside
+# the verifiers time only the submission's own call; this is the kill switch.
+WORKER_TIMEOUT_S = 10.0
+_WORKER_PATH = Path(__file__).resolve().parent / "_worker.py"
+_RESULT_MARKER = "@@WINGNUT_WORKER_RESULT@@"
+# Run the submission inside the scorer's own process, with no worker and no
+# kernel filter. Only for a file you wrote or fully trust.
+UNSAFE_NO_WORKER_ENV = "WINGNUT_UNSAFE_NO_WORKER"
+
+
+def _raise_evaluation_error(code: str, message: str) -> None:
+    if code == errors.E_SANDBOX_VIOLATION:
+        raise SandboxViolationError(message)
+    raise CapsuleEvaluationError(code, message)
+
+
+def _run_in_worker(task: Dict[str, Any], timeout_s: Optional[float] = None) -> Dict[str, Any]:
+    """Run one untrusted submission in an isolated `python3 -I -B` subprocess.
+
+    The child lowers its own rlimits, loads a kernel syscall filter and uses
+    restricted builtins; this parent enforces the hard wall-clock limit and
+    never imports the submission.
+    """
+    if timeout_s is None:
+        timeout_s = WORKER_TIMEOUT_S
+    task = dict(task)
+    task.setdefault("cpu_seconds", max(1, int(timeout_s) - 2))
+    env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LC_ALL": "C.UTF-8"}
+    try:
+        proc = subprocess.run(
+            [sys.executable, "-I", "-B", str(_WORKER_PATH)],
+            input=json.dumps(task),
+            capture_output=True,
+            text=True,
+            timeout=timeout_s,
+            env=env,
+            cwd=str(_WORKER_PATH.parent),
+        )
+    except subprocess.TimeoutExpired:
+        raise CapsuleEvaluationError(
+            errors.E_TIMEOUT, f"submission exceeded the {timeout_s:.1f}s wall-clock limit"
+        ) from None
+
+    reply: Optional[Dict[str, Any]] = None
+    for line in reversed(proc.stdout.splitlines()):
+        if line.startswith(_RESULT_MARKER):
+            reply = json.loads(line[len(_RESULT_MARKER):])
+            break
+    if reply is None:
+        rc = proc.returncode
+        if rc == -signal.SIGSYS:
+            _raise_evaluation_error(
+                errors.E_SANDBOX_VIOLATION,
+                "the kernel killed the worker for a forbidden system call "
+                "(opening a path, starting a program, networking or changing a file)",
+            )
+        if rc in (-getattr(signal, "SIGXCPU", 24), -signal.SIGKILL):
+            raise CapsuleEvaluationError(errors.E_TIMEOUT, f"worker hit its CPU limit (exit {rc})")
+        if rc == -signal.SIGSEGV or "MemoryError" in proc.stderr:
+            raise CapsuleEvaluationError(errors.E_RESOURCE_LIMIT, f"worker exceeded a resource limit (exit {rc})")
+        tail = proc.stderr.strip().splitlines()[-1:] or ["no output"]
+        raise CapsuleEvaluationError(errors.E_WORKER_CRASH, f"worker exited {rc} without a result: {tail[0][:300]}")
+    if not reply.get("ok"):
+        _raise_evaluation_error(reply.get("code", errors.E_WORKER_CRASH), reply.get("error", "unknown error"))
+    return reply["payload"]
 
 
 def _load_submission_module(sub_path: Path, max_lines: int = 250) -> Any:
@@ -46,6 +120,11 @@ def _verify_and_score_cap001(module: Any, cap_meta: Dict[str, Any]) -> Dict[str,
     t0 = time.perf_counter()
     nodes, outputs = module.build_mul16_circuit()
     elapsed_s = time.perf_counter() - t0
+    return _score_cap001_circuit(nodes, outputs, elapsed_s)
+
+
+def _score_cap001_circuit(nodes: Any, outputs: Any, elapsed_s: float) -> Dict[str, Any]:
+    """Verify and score a CAP-001 bilinear DAG given as plain data (no submission code runs here)."""
     if elapsed_s > 5.0:
         raise TimeoutError(f"build_mul16_circuit() took {elapsed_s:.2f}s > 5.0s limit")
 
@@ -487,6 +566,17 @@ def _verify_and_score_cap003(
         num_vars, [list(terms) for terms in output_anf]
     )
     elapsed_s = time.perf_counter() - t0
+    return _score_cap003_netlist(num_vars, output_anf, luts, out_wires, elapsed_s)
+
+
+def _score_cap003_netlist(
+    num_vars: int,
+    output_anf: List[List[Tuple[int, ...]]],
+    luts: Any,
+    out_wires: Any,
+    elapsed_s: float,
+) -> Dict[str, Any]:
+    """Verify and score a CAP-003 LUT4 netlist given as plain data (no submission code runs here)."""
     if elapsed_s > 5.0:
         raise TimeoutError(f"synthesize_lut4_netlist() exceeded 5.0s limit ({elapsed_s:.2f}s)")
 
@@ -570,6 +660,65 @@ def _verify_and_score_cap003(
 # ---------------------------------------------------------------------------
 # Public Dispatcher & Leaderboard Generator
 # ---------------------------------------------------------------------------
+def _evaluate_in_process(
+    capsule_id: str, meta: Dict[str, Any], sub_path: Path, holdout_seed_offset: int
+) -> Dict[str, Any]:
+    """UNSAFE: import the submission into this process. Only behind UNSAFE_NO_WORKER_ENV."""
+    print(
+        f"WARNING: {UNSAFE_NO_WORKER_ENV}=1, running {capsule_id} submission inside the scorer "
+        "process with no worker and no kernel filter",
+        file=sys.stderr,
+    )
+    module = _load_submission_module(sub_path, max_lines=meta.get("max_nonempty_lines", 250))
+    seed_base = 20261216 + holdout_seed_offset
+    if capsule_id == "CAP-001":
+        return _verify_and_score_cap001(module, meta)
+    if capsule_id == "CAP-002":
+        return _verify_and_score_cap002(module, meta, seed_base=seed_base)
+    if capsule_id == "CAP-003":
+        return _verify_and_score_cap003(module, meta, seed_base=seed_base)
+    raise ValueError(f"Unknown capsule_id: {capsule_id}")
+
+
+def _evaluate_isolated(
+    capsule_id: str,
+    meta: Dict[str, Any],
+    sub_path: Path,
+    sub_bytes: bytes,
+    holdout_seed_offset: int,
+) -> Dict[str, Any]:
+    """Statically check, then run the submission out-of-process and score its output."""
+    if capsule_id not in ("CAP-001", "CAP-002", "CAP-003"):
+        raise ValueError(f"Unknown capsule_id: {capsule_id}")
+    assert_safe_submission(sub_path, max_nonempty_lines=meta.get("max_nonempty_lines", 250))
+    task: Dict[str, Any] = {
+        "capsule_id": capsule_id,
+        "source": sub_bytes.decode("utf-8"),
+        "filename": str(sub_path),
+        "module_name": f"wingnut_sub_{capsule_id.lower().replace('-', '_')}",
+    }
+    seed_base = 20261216 + holdout_seed_offset
+    try:
+        if capsule_id == "CAP-001":
+            out = _run_in_worker(task)
+            nodes = [tuple(n) if isinstance(n, list) else n for n in out["nodes"]]
+            return _score_cap001_circuit(nodes, list(out["outputs"]), float(out["elapsed_s"]))
+        if capsule_id == "CAP-002":
+            task.update(meta=meta, seed_base=seed_base)
+            return _run_in_worker(task)
+        num_vars, output_anf = _generate_cap003_anf_target(seed_base)
+        task.update(num_vars=num_vars, output_anf=[[list(m) for m in terms] for terms in output_anf])
+        out = _run_in_worker(task)
+        luts = [tuple(g) if isinstance(g, list) else g for g in out["luts"]]
+        return _score_cap003_netlist(num_vars, output_anf, luts, list(out["out_wires"]), float(out["elapsed_s"]))
+    except TimeoutError as exc:
+        raise CapsuleEvaluationError(errors.E_TIMEOUT, str(exc)) from None
+    except ValueError as exc:
+        if isinstance(exc, CapsuleEvaluationError):
+            raise
+        raise CapsuleEvaluationError(errors.E_VERIFICATION_FAILED, str(exc)) from None
+
+
 def evaluate_capsule(
     capsule_id: str,
     repo_root: Path | str = ".",
@@ -583,17 +732,13 @@ def evaluate_capsule(
         raise FileNotFoundError(f"Capsule {capsule_id} missing capsule.json or submission.py")
 
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
-    sub_sha256 = hashlib.sha256(sub_path.read_bytes()).hexdigest()
-    module = _load_submission_module(sub_path, max_lines=meta.get("max_nonempty_lines", 250))
+    sub_bytes = sub_path.read_bytes()
+    sub_sha256 = hashlib.sha256(sub_bytes).hexdigest()
 
-    if capsule_id == "CAP-001":
-        res = _verify_and_score_cap001(module, meta)
-    elif capsule_id == "CAP-002":
-        res = _verify_and_score_cap002(module, meta, seed_base=20261216 + holdout_seed_offset)
-    elif capsule_id == "CAP-003":
-        res = _verify_and_score_cap003(module, meta, seed_base=20261216 + holdout_seed_offset)
+    if os.environ.get(UNSAFE_NO_WORKER_ENV) == "1":
+        res = _evaluate_in_process(capsule_id, meta, sub_path, holdout_seed_offset)
     else:
-        raise ValueError(f"Unknown capsule_id: {capsule_id}")
+        res = _evaluate_isolated(capsule_id, meta, sub_path, sub_bytes, holdout_seed_offset)
 
     champ = float(meta["champion_score"])
     score = float(res["score"])

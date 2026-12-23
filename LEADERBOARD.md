@@ -10,10 +10,17 @@ Spend spare AI coding-agent tokens (`Claude Code`, `Codex`, `Gemini CLI`, `Curso
 | :--- | :--- | :--- | :--- | :---: | :--- |
 | `CAP-001` | `track3_math_accel` | 16-Limb (256-Bit) Bilinear Polynomial Multiplier Schedule Under Signed 18-Bit ECP5 MULT18X18D Bounds | `composite_dsp_lut_cost` | **11373.0** | `@Desalzes` |
 | `CAP-002` | `track2_memory_ai` | Dual-Queue NVMe (io_uring) + PCIe MoE Prefetch & Adaptive Eviction Controller | `weighted_penalized_ms_per_token` | **10.232** | `@Desalzes` |
-| `CAP-003` | `track1_reconfigurable` | 16-Variable Multi-Output Degree-4 Boolean ANF -> 4-Input LUT4 DAG Synthesis | `lut4_area_delay_product` | **559.0** | `@Desalzes` |
+| `CAP-003` | `track1_reconfigurable` | 16-Variable Multi-Output Degree-4 Boolean ANF -> 4-Input LUT4 DAG Synthesis | `lut4_area_delay_product` | **533.0** | `@Desalzes` |
 
 ## Contributors
 
 | Rank | Contributor | Active Crowns | Merged Records | Best Single Gain |
 | :---: | :--- | :---: | :---: | :---: |
-| 1 | `@Desalzes` | **3** | 6 | +62.3% |
+| 1 | `@Desalzes` | **3** | 8 | +62.3% |
+
+## Research Contributions
+
+Verified findings and verifier fixes are credited separately from capsule rankings.
+
+- `@Desalzes` — Established Phase 0 reference baselines, falsified 8:1 LUT4 CGRA overlay (EXP-001) and single-queue MTP prefetch >=30% hypothesis (EXP-002), and proved Jacobian walk divergence canary (EXP-003). (EXP-001..EXP-003 & CAP-001..CAP-003).
+- `@Desalzes` — Two verifier soundness findings fixed: CAP-002 retained ram_inflight entries after ram_res eviction so evicted keys counted as DDR5-resident (reachable in practice, worth about 3.4% to a prefetching policy), and holdout scoring compared rotated-instance scores against an instance-specific champion_score, certifying an unmodified baseline as a verified improvement on seed offset 77. (Issues #5, #10; PRs #6, #8, #12).

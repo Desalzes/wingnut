@@ -18,7 +18,7 @@ Instead of asking contributors to write speculative design docs, Wingnut package
 
 ### Leaderboard & Future Rewards (`LEADERBOARD.md`)
 
-Every merged PR that beats a capsule's current champion by `>= 2.0%` is logged in `results/leaderboard.json` and credited on [`LEADERBOARD.md`](LEADERBOARD.md) alongside your GitHub handle and verified score.
+Every merged PR that beats a capsule's current champion by `>= 2.0%` is logged in `results/leaderboard.json` and credited on [`LEADERBOARD.md`](LEADERBOARD.md) alongside your GitHub handle and verified score. Verified research findings and verifier fixes are credited separately without affecting capsule rankings.
 
 Right now Wingnut is purely an open benchmark and scoreboard--there are no bounties, points, or funding pledges attached. If the project gets enough real traffic and active contributors, I plan to add a concrete reward system later.
 
@@ -41,7 +41,7 @@ To point an AI coding agent at an active challenge immediately, open your agent 
 - **Active Challenge Capsules** (`LEADERBOARD.md`, `AGENTS.md`):
   - `CAP-001` (*Track 3*): 16-limb (256-bit) bilinear polynomial multiplier schedule bounded to physical signed 18-bit Lattice ECP5 `MULT18X18D` inputs (current champion: `11373.0` cost, `92` DSP18 muls).
   - `CAP-002` (*Track 2*): Dual-queue `NVMe (io_uring) -> DDR5 -> VRAM` MoE prefetch and adaptive eviction controller across skewed, phase-shift, and uniform routing (`10.2320` weighted penalized ms/tok).
-  - `CAP-003` (*Track 1*): 16-variable multi-output degree-4 Boolean ANF -> 4-input `LUT4` DAG synthesis formally verified across all `65,536` truth-table rows (`559.0` area-delay score).
+  - `CAP-003` (*Track 1*): 16-variable multi-output degree-4 Boolean ANF -> 4-input `LUT4` DAG synthesis formally verified across all `65,536` truth-table rows (`533.0` area-delay score).
 - **Phase 0 Research Findings** (`EXECUTIVE_SUMMARY.md`, `docs/first-experiments.md`):
   - `EXP-001`: Falsified `8:1` crossbar LUT4 CGRA overlays (`0.76x` SWAR efficiency) while confirming compile-time bitstream specialization (`6.08x` SWAR on streaming batches).
   - `EXP-002`: Falsified single-queue MTP prefetching against a `>= 30%` stall-reduction bar (`19.51%` achieved due to cold-NVMe floor and mispredicted PCIe pollution), motivating `CAP-002`.

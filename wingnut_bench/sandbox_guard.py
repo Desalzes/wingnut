@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import ast
 import importlib
+import re
 import types
 from pathlib import Path
 from typing import List, Set
@@ -40,6 +41,9 @@ BANNED_CALL_NAMES: Set[str] = {
     "delattr",
     "input",
     "breakpoint",
+    "help",
+    "exit",
+    "quit",
 }
 
 BANNED_DUNDER_ATTRS: Set[str] = {
@@ -57,6 +61,35 @@ BANNED_DUNDER_ATTRS: Set[str] = {
     "__dict__",
     "__getattribute__",
 }
+
+# Every other dunder attribute is refused too: dunder traversal (`len.__self__`,
+# `x.__class__`, `e.__traceback__`) is how sandboxed Python reaches object
+# internals, and a submission has no need of them. The few below are harmless
+# and ordinary (`super().__init__()`, `cls.__name__`).
+ALLOWED_DUNDER_ATTRS: Set[str] = {"__init__", "__name__", "__qualname__", "__doc__"}
+
+# The only dunder names a submission may reference as a bare identifier.
+ALLOWED_DUNDER_NAMES: Set[str] = {"__name__", "__slots__", "__all__"}
+
+# Frame, generator, coroutine, traceback and code-object introspection. Any of
+# these hands untrusted code a path back to the evaluator's frames, locals and
+# builtins; `e.__traceback__.tb_frame.f_back.f_locals[...]` can rewrite a
+# simulator's own variables, so a CAP-002 policy could forge its score.
+BANNED_INTROSPECTION_ATTRS: Set[str] = {
+    "gi_frame", "gi_code", "gi_yieldfrom",
+    "cr_frame", "cr_code", "cr_await",
+    "ag_frame", "ag_code", "ag_await",
+    "f_globals", "f_builtins", "f_locals", "f_back", "f_code", "f_generator",
+    "tb_frame", "tb_next",
+    "co_consts", "co_code", "co_names",
+}
+
+# A str.format field that walks into a dunder attribute, e.g. "{0.__class__}".
+_FORMAT_DUNDER = re.compile(r"\{[^{}]*__")
+
+
+def _is_dunder(name: str) -> bool:
+    return len(name) > 4 and name.startswith("__") and name.endswith("__")
 
 
 def _module_valued_attrs() -> Set[str]:
@@ -131,8 +164,10 @@ def validate_submission_file(path: Path | str, max_nonempty_lines: int = 250) ->
                             f"'{alias.name}' from '{node.module}'"
                         )
         elif isinstance(node, ast.Attribute):
-            if node.attr in BANNED_DUNDER_ATTRS:
+            if node.attr in BANNED_DUNDER_ATTRS or (_is_dunder(node.attr) and node.attr not in ALLOWED_DUNDER_ATTRS):
                 violations.append(f"Line {node.lineno}: Disallowed dunder attribute '{node.attr}'")
+            elif node.attr in BANNED_INTROSPECTION_ATTRS:
+                violations.append(f"Line {node.lineno}: Disallowed introspection attribute '{node.attr}'")
             elif node.attr in BANNED_MODULE_ATTRS and id(node) not in call_or_store:
                 violations.append(
                     f"Line {node.lineno}: Disallowed module attribute '{node.attr}' "
@@ -143,8 +178,11 @@ def validate_submission_file(path: Path | str, max_nonempty_lines: int = 250) ->
             # `g = getattr` alias a banned builtin without calling it by name.
             if node.id in BANNED_CALL_NAMES:
                 violations.append(f"Line {node.lineno}: Disallowed builtin reference '{node.id}'")
-            elif node.id in BANNED_DUNDER_ATTRS:
+            elif node.id in BANNED_DUNDER_ATTRS or (_is_dunder(node.id) and node.id not in ALLOWED_DUNDER_NAMES):
                 violations.append(f"Line {node.lineno}: Disallowed dunder identifier '{node.id}'")
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+            if _FORMAT_DUNDER.search(node.value):
+                violations.append(f"Line {node.lineno}: Disallowed dunder format field in string literal")
 
     return violations
 

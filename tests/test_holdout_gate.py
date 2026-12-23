@@ -16,7 +16,8 @@ class TestHoldoutGate(unittest.TestCase):
         def fake_evaluate(capsule, root, holdout_seed_offset=0):
             is_baseline = Path(root) != self.root
             score = baseline[holdout_seed_offset] if is_baseline else candidate[holdout_seed_offset]
-            return {"candidate_score": score, "submission_sha256": "same" if same_hash else ("base" if is_baseline else "candidate")}
+            return {"candidate_score": score, "submission_sha256": "same" if same_hash else ("base" if is_baseline else "candidate"),
+                    "containment": {"enforced": True}}
         with patch.object(holdout_gate, "_base_file", side_effect=fake_base_file), patch.object(
             holdout_gate, "evaluate_capsule", side_effect=fake_evaluate
         ):

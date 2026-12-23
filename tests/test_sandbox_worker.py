@@ -3,7 +3,7 @@
 Every exploit here passes the static AST guard on purpose: the point is what
 stops it once it is running. Each one is run twice. With the worker it must die
 with E_SANDBOX_VIOLATION and never see the sentinel. With the worker bypassed
-(`WINGNUT_UNSAFE_NO_WORKER=1`) the same file must read the sentinel, which is
+(`WINGNUT_UNSAFE_NO_SANDBOX=1`) the same file must read the sentinel, which is
 what shows these tests would fail if there were no containment at all.
 """
 
@@ -13,6 +13,7 @@ import contextlib
 import io
 import os
 import platform
+import re
 import shutil
 import signal
 import subprocess
@@ -22,7 +23,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from wingnut_bench import errors, evaluate_capsule, runner
+from wingnut_bench import errors, evaluate_capsule, holdout_gate, runner
+from wingnut_bench.__main__ import main as wingnut_main
 from wingnut_bench import _seccomp
 from wingnut_bench.errors import CapsuleEvaluationError
 from wingnut_bench.sandbox_guard import SandboxViolationError, validate_submission_file
@@ -30,8 +32,10 @@ from wingnut_bench.sandbox_guard import SandboxViolationError, validate_submissi
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SENTINEL = "SENTINEL-d41d8cd98f00b204e9800998ecf8427e"
 
-LINUX_X86_64 = sys.platform.startswith("linux") and platform.machine() == "x86_64"
-needs_kernel_filter = unittest.skipUnless(LINUX_X86_64, "kernel syscall filter is Linux x86_64 only")
+LINUX = sys.platform.startswith("linux")
+needs_kernel_filter = unittest.skipUnless(
+    LINUX and platform.machine() in _seccomp.ARCHES, "kernel syscall filter is Linux x86_64 and aarch64 only"
+)
 
 # `{path}` is a file the test created. Each snippet reads it by a route that never
 # names `open` and never imports a banned module, so the static guard passes it.
@@ -82,9 +86,19 @@ def _capsule_root(source: str) -> tempfile.TemporaryDirectory:
     return tmp
 
 
-def _evaluate(source: str):
+def _evaluate(source: str, static_guard: bool = True):
+    """Score `source` as CAP-003. `static_guard=False` switches the AST layer off ON PURPOSE.
+
+    The containment tests need the exploit to reach the worker, and the static
+    guard now rejects most of these spellings before anything runs. Without this
+    switch a test could pass because the first layer caught the exploit while
+    saying nothing about the second.
+    """
     with _capsule_root(source) as root, contextlib.redirect_stderr(io.StringIO()):
-        return evaluate_capsule("CAP-003", repo_root=root)
+        if static_guard:
+            return evaluate_capsule("CAP-003", repo_root=root)
+        with mock.patch.object(runner, "assert_safe_submission", lambda *a, **k: None):
+            return evaluate_capsule("CAP-003", repo_root=root)
 
 
 class _SentinelMixin:
@@ -97,29 +111,33 @@ class _SentinelMixin:
 
 @needs_kernel_filter
 class TestWorkerContainsEscapes(_SentinelMixin, unittest.TestCase):
-    def test_each_exploit_passes_the_static_guard(self) -> None:
-        """If the guard caught these, the worker would not be what these tests prove."""
+    def test_the_static_guard_stops_every_exploit_that_needs_a_dunder_or_frame_attribute(self) -> None:
+        """First layer. The exec-helper route names neither, so only the kernel stops it."""
         for label, src in EXPLOITS.items():
             with self.subTest(route=label), tempfile.TemporaryDirectory() as tmp:
                 p = Path(tmp) / "submission.py"
                 p.write_text(src.format(path=str(self.secret)), encoding="utf-8")
-                self.assertEqual(validate_submission_file(p), [])
+                violations = validate_submission_file(p)
+                if "private helper" in label:
+                    self.assertEqual(violations, [], "this route is meant to reach the worker unseen")
+                else:
+                    self.assertTrue(violations, f"static guard accepted: {label}")
 
     def test_worker_kills_each_exploit_with_sandbox_violation(self) -> None:
         for label, src in EXPLOITS.items():
             with self.subTest(route=label):
                 with self.assertRaises(SandboxViolationError) as ctx:
-                    _evaluate(src.format(path=str(self.secret)))
+                    _evaluate(src.format(path=str(self.secret)), static_guard=False)
                 self.assertEqual(ctx.exception.code, errors.E_SANDBOX_VIOLATION)
                 self.assertNotIn(SENTINEL, str(ctx.exception))
 
     def test_control_without_the_worker_each_exploit_reads_the_file(self) -> None:
         """The control: remove the containment and the very same files leak the sentinel."""
-        with mock.patch.dict(os.environ, {runner.UNSAFE_NO_WORKER_ENV: "1"}):
+        with mock.patch.dict(os.environ, {runner.UNSAFE_NO_SANDBOX_ENV: "1"}):
             for label, src in EXPLOITS.items():
                 with self.subTest(route=label):
                     with self.assertRaises(RuntimeError) as ctx:
-                        _evaluate(src.format(path=str(self.secret)))
+                        _evaluate(src.format(path=str(self.secret)), static_guard=False)
                     self.assertIn(SENTINEL, str(ctx.exception))
 
     def test_a_submission_cannot_write_a_file(self) -> None:
@@ -129,15 +147,15 @@ class TestWorkerContainsEscapes(_SentinelMixin, unittest.TestCase):
             "f.write('x')\nf.close()\n"
         )
         with self.assertRaises(SandboxViolationError):
-            _evaluate(src)
+            _evaluate(src, static_guard=False)
         self.assertFalse(target.exists())
 
     def test_control_without_the_worker_the_same_write_succeeds(self) -> None:
         target = Path(self._dir.name) / "written.txt"
         src = f"f = len.__self__.open({str(target)!r}, 'w')\nf.write('x')\nf.close()\n"
-        with mock.patch.dict(os.environ, {runner.UNSAFE_NO_WORKER_ENV: "1"}):
+        with mock.patch.dict(os.environ, {runner.UNSAFE_NO_SANDBOX_ENV: "1"}):
             with self.assertRaises(Exception):
-                _evaluate(src)  # no solver is defined, so scoring fails, but the write already happened
+                _evaluate(src, static_guard=False)  # no solver is defined, so scoring fails, but the write already happened
         self.assertTrue(target.exists())
 
     def test_a_submission_cannot_spawn_a_process(self) -> None:
@@ -147,7 +165,7 @@ class TestWorkerContainsEscapes(_SentinelMixin, unittest.TestCase):
             f"o.system('echo hi > {marker}')\n"
         )
         with self.assertRaises(CapsuleEvaluationError):
-            _evaluate(src)
+            _evaluate(src, static_guard=False)
         self.assertFalse(marker.exists())
 
     def test_an_infinite_loop_is_killed_not_waited_for(self) -> None:
@@ -156,6 +174,12 @@ class TestWorkerContainsEscapes(_SentinelMixin, unittest.TestCase):
             with self.assertRaises(CapsuleEvaluationError) as ctx:
                 _evaluate(src)
         self.assertEqual(ctx.exception.code, errors.E_TIMEOUT)
+
+    def test_a_memory_hog_hits_the_address_space_limit(self) -> None:
+        src = "big = bytearray(2 * 1024 ** 3)\ndef synthesize_lut4_netlist(num_vars, output_anf):\n    return [], []\n"
+        with self.assertRaises(CapsuleEvaluationError) as ctx:
+            _evaluate(src)
+        self.assertEqual(ctx.exception.code, errors.E_RESOURCE_LIMIT)
 
     def test_printing_a_forged_result_line_does_not_forge_a_result(self) -> None:
         forged = (
@@ -203,13 +227,19 @@ class TestWorkerContainsEscapes(_SentinelMixin, unittest.TestCase):
                 evaluate_capsule("CAP-009", repo_root=root)
 
 
-@needs_kernel_filter
+NATIVE = platform.machine()
+needs_native_filter = unittest.skipUnless(
+    LINUX and NATIVE in _seccomp.ARCHES, "the kernel filter runs on Linux x86_64 and aarch64"
+)
+
+
+@needs_native_filter
 class TestKernelFilterPerSyscall(unittest.TestCase):
     """Install the filter in a throwaway child and call each denied syscall directly."""
 
     CHILD = (
         "import ctypes, resource, sys\n"
-        "resource.setrlimit(resource.RLIMIT_CORE, (0, 0))\n"  # the worker does this too; a core dump costs ~1s
+        "resource.setrlimit(resource.RLIMIT_CORE, (0, 0))\n"
         "sys.path.insert(0, {root!r})\n"
         "from wingnut_bench import _seccomp\n"
         "libc = ctypes.CDLL(None)\n"
@@ -223,38 +253,153 @@ class TestKernelFilterPerSyscall(unittest.TestCase):
         return subprocess.run([sys.executable, "-I", "-B", "-c", code], capture_output=True, text=True, timeout=30)
 
     def test_every_denied_syscall_kills_the_process_with_sigsys(self) -> None:
-        for name, nr in sorted(_seccomp.DENIED_SYSCALLS.items()):
+        denied = _seccomp.ARCHES[NATIVE][1]
+        for name in ("open", "openat", "openat2", "open_by_handle_at", "name_to_handle_at", "execveat",
+                     "clone", "clone3", "ptrace", "process_vm_readv", "process_vm_writev"):
+            if name in ("open",) and NATIVE == "aarch64":
+                continue  # aarch64 has no plain open; only the *at forms exist
+            self.assertIn(name, denied, f"{name} must be on the denylist")
+        for name, nr in sorted(denied.items()):
             with self.subTest(syscall=name):
                 proc = self._run(f"libc.syscall({nr}, 0, 0, 0, 0, 0, 0)")
                 self.assertEqual(proc.returncode, -signal.SIGSYS, f"{name} was not stopped: {proc.stdout!r}")
                 self.assertNotIn("SURVIVED", proc.stdout)
 
+    @unittest.skipUnless(NATIVE == "x86_64", "the x32 number space exists only on x86_64")
     def test_the_x32_abi_cannot_be_used_to_dodge_the_denylist(self) -> None:
         proc = self._run(f"libc.syscall({0x40000000 | 257}, 0, 0, 0, 0, 0, 0)")  # x32 openat
         self.assertEqual(proc.returncode, -signal.SIGSYS)
 
     def test_ordinary_syscalls_still_work_after_the_filter(self) -> None:
-        proc = self._run("assert libc.syscall(39) > 0; x = [i * i for i in range(10000)]")  # getpid
+        getpid = 39 if NATIVE == "x86_64" else 172
+        proc = self._run(f"assert libc.syscall({getpid}) > 0; x = [i * i for i in range(10000)]")
         self.assertEqual(proc.returncode, 0)
         self.assertIn("SURVIVED", proc.stdout)
 
-    def test_the_syscall_table_matches_the_kernel_header_when_it_is_present(self) -> None:
+    def test_install_reports_what_it_enforced(self) -> None:
+        code = (
+            "import json, resource, sys\n"
+            "resource.setrlimit(resource.RLIMIT_CORE, (0, 0))\n"
+            f"sys.path.insert(0, {str(REPO_ROOT)!r})\n"
+            "from wingnut_bench import _seccomp\n"
+            "print(json.dumps(_seccomp.install()))\n"
+        )
+        out = subprocess.run([sys.executable, "-I", "-B", "-c", code], capture_output=True, text=True, timeout=30)
+        import json
+
+        report = json.loads(out.stdout)
+        self.assertEqual(report["kernel_filter"], "seccomp-bpf")
+        self.assertEqual(report["arch"], NATIVE)
+        self.assertEqual(report["denied_syscalls"], len(_seccomp.ARCHES[NATIVE][1]))
+
+
+class TestSyscallTablesMatchTheKernelHeaders(unittest.TestCase):
+    def test_x86_64_table(self) -> None:
         header = Path("/usr/include/x86_64-linux-gnu/asm/unistd_64.h")
         if not header.exists():
-            self.skipTest("kernel header not installed")
-        import re
-
+            self.skipTest("x86_64 kernel header not installed")
         table = {m.group(1): int(m.group(2)) for m in re.finditer(r"#define __NR_(\w+)\s+(\d+)", header.read_text())}
-        for name, nr in _seccomp.DENIED_SYSCALLS.items():
+        for name, nr in _seccomp.DENIED_SYSCALLS_X86_64.items():
             with self.subTest(syscall=name):
                 self.assertEqual(table.get(name), nr)
 
+    def test_aarch64_table(self) -> None:
+        header = Path("/usr/include/asm-generic/unistd.h")
+        if not header.exists():
+            self.skipTest("generic kernel header not installed")
+        text = header.read_text()
+        direct = {m.group(1): int(m.group(2)) for m in re.finditer(r"#define __NR_(\w+)\s+(\d+)\b", text)}
+        alias = {m.group(1): m.group(2) for m in re.finditer(r"#define __NR_(\w+)\s+__NR3264_(\w+)", text)}
+        n3264 = {m.group(1): int(m.group(2)) for m in re.finditer(r"#define __NR3264_(\w+)\s+(\d+)", text)}
+        for name, nr in _seccomp.DENIED_SYSCALLS_AARCH64.items():
+            with self.subTest(syscall=name):
+                got = direct.get(name, n3264.get(alias.get(name, "")))
+                self.assertEqual(got, nr)
+
+    def test_the_two_tables_cover_the_same_ground(self) -> None:
+        """Every name denied on x86_64 is denied on aarch64 unless aarch64 has no such syscall."""
+        legacy_only = {"open", "creat", "fork", "vfork", "unlink", "rename", "renameat", "mkdir", "rmdir",
+                       "symlink", "link", "chmod", "chown", "lchown", "utimes", "futimesat", "mknod"}
+        missing = set(_seccomp.DENIED_SYSCALLS_X86_64) - set(_seccomp.DENIED_SYSCALLS_AARCH64) - legacy_only
+        self.assertEqual(missing, set())
+
+
+@needs_kernel_filter
+class TestContainmentIsRecordedOnEveryResult(unittest.TestCase):
+    def test_a_contained_run_says_so_and_what_enforced_it(self) -> None:
+        for capsule in ("CAP-001", "CAP-003"):
+            with self.subTest(capsule=capsule):
+                result = evaluate_capsule(capsule, repo_root=REPO_ROOT)
+                containment = result["containment"]
+                self.assertIs(containment["enforced"], True)
+                self.assertEqual(containment["mode"], "worker+kernel_filter")
+                self.assertEqual(containment["kernel_filter"], "seccomp-bpf")
+                self.assertEqual(containment["arch"], platform.machine())
+                self.assertGreater(containment["denied_syscalls"], 0)
+                for limit in ("RLIMIT_CPU", "RLIMIT_AS", "RLIMIT_FSIZE", "RLIMIT_NPROC", "RLIMIT_CORE"):
+                    self.assertIn(limit, containment["rlimits"])
+                self.assertFalse(result["status"].startswith(runner.UNSANDBOXED_STATUS_PREFIX))
+
+    def test_an_unsandboxed_run_is_marked_and_cannot_pass_for_a_verified_one(self) -> None:
+        with mock.patch.dict(os.environ, {runner.UNSAFE_NO_SANDBOX_ENV: "1"}), contextlib.redirect_stderr(io.StringIO()) as err:
+            result = evaluate_capsule("CAP-001", repo_root=REPO_ROOT)
+        containment = result["containment"]
+        self.assertIs(containment["enforced"], False)
+        self.assertEqual(containment["mode"], "UNSAFE_NO_SANDBOX")
+        self.assertIsNone(containment["kernel_filter"])
+        self.assertIn("NOT a verified result", containment["warning"])
+        self.assertTrue(result["status"].startswith(runner.UNSANDBOXED_STATUS_PREFIX), result["status"])
+        self.assertNotEqual(result["status"], "VERIFIED_IMPROVEMENT")
+        self.assertIn("NOT verified", err.getvalue())
+
+    def test_the_score_itself_is_the_same_with_and_without_containment(self) -> None:
+        contained = evaluate_capsule("CAP-001", repo_root=REPO_ROOT)
+        with mock.patch.dict(os.environ, {runner.UNSAFE_NO_SANDBOX_ENV: "1"}), contextlib.redirect_stderr(io.StringIO()):
+            bare = evaluate_capsule("CAP-001", repo_root=REPO_ROOT)
+        self.assertEqual(contained["candidate_score"], bare["candidate_score"])
+
+    def test_strict_mode_fails_an_unsandboxed_run_even_when_the_score_is_good(self) -> None:
+        argv = ["evaluate", "CAP-001", "--root", str(REPO_ROOT), "--strict"]
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(wingnut_main(argv), 0)
+            with mock.patch.dict(os.environ, {runner.UNSAFE_NO_SANDBOX_ENV: "1"}), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(wingnut_main(argv), 1)
+
+    def test_the_holdout_gate_refuses_an_unsandboxed_score(self) -> None:
+        def fake_evaluate(capsule, root, holdout_seed_offset=0):
+            return {"candidate_score": 90.0, "submission_sha256": "x", "containment": {"enforced": False}}
+
+        with mock.patch.object(holdout_gate, "_base_file", return_value=b"{}"), mock.patch.object(
+            holdout_gate, "evaluate_capsule", side_effect=fake_evaluate
+        ):
+            with self.assertRaisesRegex(ValueError, "not scored under containment"):
+                holdout_gate.compare_holdouts(REPO_ROOT, "base", [1])
+
 
 class TestFailClosed(unittest.TestCase):
-    def test_install_refuses_off_x86_64_linux(self) -> None:
-        with mock.patch.object(platform, "machine", return_value="aarch64"):
-            with self.assertRaises(_seccomp.IsolationUnavailable):
-                _seccomp.install()
+    """Only the pure check is exercised: calling install() here would load the filter into the test runner."""
+
+    def test_unsupported_platforms_are_refused_with_a_reason(self) -> None:
+        for plat, machine in (("darwin", "arm64"), ("win32", "AMD64"), ("linux", "riscv64"), ("linux", "i686")):
+            with self.subTest(platform=plat, machine=machine):
+                with mock.patch.object(sys, "platform", plat), mock.patch.object(platform, "machine", return_value=machine):
+                    self.assertIsNotNone(_seccomp.unsupported_reason())
+
+    def test_linux_x86_64_and_aarch64_are_supported(self) -> None:
+        for machine in ("x86_64", "aarch64"):
+            with self.subTest(machine=machine):
+                with mock.patch.object(sys, "platform", "linux"), mock.patch.object(platform, "machine", return_value=machine):
+                    self.assertIsNone(_seccomp.unsupported_reason())
+
+    def test_the_scorer_refuses_before_running_anything_on_an_unsupported_platform(self) -> None:
+        src = "def synthesize_lut4_netlist(num_vars, output_anf):\n    return [], [0] * 6\n"
+        with mock.patch.object(sys, "platform", "darwin"), mock.patch.object(platform, "machine", return_value="arm64"):
+            with mock.patch.object(runner, "_run_in_worker") as worker:
+                with self.assertRaises(CapsuleEvaluationError) as ctx:
+                    _evaluate(src)
+        worker.assert_not_called()
+        self.assertEqual(ctx.exception.code, errors.E_WORKER_CRASH)
+        self.assertIn(runner.UNSAFE_NO_SANDBOX_ENV, str(ctx.exception))
 
 
 if __name__ == "__main__":

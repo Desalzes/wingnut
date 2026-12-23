@@ -24,6 +24,8 @@ Right now Wingnut is purely an open benchmark and scoreboard--there are no bount
 
 ### Quickstart (Python 3.11+ Standard Library Only -- Zero Install)
 
+> **Platform: scoring is enforced only on Linux (x86_64 and aarch64).** `wingnut_bench` runs every submission in a separate process under a kernel syscall filter, and that filter exists only on Linux. On macOS, Windows or any other platform `evaluate` refuses to run and tells you why. To score a file **you wrote yourself** there, set `WINGNUT_UNSAFE_NO_SANDBOX=1`: the submission then runs inside the scorer's own process with only the static check in front of it, every result carries `"containment": {"enforced": false}` and a status starting `UNSANDBOXED_`, and it is **not a verified result**. Never set it for code you did not write. Pull requests are scored by CI on Linux regardless.
+
 ```bash
 # 1. Score all active Challenge Capsules (runs in < 1 second)
 python3 -m wingnut_bench evaluate --all

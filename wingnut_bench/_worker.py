@@ -248,13 +248,10 @@ def main() -> int:
     try:
         code = _compile_submission(task["source"], task["filename"])
         try:
-            _seccomp.install()
+            containment = _seccomp.install()
         except _seccomp.IsolationUnavailable as exc:
-            raise RuntimeError(
-                f"cannot establish kernel isolation: {exc}. Set WINGNUT_UNSAFE_NO_WORKER=1 "
-                "only for a submission you wrote or fully trust."
-            ) from None
-        limits.append("SECCOMP_X86_64")
+            raise RuntimeError(f"cannot establish kernel isolation: {exc}") from None
+        containment["rlimits"] = list(limits)
         module = _run_submission_source(code, task["filename"], task["module_name"])
         kind = task["capsule_id"]
         if kind == "CAP-001":
@@ -267,14 +264,13 @@ def main() -> int:
             raise ValueError(f"Unknown capsule_id: {kind}")
         if _tripped:
             raise SandboxRuntimeViolation(f"blocked runtime access: {', '.join(_tripped)}")
-        reply = {"ok": True, "payload": payload, "limits": limits}
+        reply = {"ok": True, "payload": payload, "containment": containment}
     except BaseException as exc:  # noqa: BLE001  (untrusted code may raise anything)
         reply = {
             "ok": False,
             "code": errors.E_WORKER_CRASH if isinstance(exc, RuntimeError) and "kernel isolation" in str(exc)
             else _classify(exc),
             "error": f"{type(exc).__name__}: {exc}"[:2000],
-            "limits": limits,
         }
     real_stdout.write("\n" + RESULT_MARKER + json.dumps(reply) + "\n")
     real_stdout.flush()

@@ -38,8 +38,18 @@ def main(argv: list[str] | None = None) -> int:
             return 2
 
         print(json.dumps(results if args.all else results[0], indent=2))
+        for r in results:
+            if not r["containment"]["enforced"]:
+                print(
+                    f"WARNING: {r['capsule_id']} was scored WITHOUT containment ({r['containment']['mode']}); "
+                    "this is not a verified result.",
+                    file=sys.stderr,
+                )
         if args.strict:
             for r in results:
+                if not r["containment"]["enforced"]:
+                    print(f"ERROR: {r['capsule_id']} was not scored under containment.", file=sys.stderr)
+                    return 1
                 if r["status"] == "REGRESSION_VS_CHAMPION":
                     print(f"ERROR: {r['capsule_id']} regressed against champion baseline.", file=sys.stderr)
                     return 1

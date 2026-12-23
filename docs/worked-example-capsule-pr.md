@@ -49,7 +49,15 @@ python3 -m wingnut_bench evaluate CAP-003
 
 Keep a change only if the score improved and `exhaustive_65536_vectors_verified` is still `true`. Write down what did not work; it goes in the PR.
 
-If the run fails with `SandboxViolationError`, the message says why: `Disallowed import` means a module outside the allowed list (`math`, `typing`, `collections`, `dataclasses`, `itertools`, `functools`, `heapq`, `bisect`); `Disallowed builtin call` means `open`, `eval`, `exec` or similar; `LOC limit exceeded` means more than 250 non-empty, non-comment lines. The full list is at the top of `wingnut_bench/sandbox_guard.py`.
+If the run fails, the error starts with a code that says what kind of failure it is, and the codes are not interchangeable:
+
+- `E_SANDBOX_VIOLATION`: the submission tried something it may not, which is different from a wrong answer. The static check says which rule: `Disallowed import` (only `__future__`, `bisect`, `collections`, `dataclasses`, `functools`, `heapq`, `itertools`, `math` and `typing` are allowed), `Disallowed builtin reference` (`open`, `eval`, `exec` and similar, even without calling them), `Disallowed dunder attribute`, or `LOC limit exceeded` (more than 250 non-empty, non-comment lines). If the check passes but the worker is killed for a forbidden system call (opening a file, starting a program, using the network), the message says so.
+- `E_VERIFICATION_FAILED`: the code ran and the verifier rejected the answer, for example a wrong truth table or a bad wire index.
+- `E_TIMEOUT`: it exceeded the 5.0 s budget, or the worker hit its hard time limit.
+- `E_RESOURCE_LIMIT`: it ran out of memory. `E_SUBMISSION_ERROR`: your own code raised an exception.
+- `E_WORKER_CRASH`: the scorer could not run the submission at all, which is not a fault in your code. Scoring runs only on Linux x86_64 or aarch64; see the README quickstart.
+
+Every result also has a `containment` block. Before you report a score, check that `containment.enforced` is `true`; a status starting `UNSANDBOXED_` is not a verified result. The full static rule list is at the top of `wingnut_bench/sandbox_guard.py`.
 
 ## 5. Check what CI will check
 

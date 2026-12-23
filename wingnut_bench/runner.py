@@ -26,7 +26,7 @@ from collections import OrderedDict
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-from . import errors
+from . import _seccomp, errors
 from .errors import CapsuleEvaluationError
 from .sandbox_guard import SandboxViolationError, assert_safe_submission
 
@@ -37,9 +37,18 @@ CAP003_MAX_LUTS = 2000
 WORKER_TIMEOUT_S = 10.0
 _WORKER_PATH = Path(__file__).resolve().parent / "_worker.py"
 _RESULT_MARKER = "@@WINGNUT_WORKER_RESULT@@"
-# Run the submission inside the scorer's own process, with no worker and no
-# kernel filter. Only for a file you wrote or fully trust.
-UNSAFE_NO_WORKER_ENV = "WINGNUT_UNSAFE_NO_WORKER"
+# The one opt-in for people who cannot run the kernel filter (macOS, Windows, other
+# CPUs) and are scoring a file they wrote. It imports the submission into this
+# process with the static guard as the only protection, and the result says so:
+# its status is prefixed and containment.enforced is false, so it is never a
+# verified result. The containment tests also use it as their control.
+UNSAFE_NO_SANDBOX_ENV = "WINGNUT_UNSAFE_NO_SANDBOX"
+UNSANDBOXED_STATUS_PREFIX = "UNSANDBOXED_"
+_PLATFORM_HELP = (
+    "Scoring untrusted submissions is enforced only on Linux x86_64 and aarch64. "
+    f"To score a file you wrote yourself anywhere else, set {UNSAFE_NO_SANDBOX_ENV}=1: "
+    "the result is marked UNSANDBOXED and is not a verified result."
+)
 
 
 def _raise_evaluation_error(code: str, message: str) -> None:
@@ -96,7 +105,20 @@ def _run_in_worker(task: Dict[str, Any], timeout_s: Optional[float] = None) -> D
         raise CapsuleEvaluationError(errors.E_WORKER_CRASH, f"worker exited {rc} without a result: {tail[0][:300]}")
     if not reply.get("ok"):
         _raise_evaluation_error(reply.get("code", errors.E_WORKER_CRASH), reply.get("error", "unknown error"))
-    return reply["payload"]
+    reported = reply.get("containment") or {}
+    if reported.get("kernel_filter") != "seccomp-bpf":
+        # Never score a run the worker did not confirm was contained.
+        raise CapsuleEvaluationError(errors.E_WORKER_CRASH, "the worker did not confirm the kernel filter was loaded")
+    containment = {
+        "enforced": True,
+        "mode": "worker+kernel_filter",
+        "static_guard": True,
+        "kernel_filter": reported["kernel_filter"],
+        "arch": reported.get("arch"),
+        "denied_syscalls": reported.get("denied_syscalls"),
+        "rlimits": reported.get("rlimits", []),
+    }
+    return reply["payload"], containment
 
 
 def _load_submission_module(sub_path: Path, max_lines: int = 250) -> Any:
@@ -662,22 +684,36 @@ def _score_cap003_netlist(
 # ---------------------------------------------------------------------------
 def _evaluate_in_process(
     capsule_id: str, meta: Dict[str, Any], sub_path: Path, holdout_seed_offset: int
-) -> Dict[str, Any]:
-    """UNSAFE: import the submission into this process. Only behind UNSAFE_NO_WORKER_ENV."""
+) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """UNSAFE: import the submission into this process. Only behind UNSAFE_NO_SANDBOX_ENV."""
     print(
-        f"WARNING: {UNSAFE_NO_WORKER_ENV}=1, running {capsule_id} submission inside the scorer "
-        "process with no worker and no kernel filter",
+        f"WARNING: {UNSAFE_NO_SANDBOX_ENV}=1. Running the {capsule_id} submission inside the scorer "
+        "process with no worker and no kernel filter. This result is NOT verified.",
         file=sys.stderr,
     )
     module = _load_submission_module(sub_path, max_lines=meta.get("max_nonempty_lines", 250))
     seed_base = 20261216 + holdout_seed_offset
     if capsule_id == "CAP-001":
-        return _verify_and_score_cap001(module, meta)
-    if capsule_id == "CAP-002":
-        return _verify_and_score_cap002(module, meta, seed_base=seed_base)
-    if capsule_id == "CAP-003":
-        return _verify_and_score_cap003(module, meta, seed_base=seed_base)
-    raise ValueError(f"Unknown capsule_id: {capsule_id}")
+        res = _verify_and_score_cap001(module, meta)
+    elif capsule_id == "CAP-002":
+        res = _verify_and_score_cap002(module, meta, seed_base=seed_base)
+    elif capsule_id == "CAP-003":
+        res = _verify_and_score_cap003(module, meta, seed_base=seed_base)
+    else:
+        raise ValueError(f"Unknown capsule_id: {capsule_id}")
+    return res, {
+        "enforced": False,
+        "mode": "UNSAFE_NO_SANDBOX",
+        "static_guard": True,
+        "kernel_filter": None,
+        "arch": None,
+        "denied_syscalls": None,
+        "rlimits": [],
+        "warning": (
+            f"{UNSAFE_NO_SANDBOX_ENV}=1: scored inside the scorer process with no worker and no "
+            "kernel filter. NOT a verified result."
+        ),
+    }
 
 
 def _evaluate_isolated(
@@ -686,11 +722,16 @@ def _evaluate_isolated(
     sub_path: Path,
     sub_bytes: bytes,
     holdout_seed_offset: int,
-) -> Dict[str, Any]:
+) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """Statically check, then run the submission out-of-process and score its output."""
     if capsule_id not in ("CAP-001", "CAP-002", "CAP-003"):
         raise ValueError(f"Unknown capsule_id: {capsule_id}")
     assert_safe_submission(sub_path, max_nonempty_lines=meta.get("max_nonempty_lines", 250))
+    unsupported = _seccomp.unsupported_reason()
+    if unsupported:
+        raise CapsuleEvaluationError(
+            errors.E_WORKER_CRASH, f"cannot establish kernel isolation: {unsupported}. {_PLATFORM_HELP}"
+        )
     task: Dict[str, Any] = {
         "capsule_id": capsule_id,
         "source": sub_bytes.decode("utf-8"),
@@ -700,17 +741,18 @@ def _evaluate_isolated(
     seed_base = 20261216 + holdout_seed_offset
     try:
         if capsule_id == "CAP-001":
-            out = _run_in_worker(task)
+            out, containment = _run_in_worker(task)
             nodes = [tuple(n) if isinstance(n, list) else n for n in out["nodes"]]
-            return _score_cap001_circuit(nodes, list(out["outputs"]), float(out["elapsed_s"]))
+            return _score_cap001_circuit(nodes, list(out["outputs"]), float(out["elapsed_s"])), containment
         if capsule_id == "CAP-002":
             task.update(meta=meta, seed_base=seed_base)
             return _run_in_worker(task)
         num_vars, output_anf = _generate_cap003_anf_target(seed_base)
         task.update(num_vars=num_vars, output_anf=[[list(m) for m in terms] for terms in output_anf])
-        out = _run_in_worker(task)
+        out, containment = _run_in_worker(task)
         luts = [tuple(g) if isinstance(g, list) else g for g in out["luts"]]
-        return _score_cap003_netlist(num_vars, output_anf, luts, list(out["out_wires"]), float(out["elapsed_s"]))
+        scored = _score_cap003_netlist(num_vars, output_anf, luts, list(out["out_wires"]), float(out["elapsed_s"]))
+        return scored, containment
     except TimeoutError as exc:
         raise CapsuleEvaluationError(errors.E_TIMEOUT, str(exc)) from None
     except ValueError as exc:
@@ -735,10 +777,10 @@ def evaluate_capsule(
     sub_bytes = sub_path.read_bytes()
     sub_sha256 = hashlib.sha256(sub_bytes).hexdigest()
 
-    if os.environ.get(UNSAFE_NO_WORKER_ENV) == "1":
-        res = _evaluate_in_process(capsule_id, meta, sub_path, holdout_seed_offset)
+    if os.environ.get(UNSAFE_NO_SANDBOX_ENV) == "1":
+        res, containment = _evaluate_in_process(capsule_id, meta, sub_path, holdout_seed_offset)
     else:
-        res = _evaluate_isolated(capsule_id, meta, sub_path, sub_bytes, holdout_seed_offset)
+        res, containment = _evaluate_isolated(capsule_id, meta, sub_path, sub_bytes, holdout_seed_offset)
 
     champ = float(meta["champion_score"])
     score = float(res["score"])
@@ -751,9 +793,14 @@ def evaluate_capsule(
         status = "MARGINAL_GAIN_BELOW_2PCT_THRESHOLD"
     else:
         status = "REGRESSION_VS_CHAMPION"
+    if not containment["enforced"]:
+        # A score from an unsandboxed run must never read as a verified one, to
+        # CI, the holdout gate or a person pasting the JSON.
+        status = UNSANDBOXED_STATUS_PREFIX + status
 
     return {
         "capsule_id": capsule_id,
+        "containment": containment,
         "track": meta["track"],
         "title": meta["title"],
         "submission_sha256": sub_sha256,

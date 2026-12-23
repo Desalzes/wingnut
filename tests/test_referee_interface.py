@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from wingnut_bench import _seccomp, evaluate_all_capsules, evaluate_capsule, runner
+from wingnut_bench import SandboxViolationError, _seccomp, evaluate_all_capsules, evaluate_capsule, runner
 
 REFEREE = '''
 INTERACTIVE = False
@@ -87,7 +87,7 @@ class TestCapsuleFolderIsSelfContained(unittest.TestCase):
         sub = "def answer(t):\n    return open('referee.py').read()\n"
         with tempfile.TemporaryDirectory() as tmp:
             root = _make_root(tmp, "CAP-900", sub, REFEREE)
-            with self.assertRaises(Exception):
+            with self.assertRaisesRegex(SandboxViolationError, "Disallowed builtin reference 'open'"):
                 evaluate_capsule("CAP-900", repo_root=root)
 
 

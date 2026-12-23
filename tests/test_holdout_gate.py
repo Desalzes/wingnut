@@ -52,6 +52,24 @@ class TestHoldoutGate(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Baseline score must be positive"):
             self._run_case({1: 0.0, 77: 100.0}, {1: 0.0, 77: 99.0})
 
+    def test_baseline_is_graded_by_the_base_revisions_referee(self):
+        seen = []
+
+        def fake_base_file(ref, path):
+            return b"BASE REFEREE" if path.endswith("referee.py") else b"x"
+
+        def fake_evaluate(capsule, root, holdout_seed_offset=0):
+            ref = Path(root) / "capsules" / capsule / "referee.py"
+            if Path(root) != self.root:
+                seen.append(ref.read_bytes())
+            return {"candidate_score": 10.0, "submission_sha256": "same", "containment": {"enforced": True}}
+
+        with patch.object(holdout_gate, "_base_file", side_effect=fake_base_file), patch.object(
+            holdout_gate, "_base_files", return_value=["submission.py", "capsule.json", "referee.py"]
+        ), patch.object(holdout_gate, "evaluate_capsule", side_effect=fake_evaluate):
+            holdout_gate.compare_holdouts(self.root, "base-sha", [1])
+        self.assertEqual(seen, [b"BASE REFEREE", b"BASE REFEREE"])
+
     def test_public_offset_is_rejected(self):
         with patch.object(holdout_gate, "_base_file", return_value=b"placeholder"), patch.object(
             holdout_gate, "_base_files", return_value=["submission.py", "capsule.json", "referee.py"]

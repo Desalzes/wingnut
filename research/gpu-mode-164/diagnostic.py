@@ -38,14 +38,15 @@ def cpu_control():
                 larger_error_at_100_rejected=False)
 
 
-def cuda_probe():
+def cuda_probe(issue_defaults):
     import torch
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA required for ranked shape")
     torch.backends.cudnn.allow_tf32 = False
     torch.backends.cuda.matmul.allow_tf32 = False
-    torch.backends.cudnn.deterministic = True
-    torch.use_deterministic_algorithms(True)
+    if not issue_defaults:
+        torch.backends.cudnn.deterministic = True
+        torch.use_deterministic_algorithms(True)
     rng = torch.Generator(device="cuda").manual_seed(6252)
 
     def sample(*shape):
@@ -54,8 +55,8 @@ def cuda_probe():
     x = sample(1, 128, 256, 256)
     w = sample(128, 128, 32, 32)
     conv = torch.nn.functional.conv2d
-    ref = conv(x, w)
     high = conv(x.double(), w.double())
+    ref = conv(x, w)
     rounded = high.float()
     if not all(t.isfinite().all().item() for t in (ref, high, rounded)):
         raise ArithmeticError("non-finite convolution output")
@@ -75,6 +76,10 @@ def cuda_probe():
     return dict(
         torch=str(torch.__version__), cuda=torch.version.cuda,
         cudnn=torch.backends.cudnn.version(), device=torch.cuda.get_device_name(),
+        deterministic_algorithms=torch.are_deterministic_algorithms_enabled(),
+        cudnn_deterministic=torch.backends.cudnn.deterministic,
+        cudnn_benchmark=torch.backends.cudnn.benchmark,
+        max_abs_fp32_vs_fp64=(ref.double() - high).abs().max().item(),
         seed=6252, outputs=ref.numel(), rejected=bad.sum().item(),
         rejected_and_closer=(bad & closer).sum().item(),
         abs_ref_below_one=near.sum().item(),
@@ -89,8 +94,12 @@ def cuda_probe():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cuda", action="store_true", help="also run ranked shape")
+    parser.add_argument("--issue-defaults", action="store_true",
+                        help="retain ambient determinism settings as in issue #164")
     args = parser.parse_args()
+    if args.issue_defaults and not args.cuda:
+        parser.error("--issue-defaults requires --cuda")
     result = {"cpu_control": cpu_control()}
     if args.cuda:
-        result["cuda_probe"] = cuda_probe()
+        result["cuda_probe"] = cuda_probe(args.issue_defaults)
     print(json.dumps(result, indent=2, allow_nan=False))

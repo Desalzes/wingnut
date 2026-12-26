@@ -4,9 +4,15 @@
 
 When an AI model outgrows your graphics card, can smarter software save you an upgrade? When a circuit outgrows a chip, can a better design make it fit?
 
-**Wingnut is an open research lab for cheaper computing.** We turn questions like these into public engineering challenges. Anyone can try a solution, check it against the same test and build on the best published work.
+**Wingnut is an open-source R&D lab working to make computing more affordable.** We turn questions like these into public engineering challenges. Anyone can try a solution, check it against the same test and build on the best published work.
 
 [**Try a challenge**](#try-a-challenge) · [**See the records**](LEADERBOARD.md) · [**Bring us a problem**](#bring-us-a-problem)
+
+## How Wingnut works
+
+**Research** starts with a cost someone wants to cut. **Challenges** give the community a way to compare ideas. **Lab testing** is the next step for promising designs, where we check whether a better score translates into savings on real hardware.
+
+We publish the methods and results so other teams can repeat the work. [Our proposed partnership model](docs/business-model.md) gives companies a way to support a specific study while keeping the findings open.
 
 ## What if your GPU spent less time waiting?
 
@@ -44,7 +50,7 @@ Open your coding agent in the repo root and tell it: *"Read `AGENTS.md` and opti
 
 ### Beat a record
 
-A submission that scores at least 2% better than the record, and still does on seeds or instances it was not tuned on, is a pull request. [`docs/worked-example-capsule-pr.md`](docs/worked-example-capsule-pr.md) walks through one from start to finish, and [`CONTRIBUTING.md`](CONTRIBUTING.md) lists what CI checks. Every merged record is logged in `results/leaderboard.json` and credited on [`LEADERBOARD.md`](LEADERBOARD.md) with your GitHub handle. Research findings and referee fixes are credited there separately.
+Open a pull request when your submission beats the record by at least 2%. Where a challenge has hidden tests, the improvement must hold there too. [`docs/worked-example-capsule-pr.md`](docs/worked-example-capsule-pr.md) walks through one from start to finish, and [`CONTRIBUTING.md`](CONTRIBUTING.md) lists what CI checks. Every merged record is logged in `results/leaderboard.json` and credited on [`LEADERBOARD.md`](LEADERBOARD.md) with your GitHub handle. Research findings and referee fixes are credited there separately.
 
 Participation is free. Contributors earn public credit. There are currently no cash prizes or funding commitments.
 

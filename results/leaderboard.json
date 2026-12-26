@@ -96,6 +96,17 @@
       "summary": "Use compute slack for speculative PCIe transfers and skip pending requests. Weighted penalized ms/token fell from 10.2320 to 9.8623 in simulation. Same-seed gains at offsets 1 and 77 were 3.719% and 3.555%, respectively.",
       "timestamp_utc": "2026-12-26T17:22:37Z",
       "reference": "CAP-002 PR #49 (commit 34fa8a7)"
+    },
+    {
+      "record_id": "rec-20261226-0002",
+      "capsule_id": "CAP-002",
+      "github_handle": "Desalzes",
+      "score": 9.3934,
+      "prev_score": 9.8623,
+      "improvement_pct": 4.754,
+      "summary": "Limit speculative NVMe reads to the current compute window and prioritize high-confidence requests. Weighted penalized ms/token fell from 9.8623 to 9.3934 in simulation. Same-seed gains at offsets 1 and 77 were 4.947% and 4.534%, respectively.",
+      "timestamp_utc": "2026-12-26T19:54:57Z",
+      "reference": "CAP-002 PR #57 (commit e9d1711)"
     }
   ],
   "research_contributions": [

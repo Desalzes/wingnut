@@ -18,7 +18,7 @@ We publish the methods and results so other teams can repeat the work. [Our prop
 
 Large AI models can spend precious time waiting for data to move from storage into GPU memory. One Wingnut challenge asks which parts of a model to load before they're needed, and which to keep close.
 
-> **31.4% lower simulated cost per token.** Two scheduling improvements brought the [benchmark score](results/leaderboard.json) from 14.3838 to 10.2320 and then to 9.8623 weighted, penalized milliseconds per token. The latest design uses spare compute time to start transfers early. How much time would that save on a consumer GPU?
+> **34.7% lower simulated cost per token.** Three scheduling improvements brought the [benchmark score](results/leaderboard.json) from 14.3838 to 9.3934 weighted, penalized milliseconds per token. The latest design limits speculative SSD reads to leave room for unexpected requests. How much time would that save on a consumer GPU?
 
 [Explore the scheduler](capsules/CAP-002) · [Read the proposed hardware study](docs/business-model.md)
 

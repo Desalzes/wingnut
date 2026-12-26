@@ -27,6 +27,8 @@ The second answer is exact. With the first answer as reference, the gate rejects
 
 Run `python diagnostic.py --cuda` in a CUDA PyTorch environment, preferably on an L4. The diagnostic generates seed 6252 with input 1 × 128 × 256 × 256 and weights 128 × 128 × 32 × 32. It disables TF32, requests deterministic algorithms and compares FP64 convolution rounded to FP32 against the FP32 reference at all 6,480,000 outputs.
 
+For the issue author's minimal script settings, also run `python diagnostic.py --cuda --issue-defaults` in a fresh process. This retains ambient determinism settings while still disabling TF32. Compare `max_abs_fp32_vs_fp64` and rejection counts between runs. The default CUDA mode follows the repository's stricter deterministic context.
+
 - A positive `rejected_and_closer` identifies rejected values closer to the FP64 proxy. A zero count leaves this effect unconfirmed on that machine.
 - `direct` independently sums one receptive field with Python's math.fsum at the worst normalized discrepancy. Compare it to both convolution values and inspect `direct_rounded_rejected`. One spot check cannot certify all outputs.
 - `swapped_reference_rejections` tests whether replacing the reference with rounded FP64 would reject the existing FP32 implementation. Compare both directions before recommending new tolerances.

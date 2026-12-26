@@ -89,7 +89,14 @@ class MoETierPolicy:
             for e, c in plist:
                 if c >= MIN_SIGNAL:
                     cands.append((h, -c, (layer, e)))
-        cands.sort()
+        # Give certain demand a head start of one NVMe read. Speculative
+        # transfers still take priority over more distant requests.
+        def priority(candidate):
+            h, neg_conf, _ = candidate
+            penalty = NVME_US if -neg_conf <= MAX_DECOY else 0.0
+            return h * COMPUTE_US + penalty, neg_conf
+
+        cands.sort(key=priority)
         nv: List[ExpertKey] = []
         pc: List[ExpertKey] = []
         nb = nvme_queue_backlog_us
@@ -115,6 +122,12 @@ class MoETierPolicy:
                     pc.append(k)
                     pb += PCIE_US
             elif len(nv) < 4:
+                # Reserve NVMe capacity for misses that the router did not
+                # predict. Only speculate when a read can start during this
+                # compute window. Queue certain demand up to one read ahead.
+                budget = NVME_US if -neg_conf > MAX_DECOY else COMPUTE_US
+                if nb >= budget:
+                    continue
                 nb += NVME_US
                 self.ready[k] = self.vt + nb
                 nv.append(k)

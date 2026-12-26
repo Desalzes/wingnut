@@ -24,7 +24,7 @@ The proposed business is **sponsored engineering research**. A partner pays for 
 3. **Check the result on hardware.** Compare the baseline and candidate under the same conditions. Report time to first token, sustained tokens per second, peak memory use and variation across repeated runs. Separate cold and warm starts.
 4. **Publish the decision.** Release the test scripts, configuration, measurements and limitations. Explain whether the team should integrate the change, run a narrower test or stop.
 
-The existing 28.9% reduction in the simulated score motivates this pilot. The physical result is still an open question.
+The existing 31.4% reduction from the original baseline in the simulated score motivates this pilot. The physical result is still an open question.
 
 ## How to fund it
 

@@ -65,16 +65,20 @@ Every result also has a `containment` block. Before you report a score, check th
 python3 -m wingnut_bench evaluate CAP-003
 python3 -m wingnut_bench.holdout_gate --base-ref origin/main --offsets 1 77
 python3 -m unittest discover -s tests
-git diff --name-only origin/main...HEAD
+git status --short
+git diff --name-only origin/main
 ```
 
-You want `VERIFIED_IMPROVEMENT` from the first two, no test failures, and exactly one changed file: `capsules/CAP-003/submission.py`. Any other changed file makes CI refuse the PR, including `capsule.json`. Maintainers update the champion score after merge.
+Look for `VERIFIED_IMPROVEMENT` on the public CAP-003 result and both CAP-003 offset rows. Unchanged CAP-002 should show `MATCHES_BASELINE`. Check for zero test failures and exactly one changed file, including uncommitted work: `capsules/CAP-003/submission.py`. Any other changed file makes CI refuse the PR, including `capsule.json`. Maintainers update the champion score after merge.
 
 ## 6. Open the PR
 
 ```bash
 git add capsules/CAP-003/submission.py
 git commit -m "feat(cap-003): share XOR subsums across outputs in the generic path"
+git diff --name-only origin/main...HEAD
+git status --short
+# Continue only if the diff lists the one submission and status is clean.
 git push -u origin feat/cap-003-yourhandle
 gh pr create --fill
 ```

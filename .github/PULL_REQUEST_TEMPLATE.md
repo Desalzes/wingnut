@@ -6,14 +6,20 @@
 - [ ] Maintainer/infrastructure, experiment, or documentation change
 
 ## Capsule submissions only
-- Capsule ID: <!-- CAP-xxx -->
-- Previous score:
-- New score:
-- Improvement (%):
-- Holdout delta (if locally measured; otherwise pending CI):
+<!-- See docs/capsule-scorecard.md. Delete this section for other changes. -->
+Capsule ID and base commit:
+Method and dead ends:
+
+| Offset | Reference | Candidate | Gain (%) | Status |
+|---|---|---|---|---|
+| 0 (public champion) | | | | |
+| 1 (PR base) | | | | |
+| 77 (PR base) | | | | |
+
+<!-- Omit 1 and 77 for CAP-001. Mark missing measurements pending CI. -->
 
 - [ ] Only the target `capsules/CAP-xxx/submission.py` changed.
-- [ ] Local capsule evaluation passed.
+- [ ] Local evaluation reported `containment.enforced=true` and `VERIFIED_IMPROVEMENT`.
 - [ ] No verifier, baseline, or record-keeping changes are included.
 
 ## Verification (all PRs)

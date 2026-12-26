@@ -1,0 +1,39 @@
+name: Label pull requests by path
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      # Base workflow only. Never check out, import or execute PR content here.
+      # Add existing labels only. A maintainer may have applied others manually.
+      - name: Classify changed paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          payload=$(
+            gh api --paginate "$repo/pulls/$PR_NUMBER/files?per_page=100" |
+              jq -sc '
+                [.[][] | (.filename, .previous_filename) | strings] as $paths
+                | {labels: [
+                    (if any($paths[]; startswith("docs/") or endswith(".md"))
+                     then "documentation" else empty end),
+                    (if any($paths[]; test("\\Acapsules/CAP-[0-9]{3}/submission[.]py\\z"))
+                     then "enhancement" else empty end)
+                  ]}'
+          )
+          if jq -e '.labels | length > 0' <<<"$payload" >/dev/null; then
+            gh api --method POST "$repo/issues/$PR_NUMBER/labels" --input - --silent <<<"$payload"
+          fi

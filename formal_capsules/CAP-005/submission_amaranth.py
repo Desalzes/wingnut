@@ -1,16 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0 AND SHL-2.1
-"""CAP-005 Baseline Submission: Verified 1-Cycle EBR Read + 2-Slot Credit Skid Controller.
+"""Two-credit skid controller with one input register and one spill word.
 
-Contributor & AI-Agent Goal:
-  Edit ONLY `formal_capsules/CAP-005/submission_amaranth.py` (`<= 250` LOC, AST-sandboxed Amaranth)
-  to minimize Lattice ECP5 silicon cost `LUT4 + 2 * TRELLIS_FF` (`champion_score = 119.0`,
-  from `57 LUT4 + 2 * 31 TRELLIS_FF` on pinned `oss-cad-suite 2026-12-16`) while passing 100% of the locked `SkidFormalHarness`
-  unbounded temporal k-induction invariants (2-credit conservation, zero skid overflow,
-  zero credit-leak deadlock, `II=1` readiness, and two-packet symbolic FIFO ordering!).
-
-Hint for agents: Notice `credits` is currently stored as a redundant 2-bit flip-flop register
-even though `credits == 2 - fifo_count - pipe_valid`! Can you derive `credits` combinationally
-or compress the skid pointer/count encoding without breaking 1-step k-induction or FIFO order?
+A new word replaces the input register only on a handshake. If the previous
+word is stalled, copy it to the spill register before accepting its successor.
+A full controller permits no upstream transfer, even on a downstream pop.
 """
 
 from __future__ import annotations
@@ -39,66 +32,34 @@ class SubmissionSkidController(Elaboratable):
     def elaborate(self, platform: Any) -> Module:
         m = Module()
 
-        pipe_data = Signal(self.width)
-        slot0 = Signal(self.width)
-        slot1 = Signal(self.width)
-        rptr = Signal(1, init=0)
-        wptr = Signal(1, init=0)
+        newest = Signal(self.width)
+        older = Signal(self.width)
+        occupied = Signal()
+        full = Signal()
+        accept = Signal()
+        spill = Signal()
 
-        fifo_head = Signal(self.width)
-        m.d.comb += fifo_head.eq(Mux(rptr, slot1, slot0))
-
-        with m.If(self.fifo_count != 0):
-            m.d.comb += [
-                self.dn_valid.eq(1),
-                self.dn_data.eq(fifo_head),
-            ]
-        with m.Else():
-            m.d.comb += [
-                self.dn_valid.eq(self.pipe_valid),
-                self.dn_data.eq(pipe_data),
-            ]
-
-        dn_fire = Signal()
-        up_fire = Signal()
+        # The two valid bits encode occupancy in thermometer code. The newest
+        # word remains in its register during stalls, even after its pipe cycle.
         m.d.comb += [
-            dn_fire.eq(self.dn_valid & self.dn_ready),
-            self.up_ready.eq(self.credits > 0),
-            up_fire.eq(self.up_valid & self.up_ready),
+            self.up_ready.eq(~full),
+            accept.eq(self.up_valid & self.up_ready),
+            self.dn_valid.eq(occupied),
+            self.dn_data.eq(Mux(full, older, newest)),
+            spill.eq(accept & occupied & ~self.dn_ready),
+            self.overflow_err.eq(full & spill),
+            self.credits.eq(2 - occupied - full),
+            self.fifo_count.eq(occupied + full - self.pipe_valid),
         ]
 
-        m.d.sync += self.pipe_valid.eq(up_fire)
-        with m.If(up_fire):
-            m.d.sync += pipe_data.eq(self.up_data)
+        with m.If(accept):
+            m.d.sync += newest.eq(self.up_data)
+        with m.If(spill):
+            m.d.sync += older.eq(newest)
 
-        bypass_direct = Signal()
-        push_skid = Signal()
-        pop_skid = Signal()
-        m.d.comb += [
-            bypass_direct.eq((self.fifo_count == 0) & self.pipe_valid & self.dn_ready),
-            push_skid.eq(self.pipe_valid & ~bypass_direct),
-            pop_skid.eq((self.fifo_count != 0) & self.dn_ready),
-            self.overflow_err.eq(push_skid & (self.fifo_count == 2) & ~pop_skid),
+        m.d.sync += [
+            self.pipe_valid.eq(accept),
+            occupied.eq(accept | full | (occupied & ~self.dn_ready)),
+            full.eq(spill | (full & ~self.dn_ready)),
         ]
-
-        with m.If(push_skid & ~self.overflow_err):
-            with m.If(wptr == 0):
-                m.d.sync += slot0.eq(pipe_data)
-            with m.Else():
-                m.d.sync += slot1.eq(pipe_data)
-            m.d.sync += wptr.eq(~wptr)
-
-        with m.If(pop_skid):
-            m.d.sync += rptr.eq(~rptr)
-
-        with m.If(push_skid & ~pop_skid & ~self.overflow_err):
-            m.d.sync += self.fifo_count.eq(self.fifo_count + 1)
-        with m.Elif(~push_skid & pop_skid):
-            m.d.sync += self.fifo_count.eq(self.fifo_count - 1)
-
-        with m.If(up_fire & ~dn_fire):
-            m.d.sync += self.credits.eq(self.credits - 1)
-        with m.Elif(~up_fire & dn_fire):
-            m.d.sync += self.credits.eq(self.credits + 1)
-
         return m

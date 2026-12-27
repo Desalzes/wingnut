@@ -63,7 +63,8 @@ def command(folder, stem, argv, timeout, allowed=(0,)):
     with (folder / (stem + ".log")).open("xb") as log:
         proc = subprocess.run(argv, cwd=folder, stdin=subprocess.DEVNULL,
                               stdout=log, stderr=subprocess.STDOUT, timeout=timeout,
-                              env={"PATH": "/usr/bin:/bin", "LC_ALL": "C", "TZ": "UTC"})
+                              env={"PATH": "/usr/bin:/bin", "LC_ALL": "C", "TZ": "UTC",
+                                   "HOME": str(folder.resolve())})
     write(folder / (stem + ".exit"), f"{proc.returncode}\n".encode())
     require(proc.returncode in allowed, f"{folder}/{stem}.log (exit {proc.returncode})")
     return proc.returncode

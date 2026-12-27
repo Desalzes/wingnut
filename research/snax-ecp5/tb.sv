@@ -9,6 +9,7 @@ module tb;
     wire [63:0] rsp_data_o;
     wire rsp_valid_o, rsp_error_o;
     logic rsp_ready_i = 0;
+    logic awaiting = 0;
     logic allow_read_i = 0, allow_write_i = 0;
     wn_shell dut(.*);
 
@@ -19,6 +20,13 @@ module tb;
     always @(posedge clk_i) begin
         tick <= tick + 1;
         if (tick >= 2000000) $fatal(1, "edge watchdog");
+        if (rst_ni) begin
+            if ((req_ready_o !== 0 && req_ready_o !== 1) ||
+                (rsp_valid_o !== 0 && rsp_valid_o !== 1))
+                $fatal(1, "unknown handshake");
+            if (rsp_valid_o && (!awaiting || req_ready_o))
+                $fatal(1, "unexpected reply");
+        end
     end
     always @(negedge clk_i) begin
         allow_read_i = !frame[0] || (tick % 7 >= 2);
@@ -52,6 +60,7 @@ module tb;
                 start_at = tick;
                 send_beat(cmd);
                 if (kind == 2) send_beat(data);
+                awaiting = 1;
                 rsp_ready_i = !frame[0];
                 do @(posedge clk_i); while (rsp_valid_o !== 1);
                 got = rsp_data_o;
@@ -79,6 +88,7 @@ module tb;
                            frame,cmd,got,bad,expected,error);
                 @(negedge clk_i);
                 rsp_ready_i = 0;
+                awaiting = 0;
             end while (got !== expected);
         end
     endtask
@@ -108,8 +118,10 @@ module tb;
                 end
                 1,2,3,4: exchange(code,header,payload,answer,err);
                 5: begin
-                    repeat (20) @(posedge clk_i);
-                    if (req_ready_o !== 1 || rsp_valid_o !== 0) $fatal(1,"quiet");
+                    repeat (20) begin
+                        @(posedge clk_i);
+                        if (req_ready_o !== 1 || rsp_valid_o !== 0) $fatal(1,"quiet");
+                    end
                     $fdisplay(log_fd,"END %0d",tick);
                     $fclose(log_fd);
                     $fclose(script);

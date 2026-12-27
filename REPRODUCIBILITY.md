@@ -8,7 +8,9 @@ The Phase 0 software baselines (`EXP-001`, `EXP-002`, `EXP-003`) and SQLite WAL 
 
 ### Check the committed receipts
 
-Git checks out byte-sensitive text such as capsule sources and result JSON with LF endings. The [checkout rules](.gitattributes) also preserve the binary registry. If an older checkout reports a digest mismatch, check the same revision in a fresh clone before editing any evidence. For example, `git ls-files --eol -- capsules/CAP-002/submission.py results/exp001_track1_bit_adaptive.json` should show `i/lf` and `w/lf` on both lines. A local edit or a stale checkout can still differ from the recorded bytes.
+Fresh clones containing the [checkout rules](.gitattributes) use LF endings for byte-sensitive text such as capsule sources and result JSON. The binary registry keeps its original bytes. An older checkout or an editor save can leave CRLF bytes on disk even when Git reports a clean tree.
+
+Before scoring an edited submission, check its path with `git ls-files --eol -- capsules/CAP-002/submission.py`. Expect `i/lf` and `w/lf`. If a digest differs, compare with a fresh clone of the same revision before editing any evidence. For revisions predating these rules, use `git clone -c core.autocrlf=false` for **each** clone, including the disposable copies below. No global Git setting needs to change.
 
 From the repository root, paste the whole block to verify the registered artifacts at `HEAD` in a fresh local clone. Check that the list includes the expected runs. Uncommitted changes and local registrations stay in your checkout.
 

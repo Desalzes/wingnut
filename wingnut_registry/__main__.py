@@ -4,53 +4,56 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sqlite3
 import sys
 from collections import Counter
-from contextlib import closing, nullcontext
+from contextlib import closing
 from pathlib import Path
 
-from .core import ExperimentRegistry
-
-
-class _Reader(ExperimentRegistry):
-    """Reuse the artifact checker without initializing or reopening the registry."""
-
-    def __init__(self, connection: sqlite3.Connection):
-        self.connection = connection
-
-    def _connect(self):
-        return nullcontext(self.connection)
+from .core import ExperimentRegistry, _artifact_rows, _verify_artifact_rows
 
 
 def _verify(db: Path, root: Path) -> list[str]:
-    # One read transaction includes committed WAL entries and cannot create or repair a DB.
+    # Capture one snapshot, including committed WAL entries. Release it before hashing.
     with closing(sqlite3.connect(db.absolute().as_uri() + "?mode=ro", uri=True)) as conn:
-        conn.row_factory = sqlite3.Row
         conn.execute("BEGIN")
         runs = conn.execute("SELECT receipt_id, receipt_json FROM runs").fetchall()
         if not runs:
             return ["no recorded runs"]
+        rows = _artifact_rows(conn)
 
-        # A receipt may declare zero artifacts or repeat a path. Check the whole
-        # inventory so a deleted row cannot silently remove a file from verification.
-        expected = Counter()
-        for receipt_id, payload in runs:
-            try:
-                artifacts = json.loads(payload)["artifacts"]
-                if not isinstance(artifacts, list):
-                    raise ValueError("expected artifact array")
-                for art in artifacts:
-                    expected[receipt_id, art["path"], art["sha256"]] += 1
-            except (KeyError, TypeError, ValueError):
-                return [f"{receipt_id}: invalid receipt artifact inventory"]
-        actual = Counter(map(tuple, conn.execute("SELECT receipt_id, rel_path, sha256 FROM artifacts")))
-        if expected != actual:
-            receipt_id, path, _ = next(iter((expected - actual) or (actual - expected)))
-            return [f"{receipt_id}: artifact inventory mismatch on {path}"]
-        if not actual:
-            return ["no registered artifacts"]
-        return _Reader(conn).verify_artifacts(root)
+    # A receipt may declare zero artifacts or repeat a path. Preserve multiplicity.
+    expected = Counter()
+    for receipt_id, payload in runs:
+        try:
+            receipt = json.loads(payload)
+            if receipt["schema_version"] != "wingnut-experiment-receipt/1":
+                return [f"{receipt_id}: unsupported receipt schema"]
+            if receipt["receipt_id"] != receipt_id:
+                return [f"{receipt_id}: receipt ID mismatch"]
+            artifacts = receipt["artifacts"]
+            if not isinstance(artifacts, list):
+                raise ValueError("expected artifact array")
+            for art in artifacts:
+                path, digest, size = art["path"], art["sha256"], art["bytes"]
+                if not isinstance(path, str) or not re.fullmatch("[0-9a-f]{64}", digest):
+                    raise ValueError("invalid artifact path or digest")
+                # JSON Schema accepts integral numbers such as 2.0, but not true.
+                if isinstance(size, float) and size.is_integer():
+                    size = int(size)
+                if type(size) is not int or size < 0:
+                    raise ValueError("expected nonnegative byte count")
+                expected[receipt_id, path, digest, size] += 1
+        except (KeyError, TypeError, ValueError):
+            return [f"{receipt_id}: invalid receipt artifact inventory"]
+    actual = Counter(rows)
+    if expected != actual:
+        receipt_id, path, _, _ = next(iter((expected - actual) or (actual - expected)))
+        return [f"{receipt_id}: artifact inventory mismatch on {path}"]
+    if not actual:
+        return ["no registered artifacts"]
+    return _verify_artifact_rows(root, rows)
 
 
 def main(argv: list[str] | None = None) -> int:

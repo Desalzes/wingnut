@@ -1,5 +1,6 @@
 """CLI evidence checks on private SQLite registries only."""
 
+import hashlib
 import io
 import json
 import sqlite3
@@ -7,6 +8,7 @@ import tempfile
 import unittest
 from contextlib import closing, redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 from wingnut_registry import ExperimentRegistry
 from wingnut_registry.__main__ import main
@@ -110,6 +112,83 @@ class RegistryCLI(unittest.TestCase):
             conn.execute("DELETE FROM runs WHERE receipt_id = ?", (first,))
             conn.commit()
         self.verify(first)
+
+    def test_swapped_receipts_with_identical_files(self):
+        first = self.record([self.art])
+        second = self.record([self.art])
+        with closing(sqlite3.connect(self.db)) as db:
+            payload = db.execute("SELECT receipt_json FROM runs WHERE receipt_id=?", (first,)).fetchone()[0]
+            db.execute("UPDATE runs SET receipt_json=? WHERE receipt_id=?", (payload, second))
+            db.commit()
+        self.verify("receipt ID mismatch")
+
+    def test_unsupported_schema_and_invalid_receipt_sizes(self):
+        self.art.write_bytes(b"x")
+        self.record([self.art])
+        with closing(sqlite3.connect(self.db)) as db:
+            data = json.loads(db.execute("SELECT receipt_json FROM runs").fetchone()[0])
+
+            def store(payload):
+                db.execute("UPDATE runs SET receipt_json=?", (json.dumps(payload),))
+                db.commit()
+
+            store({**data, "schema_version": "wingnut-experiment-receipt/2"})
+            self.verify("unsupported receipt schema")
+            item = data["artifacts"][0]
+            del item["bytes"]
+            store(data)
+            self.verify("invalid receipt artifact inventory")
+            for value in (True, -1, 1.5, "1"):
+                with self.subTest(value=value):
+                    item["bytes"] = value
+                    store(data)
+                    self.verify("invalid receipt artifact inventory")
+
+    def test_empty_artifact_v1_number_and_invalid_digest(self):
+        self.art.write_bytes(b"")
+        self.record([self.art])
+        with closing(sqlite3.connect(self.db)) as db:
+            payload = json.loads(db.execute("SELECT receipt_json FROM runs").fetchone()[0])
+            item = payload["artifacts"][0]
+            item["bytes"] = 0.0
+            db.execute("UPDATE runs SET receipt_json=?", (json.dumps(payload),))
+            db.commit()
+            self.verify()
+            item["sha256"] = "incomplete"
+            db.execute("UPDATE runs SET receipt_json=?", (json.dumps(payload),))
+            db.execute("UPDATE artifacts SET sha256='incomplete'")
+            db.commit()
+        self.verify("invalid receipt artifact inventory")
+
+    def test_inventory_disagreement_then_stale_byte_count(self):
+        self.record([self.art])
+        with closing(sqlite3.connect(self.db)) as db:
+            db.execute("UPDATE artifacts SET bytes=3")
+            db.commit()
+            self.verify("artifact inventory mismatch")
+            payload = json.loads(db.execute("SELECT receipt_json FROM runs").fetchone()[0])
+            payload["artifacts"][0]["bytes"] = 3
+            db.execute("UPDATE runs SET receipt_json=?", (json.dumps(payload),))
+            db.commit()
+        self.verify("byte count mismatch")
+        errors = ExperimentRegistry(self.db).verify_artifacts(self.root)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("byte count mismatch", errors[0])
+
+    def test_repeated_artifacts_are_hashed_once_per_path(self):
+        self.record([self.art, self.art])
+        self.record([self.art])
+        with patch("wingnut_registry.core.hashlib.sha256", wraps=hashlib.sha256) as digest:
+            self.verify()
+        digest.assert_called_once()
+
+    def test_directory_in_place_of_artifact_reports_file_error(self):
+        self.record([self.art, self.art])
+        self.art.rename(self.root / "moved")
+        self.art.mkdir()
+        with patch("builtins.open", wraps=open) as read:
+            self.verify("cannot read artifact sample.json")
+        read.assert_called_once_with(self.art, "rb")
 
     def test_read_committed_wal_and_detect_one_missing_duplicate(self):
         receipt = self.record([self.art, self.art])

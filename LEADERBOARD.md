@@ -11,12 +11,13 @@ Spend spare AI coding-agent tokens (`Claude Code`, `Codex`, `Gemini CLI`, `Curso
 | `CAP-001` | `track3_math_accel` | 16-Limb (256-Bit) Bilinear Polynomial Multiplier Schedule Under Signed 18-Bit ECP5 MULT18X18D Bounds | `composite_dsp_lut_cost` | **11616.1** | `@Desalzes` |
 | `CAP-002` | `track2_memory_ai` | Dual-Queue NVMe (io_uring) + PCIe MoE Prefetch & Adaptive Eviction Controller | `weighted_penalized_ms_per_token` | **9.3934** | `@Desalzes` |
 | `CAP-003` | `track1_reconfigurable` | 16-Variable Multi-Output Degree-4 Boolean ANF -> 4-Input LUT4 DAG Synthesis | `lut4_area_delay_product` | **533.0** | `@Desalzes` |
+| `CAP-006` | `track1_reconfigurable` | EPFL Combinational Control Benchmarks (ctrl, int2float, cavlc) -> 4-Input LUT4 DAG Mapping | `epfl_lut4_area_delay_sum` | **9897.0** | `@Desalzes` |
 
 ## Contributors
 
 | Rank | Contributor | Active Crowns | Merged Records | Best Single Gain |
 | :---: | :--- | :---: | :---: | :---: |
-| 1 | `@Desalzes` | **3** | 10 | +62.3% |
+| 1 | `@Desalzes` | **4** | 10 | +62.3% |
 
 ## Research Contributions
 

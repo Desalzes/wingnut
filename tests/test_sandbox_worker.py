@@ -451,6 +451,10 @@ class TestContainmentIsRecordedOnEveryResult(unittest.TestCase):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         cap = root / "capsules" / "CAP-001"
         cap.mkdir(parents=True)
+        # The split-referee runner needs just the trusted grading code here.
+        referee = REPO_ROOT / "capsules" / "CAP-001" / "referee.py"
+        if referee.is_file():
+            shutil.copyfile(referee, cap / "referee.py")
         # The schoolbook circuit beats this synthetic threshold in both modes.
         (cap / "capsule.json").write_text(
             '{"track":"test","title":"containment control","champion_score":40000}', encoding="utf-8"

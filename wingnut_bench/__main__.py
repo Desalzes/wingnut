@@ -44,8 +44,8 @@ def main(argv: list[str] | None = None) -> int:
             print(
                 f"WARNING: requested --holdout-offset {args.holdout_offset} is an unpaired diagnostic. "
                 "Status compares against the public champion without checking the PR base.\n"
-                "Public paired example from the checkout root "
-                "(replace <trusted-full-sha> with the reviewed PR base commit):\n"
+                "For a public paired example, replace <trusted-full-sha> with the reviewed PR "
+                "base commit and run this from the checkout root.\n"
                 "python3 -m wingnut_bench.holdout_gate --base-ref <trusted-full-sha> --offsets 1 77",
                 file=sys.stderr,
             )

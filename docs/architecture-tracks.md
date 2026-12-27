@@ -109,6 +109,12 @@ Require at least 10% fewer whole-job cycles in both fresh primary replays with o
 
 **Inconclusive in cycle-accurate RTL simulation.** The first gap-four job committed all 32 output beats before the success tag. At [shutdown](../research/snax-retire/README.md) one read outside the job was due to return on the next edge. The verifier required that return. The run stopped after 13 verified jobs, before a primary pair or the second capture.
 
+#### `H2.9` Read-ahead with a fixed observation interval after host exit
+
+[EXP-072](../research/snax-drain/PROTOCOL.md) keeps the H2.8 hardware, firmware and charged interval. Observe 100 additional cycles after the host poll to verify outstanding responses. The target remains 10% fewer whole-job cycles at gap four in every primary pair.
+
+**Falsified in cycle-accurate RTL simulation.** Both independent builds and both resets gave [116,128 cycles for demand and 116,062 for streaming](../research/snax-drain/README.md), a 0.0568% saving. Conversion took 111,191 cycles in each arm. The 14 historical prefixes matched. The new captures recorded the previously missing bank return on edge 117300. Neither earlier stop changes status.
+
 ---
 
 ### Track 3 -- Mathematical Computing Accelerators

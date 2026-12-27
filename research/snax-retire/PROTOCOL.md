@@ -1,0 +1,27 @@
+# Read-ahead with observed DMA retirement
+
+**EXP-071 · H2.8 · CYCLE_ACCURATE_RTL_SIM**
+
+[EXP-070](../snax-stream/README.md) stopped when a narrow success tag overtook six wide commits. Its primary measurements cannot establish a result. Here we repeat the same question with a separately registered firmware completion rule, on the same [SNAX](https://kuleuven-micas.github.io/snax_cluster/index.html) hardware. This follows [#67](https://github.com/Desalzes/wingnut/issues/67).
+
+## Previous work and change under test
+
+The [iDMA architecture](https://arxiv.org/abs/2305.05240) separates request handling from the transfer backend. The [programming model](https://pulp-platform.github.io/iDMA/architecture/programming-model/) exposes completion by response. We use the [pinned implementation and its pre-edge counters](../snax-stream/diagnostics/ACKS.md). This is a controlled comparison of two read policies within one implementation. Credit-based request buffering and polling for DMA completion are established techniques.
+
+In **both** arms the DMA hart reads channel zero's completed counter with DMSTATI selector zero. Use a nonzero destination register and a branch dependent on that result. Wait for equality with 3 after the two inbound commands and with 4 after the outbound command. These constants apply to this single-channel, single-job reset with next 2, completed 1 and exactly three copies. No wrap, other transfers, early return, fixed delays or assumed relationship between W acceptance and completion. Count every wait, fence and barrier. Require the two loops to exit on their first match.
+
+Keep the two harts, clocks, memory model, service gaps, passive observer, data conversion, input format, tile, launch, queues, output writer and job endpoint fixed. The [machine-readable protocol](protocol.json) repeats the prior workload fields and digests. Retain the [earlier read policy, full job clock, restrictions and controls](../snax-stream/PROTOCOL.md). Only the descriptor bit changes between demand and stream. The demand reader can replace a consumed input in the same cycle and must wait during table construction. Stream may issue through setup with up to eight inputs outstanding. Keep the 2,112 reads, 1,024 setup edges, 256 output writes, two inbound copies and one outbound copy in both arms.
+
+## Evidence required before a verdict
+
+- Freeze the input digests, executable, ELF program segments, tool versions, software, monitors, controls and job order before integration trials. Rebuild in a second fresh lab. Within each build use one unchanged executable and ELF. Across builds require the same ELF load image, pinned hardware and normalized raw observations. Preserve build-specific identities. Keep the original experiment intact.
+- In every legal job match the 260 initial and 32 outgoing payload beats to the original bytes and every signed output to independent dot products. Check grants, held requests, responses, actual bank transfers, configuration, polling, conversion and event order. The final output write must precede the committed narrow tag. Stop at the same tag as before, never at a later inferred edge. Require a clean host exit after the tag.
+- Independently match the three transfer descriptors, returned IDs, issued copies, destination writes, successful B responses, final retirement handshakes, completed transitions and accepted polls. Require completed-ID observations and replies for 3 and 4 in the correct phases. A sampled counter may still show the old value on the retirement edge. Require inbound completion before CPU conversion, outbound completion before the tag and the final B no earlier than the last actual output commit.
+- Verify the actual instructions, dependent branches, both harts' synchronization and program exit on the traced controls. Match those traces to the passive handshakes. All common observations and timings must match their untraced conditions. Confirm the original full-rate no-stall control, gap-zero versus gap-one parity and independent reset repeatability.
+- Retain the earlier structural, arithmetic, illegal-byte and handshake controls. Additionally detect an incorrect wait operand, branch or selector, missing counter transition, unsuccessful B response, omitted response or changed burst, and an equal-edge or premature tag. Distinguish offline mutations from executed fault injections. Keep all attempts.
+
+## Fixed matrix and decision
+
+Run 21 invocations per build in independent resets. Begin with an illegal trit and require error 3. Trace demand then stream at gaps zero and sixteen. Run two untraced repetitions per mode at gaps zero, one, four and sixteen, in that order. Within each gap run demand then stream, then stream then demand. Watchdog is five million positive edges. Do not optimize on partial data, select a gap after the fact or resume a failed matrix.
+
+Charge from the registered 0x51 marker through the committed success write. Report all valid comparisons. Require **100 × stream cycles ≤ 90 × demand cycles** at gap four on both repetitions, repeated identically in the second build. A valid miss falsifies this particular 10% threshold. Any failed control, early completion, absent evidence, disagreement or incomplete matrix means **inconclusive**. Report numerical agreement separately. No hardware purchase, clock rate, silicon speed, new algorithm, neural network quality or general streaming claim follows from this experiment.

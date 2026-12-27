@@ -1,0 +1,47 @@
+{
+  "observations": {
+    "gap-0-0-1": "cf55e71abfaef79df05bb226a71f44d25dd561443b5485ebe257f420f94e1db1",
+    "gap-0-0-2": "cf55e71abfaef79df05bb226a71f44d25dd561443b5485ebe257f420f94e1db1",
+    "gap-0-1-1": "e253af4996feeb09ba2d0c14070ba4e3c378b0d68ef52e42ccd92f642fb9617a",
+    "gap-0-1-2": "e253af4996feeb09ba2d0c14070ba4e3c378b0d68ef52e42ccd92f642fb9617a",
+    "gap-1-0-1": "2ded7e91ea2e84a95344cc275e3f593bdb60f1b841628b5960dc459006fa1b40",
+    "gap-1-0-2": "2ded7e91ea2e84a95344cc275e3f593bdb60f1b841628b5960dc459006fa1b40",
+    "gap-1-1-1": "069ce2a7124ed33737a85e502d5cb24b9a1e94877647b6dc1c1eebeb85c9e5e5",
+    "gap-1-1-2": "069ce2a7124ed33737a85e502d5cb24b9a1e94877647b6dc1c1eebeb85c9e5e5",
+    "gap-4-0-1": "8aeea0950a981507fb8b58f3310629a234e0a6697412340115cda4c133a2d0b0",
+    "illegal": "ad6e0bdc298d018c607647e491fbb234f7293d6cbf0817ca6417ea1613dc5308",
+    "trace-0-0": "b7dc90ecc74614c2aef225fd0238316ebf176e80c543fe0c299308858b76876f",
+    "trace-0-1": "99428401ed32d819ba6d1bb0ee4c069f6e11f179e5299e5cb9ffd7c147fcf376",
+    "trace-16-0": "9faaf922b09a342ebd4541734002119d1261b5d9ad0a813a81d4f5a63a885a74",
+    "trace-16-1": "700f51bab6c340486ab72068036b2963b638e5969c71872a5cda4aaff006f60e"
+  },
+  "outcome": "INCONCLUSIVE",
+  "portable_sha256": "b27891e23727e37442736aa12688a24f1c110a37501c27b2975ac07c4315364b",
+  "reason": "missing final bank return",
+  "second_launched": false,
+  "stopped_at": "gap-4-0-1",
+  "verified": [
+    "illegal",
+    "trace-0-0",
+    "trace-0-1",
+    "trace-16-0",
+    "trace-16-1",
+    "gap-0-0-1",
+    "gap-0-1-1",
+    "gap-0-1-2",
+    "gap-0-0-2",
+    "gap-1-0-1",
+    "gap-1-1-1",
+    "gap-1-1-2",
+    "gap-1-0-2"
+  ],
+  "witness": {
+    "bank": 25,
+    "byte_enable": "0f",
+    "last_edge": 117299,
+    "return_due": 117300,
+    "row": 507,
+    "tag": 117137,
+    "tohost": 117295
+  }
+}

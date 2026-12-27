@@ -1,0 +1,1543 @@
+{
+  "cycles": [
+    {
+      "demand": 115253,
+      "gap": 0,
+      "rep": 1,
+      "stream": 115187
+    },
+    {
+      "demand": 115253,
+      "gap": 0,
+      "rep": 2,
+      "stream": 115187
+    },
+    {
+      "demand": 115253,
+      "gap": 1,
+      "rep": 1,
+      "stream": 115187
+    },
+    {
+      "demand": 115253,
+      "gap": 1,
+      "rep": 2,
+      "stream": 115187
+    },
+    {
+      "demand": 116128,
+      "gap": 4,
+      "rep": 1,
+      "stream": 116062
+    },
+    {
+      "demand": 116128,
+      "gap": 4,
+      "rep": 2,
+      "stream": 116062
+    },
+    {
+      "demand": 119661,
+      "gap": 16,
+      "rep": 1,
+      "stream": 119595
+    },
+    {
+      "demand": 119661,
+      "gap": 16,
+      "rep": 2,
+      "stream": 119595
+    }
+  ],
+  "historical": {
+    "gap-0-0-1": {
+      "bank_return": null,
+      "sha256": "cf55e71abfaef79df05bb226a71f44d25dd561443b5485ebe257f420f94e1db1"
+    },
+    "gap-0-0-2": {
+      "bank_return": null,
+      "sha256": "cf55e71abfaef79df05bb226a71f44d25dd561443b5485ebe257f420f94e1db1"
+    },
+    "gap-0-1-1": {
+      "bank_return": null,
+      "sha256": "e253af4996feeb09ba2d0c14070ba4e3c378b0d68ef52e42ccd92f642fb9617a"
+    },
+    "gap-0-1-2": {
+      "bank_return": null,
+      "sha256": "e253af4996feeb09ba2d0c14070ba4e3c378b0d68ef52e42ccd92f642fb9617a"
+    },
+    "gap-1-0-1": {
+      "bank_return": null,
+      "sha256": "2ded7e91ea2e84a95344cc275e3f593bdb60f1b841628b5960dc459006fa1b40"
+    },
+    "gap-1-0-2": {
+      "bank_return": null,
+      "sha256": "2ded7e91ea2e84a95344cc275e3f593bdb60f1b841628b5960dc459006fa1b40"
+    },
+    "gap-1-1-1": {
+      "bank_return": null,
+      "sha256": "069ce2a7124ed33737a85e502d5cb24b9a1e94877647b6dc1c1eebeb85c9e5e5"
+    },
+    "gap-1-1-2": {
+      "bank_return": null,
+      "sha256": "069ce2a7124ed33737a85e502d5cb24b9a1e94877647b6dc1c1eebeb85c9e5e5"
+    },
+    "gap-4-0-1": {
+      "bank_return": {
+        "bank": 25,
+        "data": "0000000000000000",
+        "edge": 117300,
+        "row": 507
+      },
+      "sha256": "8aeea0950a981507fb8b58f3310629a234e0a6697412340115cda4c133a2d0b0"
+    },
+    "illegal": {
+      "bank_return": null,
+      "sha256": "ad6e0bdc298d018c607647e491fbb234f7293d6cbf0817ca6417ea1613dc5308"
+    },
+    "trace-0-0": {
+      "bank_return": null,
+      "sha256": "b7dc90ecc74614c2aef225fd0238316ebf176e80c543fe0c299308858b76876f"
+    },
+    "trace-0-1": {
+      "bank_return": null,
+      "sha256": "99428401ed32d819ba6d1bb0ee4c069f6e11f179e5299e5cb9ffd7c147fcf376"
+    },
+    "trace-16-0": {
+      "bank_return": null,
+      "sha256": "9faaf922b09a342ebd4541734002119d1261b5d9ad0a813a81d4f5a63a885a74"
+    },
+    "trace-16-1": {
+      "bank_return": null,
+      "sha256": "700f51bab6c340486ab72068036b2963b638e5969c71872a5cda4aaff006f60e"
+    }
+  },
+  "jobs": {
+    "gap-0-0-1": "a06e300408295d0e354a90c750b856337f3835e68e5165bc3e26b5bd016b345b",
+    "gap-0-0-2": "f27c9de73c8cfb450d3025e21c9ee6816d486d66c57620aa55ffd4e45e6a4143",
+    "gap-0-1-1": "a0c99e19a96514108530e6bac9f7fcab26c5d1b29fb26133d55ec9aba59a6b29",
+    "gap-0-1-2": "d26fced6e97543e5682a44d79fd673734d4660a24c16ad11895c2648f7a986f0",
+    "gap-1-0-1": "81fe58411441e0f68f02c13e4f9adc9081be9dd5834d05825c841d403b752ecd",
+    "gap-1-0-2": "150599cf8034828023ffc21297e0c6769e25b5bcc8ce335c9a7e0c8d78d90793",
+    "gap-1-1-1": "ba26aecd417b58a55a4f250b57b0dff01b3466449f6abaa41b5752e23a37bbe0",
+    "gap-1-1-2": "7bdeb4b395ca7fd95d32eaa94ffd549c9f5ef498c94a38d01dde9f46054707ea",
+    "gap-16-0-1": "871fe630e3d6257dfa2dae504326f664f05e4ae3848aff44c7e544479eef4e94",
+    "gap-16-0-2": "0a38c78565cfd37d56f42f43f90ba83010bb5b0071aa5db50b32e9b5a3dbff54",
+    "gap-16-1-1": "a9d0edab43487f35d0066120dad139edcd8a87424c0ecf3fc34650608e8a2839",
+    "gap-16-1-2": "a7b6fe313722c7320baed421c2c79a762f897d907a8c75b61f1d3ecae03dce9c",
+    "gap-4-0-1": "303ec0b09e5085a673ed792efa4cb6584445da679b9920a98663e24cadf9bb41",
+    "gap-4-0-2": "1371550a06debce2550f008040f6913a9bcd3998ffac1d8e50d7cf72565d0b93",
+    "gap-4-1-1": "96371b887a611b9c163cbea6ab340d28bf7f40c7068de556637545a93536a11b",
+    "gap-4-1-2": "70bbfd8b2e44d60b2302161b704b99557ddd41beea17bbedc236377b04b99178",
+    "illegal": "498775ff692a8f853076c2c2a70f8a778f67ebf118779d073ffdf42f5effea00",
+    "trace-0-0": "941363ec8229ae2eee115bcf56e888ed4dc789a55617fdbbcc375fa713ff2cf5",
+    "trace-0-1": "866b36e6858a537630c7ad5fe4ce128758f242c6210589e8549d5006cadad556",
+    "trace-16-0": "e5ecd9316d74b9d5f4aa01fd3df1a47f526475ad05f8209381150e31913658d1",
+    "trace-16-1": "05317af7ceb1ec2a17c43b1169c24973d24c28bdecd578bc7fb081fddb9c5797"
+  },
+  "observations": [
+    {
+      "charged": {
+        "boot": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "code": {
+          "read_stalls": 0,
+          "reads": 24,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "descriptor": {
+          "read_stalls": 0,
+          "reads": 1,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "exit": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "runtime": {
+          "read_stalls": 0,
+          "reads": 4,
+          "stalls": 0,
+          "write_bytes": 8,
+          "write_stalls": 0,
+          "writes": 2
+        },
+        "tag": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 4,
+          "write_stalls": 0,
+          "writes": 1
+        }
+      },
+      "cycles": 115253,
+      "gap": 0,
+      "inbound": {
+        "first_request": 1089,
+        "last_reply": 1360,
+        "last_request": 1359,
+        "polls": 55,
+        "target": 3
+      },
+      "max_owed": 1,
+      "mode": 0,
+      "outbound": {
+        "completed": 116238,
+        "last_commit": 116231,
+        "last_w": 116226,
+        "poll": {
+          "first_request": 116193,
+          "last_reply": 116239,
+          "last_request": 116238,
+          "polls": 10,
+          "target": 4
+        },
+        "response": 116237,
+        "tag": 116258
+      },
+      "payload": {
+        "read_stalls": 0,
+        "reads": 260,
+        "stalls": 0,
+        "write_bytes": 2048,
+        "write_stalls": 0,
+        "writes": 32
+      },
+      "phases": {
+        "configuration": 48,
+        "conversion": 111191,
+        "egress": 117,
+        "ingress": 391,
+        "mover": 3464,
+        "poll_tail": 42
+      },
+      "reads": {
+        "busy": 112636,
+        "first_raw": 112637,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            2112
+          ]
+        ],
+        "held": 0
+      }
+    },
+    {
+      "charged": {
+        "boot": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "code": {
+          "read_stalls": 0,
+          "reads": 24,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "descriptor": {
+          "read_stalls": 0,
+          "reads": 1,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "exit": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "runtime": {
+          "read_stalls": 0,
+          "reads": 4,
+          "stalls": 0,
+          "write_bytes": 8,
+          "write_stalls": 0,
+          "writes": 2
+        },
+        "tag": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 4,
+          "write_stalls": 0,
+          "writes": 1
+        }
+      },
+      "cycles": 115187,
+      "gap": 0,
+      "inbound": {
+        "first_request": 1089,
+        "last_reply": 1360,
+        "last_request": 1359,
+        "polls": 55,
+        "target": 3
+      },
+      "max_owed": 8,
+      "mode": 1,
+      "outbound": {
+        "completed": 116172,
+        "last_commit": 116165,
+        "last_w": 116160,
+        "poll": {
+          "first_request": 116127,
+          "last_reply": 116173,
+          "last_request": 116172,
+          "polls": 10,
+          "target": 4
+        },
+        "response": 116171,
+        "tag": 116192
+      },
+      "payload": {
+        "read_stalls": 0,
+        "reads": 260,
+        "stalls": 0,
+        "write_bytes": 2048,
+        "write_stalls": 0,
+        "writes": 32
+      },
+      "phases": {
+        "configuration": 48,
+        "conversion": 111191,
+        "egress": 117,
+        "ingress": 391,
+        "mover": 3400,
+        "poll_tail": 40
+      },
+      "reads": {
+        "busy": 112636,
+        "first_raw": 112637,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            1599
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            24,
+            504
+          ]
+        ],
+        "held": 0
+      }
+    },
+    {
+      "charged": {
+        "boot": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "code": {
+          "read_stalls": 0,
+          "reads": 24,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "descriptor": {
+          "read_stalls": 0,
+          "reads": 1,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "exit": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "runtime": {
+          "read_stalls": 0,
+          "reads": 4,
+          "stalls": 0,
+          "write_bytes": 8,
+          "write_stalls": 0,
+          "writes": 2
+        },
+        "tag": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 4,
+          "write_stalls": 0,
+          "writes": 1
+        }
+      },
+      "cycles": 115253,
+      "gap": 1,
+      "inbound": {
+        "first_request": 1089,
+        "last_reply": 1360,
+        "last_request": 1359,
+        "polls": 55,
+        "target": 3
+      },
+      "max_owed": 1,
+      "mode": 0,
+      "outbound": {
+        "completed": 116238,
+        "last_commit": 116231,
+        "last_w": 116226,
+        "poll": {
+          "first_request": 116193,
+          "last_reply": 116239,
+          "last_request": 116238,
+          "polls": 10,
+          "target": 4
+        },
+        "response": 116237,
+        "tag": 116258
+      },
+      "payload": {
+        "read_stalls": 0,
+        "reads": 260,
+        "stalls": 0,
+        "write_bytes": 2048,
+        "write_stalls": 0,
+        "writes": 32
+      },
+      "phases": {
+        "configuration": 48,
+        "conversion": 111191,
+        "egress": 117,
+        "ingress": 391,
+        "mover": 3464,
+        "poll_tail": 42
+      },
+      "reads": {
+        "busy": 112636,
+        "first_raw": 112637,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            2112
+          ]
+        ],
+        "held": 0
+      }
+    },
+    {
+      "charged": {
+        "boot": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "code": {
+          "read_stalls": 0,
+          "reads": 24,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "descriptor": {
+          "read_stalls": 0,
+          "reads": 1,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "exit": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "runtime": {
+          "read_stalls": 0,
+          "reads": 4,
+          "stalls": 0,
+          "write_bytes": 8,
+          "write_stalls": 0,
+          "writes": 2
+        },
+        "tag": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 4,
+          "write_stalls": 0,
+          "writes": 1
+        }
+      },
+      "cycles": 115187,
+      "gap": 1,
+      "inbound": {
+        "first_request": 1089,
+        "last_reply": 1360,
+        "last_request": 1359,
+        "polls": 55,
+        "target": 3
+      },
+      "max_owed": 8,
+      "mode": 1,
+      "outbound": {
+        "completed": 116172,
+        "last_commit": 116165,
+        "last_w": 116160,
+        "poll": {
+          "first_request": 116127,
+          "last_reply": 116173,
+          "last_request": 116172,
+          "polls": 10,
+          "target": 4
+        },
+        "response": 116171,
+        "tag": 116192
+      },
+      "payload": {
+        "read_stalls": 0,
+        "reads": 260,
+        "stalls": 0,
+        "write_bytes": 2048,
+        "write_stalls": 0,
+        "writes": 32
+      },
+      "phases": {
+        "configuration": 48,
+        "conversion": 111191,
+        "egress": 117,
+        "ingress": 391,
+        "mover": 3400,
+        "poll_tail": 40
+      },
+      "reads": {
+        "busy": 112636,
+        "first_raw": 112637,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            1599
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            24,
+            504
+          ]
+        ],
+        "held": 0
+      }
+    },
+    {
+      "charged": {
+        "boot": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "code": {
+          "read_stalls": 3,
+          "reads": 24,
+          "stalls": 3,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "descriptor": {
+          "read_stalls": 0,
+          "reads": 1,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "exit": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "runtime": {
+          "read_stalls": 0,
+          "reads": 4,
+          "stalls": 0,
+          "write_bytes": 8,
+          "write_stalls": 0,
+          "writes": 2
+        },
+        "tag": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 4,
+          "write_stalls": 0,
+          "writes": 1
+        }
+      },
+      "cycles": 116128,
+      "gap": 4,
+      "inbound": {
+        "first_request": 1093,
+        "last_reply": 2144,
+        "last_request": 2143,
+        "polls": 211,
+        "target": 3
+      },
+      "max_owed": 1,
+      "mode": 0,
+      "outbound": {
+        "completed": 117115,
+        "last_commit": 117108,
+        "last_w": 117073,
+        "poll": {
+          "first_request": 116977,
+          "last_reply": 117118,
+          "last_request": 117117,
+          "polls": 29,
+          "target": 4
+        },
+        "response": 117114,
+        "tag": 117137
+      },
+      "payload": {
+        "read_stalls": 777,
+        "reads": 260,
+        "stalls": 870,
+        "write_bytes": 2048,
+        "write_stalls": 93,
+        "writes": 32
+      },
+      "phases": {
+        "configuration": 48,
+        "conversion": 111191,
+        "egress": 212,
+        "ingress": 1171,
+        "mover": 3464,
+        "poll_tail": 42
+      },
+      "reads": {
+        "busy": 113420,
+        "first_raw": 113421,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            2112
+          ]
+        ],
+        "held": 0
+      }
+    },
+    {
+      "charged": {
+        "boot": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "code": {
+          "read_stalls": 3,
+          "reads": 24,
+          "stalls": 3,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "descriptor": {
+          "read_stalls": 0,
+          "reads": 1,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "exit": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "runtime": {
+          "read_stalls": 0,
+          "reads": 4,
+          "stalls": 0,
+          "write_bytes": 8,
+          "write_stalls": 0,
+          "writes": 2
+        },
+        "tag": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 4,
+          "write_stalls": 0,
+          "writes": 1
+        }
+      },
+      "cycles": 116062,
+      "gap": 4,
+      "inbound": {
+        "first_request": 1093,
+        "last_reply": 2144,
+        "last_request": 2143,
+        "polls": 211,
+        "target": 3
+      },
+      "max_owed": 8,
+      "mode": 1,
+      "outbound": {
+        "completed": 117049,
+        "last_commit": 117042,
+        "last_w": 117007,
+        "poll": {
+          "first_request": 116911,
+          "last_reply": 117052,
+          "last_request": 117051,
+          "polls": 29,
+          "target": 4
+        },
+        "response": 117048,
+        "tag": 117071
+      },
+      "payload": {
+        "read_stalls": 777,
+        "reads": 260,
+        "stalls": 870,
+        "write_bytes": 2048,
+        "write_stalls": 93,
+        "writes": 32
+      },
+      "phases": {
+        "configuration": 48,
+        "conversion": 111191,
+        "egress": 212,
+        "ingress": 1171,
+        "mover": 3400,
+        "poll_tail": 40
+      },
+      "reads": {
+        "busy": 113420,
+        "first_raw": 113421,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            1599
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            24,
+            504
+          ]
+        ],
+        "held": 0
+      }
+    },
+    {
+      "charged": {
+        "boot": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "code": {
+          "read_stalls": 95,
+          "reads": 24,
+          "stalls": 95,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "descriptor": {
+          "read_stalls": 0,
+          "reads": 1,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "exit": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "runtime": {
+          "read_stalls": 0,
+          "reads": 4,
+          "stalls": 0,
+          "write_bytes": 8,
+          "write_stalls": 0,
+          "writes": 2
+        },
+        "tag": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 4,
+          "write_stalls": 0,
+          "writes": 1
+        }
+      },
+      "cycles": 119661,
+      "gap": 16,
+      "inbound": {
+        "first_request": 1280,
+        "last_reply": 5441,
+        "last_request": 5440,
+        "polls": 833,
+        "target": 3
+      },
+      "max_owed": 1,
+      "mode": 0,
+      "outbound": {
+        "completed": 120831,
+        "last_commit": 120824,
+        "last_w": 120669,
+        "poll": {
+          "first_request": 120320,
+          "last_reply": 120836,
+          "last_request": 120835,
+          "polls": 104,
+          "target": 4
+        },
+        "response": 120830,
+        "tag": 120855
+      },
+      "payload": {
+        "read_stalls": 3889,
+        "reads": 260,
+        "stalls": 4355,
+        "write_bytes": 2048,
+        "write_stalls": 466,
+        "writes": 32
+      },
+      "phases": {
+        "configuration": 52,
+        "conversion": 111219,
+        "egress": 587,
+        "ingress": 4291,
+        "mover": 3464,
+        "poll_tail": 48
+      },
+      "reads": {
+        "busy": 116757,
+        "first_raw": 116758,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            2112
+          ]
+        ],
+        "held": 0
+      }
+    },
+    {
+      "charged": {
+        "boot": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "code": {
+          "read_stalls": 95,
+          "reads": 24,
+          "stalls": 95,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "descriptor": {
+          "read_stalls": 0,
+          "reads": 1,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "exit": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "runtime": {
+          "read_stalls": 0,
+          "reads": 4,
+          "stalls": 0,
+          "write_bytes": 8,
+          "write_stalls": 0,
+          "writes": 2
+        },
+        "tag": {
+          "read_stalls": 0,
+          "reads": 0,
+          "stalls": 0,
+          "write_bytes": 4,
+          "write_stalls": 0,
+          "writes": 1
+        }
+      },
+      "cycles": 119595,
+      "gap": 16,
+      "inbound": {
+        "first_request": 1280,
+        "last_reply": 5441,
+        "last_request": 5440,
+        "polls": 833,
+        "target": 3
+      },
+      "max_owed": 8,
+      "mode": 1,
+      "outbound": {
+        "completed": 120765,
+        "last_commit": 120758,
+        "last_w": 120603,
+        "poll": {
+          "first_request": 120254,
+          "last_reply": 120770,
+          "last_request": 120769,
+          "polls": 104,
+          "target": 4
+        },
+        "response": 120764,
+        "tag": 120789
+      },
+      "payload": {
+        "read_stalls": 3889,
+        "reads": 260,
+        "stalls": 4355,
+        "write_bytes": 2048,
+        "write_stalls": 466,
+        "writes": 32
+      },
+      "phases": {
+        "configuration": 52,
+        "conversion": 111219,
+        "egress": 587,
+        "ingress": 4291,
+        "mover": 3400,
+        "poll_tail": 46
+      },
+      "reads": {
+        "busy": 116757,
+        "first_raw": 116758,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            1599
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            24,
+            504
+          ]
+        ],
+        "held": 0
+      }
+    }
+  ],
+  "outcome": "FALSIFIED",
+  "shutdown": {
+    "gap-0-0-1": {
+      "end": 116599,
+      "last": {
+        "wn": 116099,
+        "wn_banks": 116435,
+        "wn_csr": 116125,
+        "wn_dma": 116239,
+        "wn_narrow": 116416,
+        "wn_wide": 116415
+      },
+      "poll": 116499,
+      "runtime": {
+        "post_poll_returns": [],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    },
+    "gap-0-0-2": {
+      "end": 116599,
+      "last": {
+        "wn": 116099,
+        "wn_banks": 116435,
+        "wn_csr": 116125,
+        "wn_dma": 116239,
+        "wn_narrow": 116416,
+        "wn_wide": 116415
+      },
+      "poll": 116499,
+      "runtime": {
+        "post_poll_returns": [],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    },
+    "gap-0-1-1": {
+      "end": 116499,
+      "last": {
+        "wn": 116035,
+        "wn_banks": 116369,
+        "wn_csr": 116059,
+        "wn_dma": 116173,
+        "wn_narrow": 116350,
+        "wn_wide": 116349
+      },
+      "poll": 116399,
+      "runtime": {
+        "post_poll_returns": [],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    },
+    "gap-0-1-2": {
+      "end": 116499,
+      "last": {
+        "wn": 116035,
+        "wn_banks": 116369,
+        "wn_csr": 116059,
+        "wn_dma": 116173,
+        "wn_narrow": 116350,
+        "wn_wide": 116349
+      },
+      "poll": 116399,
+      "runtime": {
+        "post_poll_returns": [],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    },
+    "gap-1-0-1": {
+      "end": 116599,
+      "last": {
+        "wn": 116099,
+        "wn_banks": 116435,
+        "wn_csr": 116125,
+        "wn_dma": 116239,
+        "wn_narrow": 116416,
+        "wn_wide": 116415
+      },
+      "poll": 116499,
+      "runtime": {
+        "post_poll_returns": [],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    },
+    "gap-1-0-2": {
+      "end": 116599,
+      "last": {
+        "wn": 116099,
+        "wn_banks": 116435,
+        "wn_csr": 116125,
+        "wn_dma": 116239,
+        "wn_narrow": 116416,
+        "wn_wide": 116415
+      },
+      "poll": 116499,
+      "runtime": {
+        "post_poll_returns": [],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    },
+    "gap-1-1-1": {
+      "end": 116499,
+      "last": {
+        "wn": 116035,
+        "wn_banks": 116369,
+        "wn_csr": 116059,
+        "wn_dma": 116173,
+        "wn_narrow": 116350,
+        "wn_wide": 116349
+      },
+      "poll": 116399,
+      "runtime": {
+        "post_poll_returns": [],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    },
+    "gap-1-1-2": {
+      "end": 116499,
+      "last": {
+        "wn": 116035,
+        "wn_banks": 116369,
+        "wn_csr": 116059,
+        "wn_dma": 116173,
+        "wn_narrow": 116350,
+        "wn_wide": 116349
+      },
+      "poll": 116399,
+      "runtime": {
+        "post_poll_returns": [],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    },
+    "gap-16-0-1": {
+      "end": 121199,
+      "last": {
+        "wn": 120220,
+        "wn_banks": 121032,
+        "wn_csr": 120250,
+        "wn_dma": 120836,
+        "wn_narrow": 121013,
+        "wn_wide": 121012
+      },
+      "poll": 121099,
+      "runtime": {
+        "post_poll_returns": [],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    },
+    "gap-16-0-2": {
+      "end": 121199,
+      "last": {
+        "wn": 120220,
+        "wn_banks": 121032,
+        "wn_csr": 120250,
+        "wn_dma": 120836,
+        "wn_narrow": 121013,
+        "wn_wide": 121012
+      },
+      "poll": 121099,
+      "runtime": {
+        "post_poll_returns": [],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    },
+    "gap-16-1-1": {
+      "end": 121099,
+      "last": {
+        "wn": 120156,
+        "wn_banks": 120966,
+        "wn_csr": 120184,
+        "wn_dma": 120770,
+        "wn_narrow": 120947,
+        "wn_wide": 120946
+      },
+      "poll": 120999,
+      "runtime": {
+        "post_poll_returns": [],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    },
+    "gap-16-1-2": {
+      "end": 121099,
+      "last": {
+        "wn": 120156,
+        "wn_banks": 120966,
+        "wn_csr": 120184,
+        "wn_dma": 120770,
+        "wn_narrow": 120947,
+        "wn_wide": 120946
+      },
+      "poll": 120999,
+      "runtime": {
+        "post_poll_returns": [],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    },
+    "gap-4-0-1": {
+      "end": 117399,
+      "last": {
+        "wn": 116883,
+        "wn_banks": 117314,
+        "wn_csr": 116909,
+        "wn_dma": 117118,
+        "wn_narrow": 117295,
+        "wn_wide": 117294
+      },
+      "poll": 117299,
+      "runtime": {
+        "post_poll_returns": [
+          [
+            117300,
+            25,
+            129992,
+            0
+          ],
+          [
+            117306,
+            27,
+            131032,
+            9223374064079339520
+          ],
+          [
+            117310,
+            26,
+            131024,
+            0
+          ],
+          [
+            117314,
+            26,
+            131024,
+            0
+          ]
+        ],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    },
+    "gap-4-0-2": {
+      "end": 117399,
+      "last": {
+        "wn": 116883,
+        "wn_banks": 117314,
+        "wn_csr": 116909,
+        "wn_dma": 117118,
+        "wn_narrow": 117295,
+        "wn_wide": 117294
+      },
+      "poll": 117299,
+      "runtime": {
+        "post_poll_returns": [
+          [
+            117300,
+            25,
+            129992,
+            0
+          ],
+          [
+            117306,
+            27,
+            131032,
+            9223374064079339520
+          ],
+          [
+            117310,
+            26,
+            131024,
+            0
+          ],
+          [
+            117314,
+            26,
+            131024,
+            0
+          ]
+        ],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    },
+    "gap-4-1-1": {
+      "end": 117399,
+      "last": {
+        "wn": 116819,
+        "wn_banks": 117248,
+        "wn_csr": 116843,
+        "wn_dma": 117052,
+        "wn_narrow": 117229,
+        "wn_wide": 117228
+      },
+      "poll": 117299,
+      "runtime": {
+        "post_poll_returns": [],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    },
+    "gap-4-1-2": {
+      "end": 117399,
+      "last": {
+        "wn": 116819,
+        "wn_banks": 117248,
+        "wn_csr": 116843,
+        "wn_dma": 117052,
+        "wn_narrow": 117229,
+        "wn_wide": 117228
+      },
+      "poll": 117299,
+      "runtime": {
+        "post_poll_returns": [],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    },
+    "illegal": {
+      "end": 112999,
+      "last": {
+        "wn": 4,
+        "wn_banks": 112836,
+        "wn_csr": 0,
+        "wn_dma": 1360,
+        "wn_narrow": 112817,
+        "wn_wide": 112816
+      },
+      "poll": 112899,
+      "runtime": {
+        "post_poll_returns": [],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "f97d62c11db86321c89a82c4b375d701c611ba81a07cea36b55f4ef73c24ab78"
+      }
+    },
+    "trace-0-0": {
+      "end": 116599,
+      "last": {
+        "wn": 116099,
+        "wn_banks": 116435,
+        "wn_csr": 116125,
+        "wn_dma": 116239,
+        "wn_narrow": 116416,
+        "wn_wide": 116415
+      },
+      "poll": 116499,
+      "runtime": {
+        "post_poll_returns": [],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    },
+    "trace-0-1": {
+      "end": 116499,
+      "last": {
+        "wn": 116035,
+        "wn_banks": 116369,
+        "wn_csr": 116059,
+        "wn_dma": 116173,
+        "wn_narrow": 116350,
+        "wn_wide": 116349
+      },
+      "poll": 116399,
+      "runtime": {
+        "post_poll_returns": [],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    },
+    "trace-16-0": {
+      "end": 121199,
+      "last": {
+        "wn": 120220,
+        "wn_banks": 121032,
+        "wn_csr": 120250,
+        "wn_dma": 120836,
+        "wn_narrow": 121013,
+        "wn_wide": 121012
+      },
+      "poll": 121099,
+      "runtime": {
+        "post_poll_returns": [],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    },
+    "trace-16-1": {
+      "end": 121099,
+      "last": {
+        "wn": 120156,
+        "wn_banks": 120966,
+        "wn_csr": 120184,
+        "wn_dma": 120770,
+        "wn_narrow": 120947,
+        "wn_wide": 120946
+      },
+      "poll": 120999,
+      "runtime": {
+        "post_poll_returns": [],
+        "reads": 25,
+        "stores": 53
+      },
+      "stores": {
+        "bank": 53,
+        "narrow": 21,
+        "sha256": "e7afd1588a168b8307edf05529833fdff67148fc4e15da9843ac38092913cd25"
+      }
+    }
+  }
+}

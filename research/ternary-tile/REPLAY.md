@@ -47,9 +47,11 @@ python3 -IB mapped_check.py --rtl "$LAB/build" --flow "$LAB/flow" --suite "$OSS_
 sha256sum -c "$LAB/registration.sha256"
 python3 -IB collect.py --build "$LAB/build" --simulation "$LAB/simulation" \
   --flow "$LAB/flow" --mapped "$LAB/mapped" --out "$LAB/measured"
-python3 -IB verify.py --replay "$LAB/measured" | cmp - evidence/comparison.json
+python3 -IB verify.py --replay "$LAB/measured" --flow "$LAB/flow" --suite "$OSS_CAD_SUITE" | cmp - evidence/comparison.json
 ```
 
-Run the collector in the original build locations. It checks command paths, hashes and test outcomes against the retained files. The replay command verifies the published receipt and compares the new compact data with the published data. It checks the generated RTL, netlists, stimulus, mapped traces, reports, configuration hashes, unrounded Fmax and counters at every seed. Three hashes can vary with elapsed time and local paths, those for `route.log`, `synth.log` and the derived `synth.json`. The collector checks them inside each build. The separate `report.py` utility computes aggregate metrics and has a narrower counter-only comparison. Use `verify.py --replay` for the full check.
+Run the collector in the original build locations. It checks command paths, hashes and test outcomes against the retained files. The replay command verifies the published receipt and compares the new compact data with the published data. It checks the generated RTL, netlists, stimulus, mapped traces, reports, configuration hashes, unrounded Fmax and counters at every seed. Log hashes for `route.log`, `synth.log` and the derived `synth.json` depend on the run. The collector checks them inside each build.
+
+Yosys and nextpnr embed the absolute suite path in `src` and `sources` locations. Installing the same archive elsewhere changes the raw hashes for three mapped JSON files, 15 routed netlists and 15 timing reports. The command above first checks each file against its own raw digest. It then compares [a supplementary manifest](evidence/source-paths.json) with only the suite directory replaced in those source locations. Filenames, line numbers, placement, timing and all other bytes remain in the comparison. Omitting both `--flow` and `--suite` requests literal matching of all 33 original raw hashes. The separate `report.py` utility computes aggregate metrics and has a narrower counter-only comparison. Use the full `verify.py` command for replay.
 
 Keep `$LAB/simulation/*/build.log` for the Verilator diagnostics. The Yosys mappings are in `$LAB/flow/*/mapped.json`. Each `seed-*` directory holds final nextpnr timing and routed netlists. The mapped output contains the actual offers and both sampled traces. This experiment stops before bitstream generation.

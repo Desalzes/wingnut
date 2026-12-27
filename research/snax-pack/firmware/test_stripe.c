@@ -54,6 +54,7 @@ int main(void) {
         b[i] = (unsigned char)y;
     }
     check(); /* A nonuniform, legal matrix. */
+    /* Includes first byte low trit on hart 0 and last byte high trit on hart 1. */
     for (unsigned g = 0; g < 64; ++g) {
         for (unsigned j = 0; j < 4; ++j) {
             unsigned i = 64*((g & 1) ? 255 : 0) + g;

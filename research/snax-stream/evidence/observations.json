@@ -1,0 +1,169 @@
+{
+  "diagnostic": {
+    "dma": {
+      "busy_falls": [
+        120668
+      ],
+      "early_tag": true,
+      "inbound": {
+        "completed_observed": false,
+        "last_poll_return": 5431,
+        "retirement": 5434,
+        "selector": 2,
+        "value": 0
+      },
+      "last_b": 120908,
+      "last_commit": 120902,
+      "last_w": 120667,
+      "mode": 0,
+      "outbound": {
+        "completed_observed": false,
+        "last_poll_return": 120669,
+        "retirement": 120908,
+        "selector": 2,
+        "value": 0
+      },
+      "post_tag_writes": 6,
+      "problems": [
+        "success tag did not follow every external output commit"
+      ],
+      "retired_before_tag": false,
+      "tag": 120744
+    },
+    "dma_trace_sha256": "8c1a7063b34c0302e10f03fc878a7e11f4d638aec3211964c6dfec2cdce5bf02",
+    "issue": {
+      "barrier": [
+        120303,
+        120673
+      ],
+      "before_dma_barrier": [
+        120284,
+        5452
+      ],
+      "dmcpyi_id": 4,
+      "dmcpyi_id_return": 120315,
+      "dmcpyi_issue": 120312,
+      "fence": [
+        120302,
+        120672
+      ],
+      "first_after_barrier": [
+        120675,
+        120675
+      ],
+      "harts": [
+        {
+          "issued": 105632,
+          "sha256": "801af30a6922e641160de243ad5a79bb0e18f5e6f87bb267cbd128d490fb5fae"
+        },
+        {
+          "issued": 2295,
+          "sha256": "5ae8220d92c8148494133f3fe92f5e088a4c124ab036c6cfaf999e310c9ee304"
+        }
+      ],
+      "last_poll_issue": 120667,
+      "last_poll_return": 120670,
+      "last_poll_value": 0,
+      "load_sha256": "e74667028e2276b864b5f6ca6ec2f1f6ffb9c11f5115f14fa29f4985bfb4d70c",
+      "outbound_polls": 71,
+      "parity_sha256": {
+        "expected.bin": "432b2d98042b2853f26964343e546de92cdeea1fda2de77be8266e13da2c1c07",
+        "final.bin": "e730493230e97b809f1b6a66391b516f4a41e323357c9285dc7e64b0311cf514",
+        "host.bin": "fdb44eb70a775550a7e2d698f54d13082e6014df287c26136a4e6fdce1fdc915",
+        "logs/wn.trace": "a1979a8e53cb34b2b4d0920b4afaa2d6a9b18ceeeb29420225f71c885d701845",
+        "logs/wn_banks.trace": "e5724aee7cd33073fa61fc9e672e531a90083caf89a36d15792bab6f44e46c3a",
+        "logs/wn_csr.trace": "bc7532266f42633e5ea52547d313463def2c00fbaa766e71f7496f66b6c3d245",
+        "logs/wn_narrow.trace": "1ed1fb9d1eaa61e5a20ae5ed29e581853cc0ada803b0df56bc497ec2b9432451",
+        "logs/wn_wide.trace": "14799920470237311759cb705bbb17fb6e06d1da04092435e36685282cca22e6",
+        "packed.bin": "2528c5ba4ede8fc07973b98ce83a5c58013b6fc90835d24b7570a170349fd7cc",
+        "status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "poll_fallthrough": 120671,
+      "tag_commit": 120744,
+      "tag_issue": 120737,
+      "tohost_commit": 120952,
+      "tohost_issue": 120945,
+      "wfi": [
+        120974,
+        120958
+      ]
+    },
+    "observations": "2def5d193ca4aeab43972dbe6436f6a748e948919fe85900357f59ef7aa1fff2",
+    "observer_sha256": "6a3e0a503e3b35b63176e8e3eedd944266f03bab7da230ee89537eeeed887441"
+  },
+  "stopped": {
+    "load_sha256": "e74667028e2276b864b5f6ca6ec2f1f6ffb9c11f5115f14fa29f4985bfb4d70c",
+    "observations": {
+      "gap-0-0-1": "373aa88da9ddbf682f4e2ad7568d395fa9377ebb0cac93411ea927e30a044066",
+      "gap-0-0-2": "373aa88da9ddbf682f4e2ad7568d395fa9377ebb0cac93411ea927e30a044066",
+      "gap-0-1-1": "b666ec29c4eda7a99791d70cc426c96e4e9a94cebc94b68427029444b4d1eda5",
+      "gap-0-1-2": "b666ec29c4eda7a99791d70cc426c96e4e9a94cebc94b68427029444b4d1eda5",
+      "gap-1-0-1": "45f9da8523a4cffb128d7dba9214f4f585877f250cf55e0c1aef6ac2db17efd6",
+      "gap-1-0-2": "45f9da8523a4cffb128d7dba9214f4f585877f250cf55e0c1aef6ac2db17efd6",
+      "gap-1-1-1": "532813f396535929e24f294022b3a504b0aecf88717f99a0d5d253c0b85dad3f",
+      "gap-1-1-2": "532813f396535929e24f294022b3a504b0aecf88717f99a0d5d253c0b85dad3f",
+      "gap-16-0-1": "2def5d193ca4aeab43972dbe6436f6a748e948919fe85900357f59ef7aa1fff2",
+      "gap-4-0-1": "ad390dafd023c484170182d0b0cc9bbd730e3710a1080793e6f89fd84a609b1a",
+      "gap-4-0-2": "ad390dafd023c484170182d0b0cc9bbd730e3710a1080793e6f89fd84a609b1a",
+      "gap-4-1-1": "f5ce86502433acf40278e733d2574b585448f799677b42cd1f68ed20a9f58829",
+      "gap-4-1-2": "f5ce86502433acf40278e733d2574b585448f799677b42cd1f68ed20a9f58829",
+      "illegal": "e9d6e63d498fae61f82fd0b9d9f237a2778315ba9feae62b90124f6c14b4ec21",
+      "trace-0": "50776f5fddfc541c573cf8c40589824d93dbaf04ddcc4cb167e4c2e2eaa73c64",
+      "trace-1": "c91dd4ff45fa71a4706308a267cc0a94bf365299d01bad56f5b932a208f669d6"
+    },
+    "outcome": "INCONCLUSIVE",
+    "portable_sha256": "a6e0195bc7b426c23c7dc7210acd9e5784eacce94b46edbf51d4fd79dfbd6d23",
+    "reason": "payload outside job at 120759",
+    "stopped_at": "gap-16-0-1",
+    "unattempted": [
+      "gap-16-1-1",
+      "gap-16-1-2",
+      "gap-16-0-2"
+    ],
+    "verified": [
+      "illegal",
+      "trace-0",
+      "trace-1",
+      "gap-0-0-1",
+      "gap-0-1-1",
+      "gap-0-1-2",
+      "gap-0-0-2",
+      "gap-1-0-1",
+      "gap-1-1-1",
+      "gap-1-1-2",
+      "gap-1-0-2",
+      "gap-4-0-1",
+      "gap-4-1-1",
+      "gap-4-1-2",
+      "gap-4-0-2"
+    ],
+    "witness": {
+      "committed_by_tag": 26,
+      "descriptor_edge": 1211,
+      "exit_edge": 120999,
+      "final_y_sha256": "432b2d98042b2853f26964343e546de92cdeea1fda2de77be8266e13da2c1c07",
+      "first_pending_request": 120759,
+      "input_beats": 260,
+      "late_commit_edges": [
+        120774,
+        120790,
+        120822,
+        120854,
+        120870,
+        120902
+      ],
+      "output_beats": 32,
+      "pending_addresses": [
+        2164287104,
+        2164287487
+      ],
+      "pending_bytes": 384,
+      "pending_rows": [
+        208,
+        255
+      ],
+      "tag_edge": 120744,
+      "tohost_edge": 120952
+    }
+  }
+}

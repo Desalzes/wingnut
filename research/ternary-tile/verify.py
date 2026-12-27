@@ -1,0 +1,72 @@
+"""Verify the published EXP-068 receipt and comparison using only Python 3.11+."""
+
+import json
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import collect
+import flow
+import report
+
+ROOT = HERE.parents[1]
+RECEIPT = ROOT / "results/exp068_ternary_tile_receipt.json"
+SOURCES = ("protocol.json", "PROTOCOL.md", "tile.py", "tb_tile.py", "simulation.py",
+           "flow.py", "mapped_bench.v", "mapped_check.py", "collect.py", "report.py")
+EVIDENCE = HERE / "evidence"
+SPEC = report.SPEC
+
+
+def validate(receipt):
+    # Derive every path from this experiment. Never open a path supplied by a receipt.
+    fixed = [HERE / s for s in SOURCES] + [EVIDENCE / s for s in (*report.FILES, "comparison.json")]
+    inventory = [dict(path=f.relative_to(ROOT).as_posix(), sha256=flow.sha(f), bytes=f.stat().st_size)
+                 for f in fixed]
+    collect.same(receipt["artifacts"], inventory, "artifact inventory")
+    check = report.require
+    check(receipt["schema_version"] == "wingnut-experiment-receipt/1"
+          and receipt["evidence_tier"] == "SYNTHESIS_PNR_ESTIMATE"
+          and all(receipt[k] == SPEC[k] for k in ("experiment_id", "hypothesis_id", "track")),
+          "Mismatched study")
+    baseline = receipt["matched_baseline"]
+    settings = baseline["parameters"]
+    check(baseline["name"] == SPEC["baseline"]
+          and settings["registered_commit"] == "bb1ba97cba0761156bd5c205e6e59a7379d187d0"
+          and settings["builds"] == 2 and settings["variants"] == list(flow.VARIANTS)
+          and settings["ebram_cost"] == SPEC["ebram_cost"]
+          and settings["pins"] == "automatic, no LPF or external I/O timing constraints",
+          "Unexpected conditions")
+    for k in ("target", "seeds"):
+        collect.same(settings[k], SPEC[k], k)
+    environment = receipt["environment"]
+    toolchain = environment["toolchain"]
+    check(environment["deterministic_seed"] == SPEC["fixture_seed"]
+          and toolchain["amaranth"] == SPEC["amaranth"]
+          and toolchain["toolchain_archive_sha256"] == SPEC["toolchain_archive_sha256"]
+          and toolchain["verilator"] == collect.VERILATOR and toolchain["cocotb"] == collect.COCOTB
+          and all(toolchain[k] == v for k, v in collect.TOOLS.items()), "Toolchain mismatch")
+    inputs = report.read_tables(EVIDENCE)
+    result = report.summarize(*inputs)
+    collect.same(collect.load(EVIDENCE / "comparison.json"), result, "published comparison")
+    designs = result["designs"]
+    metrics = dict(baseline=designs["tree"], candidate=designs[SPEC["primary"]],
+                   comparison=dict(secondary=designs[SPEC["secondary"]],
+                                   placements_per_build=len(inputs[2]["corners"]),
+                                   all_meet_target=True,
+                                   decision="strict decrease of both cycle-area products"))
+    collect.same(receipt["metrics"], metrics, "receipt metrics")
+    summary = receipt["falsification_evaluation"]
+    check(summary["criterion"] == SPEC["falsification_criterion"]
+          and summary["outcome"] == result["outcome"], "Decision mismatch")
+    controls = receipt["negative_controls"]
+    check(len(controls) >= 2 and controls[0] == report.oracle()["negative_controls"][0]
+          and controls[1]["detail"] == inputs[1][SPEC["primary"]]["detected_error"]
+          and all(c["name"] and c["detail"] and c["expected_failure_detected"] is True for c in controls),
+          "Incomplete negative controls")
+    return result
+
+
+if __name__ == "__main__":
+    result = validate(collect.load(RECEIPT))
+    print(json.dumps(result, sort_keys=True, indent=2))

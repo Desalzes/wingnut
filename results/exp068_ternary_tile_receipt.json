@@ -1,0 +1,243 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1032,
+      "path": "research/ternary-tile/protocol.json",
+      "sha256": "776945f187d20689e2947a45b4eadfde20d5c5326d32d3f84a49121b86a5bf3e"
+    },
+    {
+      "bytes": 4981,
+      "path": "research/ternary-tile/PROTOCOL.md",
+      "sha256": "1e5c650c034c58988fcaa6e0312f4c41899e385d1b66a3381db18a5fb01fda87"
+    },
+    {
+      "bytes": 7245,
+      "path": "research/ternary-tile/tile.py",
+      "sha256": "f4e4af2e4c4eacf27311e6643d58ff318c79b5215188f5ec107ff2bada4dbb6d"
+    },
+    {
+      "bytes": 2008,
+      "path": "research/ternary-tile/tb_tile.py",
+      "sha256": "80b1aa9ec19321b7785186b1e87da252e3814c333a426813574a67bff4135054"
+    },
+    {
+      "bytes": 7930,
+      "path": "research/ternary-tile/simulation.py",
+      "sha256": "6cb536bc71f1589ed58902bce0ebe6e473731d2a24810392c5bef37a756b0f74"
+    },
+    {
+      "bytes": 9626,
+      "path": "research/ternary-tile/flow.py",
+      "sha256": "0e3189bc639443795b92ef2635246a5facecf6b3a52f55e806682276e3584ac2"
+    },
+    {
+      "bytes": 898,
+      "path": "research/ternary-tile/mapped_bench.v",
+      "sha256": "3add4769ef18d0e226e6ef6e2d0ef588beb06687976655f324b8f10012c8cd64"
+    },
+    {
+      "bytes": 9325,
+      "path": "research/ternary-tile/mapped_check.py",
+      "sha256": "739cc5fc5e4da449173fdb2addb04f0127971008f8cdc36c7244cc4fa4dc3d42"
+    },
+    {
+      "bytes": 11556,
+      "path": "research/ternary-tile/collect.py",
+      "sha256": "8957e383d29715ee39e72ee34ad923d73f554b5b1bc2b40f4ab84b853921840a"
+    },
+    {
+      "bytes": 10113,
+      "path": "research/ternary-tile/report.py",
+      "sha256": "7b6719d7b2b2b0c27e6a23b43f6b456da88a4e4ce4ea67b2413912db52d9d5d6"
+    },
+    {
+      "bytes": 3949,
+      "path": "research/ternary-tile/evidence/simulation.json",
+      "sha256": "04127975a052a8fb20e61cec6707a63f3f7dd54ad103ac4aef14a011b4c20ca5"
+    },
+    {
+      "bytes": 4608,
+      "path": "research/ternary-tile/evidence/mapped.json",
+      "sha256": "b299c2c562341574c17cda9f332dacd6d4e30b758016d2d18ad15923e60a4158"
+    },
+    {
+      "bytes": 26499,
+      "path": "research/ternary-tile/evidence/physical.json",
+      "sha256": "4b129c247a2ff8e22f7e7caa967fc7895e0d558793c805c6f2e1d9b67d473171"
+    },
+    {
+      "bytes": 1201,
+      "path": "research/ternary-tile/evidence/comparison.json",
+      "sha256": "dcbed0e393f7872a866befc6bbd9d9e0a8fbec67e572d02e6dbb978c5851cae2"
+    }
+  ],
+  "environment": {
+    "deterministic_seed": 20261227,
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python_version": "3.11.16",
+    "toolchain": {
+      "amaranth": "0.5.10",
+      "cocotb": "2.1.0.dev0+41564633",
+      "ecppack_version_only": "Project Trellis ecppack Version 1.4-94-g8e1feb3",
+      "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-1613-g2b0fcee1c-dirty)",
+      "libexec_sha256": {
+        "nextpnr-ecp5": "2486a4c405d23b9c0bddd405d6c907ebd3f3f823815f98dac92d79b38f2be6cb",
+        "yosys": "495eae6e14478e1bba84b34104758284e16c3aa8c282bf03aa09fbc1d41d9a1b",
+        "yosys-abc": "f5a96577cf2a76d93a87f371ced16d2da31aa3b0489974ba0fd6c62bcc9b3630"
+      },
+      "nextpnr-ecp5": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version nextpnr-0.11.1-181-gd8576b42)",
+      "registry_source": "8de167c5fad7a2e2bce0bc4ce7962342650fdd85",
+      "suite": "20261216",
+      "toolchain_archive_sha256": "52d40f6797973d3a07b9f3575e3298188a917503537171ba45fbaa7349e757dc",
+      "verilator": "Verilator 5.055 devel rev v5.054-642-g84128b1b7 (mod)",
+      "wrapper_sha256": {
+        "nextpnr-ecp5": "ca7e27ea434997fd00996f80354e2e16f166070692c292678fe305761915d836",
+        "yosys": "7c3e3396b38c129dd7485be5a0a0f0da8e495a94c8fd486059e3bea043a588d6",
+        "yosys-abc": "9a47b87ed0f705246d61b289669c5540a42f31203da2c7971e35baed9fdfb4cf"
+      },
+      "yosys": "Yosys 0.72+19 (git sha1 d7ebcc3a7, Release, Clang /usr/bin/clang++ 21.1.8)"
+    }
+  },
+  "evidence_tier": "SYNTHESIS_PNR_ESTIMATE",
+  "experiment_id": "EXP-068",
+  "falsification_evaluation": {
+    "criterion": "At 50 MHz with all placements meeting the clock, the serially built distributed table must exceed the tree in both GOPS per (LUT4 + 120 EBR) and GOPS per (TRELLIS_COMB + 120 EBR). A ratio at or below 1 in either falsifies H2.5 for this design. Incomplete controls or unmet timing make the comparison inconclusive.",
+    "notes": "Fifteen placements repeated in a fresh checkout. Both comparisons use 50 MHz. Unconstrained package I/O. No board result. Bit controls act on observed outputs. The parallel design is diagnostic only.",
+    "outcome": "FALSIFIED"
+  },
+  "git_commit": "f04efaa47bdd7c3491e8677032c56935d6172fc6",
+  "hypothesis_id": "H2.5",
+  "matched_baseline": {
+    "name": "tree, direct signed pass, negate or zero with matched accumulation and transport",
+    "parameters": {
+      "builds": 2,
+      "ebram_cost": 120,
+      "pins": "automatic, no LPF or external I/O timing constraints",
+      "registered_commit": "bb1ba97cba0761156bd5c205e6e59a7379d187d0",
+      "registered_utc": "2026-12-27T17:57:11.294251+00:00",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "target": {
+        "MHz": 50,
+        "device": "25k",
+        "family": "ECP5",
+        "package": "CABGA381",
+        "speed": "6"
+      },
+      "variants": [
+        "tree",
+        "table",
+        "parallel"
+      ]
+    },
+    "workload_id": "ternary-two-masks-256x256-stream-8"
+  },
+  "metrics": {
+    "baseline": {
+      "comb": 1818,
+      "cost": {
+        "packed": 4308660,
+        "raw": 1711140
+      },
+      "cycles": 2370,
+      "ebr": 0,
+      "gops": 2.765232,
+      "lut4": 722,
+      "mhz_min_median_max": [
+        106.089546,
+        107.342209,
+        113.533157
+      ],
+      "relative_efficiency": {
+        "packed": 1.0,
+        "raw": 1.0
+      }
+    },
+    "candidate": {
+      "comb": 1698,
+      "cost": {
+        "packed": 5763012,
+        "raw": 1534088
+      },
+      "cycles": 3394,
+      "ebr": 0,
+      "gops": 1.930937,
+      "lut4": 452,
+      "mhz_min_median_max": [
+        103.231133,
+        104.329681,
+        108.318886
+      ],
+      "relative_efficiency": {
+        "packed": 0.74764,
+        "raw": 1.115412
+      }
+    },
+    "comparison": {
+      "all_meet_target": true,
+      "decision": "strict decrease of both cycle-area products",
+      "placements_per_build": 15,
+      "secondary": {
+        "comb": 3188,
+        "cost": {
+          "packed": 7555560,
+          "raw": 5256660
+        },
+        "cycles": 2370,
+        "ebr": 0,
+        "gops": 2.765232,
+        "lut4": 2218,
+        "mhz_min_median_max": [
+          107.979706,
+          110.643944,
+          113.675117
+        ],
+        "relative_efficiency": {
+          "packed": 0.570263,
+          "raw": 0.325518
+        }
+      }
+    }
+  },
+  "negative_controls": [
+    {
+      "detail": "row 0: expected -125, got -126",
+      "expected_failure_detected": true,
+      "name": "flipped output bit"
+    },
+    {
+      "detail": "Edge 3208: expected 01 08000, observed 01 08001",
+      "expected_failure_detected": true,
+      "name": "mapped output bit"
+    },
+    {
+      "detail": "Permuting Fmax among seeds breaks the replay even when the median and range match.",
+      "expected_failure_detected": true,
+      "name": "test_replay_catches_seed_drift_hidden_by_summary"
+    },
+    {
+      "detail": "Reject substituted dot products, broken trace hashes, smoke tests, missing controls and mismatched mapped source.",
+      "expected_failure_detected": true,
+      "name": "test_simulation_and_mapped_evidence"
+    },
+    {
+      "detail": "Reject absent, duplicate, mistimed and failed placements.",
+      "expected_failure_detected": true,
+      "name": "test_inventory_and_timing"
+    },
+    {
+      "detail": "Require strict wins on both integer products, including ties and the EBR charge.",
+      "expected_failure_detected": true,
+      "name": "test_integer_threshold_and_ebr"
+    }
+  ],
+  "receipt_id": "rcpt-4979ca4791648c96",
+  "schema_version": "wingnut-experiment-receipt/1",
+  "timestamp_utc": "2026-12-27T18:15:30.490464+00:00",
+  "track": "track2_memory_ai"
+}

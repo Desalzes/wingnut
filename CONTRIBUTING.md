@@ -28,7 +28,7 @@ Fetch the project's main branch with `git fetch origin refs/heads/main`. If `ori
 Step 1 assumes `origin/main` resolves to that commit. If it differs or is unavailable, use `"$base"` in its place as in the [worked example](docs/worked-example-capsule-pr.md). Replace `<your-handle>` including the angle brackets.
 
 1. Branch from main: `git switch -c feat/cap-003-<your-handle> origin/main`.
-2. Edit **only** `capsules/CAP-xxx/submission.py`. Stdlib imports only, at most 250 non-blank, non-comment lines, deterministic, under 5 seconds.
+2. Edit **only** `capsules/CAP-xxx/submission.py` (the capsule's `referee.py` is its grader, maintainer-owned, see [docs/referee-interface.md](docs/referee-interface.md)). Stdlib imports only, at most 250 non-blank, non-comment lines, deterministic, under 5 seconds.
 3. Score it: `python3 -m wingnut_bench evaluate CAP-xxx`. You need `"status": "VERIFIED_IMPROVEMENT"`, which means at least 2% better than `champion_score` in `capsule.json`.
 4. For CAP-002 and CAP-003, compare the final candidate with the PR base at offsets 1 and 77. The [paired check](docs/capsule-scorecard.md) must succeed and each offset must improve by at least 2%. CAP-001 uses algebraic verification and has no offset rows.
 5. Follow the [scorecard guide](docs/capsule-scorecard.md) to fill in the PR template. Include the method, base commit, measured scores and any AI assistance.

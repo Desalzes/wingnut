@@ -74,6 +74,7 @@ class TestEpflBaseline(unittest.TestCase):
             cap = Path(folder) / "capsules" / "CAP-006"
             cap.mkdir(parents=True)
             (cap / "capsule.json").write_bytes((BASE / "capsule.json").read_bytes())
+            (cap / "referee.py").write_bytes((BASE / "referee.py").read_bytes())
             (cap / "submission.py").write_text(mutant)
             with self.assertRaisesRegex(errors.CapsuleEvaluationError, "equivalence FAILED") as caught:
                 runner.evaluate_capsule("CAP-006", folder)
@@ -112,8 +113,6 @@ class TestEpflBaseline(unittest.TestCase):
 
 class TestEpflScoring(unittest.TestCase):
     def test_worker_budget_is_cumulative(self):
-        from wingnut_bench import _worker
-
         class Mapper:
             @staticmethod
             def map_aig_to_lut4(n, gates, outputs):
@@ -121,9 +120,9 @@ class TestEpflScoring(unittest.TestCase):
 
         # Each call takes two seconds. Only the third crosses the batch limit.
         graphs = [(1, [], [2])] * 3
-        with patch.object(_worker.time, "perf_counter", side_effect=[0, 2, 2, 4, 4, 6]):
+        with patch.object(cap006.time, "perf_counter", side_effect=[0, 2, 2, 4, 4, 6]):
             with self.assertRaisesRegex(TimeoutError, "cumulative"):
-                _worker._run_cap006(Mapper, graphs)
+                cap006.run(Mapper, graphs)
 
     def test_plain_netlist_checks(self):
         # x0 is wire 0, constant zero is wire 1. The first LUT becomes wire 2.

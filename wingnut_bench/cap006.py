@@ -1,4 +1,4 @@
-"""Trusted input preparation and scoring for the EPFL LUT4 mapping baseline.
+"""Trusted preparation, submission call and scoring for the EPFL LUT4 mapping baseline.
 
 Adapted from the CAP-006 verifier at 5aa5b76. Only the AIGs cross into the
 worker. The parent retains the originals for independent exhaustive scoring.
@@ -6,6 +6,7 @@ worker. The parent retains the originals for independent exhaustive scoring.
 
 from __future__ import annotations
 
+import time
 from pathlib import Path
 from typing import Any, List, Tuple
 
@@ -30,6 +31,38 @@ def prepare(offset: int) -> list:
             graph = permute_aig_npn(*graph, seed=20261216 + offset * 131 + index)
         graphs.append(graph)
     return graphs
+
+
+def _int_or_none(value):
+    return value if type(value) is int else None
+
+
+def run(module, graphs: list) -> dict:
+    """Map all three graphs under one cumulative budget. Runs inside the worker."""
+    if not hasattr(module, "map_aig_to_lut4"):
+        raise ValueError("submission.py must define map_aig_to_lut4(num_inputs, and_gates, output_lits)")
+    elapsed = 0.0
+    nets = []
+    for n_in, gates, outputs in graphs:
+        # Restore the AIGER parser's tuple pairs after JSON transport.
+        pairs = [tuple(g) for g in gates]
+        output_count = len(outputs)
+        start = time.perf_counter()
+        luts, wires = module.map_aig_to_lut4(n_in, pairs, list(outputs))
+        elapsed += time.perf_counter() - start
+        if elapsed > MAP_SECONDS:
+            raise TimeoutError("map_aig_to_lut4() exceeded 5.0s cumulative limit")
+        if type(luts) is not list or type(wires) is not list or len(wires) != output_count:
+            raise ValueError("Expected LUT list and one output wire per AIG output")
+        if len(luts) > MAX_LUTS:
+            raise ValueError("Too many LUT4 gates")
+        plain = []
+        for gate in luts:
+            if type(gate) is not tuple or len(gate) != 5:
+                raise ValueError("Expected a five-integer LUT4 tuple")
+            plain.append([_int_or_none(pin) for pin in gate])
+        nets.append({"luts": plain, "out_wires": [_int_or_none(w) for w in wires]})
+    return {"netlists": nets, "elapsed_s": elapsed}
 
 
 def _verify_lut4_netlist(

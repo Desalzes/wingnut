@@ -17,7 +17,8 @@ def main(argv: list[str] | None = None) -> int:
     eval_p = sub.add_parser("evaluate", help="Evaluate one or all challenge capsules")
     eval_p.add_argument("capsule_id", nargs="?", default=None, help="Capsule ID (e.g. CAP-001) or omit with --all")
     eval_p.add_argument("--all", action="store_true", help="Evaluate all capsules")
-    eval_p.add_argument("--root", default=".", help="Repository root")
+    root_help = "Trusted checkout. The scorer imports referee.py from this root outside the sandbox."
+    eval_p.add_argument("--root", default=".", help=root_help)
     eval_p.add_argument(
         "--holdout-offset", type=int, default=0,
         help="Seed offset for an unpaired diagnostic against the public champion (default: 0)",
@@ -25,7 +26,7 @@ def main(argv: list[str] | None = None) -> int:
     eval_p.add_argument("--strict", action="store_true", help="Fail non-zero on any regression vs champion")
 
     lb_p = sub.add_parser("render-leaderboard", help="Regenerate LEADERBOARD.md from capsule baselines & leaderboard log")
-    lb_p.add_argument("--root", default=".", help="Repository root")
+    lb_p.add_argument("--root", default=".", help=root_help)
     lb_p.add_argument("--write", action="store_true", help="Write output directly to LEADERBOARD.md")
 
     args = parser.parse_args(argv)

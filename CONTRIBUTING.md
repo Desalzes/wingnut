@@ -58,7 +58,7 @@ These apply when a change makes a claim about hardware or performance, not to a 
 4. **Add a negative control.** Inject a fault the harness should catch (a carry leak, a 1-bit arithmetic error, a capacity bypass, an adversarial input) and show that it does.
 5. **Negative results stay.** A falsified hypothesis keeps its receipts in `docs/architecture-tracks.md` and `results/`.
 6. **Synthetic test vectors only.** Never commit real keys, private datasets or proprietary vendor netlists.
-7. **Run the full suite:** `python3 -m unittest discover -s tests -v`, `python3 experiments/run_all_baselines.py`, `python3 -m wingnut_registry verify --root .`
+7. **Run the full suite.** Follow the [disposable clone instructions](REPRODUCIBILITY.md#check-the-committed-receipts) for the commit you plan to submit. Verify the checked-in receipts, run the tests, regenerate baselines and verify the new receipts. Running regeneration in your working checkout would delete your registry, including local registrations from step 3, and overwrite result JSON files.
 
 The PR then states the hypothesis, the matched baseline, the evidence tier, the result with its uncertainty, and whether the hypothesis held.
 

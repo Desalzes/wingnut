@@ -95,6 +95,14 @@ This document evaluates Wingnut's three research tracks on equal empirical footi
 
 **Supported in cycle-accurate RTL simulation.** Both primary replays took 5,595 scalar cycles and 4,752 streamed cycles, a 15.07% reduction. At a 16-cycle grant gap the same tile and buffering saved 3.04%. The [measurements and receipt](../research/snitch-axpy/README.md) cover one FP64 vector operation, including transfers. Continue in simulation before considering hardware.
 
+#### `H2.7` Demand and read-ahead on a SNAX ternary job
+
+[EXP-070](../research/snax-stream/PROTOCOL.md) compares one-credit demand reads with eight-credit read-ahead on the same two-hart cluster and serial subset-table tile. The [stock addition control](../research/snax-stream/STOCK.md) checks the upstream toolchain separately. Include the original input DMA, conversion from canonical trits, launch, table setup, every output and the committed completion tag. The only job input that changes is the policy bit.
+
+Require at least 10% fewer whole-job cycles in both fresh primary replays with one wide transfer per four edges. Verify all 256 signed results against the original inputs. A valid miss falsifies the hypothesis. Incomplete or inconsistent controls leave the question open. This tests one simulated attachment within [#67](https://github.com/Desalzes/wingnut/issues/67).
+
+**Inconclusive in cycle-accurate RTL simulation.** At the diagnostic gap of sixteen edges the external success tag arrived after 26 of 32 output writes. The [last six writes](../research/snax-stream/evidence/output.tsv) followed it. A [second clean build](../research/snax-stream/README.md) reproduced the stop. All final values were correct, but the completion condition failed. Keep the comparison unscored.
+
 ---
 
 #### `H2.5` Two subset reads per four ternary weights

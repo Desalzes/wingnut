@@ -8,6 +8,14 @@ When an AI model outgrows your graphics card, can smarter software save you an u
 
 [**Try a challenge**](#try-a-challenge) · [**See the records**](LEADERBOARD.md) · [**Bring us a problem**](#bring-us-a-problem)
 
+## Where to start
+
+| Area | What you can do |
+| --- | --- |
+| [Research](research/README.md#research) | Reproduce an experiment or challenge a result. |
+| [Contributions](research/README.md#contributions) | Help another open-source project resolve a specific engineering question. |
+| [Products](research/README.md#products) | Follow the development of practical tools for deciding when to upgrade a PC. |
+
 ## How Wingnut works
 
 **Research** starts with a cost someone wants to cut. **Challenges** give the community a way to compare ideas. **Lab testing** is the next step for promising designs, where we check whether a better score translates into savings on real hardware.

@@ -105,6 +105,12 @@ This document evaluates Wingnut's three research tracks on equal empirical footi
 
 ---
 
+#### `H2.6` Overlap signed pair tables with an interleaved weight stream
+
+[EXP-069](../research/ternary-overlap/PROTOCOL.md) compares one two-bank, eight-entry signed pair design with the unchanged EXP-068 tree. The 64-bit queue, setup and drain count toward cost. At 50 MHz both cycle-area products must be strictly lower than the tree, charging 120 units per EBR on top of raw LUT4 and packed combinational sites separately. A tie or worse in either falsifies this design. No board or external throughput conclusion follows.
+
+---
+
 ### Track 3 -- Mathematical Computing Accelerators
 
 #### `H3.1`: Deep BRAM-Pipelined Batch-Affine Montgomery + Bernstein-Yang `divsteps` Ring (`TESTED IN EXP-003`)

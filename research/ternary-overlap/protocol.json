@@ -1,0 +1,46 @@
+{
+  "hypothesis_id": "H2.6",
+  "experiment_id": "EXP-069",
+  "track": "track2_memory_ai",
+  "title": "Can overlapped pair tables recover both ECP5 efficiency measures?",
+  "baseline": "EXP-068 direct signed tree with identical two-mask wire protocol and accumulation",
+  "falsification_criterion": "For the single registered pair-buffer design at 50 MHz require strictly lower full-frame cycles times both (LUT4 + 120 EBR) and (TRELLIS_COMB + 120 EBR) than the matched tree. A tie or loss in either product falsifies H2.6. Missing controls, failed correctness, DSP use, a timing miss or incomplete placements are inconclusive.",
+  "primary": "pairs",
+  "reference": "tree",
+  "target": {
+    "family": "ECP5",
+    "device": "25k",
+    "package": "CABGA381",
+    "speed": "6",
+    "MHz": 50
+  },
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "fixture_seed": 20261227,
+  "stall_seeds": [
+    20261228,
+    20261229
+  ],
+  "rows": 256,
+  "columns": 256,
+  "group": 4,
+  "lanes": 8,
+  "bus_bits": 64,
+  "ebram_cost": 120,
+  "bank_entries": 8,
+  "entry_bits": 10,
+  "max_queued": 8,
+  "fifo_depth": 16,
+  "expected_cycles": 2378,
+  "toolchain_archive_sha256": "52d40f6797973d3a07b9f3575e3298188a917503537171ba45fbaa7349e757dc",
+  "amaranth": "0.5.10",
+  "reference_commit": "0ee564fe232cf17a5695255d29d118d0e7daf5c5",
+  "reference_rtl_sha256": "f4e4af2e4c4eacf27311e6643d58ff318c79b5215188f5ec107ff2bada4dbb6d",
+  "reference_vectors_sha256": "6cb536bc71f1589ed58902bce0ebe6e473731d2a24810392c5bef37a756b0f74",
+  "reference_flow_sha256": "0e3189bc639443795b92ef2635246a5facecf6b3a52f55e806682276e3584ac2"
+}

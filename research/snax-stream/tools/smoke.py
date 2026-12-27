@@ -42,7 +42,7 @@ def report(run, model, elf):
     require(log.endswith("\n"), "truncated simulator output")
     fatal = r"\[FAILURE\]|%Error|%Fatal|Assertion failed|^Error:|^Fatal:|Traceback |Segmentation fault"
     fatal += r"|\b(?:timeout|timed out|interrupt(?:ed|ion)?|killed|aborted|terminated)\b"
-    fatal += r"|\b(?:SIGINT|SIGTERM|SIGKILL|SIGABRT|signal\s+\d+)\b"
+    fatal += r"|\b(?:SIG(?:INT|TERM|KILL|ABRT|SEGV|BUS|ILL|FPE)|signal\s+\d+)\b"
     require(not re.search(fatal, log, re.I | re.M), "simulator error or interruption")
     lines = [s.strip() for s in log.splitlines()
              if s.strip().startswith(("Accelerator", "Number of errors"))]

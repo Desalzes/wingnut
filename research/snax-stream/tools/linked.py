@@ -5,6 +5,7 @@ and DMA setup. A different lowering requires review, even if it passes in C.
 """
 
 from dataclasses import dataclass
+from itertools import groupby
 import re
 import struct
 import subprocess
@@ -93,12 +94,13 @@ LINE = re.compile(r"\s*\d+\s+(\d+)\s+\d+\s+(0x[0-9a-f]+) DASM\(([0-9a-f]{8})\) #
 FIELD = re.compile(r"'([a-z0-9_]+)': (0x[0-9a-f]+), ")
 
 
-REQUIRED = {"source", "stall", "exception", "is_load", "is_store", "alu_result",
+REQUIRED = {"source", "pc_d", "stall", "exception", "is_load", "is_store", "alu_result",
             "gpr_rdata_1", "opa", "opb", "writeback"}
 
 
 def issued(lines):
     previous = -1
+    expected_pc = None
     for line in lines:
         match = LINE.fullmatch(line)
         require(match, "malformed or truncated hart trace")
@@ -111,8 +113,14 @@ def issued(lines):
         require(len(pairs) == len(row) and not FIELD.sub("", body), "malformed hart fields")
         require(REQUIRED <= row.keys(), "missing hart fields")
         require(row["source"] == 0, "unexpected trace source")
-        if not row["stall"] and not row["exception"]:
-            yield cycle, int(match[2], 16), int(match[3], 16), row
+        require(row["stall"] in (0, 1), "invalid stall")
+        if not row["stall"]:
+            # Refill bubbles can assert exception. An issued instruction may not.
+            pc = int(match[2], 16)
+            require(not row["exception"], "hart exception")
+            require(expected_pc in (None, pc), "discontinuous hart trace")
+            expected_pc = row["pc_d"]
+            yield cycle, pc, int(match[3], 16), row
 
 
 def block(trace, start, instructions, repeats):
@@ -135,15 +143,54 @@ def exit_store(trace, address, after):
             all(value % 2 == 0 for _, value in writes[:-1]), "missing, duplicate or nonzero exit")
 
 
+def controls(compute, mover, setup, checks):
+    # The pinned DMA helper issues two transfers, polls DMSTATI, then synchronizes.
+    commands = [e for e in mover if e[2] & 127 == 0x2b]
+    polls = commands[6:]
+    require(commands[:6] == [setup[i] for i in (0, 2, 3, 4, 6, 7)] and polls and
+            all(e[2] == 0x082002ab for e in polls), "unexpected DMA commands or wait")
+    require(not any(e[2] & 127 == 0x2b for e in compute), "DMA on compute hart")
+
+    # CSR numbers follow streamer_csr_addr_map.h and snax-alu-lib.h. The trace
+    # shows requests, not the eventual return values of offloaded reads.
+    def accesses(trace):
+        return [e for e in trace if e[2] & 127 == 0x73 and 960 <= e[2] >> 20 <= 982]
+
+    require(not accesses(mover), "accelerator control on DMA hart")
+    config = [v for i in range(3) for v in (TCDM+800*i, 0, 8, 25, 32)]
+    writes = [*enumerate(config, 960), (978, 0), (979, 25), (975, 1), (980, 1)]
+    events = accesses(compute)
+    reads = events[len(writes):]
+    require(reads, "missing accelerator controls")
+    for (_, _, op, row), (csr, value) in zip(events, writes):
+        require(op >> 20 == row["opb"] == csr and row["opa"] == value and
+                (op & 0x7fff == 0x1073 or op & 0xfffff == 0xd073 and value == 1),
+                f"wrong accelerator write at CSR {csr}")
+    require(all(op & 0xff07f == 0x2073 and op >> 20 == row["opb"] and not row["opa"]
+                for _, _, op, row in reads), "wrong accelerator read")
+    require([csr for csr, _ in groupby(e[2] >> 20 for e in reads[:-1])] == [981, 976] and
+            reads[-1][2] >> 20 == 982, "missing busy polls or performance read")
+    require(any(polls[-1][0] < cycle < events[0][0] and op == 0x7c202073
+                for cycle, _, op, _ in mover), "missing DMA barrier before setup")
+    require(reads[-2][0] < checks[0][0] and checks[-1][0] < reads[-1][0],
+            "out-of-order accelerator checks")
+    return reads[-1][0]
+
+
 def observed(layout, golden, hart0, hart1):
     compute, mover = list(issued(hart0)), list(issued(hart1))
+    for trace in (compute, mover):
+        # Stock CRT reads mhartid on entry and parks both harts with WFI.
+        require(trace and trace[0][2] == 0xf1402573 and trace[-1][2] == 0x10500073,
+                "incomplete stock hart trace")
     require(not any(r["is_store"] and r["alu_result"] == layout.tohost for _, _, _, r in mover),
             "unexpected tohost write on DMA hart")
     setup = block(mover, layout.dma, DMA, 1)
+    require(all(setup[i][3]["opb"] == 0 for i in (0, 2, 4, 6)), "unexpected DMA high address")
     args = [setup[j][3]["opa"] for j in (0, 2, 3, 4, 6, 7)]
     require(args == [layout.a, TCDM, 800, layout.b, TCDM+800, 800], "unexpected DMA arguments")
     checks = block(compute, layout.compare, COMPARE, 100)
-    require(checks[0][0] > setup[-1][0], "comparisons before DMA setup")
+    last_read = controls(compute, mover, setup, checks)
     require(len(golden) == 100, "wrong output count")
     for i, expected in enumerate(golden):
         offset = i * len(COMPARE)
@@ -157,7 +204,7 @@ def observed(layout, golden, hart0, hart1):
             require(r["opa"] == r["opb"] == value and r["alu_result"] == 0,
                     f"wrong comparison operands at {i}")
         require(rows[12]["writeback"] == 0, f"nonzero error accumulator at {i}")
-    exit_store(compute, layout.tohost, checks[-1][0])
+    exit_store(compute, layout.tohost, last_read)
 
 
 def check(elf, vectors, harts):

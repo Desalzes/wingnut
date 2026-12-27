@@ -128,6 +128,7 @@ class Smoke(unittest.TestCase):
                                ("sim.txt", log + "%Error: example\n"), ("sim.txt", log[:-1]),
                                ("sim.txt", log + "Simulation interrupted\n"),
                                ("sim.txt", log + "Timed out\n"), ("sim.txt", log + "SIGTERM\n"),
+                               ("sim.txt", log + "SIGSEGV\n"), ("sim.txt", log + "SIGBUS\n"),
                                ("sim.txt", log + "Received signal 15\n")]:
                 (run / name).write_text(text)
                 with self.assertRaises(ValueError):

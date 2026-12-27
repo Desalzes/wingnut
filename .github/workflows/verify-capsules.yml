@@ -63,3 +63,9 @@ jobs:
       - name: Verify holdout improvements against same-seed base submissions
         if: github.event_name == 'pull_request'
         run: python3 -m wingnut_bench.holdout_gate --base-ref "${{ github.event.pull_request.base.sha }}" --offsets 1 77
+
+      # The paired gate does not cover CAP-001, and `evaluate --strict` accepts ties.
+      # HEAD is the PR merge commit, so its first parent is the exact base it merges into.
+      - name: Require a public win for each changed open submission
+        if: github.event_name == 'pull_request'
+        run: python3 -m wingnut_bench.public_check --base-ref "$(git rev-parse HEAD^1)"

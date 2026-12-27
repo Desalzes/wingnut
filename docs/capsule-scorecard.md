@@ -49,6 +49,16 @@ Unchanged submissions should report `MATCHES_BASELINE` at each offset. Copy only
 
 Copy `candidate_score`, `relative_improvement_pct` and `status` directly. The percentage is rounded for display. Check the status on each row for the 2% threshold. Public evaluation can exit successfully on a tie or marginal gain, even with `--strict`.
 
+For a local check of changed CAP-001, CAP-002 and CAP-003 working files, run the following from the same trusted root with the full reviewed base SHA above.
+
+```bash
+python3 -m wingnut_bench.public_check --base-ref "$base"
+```
+
+The check reads the current files, including unstaged edits. A changed source requires the same metadata as the base and a contained `VERIFIED_IMPROVEMENT` against its public champion. The reported digest must match the bytes scored. The current scorer and any current referees must be trusted. No source from the base is executed by this command.
+
+**A zero exit alone does not establish a win.** Identical source bytes return `UNCHANGED` without evaluation, even if metadata changed. Check your own row. A public win compares against the metadata champion, which can differ from the score of the base submission. This optional check does not run the paired gate, validate a PR's file list, check closed capsules or grant eligibility to merge.
+
 Include the base commit, method, dead ends and evidence tier in the [PR template](../.github/PULL_REQUEST_TEMPLATE.md). Mark missing results pending CI. Keep logs out of the submission commit. After committing, verify that the diff lists just your submission and the working tree is clean.
 
 ```bash

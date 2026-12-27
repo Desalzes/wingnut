@@ -9,16 +9,21 @@ Luca Amaru, Pierre-Emmanuel Gaillardon and Giovanni De Micheli,
 
 ## Reproduce the baseline
 
-From the repository root on a supported Linux host, run
+CAP-006 requires Linux x86_64 or aarch64 with kernel isolation. The optional
+unsandboxed mode for older capsules cannot run CAP-006 or `evaluate --all`
+once CAP-006 is registered. From the repository root on a supported host, run
 
 ```sh
+python3 -m wingnut_bench evaluate CAP-006 --strict
 python3 -m wingnut_bench evaluate CAP-006 --root tests/fixtures/epfl --strict
 python3 -m unittest discover -s tests -p test_cap006.py -v
 ```
 
 The greedy fixture, AIGER reader and permutation logic are from Wingnut commit
-`5aa5b7689b7eaf90f9d3046f9fd084a3e2495f3c`. The baseline is a test fixture.
-It has no leaderboard entry and submissions are closed pending registration.
+`5aa5b7689b7eaf90f9d3046f9fd084a3e2495f3c`. The registered baseline must
+match the frozen fixture byte for byte. Submissions remain closed until the
+mandatory paired gate includes CAP-006. During registration the tests check
+that both copies reproduce identical results at each published offset.
 
 The isolated worker calls `map_aig_to_lut4(num_inputs, and_gates, output_lits)`
 on each graph, with five seconds total mapping time. Each result contains a

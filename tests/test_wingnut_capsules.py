@@ -36,7 +36,7 @@ class TestWingnutCapsules(unittest.TestCase):
             p.write_text("import math\nfrom collections import deque\nx = math.gcd(12, 18)\n", encoding="utf-8")
             assert_safe_submission(p)
 
-    def test_all_three_capsules_verify_without_regressing(self) -> None:
+    def test_all_capsules_verify_without_regressing(self) -> None:
         """Every capsule must verify formally and never score worse than its champion.
 
         A submission that beats the recorded champion is a valid repository state:
@@ -45,7 +45,7 @@ class TestWingnutCapsules(unittest.TestCase):
         improvement. Regressions and verification failures are still hard errors.
         """
         results = evaluate_all_capsules(REPO_ROOT)
-        self.assertEqual([r["capsule_id"] for r in results], ["CAP-001", "CAP-002", "CAP-003"])
+        self.assertEqual([r["capsule_id"] for r in results], ["CAP-001", "CAP-002", "CAP-003", "CAP-006"])
         for res in results:
             self.assertIn(
                 res["status"],
@@ -62,6 +62,7 @@ class TestWingnutCapsules(unittest.TestCase):
         self.assertIn("CAP-001", md)
         self.assertIn("CAP-002", md)
         self.assertIn("CAP-003", md)
+        self.assertIn("CAP-006", md)
         self.assertIn("@Desalzes", md)
         self.assertIn("Note on rewards", md)
         self.assertNotIn("CHARTER.md", md)

@@ -39,7 +39,7 @@ def termination(run, edge, traced):
 
 def other_traffic(logs, ext, edge, raw):
     """Classify non-payload beats by port and address, never by presumed requester."""
-    exits = []
+    exits, entry_reads, starts = [], [], set()
     categories = {key: trace.counts() for key in ("boot", "code", "runtime", "descriptor", "tag", "exit")}
     window = {key: trace.counts() for key in categories}
 
@@ -58,9 +58,13 @@ def other_traffic(logs, ext, edge, raw):
             record("descriptor", e)
         elif e.addr == host.BASE + 64:
             record("tag", e)
+        elif e.addr == 0x1020:
+            require(not e.write and e.commit and e.edge < ext["start"] and
+                    e.rdata & 0xffffffff == verify_elf.ENTRY, "wrong bootloader entry load")
+            entry_reads.append(e.edge)
+            record("runtime", e)
         else:
-            require(e.addr == 0x1020 or 0x80002e00 <= e.addr < 0x80002e8c,
-                    "unexpected external narrow address")
+            require(0x80002e00 <= e.addr < 0x80002e8c, "unexpected external narrow address")
             record("runtime", e)
 
     def wide(e):
@@ -69,8 +73,11 @@ def other_traffic(logs, ext, edge, raw):
         require(not e.write, "unexpected non-payload wide write")
         if e.addr == 0x1000:
             if e.commit:
-                require(e.rdata.to_bytes(64, "little")[:24] == struct.pack("<6I", *issued.BOOT),
+                data = e.rdata.to_bytes(64, "little")
+                require(e.edge < ext["start"] and data[:24] == struct.pack("<6I", *issued.BOOT)
+                        and data[32:36] == struct.pack("<I", verify_elf.ENTRY),
                         "wrong entry instructions")
+                starts.add("boot")
             record("boot", e)
             return
         # 32-byte instruction lines returned on a 64-byte port. The last
@@ -80,6 +87,8 @@ def other_traffic(logs, ext, edge, raw):
         start = 0x1000 + ((e.addr-0x80000000) & ~63)
         if e.commit:
             require(e.rdata.to_bytes(64, "little") == raw[start:start+64], "wrong ELF line")
+            if e.addr == verify_elf.ENTRY and e.edge < ext["start"]:
+                starts.add("code")
         record("code", e)
 
     require(trace.bus(logs / "wn_narrow.trace", 64, 0, narrow) == ext["narrow"] and
@@ -87,6 +96,8 @@ def other_traffic(logs, ext, edge, raw):
             "inconsistent repeated bus reads")
     require(len(exits) == 1 and ext["end"] < exits[0] <= edge < exits[0]+100 and
             exits[0] == ext["narrow"]["last_event"], "missing, repeated or mistimed termination")
+    require(ext["wide"]["last_event"] <= edge and len(entry_reads) == 2 and
+            starts == {"boot", "code"}, "incomplete boot or wide traffic outside run")
     for key in trace.counts():
         require(sum(v[key] for v in categories.values()) + ext["payload"][key] ==
                 ext["wide"][key] + ext["narrow"][key], "external inventory")

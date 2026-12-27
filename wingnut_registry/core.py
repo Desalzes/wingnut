@@ -200,14 +200,25 @@ class ExperimentRegistry:
             raise ValueError("All negative controls must detect their injected fault/violation.")
 
         now = dt.datetime.now(dt.timezone.utc).isoformat()
-        root = Path(repo_root) if repo_root else Path.cwd()
+        # Hash relative inputs under the same root used for verification.
+        # Accept either spelling of a linked checkout, preserving artifact
+        # symlinks by name so a replay checks the link in its own checkout.
+        root = Path(repo_root or ".").absolute()
+        roots = (root, root.resolve())
         artifacts_meta: List[Dict[str, Any]] = []
         for p in artifact_paths or []:
-            fp = Path(p)
-            rel = str(fp.relative_to(root)) if fp.is_absolute() and fp.is_relative_to(root) else str(fp)
+            stored = Path(p)
+            fp = root / stored
+            # A directory before ".." can be a symlink. Use the filesystem
+            # for parent steps and leave the final file name intact.
+            candidate = fp.parent.resolve(strict=True) / fp.name if ".." in stored.parts else fp
+            for base in roots:
+                if candidate.is_relative_to(base):
+                    stored = candidate.relative_to(base)
+                    break
             artifacts_meta.append(
                 {
-                    "path": rel,
+                    "path": str(stored),
                     "sha256": sha256_file(fp),
                     "bytes": os.path.getsize(fp),
                 }

@@ -127,6 +127,10 @@ Require at least 10% fewer whole-job cycles in both fresh primary replays with o
 
 **Supported in cycle-accurate RTL simulation.** [Both builds and both resets](../research/snax-lookahead/README.md) measured 56,028 cycles with two RV32 harts converting the matrix and 13,366 cycles with the fixed hardware packer, a 76.1441% reduction. Conversion and synchronization account for 42,649 of the 42,662 saved cycles. Both paths have the same hardware present. Area and clock cost remain open.
 
+#### `H2.12` Retain the internal clock when the packer is included
+
+[EXP-075](../research/snax-ecp5/PROTOCOL.md) compares two reduced ECP5-25F designs with the same SNAX streamer, table, registered 137-pin interface and 35,584-byte local store. Add the packer in B. Test the 50 MHz internal clock target across two builds and seeds 1 to 5. If every A placement passes, any valid B miss falsifies retention. Incomplete evidence or a failing reference leaves the comparison inconclusive. The estimate excludes the cluster, DMA and off-chip timing.
+
 ---
 
 ### Track 3 -- Mathematical Computing Accelerators

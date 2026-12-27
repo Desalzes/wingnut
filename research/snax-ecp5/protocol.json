@@ -1,0 +1,63 @@
+{
+  "hypothesis_id": "H2.12",
+  "experiment_id": "EXP-075",
+  "track": "track2_memory_ai",
+  "tier": "SYNTHESIS_PNR_ESTIMATE",
+  "title": "Can a reduced SNAX data path keep a 50 MHz ECP5 target when the packer is present?",
+  "baseline": "A, same streamer, eight-credit attachment, serial table, one local 4448-word 1R1W memory and registered host interface without the packer",
+  "falsification_criterion": "Condition on A meeting the 50 MHz internal clock in all ten placements. A valid B miss on any build or seed falsifies retention. Require both designs to meet the target in every placement for support. Invalid controls, incomplete or inconsistent runs or a failed reference leave the comparison inconclusive.",
+  "workload_id": "snax-ternary-256x256-two-mask-table-pack-v1",
+  "fixture_seed": 20261227,
+  "parent_commit": "acd6fe0bb5706e5b3ba07b6671a936e9c37147eb",
+  "fixture_protocol_sha256": "0af5102da12805cdab514c9cc647b48a0f541070cd2b7f30b6b0c0f64bf745fd",
+  "snax_revision": "b999090b9bb819d22ccf757f63f0383040392205",
+  "pinned_rtl": {
+    "snax_alu_Streamer.sv": "c3595889c72474fb850ad1ede010ee5039fa0209e9884a551ff59ae9eb466b81",
+    "snax_alu_streamer_wrapper.sv": "9f5ef47eccc7cc6851ef644b73530bc6f099358db64e2572b4b0c06ee0babeca",
+    "header": "77406ec5458ae96295ea6ecf41868d2d387b8722cf6f00b40be5da23dade0b26",
+    "ternary_tile.v": "e2d9751d30cb6e91110fb50ce22506beaf077ee781e232cee480ddc77e3a6e76",
+    "wn_attachment.sv": "6307ada17e42aaf099c5a08ace80148a004a80f7c76688045e2d58b8fd8ae28f",
+    "wn_packer.sv": "29a713f7eb82e57820592e9218f2686b615f4c89b6832306299756de73721a6b",
+    "A": "d3f772381c2ec35adf3243756d1dab54697a060fd6e8113814f93319d030ecce",
+    "B": "bb66906edd4cbc2bd698d29916c3d6c1b543efd982f129b7fd21840811e1dd12"
+  },
+  "pins_sha256": "a5a6aa5e4d3244d50aab00fae8ae54bdb39b5f89ff263e6120643c3c748b1630",
+  "iodb_sha256": "b812cb5d041a11e14664351c149c98b991a47199dc97577f6374f5f0ddcb9cc2",
+  "words": 4448,
+  "word_bits": 64,
+  "memory_ports": [
+    "read",
+    "write"
+  ],
+  "response_edges": 1,
+  "pins": 137,
+  "target": {
+    "family": "ECP5",
+    "device": "25k",
+    "package": "CABGA381",
+    "speed": "6",
+    "MHz": 50,
+    "io_type": "LVCMOS33",
+    "clock_site": "B11"
+  },
+  "builds": [
+    "01",
+    "02"
+  ],
+  "designs": [
+    "A",
+    "B"
+  ],
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "suite": "20261216",
+  "top": "wn_shell",
+  "placement_timeout_seconds": 600,
+  "simulation_watchdog_edges": 2000000,
+  "slang_sha256": "028e7b66cf72cfe7eefd7e41896486f927b40bf82bb96af978825e095cdcfc8f"
+}

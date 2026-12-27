@@ -34,7 +34,7 @@ python3 research/skid-stat/skid_stat.py
 python3 -m unittest discover -s research/skid-stat -v
 ```
 
-The checker reads [run 1](fixtures/run1.txt) and [run 2](fixtures/run2.txt) by default. Pass one or more saved native stdout files as positional arguments to check those instead. Each input must contain one completed step-3 report matching this command and Yosys build. The command prints a JSON array in input order only if every inventory matches the reference.
+The checker reads [run 1](fixtures/run1.txt) and [run 2](fixtures/run2.txt) by default. Pass one or more saved native stdout files as positional arguments to check those instead. It validates the final step-3 table and footer version only. It cannot establish the command, earlier diagnostics, process exit status, source identity or independence of the runs. It prints a JSON array in input order only if every inventory matches the reference.
 
 In both raw logs the first `TRELLIS_FF` match occurs among cells skipped by AIGMAP. It happens to agree with the final count. The [draft reader](https://github.com/Desalzes/wingnut/blob/4451f462a8b95119cbade0462b4824ee7700cae5/wingnut_formal/rtl_lib/credit_skid_buffer.py#L489-L503) searches all stdout. This check uses only the final local cell table, verifies its total of 120, and requires all four exact counts. Tests include contradictory intermediate counts, a missing final section, a zero count, an unknown cell and a changed mux split with the same proxy.
 

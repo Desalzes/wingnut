@@ -19,8 +19,10 @@ python3 -m wingnut_bench evaluate CAP-006 --root tests/fixtures/epfl --strict
 python3 -m unittest discover -s tests -p test_cap006.py -v
 ```
 
-The greedy fixture, AIGER reader and permutation logic are from Wingnut commit
-`5aa5b7689b7eaf90f9d3046f9fd084a3e2495f3c`. The registered baseline must
+The greedy fixture and permutation logic are unchanged from Wingnut commit
+`5aa5b7689b7eaf90f9d3046f9fd084a3e2495f3c`. The AIGER reader from that
+commit now rejects negative counts, out-of-range output literals and
+truncated gate deltas. The registered baseline must
 match the frozen fixture byte for byte. Submissions remain closed while the
 baseline is pinned. The registration tests compare both copies at each
 published offset.

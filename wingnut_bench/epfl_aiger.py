@@ -15,6 +15,8 @@ def load_binary_aig(path: Path | str) -> Tuple[int, List[Tuple[int, int]], List[
     if len(hdr) < 6 or hdr[0] != "aig":
         raise ValueError(f"Invalid binary AIGER header in {path}: {hdr!r}")
     max_var, num_inputs, num_latches, num_outputs, num_ands = map(int, hdr[1:6])
+    if min(max_var, num_inputs, num_latches, num_outputs, num_ands) < 0:
+        raise ValueError(f"Invalid negative AIGER header count in {path}")
     if num_latches != 0:
         raise ValueError(f"Expected combinational AIG (L=0), got L={num_latches} in {path}")
     if max_var != num_inputs + num_ands:
@@ -24,13 +26,18 @@ def load_binary_aig(path: Path | str) -> Tuple[int, List[Tuple[int, int]], List[
     output_lits: List[int] = []
     for _ in range(num_outputs):
         nl_out = raw.index(b"\n", pos)
-        output_lits.append(int(raw[pos:nl_out].decode("ascii")))
+        literal = int(raw[pos:nl_out].decode("ascii"))
+        if not 0 <= literal <= 2 * max_var + 1:
+            raise ValueError(f"Invalid AIG output literal {literal} in {path}")
+        output_lits.append(literal)
         pos = nl_out + 1
 
     def _read_uleb128(buf: bytes, idx: int) -> Tuple[int, int]:
         val = 0
         shift = 0
         while True:
+            if idx >= len(buf):
+                raise ValueError(f"Truncated AIG gate delta in {path}")
             b = buf[idx]
             idx += 1
             val |= (b & 0x7F) << shift

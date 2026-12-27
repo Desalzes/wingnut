@@ -127,6 +127,10 @@ Require at least 10% fewer whole-job cycles in both fresh primary replays with o
 
 **Supported in cycle-accurate RTL simulation.** [Both builds and both resets](../research/snax-lookahead/README.md) measured 56,028 cycles with two RV32 harts converting the matrix and 13,366 cycles with the fixed hardware packer, a 76.1441% reduction. Conversion and synchronization account for 42,649 of the 42,662 saved cycles. Both paths have the same hardware present. Area and clock cost remain open.
 
+#### `H2.14` Direct scratchpad operands without a streamer queue
+
+[EXP-077](../research/snax-demand/PROTOCOL.md) keeps the same hardware packing job. Compare blocking demand D, direct replacement on a guaranteed next demand C and the full SNAX streamer S. At service gap four require C to take at most 102% of S and 90% of D on all four matched whole-job triplets. A valid miss falsifies the hypothesis. Invalid or incomplete evidence leaves it inconclusive.
+
 ---
 
 ### Track 3 -- Mathematical Computing Accelerators

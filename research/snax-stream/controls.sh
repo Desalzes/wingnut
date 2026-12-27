@@ -18,6 +18,7 @@ mkdir "$out"/{tmp,home}
 export TMPDIR="$out/tmp" HOME="$out/home"
 export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null MAKEFLAGS=-j2
 export LANG=C.UTF-8
+python3 -IB identity.py > "$out/kit.sha256"
 test "$(sha256sum "$tile" | cut -d' ' -f1)" = e2d9751d30cb6e91110fb50ce22506beaf077ee781e232cee480ddc77e3a6e76
 python3 -IB tools/verify.py rtl "$stock" > "$out/stock.log"
 python3 -IB tools/smoke.py --build-id "$stock" | cmp - "$stock/built.sha256"
@@ -64,6 +65,7 @@ grep -Fx 'PASS wn_attachment' "$out/attachment.log"
     python3 -IB external/test_overlay.py --snax "$snax" --out "$out/dpi"
 ) > "$out/memory.log" 2>&1
 grep -F 'PASS: source guards' "$out/memory.log"
+python3 -IB identity.py | cmp - "$out/kit.sha256"
 cd "$out"
 sha256sum stock.log host.log sw.log rtl.log external.log structure.json icarus.log \
     compile.log attachment.log memory.log > checks.sha256

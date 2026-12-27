@@ -22,11 +22,11 @@ RTL and synthesis work also needs Yosys, nextpnr and Verilator at pinned version
 ## A capsule PR in five steps
 
 1. Branch from main: `git switch -c feat/cap-003-<your-handle> origin/main`.
-2. Edit **only** `capsules/CAP-xxx/submission.py` (the capsule's `referee.py` is its grader, maintainer-owned; see [docs/referee-interface.md](docs/referee-interface.md)). Stdlib imports only, at most 250 non-empty lines, deterministic, under 5 seconds.
+2. Edit **only** `capsules/CAP-xxx/submission.py` (the capsule's `referee.py` is its grader, maintainer-owned, see [docs/referee-interface.md](docs/referee-interface.md)). Stdlib imports only, at most 250 non-blank, non-comment lines, deterministic, under 5 seconds.
 3. Score it: `python3 -m wingnut_bench evaluate CAP-xxx`. You need `"status": "VERIFIED_IMPROVEMENT"`, which means at least 2% better than `champion_score` in `capsule.json`.
-4. Check it holds on unseen seeds, the same way CI does:
+4. For CAP-002 and CAP-003, compare the final candidate to the same base on both published offsets. Each must improve by at least 2%. CAP-001 uses algebraic verification and has no offset rows.
    `python3 -m wingnut_bench.holdout_gate --base-ref origin/main --offsets 1 77`
-5. Open the PR. The template asks for the method, the score at offsets 0, 1 and 77, and what was AI-assisted.
+5. Follow the [scorecard guide](docs/capsule-scorecard.md) to fill in the PR template. Include the method, base commit, measured scores and any AI assistance.
 
 ## What CI checks on every PR
 
@@ -35,7 +35,7 @@ The `deterministic-gate` check must pass before anything merges. It:
 - refuses a capsule PR that changes any file other than that capsule's `submission.py`;
 - runs the unit tests and negative controls;
 - re-scores every capsule under the static sandbox;
-- re-scores your submission against main's on holdout seeds you did not tune on.
+- compares CAP-002 and CAP-003 with the PR base on the same two published offsets. Do not tune to these instances.
 
 If it fails, the log names the step, and you can run each step locally with the commands above. A maintainer has to approve the first CI run from a new contributor; that is a GitHub safety setting, not a judgement on your PR.
 
@@ -65,4 +65,4 @@ AI-generated code is welcome when it comes with deterministic tests and passing 
 
 By opening a PR you license your contribution under the repository's licenses: `Apache-2.0` for software, simulators and scripts, `SHL-2.1` for RTL and gateware, `CC-BY-4.0` for documentation. `LICENSING.md` says which licence covers which path, and the full text of each one is in `LICENSES/`. Do not copy code from academic-only repositories (such as `CGRA-ME`) or proprietary vendor IP.
 
-Points, co-authorship and bounties are described in `CHARTER.md`.
+Wingnut is an open benchmark. There are currently no points or bounties.

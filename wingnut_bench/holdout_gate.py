@@ -95,7 +95,10 @@ def compare_holdouts(root: Path, base_ref: str, offsets: list[int]) -> list[dict
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base-ref", default="origin/main")
+    parser.add_argument(
+        "--base-ref", default="origin/main",
+        help="Trusted Git revision. The scorer imports base referees outside the sandbox.",
+    )
     parser.add_argument("--offsets", nargs="+", type=int, default=[1, 77])
     args = parser.parse_args()
     results = compare_holdouts(Path(".").resolve(), args.base_ref, args.offsets)

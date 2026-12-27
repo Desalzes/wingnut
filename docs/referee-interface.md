@@ -9,7 +9,11 @@ capsules/CAP-xxx/
   referee.py      the grader for this capsule (maintainer-owned)
 ```
 
-`wingnut_bench/runner.py` knows nothing about any one capsule. To add a capsule, add a folder with these three files; no edit to `wingnut_bench/` is needed.
+The runner discovers a capsule from its folder. To try one locally, put these
+three files in a trusted checkout. To register one for competition, first
+agree on the grader, fixtures, baseline and any paired checks with a maintainer.
+CI requires a separate change for the submission. The inventory tests and
+holdout gate also need to cover the new capsule before it opens.
 
 ## What `referee.py` defines
 
@@ -24,6 +28,15 @@ The result carries `primary_metric_name`, `score`, `lower_is_better` and `detail
 
 ## Trust
 
-- The submission only ever runs in the isolated worker (`_worker.py`, kernel syscall filter, restricted builtins). The worker loads `referee.py` before the filter is installed, then calls `run`.
+- Use a trusted checkout for `--root` and a reviewed commit for `--base-ref`.
+  The parent imports `referee.py` to prepare and score a problem. The worker
+  imports it before installing the kernel filter. This applies to leaderboard
+  rendering and to any referee loaded from the comparison base.
+- To check someone else's submission, copy only their `submission.py` into a
+  clean worktree from the reviewed base. Keep isolation enabled and check
+  `containment.enforced`. The kernel filter protects the submission step.
+- For a base that predates the move to capsule folders, the gate uses the
+  checkout's referee on both sides. Check a migration by comparing the old
+  and new evaluators directly, including their rejection of invalid outputs.
 - Keep the code that judges an answer in `score`, which runs outside the sandbox on plain data. Put in `run` only what must touch the submission.
 - `referee.py` is trusted code, like `wingnut_bench/`. A submission PR may not change it (CI refuses a PR that edits a `submission.py` and any other file), and CODEOWNERS names the maintainer for it. Whoever can edit a referee can award themselves any score, so changes to one need the maintainer's review.

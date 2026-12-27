@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import FrozenSet, List, Sequence, Tuple
+from typing import List, Tuple
 
 ExpertKey = Tuple[int, int]
 COMPUTE_US = 135.0
@@ -15,8 +15,10 @@ FORGET = 5.0
 FAST = 1 / 72.0
 SLOW = 1 / 720.0
 COOL = 240
-THR_PCIE = 0.7
-THR_NVME = 0.55
+# The public router model's signal range starts at 0.62. Above 0.74
+# the forecast cannot be a decoy. Neither cutoff depends on the trace.
+MIN_SIGNAL = 0.62
+MAX_DECOY = 0.74
 GUARD = 8
 
 
@@ -31,12 +33,7 @@ class MoETierPolicy:
         self.gain = 2.0 ** (1.0 / HALF_LIFE)
         self.t = 0
         self.vt = 0.0
-        self.preds = {}      # target step -> tuple((e, conf))
-        self.hits = [1.0] * 20
-        self.tot = [2.0] * 20
-        for b in range(20):
-            p = (b + 0.5) / 20.0
-            self.hits[b] = 2.0 * p
+        self.pending = {}  # PCIe requests expire when their target layer runs
         self.ready = {}      # key -> virtual time its NVMe read lands in DDR5
         self.protect = frozenset()
         self.snap = frozenset()
@@ -44,19 +41,7 @@ class MoETierPolicy:
         self.hs = 0.0
         self.cool = 0
 
-    def _p(self, conf: float) -> float:
-        b = min(19, int(conf * 20))
-        return self.hits[b] / self.tot[b]
-
     def observe_step(self, layer_idx: int, active_experts: Tuple[int, ...]) -> None:
-        pr = self.preds.pop(self.t, None)
-        if pr is not None:
-            act = set(active_experts)
-            for e, c in pr:
-                b = min(19, int(c * 20))
-                self.tot[b] += 1.0
-                if e in act:
-                    self.hits[b] += 1.0
         if self.snap:
             h = sum(1 for e in active_experts if (layer_idx, e) in self.snap) / len(active_experts)
             self.hf += FAST * (h - self.hf)
@@ -101,28 +86,48 @@ class MoETierPolicy:
         self.snap = vram_resident
         cands = []
         for h, layer, plist in lookahead:
-            self.preds.setdefault(self.t + h - 1, tuple(plist))
             for e, c in plist:
-                p = self._p(c)
-                cands.append((h, -p, (layer, e), p))
-        cands.sort()
+                if c >= MIN_SIGNAL:
+                    cands.append((h, -c, (layer, e)))
+        # Give certain demand a head start of one NVMe read. Speculative
+        # transfers still take priority over more distant requests.
+        def priority(candidate):
+            h, neg_conf, _ = candidate
+            penalty = NVME_US if -neg_conf <= MAX_DECOY else 0.0
+            return h * COMPUTE_US + penalty, neg_conf
+
+        cands.sort(key=priority)
         nv: List[ExpertKey] = []
         pc: List[ExpertKey] = []
         nb = nvme_queue_backlog_us
         pb = pcie_queue_backlog_us
         prot = set()
-        for h, _, k, p in cands:
-            if p < min(THR_PCIE, THR_NVME):
-                continue
+        for h, neg_conf, k in cands:
             prot.add(k)
             if k in vram_resident:
                 continue
             if k in ram_resident:
-                rdy = self.ready.get(k, 0.0)
-                if p >= THR_PCIE and len(pc) < 4 and rdy <= self.vt:
+                # Do not spend the four request slots on outstanding transfers.
+                if self.pending.get(k, 0) > self.t or len(pc) >= 4:
+                    continue
+                # A drained queue certifies completion even when our virtual
+                # clock (which counts only compute time) still lags behind.
+                if nvme_queue_backlog_us > 0 and self.ready.get(k, 0.0) > self.vt:
+                    continue
+                # Hide speculation under compute. Queue beyond that only for
+                # certain demand in the very next layer.
+                urgent = h == 1 and -neg_conf > MAX_DECOY
+                if urgent or pb + PCIE_US <= COMPUTE_US:
+                    self.pending[k] = self.t + h
                     pc.append(k)
                     pb += PCIE_US
-            elif p >= THR_NVME and len(nv) < 4:
+            elif len(nv) < 4:
+                # Reserve NVMe capacity for misses that the router did not
+                # predict. Only speculate when a read can start during this
+                # compute window. Queue certain demand up to one read ahead.
+                budget = NVME_US if -neg_conf > MAX_DECOY else COMPUTE_US
+                if nb >= budget:
+                    continue
                 nb += NVME_US
                 self.ready[k] = self.vt + nb
                 nv.append(k)

@@ -133,6 +133,10 @@ Require at least 10% fewer whole-job cycles in both fresh primary replays with o
 
 **Inconclusive.** [All four RTL controls passed](../research/snax-ecp5/README.md). Yosys stopped on an assertion during the first reference synthesis. No mapped netlist or timing estimate was produced.
 
+#### `H2.13` Clock retention with the bus state register excluded from extraction
+
+[EXP-076](../research/snax-controller/PROTOCOL.md) applies one register attribute to both reduced designs. Repeat the H2.12 comparison on the same ECP5 device at 50 MHz, after matching both complete RTL transcripts to their earlier controls. Condition on all ten reference placements passing. Any valid converter miss then falsifies retention. Support requires all 20 passes. A failed reference or broken evidence leaves it inconclusive.
+
 ---
 
 ### Track 3 -- Mathematical Computing Accelerators

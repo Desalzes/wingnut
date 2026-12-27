@@ -108,16 +108,24 @@ def check_rtl(rtl):
         pinned(rtl / name, pin)
 
 
+def check_generated(root):
+    gen = root / integrate.GEN
+    expected = {root / path for path in PRE}
+    expected.update({
+        gen / "snax_forge.f",
+        root / integrate.ACC / "snax_alu_csrman_wrapper.sv",
+        root / integrate.ACC / "snax_alu_reqrspman_ReqRspManager.sv",
+    })
+    files = {p for p in gen.rglob("*") if p.is_file()}
+    verify.require(files == expected, f"unexpected generated files {files ^ expected}")
+    verify.require(not (gen / "snax_forge.f").read_bytes(), "unexpected forge list")
+
+
 def export(rtl):
     check_jvm(Path.cwd())
     for name, (_, _, after) in EDITS.items():
         pinned(SX / name, after)
-    gen = SX / integrate.GEN
-    expected = set(PRE) | {gen / "snax_forge.f", integrate.ACC / "snax_alu_csrman_wrapper.sv",
-                           integrate.ACC / "snax_alu_reqrspman_ReqRspManager.sv"}
-    files = {p.relative_to(SX) for p in gen.rglob("*") if p.is_file()}
-    verify.require(files == expected and not (gen / "snax_forge.f").read_bytes(),
-                   "unexpected generated files")
+    check_generated(SX)
     for name, data in derive(SX).items():
         with (rtl / name).open("xb") as out:
             out.write(data)

@@ -27,6 +27,22 @@ class Recovery(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SHA256 mismatch"):
             check.check_kit(self.root)
 
+    def test_generated_inventory_in_subdirectory(self):
+        root = self.root / "snax_cluster"
+        gen = root / "target/snitch_cluster/generated"
+        (gen / "snax_alu").mkdir(parents=True)
+        for tag in ("Streamer", "streamer_wrapper", "wrapper", "csrman_wrapper",
+                    "reqrspman_ReqRspManager"):
+            (gen / "snax_alu" / f"snax_alu_{tag}.sv").touch()
+        sidecar = gen / "snax_forge.f"
+        with self.assertRaisesRegex(ValueError, "generated files"):
+            check.check_generated(root)
+        sidecar.touch()
+        check.check_generated(root)
+        sidecar.write_text("extra.sv")
+        with self.assertRaisesRegex(ValueError, "forge list"):
+            check.check_generated(root)
+
     def test_raw_source_drift_before_transformation(self):
         source = self.root / check.integrate.MODEL
         source.parent.mkdir(parents=True)

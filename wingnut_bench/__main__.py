@@ -18,7 +18,10 @@ def main(argv: list[str] | None = None) -> int:
     eval_p.add_argument("capsule_id", nargs="?", default=None, help="Capsule ID (e.g. CAP-001) or omit with --all")
     eval_p.add_argument("--all", action="store_true", help="Evaluate all capsules")
     eval_p.add_argument("--root", default=".", help="Repository root")
-    eval_p.add_argument("--holdout-offset", type=int, default=0, help="Seed offset for CI holdout evaluation")
+    eval_p.add_argument(
+        "--holdout-offset", type=int, default=0,
+        help="Seed offset for an unpaired diagnostic against the public champion (default: 0)",
+    )
     eval_p.add_argument("--strict", action="store_true", help="Fail non-zero on any regression vs champion")
 
     lb_p = sub.add_parser("render-leaderboard", help="Regenerate LEADERBOARD.md from capsule baselines & leaderboard log")
@@ -37,6 +40,15 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("Provide a capsule_id (e.g. CAP-001) or --all")
             return 2
 
+        if args.holdout_offset:
+            print(
+                f"WARNING: requested --holdout-offset {args.holdout_offset} is an unpaired diagnostic. "
+                "Status compares against the public champion without checking the PR base.\n"
+                "Public paired example from the checkout root "
+                "(replace <trusted-full-sha> with the reviewed PR base commit):\n"
+                "python3 -m wingnut_bench.holdout_gate --base-ref <trusted-full-sha> --offsets 1 77",
+                file=sys.stderr,
+            )
         print(json.dumps(results if args.all else results[0], indent=2))
         for r in results:
             if not r["containment"]["enforced"]:
@@ -61,7 +73,7 @@ def main(argv: list[str] | None = None) -> int:
             (root / "LEADERBOARD.md").write_text(md, encoding="utf-8")
             print("Wrote LEADERBOARD.md")
         else:
-            print(md)
+            print(md, end="")
         return 0
 
     return 1

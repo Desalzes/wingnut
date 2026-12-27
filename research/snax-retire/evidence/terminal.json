@@ -1,0 +1,210 @@
+{
+  "files": {
+    "expected.bin": "432b2d98042b2853f26964343e546de92cdeea1fda2de77be8266e13da2c1c07",
+    "final.bin": "e730493230e97b809f1b6a66391b516f4a41e323357c9285dc7e64b0311cf514",
+    "host.bin": "fdb44eb70a775550a7e2d698f54d13082e6014df287c26136a4e6fdce1fdc915",
+    "logs/wn.trace": "083f032eaa8fba858aa4bda2000b052098b35f7a86f2cc1db5a965c7471e10c0",
+    "logs/wn_banks.trace": "c849fe3066dcbb0f724d598927cde6e448250fc2072072fcf04e117ad77c8f5b",
+    "logs/wn_csr.trace": "9158a6c473a695d881fe10c30764523da69f250323852aecee380403db5dbaf0",
+    "logs/wn_dma.trace": "9845166bfe2804e3010a58ae67c7a858bc1b8d03431cf8b476dfcaad8a828e81",
+    "logs/wn_narrow.trace": "60a18ee1f7b06cb81293d09e6136d84029adc0ac3164a712d44c409af0e572c0",
+    "logs/wn_wide.trace": "f5fe6248ced881dfa98391bdc1641c563bc06d8e9a7b1985dfad51499d22fda5",
+    "packed.bin": "2528c5ba4ede8fc07973b98ce83a5c58013b6fc90835d24b7570a170349fd7cc",
+    "sim.txt": "96bb939e482829c6d9b0655f60ba99804cec46728293f7c3de5f7a2b9c04909c",
+    "status": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "last_address": "0x1001fbc8",
+  "last_bank_rows": [
+    "B 117290 27 511 0 f0 0000000000000000",
+    "B 117291 26 507 0 0f 0000000000000000",
+    "D 117291 27 800001d800000000",
+    "D 117292 26 800001d800000000",
+    "B 117295 25 507 0 f0 0000000000000000",
+    "D 117296 25 0000000000000000",
+    "B 117299 25 507 0 0f 0000000000000000",
+    "END 117299"
+  ],
+  "last_dma": {
+    "B": [
+      117114,
+      0,
+      0
+    ],
+    "Q": [
+      117117,
+      134218411,
+      5,
+      0,
+      0
+    ],
+    "R": [
+      117118,
+      5,
+      4,
+      0
+    ],
+    "S": [
+      117115,
+      5,
+      4,
+      0
+    ],
+    "T": [
+      117114,
+      1,
+      0
+    ],
+    "W": [
+      117073,
+      1,
+      18446744073709551615
+    ]
+  },
+  "outputs": [
+    [
+      116984,
+      "dcffffffffffffff55fdffffffffffff24020000000000007508000000000000e5040000000000000c00000000000000f7030000000000003cfcffffffffffff"
+    ],
+    [
+      116988,
+      "92020000000000002600000000000000e3feffffffffffff95f8ffffffffffff17fbfffffffffffffdfcffffffffffff5ffdffffffffffff8b02000000000000"
+    ],
+    [
+      116992,
+      "03fefffffffffffff406000000000000430500000000000034020000000000009af9ffffffffffff96ffffffffffffff74020000000000005701000000000000"
+    ],
+    [
+      116996,
+      "97ffffffffffffff63feffffffffffffc3ffffffffffffff8e0300000000000071fcffffffffffff17060000000000008e00000000000000bffeffffffffffff"
+    ],
+    [
+      117000,
+      "e2feffffffffffff80010000000000002affffffffffffff35feffffffffffff8efeffffffffffff69f8ffffffffffff1c00000000000000c105000000000000"
+    ],
+    [
+      117004,
+      "6102000000000000dcfdffffffffffff1f04000000000000bd010000000000003b000000000000003afbffffffffffffe3fcffffffffffff5e01000000000000"
+    ],
+    [
+      117008,
+      "90fcffffffffffff3afdffffffffffff37fbffffffffffffaefcffffffffffffe3faffffffffffff89f8ffffffffffffdf010000000000005400000000000000"
+    ],
+    [
+      117012,
+      "05000000000000006c0300000000000085fdffffffffffffb2fdffffffffffffa4f7ffffffffffffebfdfffffffffffffd000000000000008afeffffffffffff"
+    ],
+    [
+      117016,
+      "7b01000000000000d303000000000000cbfaffffffffffff3101000000000000c6fbffffffffffff4804000000000000a2040000000000006bfeffffffffffff"
+    ],
+    [
+      117020,
+      "15ffffffffffffff2bfdffffffffffffd7fbffffffffffff0a00000000000000ceffffffffffffff65feffffffffffffb2ffffffffffffff4b00000000000000"
+    ],
+    [
+      117024,
+      "9701000000000000a5f7ffffffffffff39ffffffffffffff230200000000000069feffffffffffff45fdffffffffffff90010000000000008f06000000000000"
+    ],
+    [
+      117028,
+      "1e06000000000000b002000000000000ec020000000000006efeffffffffffff3001000000000000af000000000000007b03000000000000a102000000000000"
+    ],
+    [
+      117032,
+      "acffffffffffffff4604000000000000620000000000000030ffffffffffffff88fcffffffffffff1bffffffffffffff81feffffffffffff27fdffffffffffff"
+    ],
+    [
+      117036,
+      "d1040000000000009105000000000000430300000000000008060000000000009207000000000000c104000000000000cffdffffffffffffd907000000000000"
+    ],
+    [
+      117040,
+      "c5030000000000004fffffffffffffffc403000000000000a502000000000000b005000000000000d5ffffffffffffff30fbffffffffffff68feffffffffffff"
+    ],
+    [
+      117044,
+      "95feffffffffffff15fbffffffffffffdcf7ffffffffffff82fcffffffffffff1701000000000000180400000000000092ffffffffffffff7bfcffffffffffff"
+    ],
+    [
+      117048,
+      "dff9ffffffffffffa5fcffffffffffff0c02000000000000fafaffffffffffff66f9ffffffffffffa207000000000000bdfcffffffffffff2d01000000000000"
+    ],
+    [
+      117052,
+      "4c030000000000001e06000000000000f4faffffffffffffbbfeffffffffffff0d04000000000000200300000000000045ffffffffffffff45ffffffffffffff"
+    ],
+    [
+      117056,
+      "a6fbffffffffffff1e030000000000004afaffffffffffff8b00000000000000f701000000000000c7000000000000008a040000000000008001000000000000"
+    ],
+    [
+      117060,
+      "73000000000000009a0000000000000029fbffffffffffff52ffffffffffffff5b0300000000000085feffffffffffff1a060000000000000302000000000000"
+    ],
+    [
+      117064,
+      "e4ffffffffffffffb703000000000000b3ffffffffffffff2bfcffffffffffffc9020000000000005effffffffffffffceffffffffffffff27fdffffffffffff"
+    ],
+    [
+      117068,
+      "0c030000000000004f030000000000003e0900000000000029feffffffffffff61ffffffffffffff43f8ffffffffffff84f9ffffffffffff9ffcffffffffffff"
+    ],
+    [
+      117072,
+      "3b020000000000001703000000000000cf01000000000000a1feffffffffffffd4fcffffffffffff2ffbffffffffffff4efeffffffffffff5e00000000000000"
+    ],
+    [
+      117076,
+      "46020000000000009dfeffffffffffffce01000000000000e6fcffffffffffffc4feffffffffffffd5030000000000002a000000000000008900000000000000"
+    ],
+    [
+      117080,
+      "5bfdffffffffffffd7000000000000007b03000000000000c9fcffffffffffff7606000000000000fcfdfffffffffffff7ffffffffffffff51ffffffffffffff"
+    ],
+    [
+      117084,
+      "56feffffffffffff0cf9ffffffffffffa0f9ffffffffffff1af9ffffffffffffafffffffffffffff6b0000000000000010fbffffffffffff0101000000000000"
+    ],
+    [
+      117088,
+      "950100000000000050feffffffffffff360b000000000000edfeffffffffffff3cffffffffffffffa7fdfffffffffffff0ffffffffffffff8301000000000000"
+    ],
+    [
+      117092,
+      "fdfeffffffffffff3b010000000000006ffaffffffffffff64feffffffffffff040200000000000077feffffffffffff9f06000000000000bb04000000000000"
+    ],
+    [
+      117096,
+      "8303000000000000db00000000000000b20100000000000098ffffffffffffff85feffffffffffffe6ffffffffffffff36000000000000009bffffffffffffff"
+    ],
+    [
+      117100,
+      "30f9ffffffffffffa30600000000000094ffffffffffffff0001000000000000a5f9ffffffffffff380000000000000025f8ffffffffffffbdfeffffffffffff"
+    ],
+    [
+      117104,
+      "fd03000000000000e1fbffffffffffffdefdffffffffffffde0100000000000032feffffffffffff1e0000000000000044fcffffffffffff9305000000000000"
+    ],
+    [
+      117108,
+      "d2f8fffffffffffff7feffffffffffff3800000000000000affbffffffffffff21ffffffffffffff6702000000000000e7030000000000007900000000000000"
+    ]
+  ],
+  "reads": [
+    22,
+    6528
+  ],
+  "returns": [
+    21,
+    6528
+  ],
+  "terminal": {
+    "bank": 25,
+    "byte_enable": "0f",
+    "last_edge": 117299,
+    "return_due": 117300,
+    "row": 507,
+    "tag": 117137,
+    "tohost": 117295
+  }
+}

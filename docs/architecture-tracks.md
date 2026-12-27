@@ -97,6 +97,14 @@ This document evaluates Wingnut's three research tracks on equal empirical footi
 
 ---
 
+#### `H2.7` Demand and read-ahead on a SNAX ternary job
+
+[EXP-070](../research/snax-stream/PROTOCOL.md) compares one-credit demand reads with eight-credit read-ahead on the same two-hart cluster and serial subset-table tile. The [stock addition control](../research/snax-stream/STOCK.md) checks the upstream toolchain separately. Include the original input DMA, conversion from canonical trits, launch, table setup, every output and the committed completion tag. The only job input that changes is the policy bit.
+
+Require at least 10% fewer whole-job cycles in both fresh primary replays with one wide transfer per four edges. Verify all 256 signed results against the original inputs. A valid miss falsifies the hypothesis. Incomplete or inconsistent controls leave the question open. This tests one simulated attachment within [#67](https://github.com/Desalzes/wingnut/issues/67).
+
+---
+
 ### Track 3 -- Mathematical Computing Accelerators
 
 #### `H3.1`: Deep BRAM-Pipelined Batch-Affine Montgomery + Bernstein-Yang `divsteps` Ring (`TESTED IN EXP-003`)

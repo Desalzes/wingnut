@@ -71,3 +71,25 @@ Six alternating pairs per configuration with direct I/O, seed 42. Values below a
 The mixed cycle occupies 2.5 MiB after zero removal. At 1.5 MiB LRU evicts blocks before reuse. At 2.625 MiB all 32 fit and only the first pass reads the file. Quantify reuse at the intended budget before enabling compression. Neither codec is enabled in the predictor.
 
 For the predictor, `python3 replay.py --direct --trials 6 --steps 320` yielded 3/6 wins on cycle and 0/6 on uniform. On cycle the ratio of medians was 1.109 while the paired median was 0.992. Keep demand-only as the reference until representative hardware trials show repeatable gains.
+
+## Online controller
+
+Run from research/tier_replay with Python 3.11+ on Linux.
+
+```sh
+python3 -m unittest
+python3 controller.py --direct > auto.json
+python3 controller.py --direct --delay-us 0 > no-overlap.json
+```
+
+This CPU experiment combines leading-zero compression, ordinary LRU and one speculative reader. Each trial starts empty. Two metadata-only LRU histories track raw and compressed residency at equal byte limits. The first demand for each immutable block supplies its compressed length estimate. No future requests or phase labels enter the selector. Every demand checks reconstructed bytes against a CRC32 from a separate initial scan.
+
+- After each request, choose compressed admission if at least 4 of the last 16 requests hit only in the compressed history. Entries already resident retain their representation until eviction.
+- Otherwise enable prefetch only with positive simulated compute delay and at least 12 correct last-successor guesses on raw misses in the last 16 requests. A wrong speculative read blocks demand until completion and suspends prediction for the next 16 decisions. A final unused read counts as wasted.
+- Otherwise admit raw blocks. These thresholds are initial heuristics. Neither estimated hits nor prediction accuracy guarantees lower wall time. Payload limits exclude metadata, transient copies and one speculative buffer. No GPU or system memory settings are involved.
+
+Default inputs are four phases of 192 requests each, covering a sparse cycle, dense cycle, random dense IDs and a four-block hot set. For local data, --file reads only the first 8 MiB of a stable regular file as 64 blocks of 128 KiB. Use --trace with a JSON array of integer IDs 0 through 63. Without a trace the default request sequence still applies. Neither paths nor raw IDs are emitted. The changes list records the completed request count and next mode.
+
+On a virtual Linux disk with default seed and direct I/O the controller switched at 36 (zero), 205 (raw), 237 (predict) and 385 (raw). It read 389 blocks versus 517 for raw LRU, including one wasted prediction. Median paired ratio was 1.09 over six trials, range 0.91–1.29. With zero delay it skipped prediction and read 388 blocks. Timing was inconsistent in both runs. Validate against a representative trace before enabling any application policy.
+
+Related work on [adaptive compression](https://usenix.org/legacy/publications/library/proceedings/usenix99/full_papers/wilson/wilson_html/node7.html) and [adaptive replacement](https://www.usenix.org/conference/fast-03/presentation/arc-self-tuning-low-overhead-replacement-cache) motivates tracking reuse. This experiment uses its own switching rules.

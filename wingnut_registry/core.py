@@ -144,7 +144,7 @@ class ExperimentRegistry:
         artifact_paths: Optional[List[Path | str]] = None,
         repo_root: Optional[Path | str] = None,
         git_commit: Optional[str] = None,
-        toolchain: Optional[Dict[str, str]] = None,
+        toolchain: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         """Record a run, optionally preserving exact tool versions supplied by the caller."""
         if evidence_tier not in VALID_EVIDENCE_TIERS:
@@ -155,11 +155,6 @@ class ExperimentRegistry:
             raise ValueError("At least one negative control is required per receipt.")
         if not all(nc.get("expected_failure_detected") is True for nc in negative_controls):
             raise ValueError("All negative controls must detect their injected fault/violation.")
-        if toolchain is not None and (
-            not isinstance(toolchain, dict) or not toolchain
-            or any(not isinstance(s, str) or not s.strip() for item in toolchain.items() for s in item)
-        ):
-            raise ValueError("toolchain must map nonempty tool names to nonempty version strings")
 
         now = dt.datetime.now(dt.timezone.utc).isoformat()
         root = Path(repo_root) if repo_root else Path.cwd()
@@ -203,7 +198,15 @@ class ExperimentRegistry:
             "artifacts": artifacts_meta,
         }
         if toolchain is not None:
-            receipt["environment"]["toolchain"] = dict(toolchain)
+            # Some receipts also record source hashes and seed lists. Snapshot
+            # the full JSON object and reject values SQLite would store differently.
+            try:
+                snapshot = json.loads(json.dumps(toolchain, allow_nan=False))
+            except (TypeError, ValueError) as error:
+                raise ValueError("toolchain must be a JSON object") from error
+            if not isinstance(snapshot, dict) or snapshot != toolchain:
+                raise ValueError("toolchain must round-trip as a JSON object")
+            receipt["environment"]["toolchain"] = snapshot
 
         with self._connect() as conn:
             conn.execute(

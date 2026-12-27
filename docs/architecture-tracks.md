@@ -87,6 +87,8 @@ This document evaluates Wingnut's three research tracks on equal empirical footi
 - **Cheapest Meaningful Experiment**: Write a 250-line Amaranth `LutGemvTile` (`K_group=4`, `P_parallel_ports=16`), verify bit-exact equivalence against Python ternary/2-bit reference dot products via `Verilator` + `cocotb`, and run `Yosys` + `nextpnr-ecp5` to compare LUT4/EBR/DSP/Fmax against an unpacked MAC baseline.
 - **Falsification Conditions**: Falsified if distributed LUTRAM/EBR replication overhead reduces `GOPS / (LUT4 + 120 * EBR)` below an ordinary ternary adder/mux tree (`+x, 0, -x` muxing without precomputed LUTs).
 
+**Follow-up H2.5**. [EXP-068](../research/ternary-tile/PROTOCOL.md) reserves 16 logical subset-table reads for eight signed four-weight groups per beat. Charge table construction and all replication. At a shared 50 MHz require higher throughput per charged LUT and per packed combinational site than the direct ternary tree, including setup and drain. Both denominators charge 120 units per EBR. Preserve the separate parallel-table control regardless of the outcome.
+
 ---
 
 ### Track 3 -- Mathematical Computing Accelerators

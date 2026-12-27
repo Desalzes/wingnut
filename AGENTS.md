@@ -18,7 +18,7 @@ Copy-paste one of these prompts into your local coding agent from the repository
 ## Strict Rules Enforced by `wingnut_bench` (Zero-Trust CI Gate)
 
 1. **Edit ONLY `capsules/<CAP-ID>/submission.py`**:
-   - Do **not** modify `wingnut_bench/`, `capsules/<CAP-ID>/capsule.json`, `experiments/`, `tests/`, or `results/leaderboard.json` manually. CI rejects any PR that touches verifier code alongside a capsule submission.
+   - Do **not** modify `wingnut_bench/`, `capsules/<CAP-ID>/capsule.json`, `capsules/<CAP-ID>/referee.py` (the capsule's grader), `experiments/`, `tests/`, or `results/leaderboard.json` manually. CI rejects any PR that touches verifier code alongside a capsule submission.
 2. **AST Static Sandbox Compliance (`wingnut_bench/sandbox_guard.py`)**:
    - Maximum **`250` non-empty, non-comment lines** per `submission.py`. Blank lines and lines whose first non-whitespace character is `#` do not count; inline comments and docstring lines do not exempt otherwise counted lines.
    - **Pure Python 3.11 standard library math/collections only**: Only `math`, `typing`, `collections`, `dataclasses`, `itertools`, `functools`, `heapq`, `bisect`, and `__future__` imports are permitted.

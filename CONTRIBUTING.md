@@ -22,7 +22,7 @@ RTL and synthesis work also needs Yosys, nextpnr and Verilator at pinned version
 ## A capsule PR in five steps
 
 1. Branch from main: `git switch -c feat/cap-003-<your-handle> origin/main`.
-2. Edit **only** `capsules/CAP-xxx/submission.py`. Stdlib imports only, at most 250 non-blank, non-comment lines, deterministic, under 5 seconds.
+2. Edit **only** `capsules/CAP-xxx/submission.py` (the capsule's `referee.py` is its grader, maintainer-owned, see [docs/referee-interface.md](docs/referee-interface.md)). Stdlib imports only, at most 250 non-blank, non-comment lines, deterministic, under 5 seconds.
 3. Score it: `python3 -m wingnut_bench evaluate CAP-xxx`. You need `"status": "VERIFIED_IMPROVEMENT"`, which means at least 2% better than `champion_score` in `capsule.json`.
 4. For CAP-002 and CAP-003, compare the final candidate to the same base on both published offsets. Each must improve by at least 2%. CAP-001 uses algebraic verification and has no offset rows.
    `python3 -m wingnut_bench.holdout_gate --base-ref origin/main --offsets 1 77`

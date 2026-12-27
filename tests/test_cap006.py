@@ -43,7 +43,7 @@ class TestEpflBaseline(unittest.TestCase):
         # The parent of the registration commit has no capsule.json.
         # Check reproducibility only. This cannot certify an improvement.
         public = cap006.prepare(0)
-        for offset in (1, 77):
+        for offset, fixture_score in ((1, 9895), (77, 10012)):
             with self.subTest(offset=offset):
                 expected = [permute_aig_npn(*g, seed=20261216 + offset * 131 + i)
                             for i, g in enumerate(public)]
@@ -57,6 +57,8 @@ class TestEpflBaseline(unittest.TestCase):
                     self.assertTrue(result["containment"]["enforced"])
                     self.assertEqual(result["submission_sha256"], GREEDY_SHA256)
                     self.assertTrue(result["evaluation"]["details"]["exhaustive_all_truth_tables_verified"])
+                # Both runs share a scorer, so equality alone can miss a regression.
+                self.assertEqual(reference["candidate_score"], fixture_score)
                 self.assertEqual(registered["candidate_score"], reference["candidate_score"])
                 self.assertEqual(registered["evaluation"]["details"]["circuits"],
                                  reference["evaluation"]["details"]["circuits"])

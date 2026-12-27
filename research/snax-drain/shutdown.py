@@ -1,5 +1,6 @@
 """Observe the fixed HTIF interval without moving the job endpoint (EXP-072)."""
 
+from hashlib import sha256
 from pathlib import Path
 import re
 import struct
@@ -38,6 +39,33 @@ def clocks(run, bad, traced):
 def host_exit(tohost, poll, end):
     require(type(tohost) is int and tohost > 3 and tohost <= poll < tohost+100
             and poll % 100 == 99 and end == poll+DRAIN, "not the first HTIF completion")
+
+
+def stores(logs):
+    """Runtime stores only. Discard timestamps and unused data lanes, retain multiplicity."""
+    rows = []
+    for key in ("banks", "narrow"):
+        with (logs/f"wn_{key}.trace").open("rb") as f:
+            for line in f:
+                parts = line.split()
+                if key == "banks":
+                    if parts[0] != b"B" or parts[4] != b"1":
+                        continue
+                    addr = int(parts[2])*8 + int(parts[3])*256
+                    if addr < banks.LIMIT:
+                        continue
+                    mask, value = int(parts[5], 16), int(parts[6], 16)
+                else:
+                    if parts[0] != b"REQ" or parts[2:5] != [b"1", b"1", b"1"]:
+                        continue
+                    addr, mask, value = (int(x, 16) for x in parts[5:8])
+                    if addr == host.BASE+64:
+                        continue
+                enabled = sum(255 << (8*i) for i in range(8) if mask >> i & 1)
+                rows.append((key, addr, mask, value & enabled))
+    payload = "".join(f"{k} {a:x} {m:x} {v:x}\n" for k,a,m,v in sorted(rows))
+    return dict(bank=sum(k == "banks" for k,*_ in rows), narrow=sum(k == "narrow" for k,*_ in rows),
+                sha256=sha256(payload.encode()).hexdigest())
 
 
 def quiet(logs, poll, end):

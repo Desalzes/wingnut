@@ -124,5 +124,5 @@ def check(run, elf, mode, gap, traced, bad):
         result = legal(run, elf, mode, gap, traced, poll, end)
         status = result["traffic"]["tohost"]
     extra = shutdown.runtime(logs/"wn_banks.trace", status, poll)
-    result["shutdown"] = dict(poll=poll, end=end, last=last, runtime=extra)
+    result["shutdown"] = dict(poll=poll, end=end, last=last, runtime=extra, stores=shutdown.stores(logs))
     return result

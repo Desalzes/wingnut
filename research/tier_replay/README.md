@@ -37,3 +37,37 @@ Defaults write 64 MiB once per invocation and can read up to 24 GiB over 24 runs
 Collect a representative trace and compare at least five paired trials on the target drive. Keep prediction off for workloads where extra traffic outweighs the latency improvement. Only add a remote RAM backend after measuring its round-trip time and bandwidth against local misses. For application integration, verify identical outputs and measure end-to-end tokens/s separately.
 
 Related work includes [LLM in a Flash](https://arxiv.org/abs/2312.11514) on locality and flash transfer granularity, [Wingnut's MoE-Infinity review](../moe-infinity-2026-12-20.md) and [PyTorch CUDA transfer semantics](https://docs.pytorch.org/docs/stable/notes/cuda.html).
+
+## Paired timing and compression controls
+
+Use `timing.paired_median` for the median of within-trial wall time ratios (baseline divided by candidate). The older wall_speedup is the ratio of separate medians. Inspect wins and the full range. Flags mark fewer than five pairs, no prefetches or compressed inserts, ties or inconsistent direction, and a maximum/minimum ratio above 1.2. These are descriptive checks. Even a policy that inserts nothing pays for inspection.
+
+Run the separate CPU cache test from this directory. Each command compares one codec against a fresh raw LRU under the same resident payload byte limit.
+
+```sh
+python3 compression.py --direct > zlib.json
+python3 compression.py --direct --codec zero > zero.json
+python3 compression.py --direct --codec zero --slots 21 > larger.json
+```
+
+The default cycle requests 32 blocks of 128 KiB four times, with space for 12 raw blocks. Random blocks are a negative control. Sparse blocks start with 75% zeros followed by random bytes. Mixed alternates sparse and random blocks. This layout deliberately favors leading-zero removal. It is not a model of quantized weights. Use --workload hot, shift or uniform to vary locality.
+
+Zlib level 1 probes the first 4 KiB before compressing the whole block. Zero mode strips leading zero bytes only and retains at least one byte. Both require 12.5% payload savings. Block length distinguishes packed from raw. Each request checks the reconstructed bytes against a precomputed CRC32, including on hits. The timer includes checks, copying and codec work. File byte counts exclude the preliminary verification scan. Temporary buffers, metadata and OS cache are outside the resident payload limit.
+
+To check actual data, pass --file /path/to/local-file to compression.py. It opens a regular file read-only and replays the first 4 MiB by default. Pick a stable file. The report omits the path and contents. Header blocks can be unrepresentative. This is a block sample, not inference. Remove --direct if the filesystem does not support it and label results buffered.
+
+### Initial observations on a virtual Linux disk
+
+Six alternating pairs per configuration with direct I/O, seed 42. Values below are per pass and exclude initialization. All zero-codec timing ranges triggered the wide-spread warning. These are diagnostic results only.
+
+| Layout | Codec | Payload budget | Raw → candidate reads | Candidate wins |
+| --- | --- | ---: | ---: | ---: |
+| Random | zero | 1.5 MiB | 16 → 16 MiB | 4/6, no compressed inserts |
+| Sparse | zlib | 1.5 MiB | 16 → 4 MiB | 1/6 |
+| Sparse | zero | 1.5 MiB | 16 → 4 MiB | 6/6 |
+| Mixed | zero | 1.5 MiB | 16 → 16 MiB | 0/6 |
+| Mixed | zero | 2.625 MiB | 16 → 4 MiB | 6/6 |
+
+The mixed cycle occupies 2.5 MiB after zero removal. At 1.5 MiB LRU evicts blocks before reuse. At 2.625 MiB all 32 fit and only the first pass reads the file. Quantify reuse at the intended budget before enabling compression. Neither codec is enabled in the predictor.
+
+For the predictor, `python3 replay.py --direct --trials 6 --steps 320` yielded 3/6 wins on cycle and 0/6 on uniform. On cycle the ratio of medians was 1.109 while the paired median was 0.992. Keep demand-only as the reference until representative hardware trials show repeatable gains.

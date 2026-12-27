@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from wingnut_bench import public_check, runner
+from wingnut_bench import _seccomp, public_check, runner
 from wingnut_bench.errors import CapsuleEvaluationError, E_VERIFICATION_FAILED
 
 
@@ -35,6 +35,7 @@ class TestPublicCheck(unittest.TestCase):
             (folder / "submission.py").write_bytes(b"# original\n")
         self.source = Path("capsules/CAP-001/submission.py")
         self.base = self.commit()
+        self.unsupported = self.enterContext(patch.object(_seccomp, "unsupported_reason", return_value=None))
         self.scorer = self.enterContext(patch.object(public_check, "evaluate_capsule", side_effect=self.score))
 
     def git(self, *args):
@@ -60,7 +61,7 @@ class TestPublicCheck(unittest.TestCase):
         if error is not None:
             self.assertEqual(out.getvalue(), "")
             self.assertIn(error, err.getvalue())
-            return
+            return err.getvalue()
         self.assertEqual(err.getvalue(), "")
         report = json.loads(out.getvalue())
         self.assertEqual(report["scope"], "PUBLIC_ONLY")
@@ -140,6 +141,27 @@ class TestPublicCheck(unittest.TestCase):
         self.source.with_name("capsule.json").write_text("{}")
         self.run_check("capsule.json")
         self.scorer.assert_not_called()
+
+    def test_only_changes_require_a_supported_host(self):
+        self.unsupported.return_value = "unsupported test CPU"
+        self.run_check()
+        self.unsupported.assert_not_called()
+        Path("capsules/CAP-003/submission.py").write_bytes(b"# changed\n")
+        message = self.run_check("E_WORKER_CRASH")
+        self.assertIn("CAP-003", message)
+        self.assertIn("unsupported test CPU", message)
+        self.assertIn("Linux x86_64 or aarch64", message)
+        self.assertNotIn(runner.UNSAFE_NO_SANDBOX_ENV, message)
+        self.scorer.assert_not_called()
+
+    def test_trusted_grader_load_errors(self):
+        self.source.write_bytes(b"# changed\n")
+        for error in (SyntaxError("unfinished referee"), ModuleNotFoundError("missing dependency")):
+            with self.subTest(error=error):
+                self.scorer.side_effect = error
+                message = self.run_check(str(error))
+                self.assertIn("CAP-001", message)
+                self.assertIn("trusted", message)
 
     def test_invalid_sources_never_reach_the_scorer(self):
         for content in (b"", b"  ", b"# bad encoding \xff", b"# null\x00"):

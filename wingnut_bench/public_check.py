@@ -15,6 +15,8 @@ import re
 import subprocess
 import sys
 
+from . import _seccomp
+from .errors import CapsuleEvaluationError, E_WORKER_CRASH
 from .runner import UNSAFE_NO_SANDBOX_ENV, evaluate_capsule
 
 OPEN_CAPSULES = ("CAP-001", "CAP-002", "CAP-003")
@@ -105,7 +107,16 @@ def check_public(base: str) -> dict:
             if (not isinstance(meta, dict) or meta.get("capsule_id") != name
                     or meta.get("lower_is_better") is not True or not _positive(meta.get("champion_score"))):
                 raise ValueError(f"invalid public metadata: {path}")
-            record = evaluate_capsule(name, Path.cwd())
+            unsupported = _seccomp.unsupported_reason()
+            if unsupported:
+                raise CapsuleEvaluationError(
+                    E_WORKER_CRASH,
+                    f"{name}: {unsupported}. Public checks require isolation on Linux x86_64 or aarch64.",
+                )
+            try:
+                record = evaluate_capsule(name, Path.cwd())
+            except (SyntaxError, ImportError) as exc:
+                raise RuntimeError(f"{name}: trusted scoring code failed to load: {exc}") from exc
             score = _verify(name, digest, meta["champion_score"], record)
             row.update(status=record["status"], containment_enforced=True,
                        champion_score=meta["champion_score"], candidate_score=score)

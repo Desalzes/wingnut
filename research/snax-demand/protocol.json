@@ -1,0 +1,51 @@
+{
+  "hypothesis_id": "H2.14",
+  "experiment_id": "EXP-077",
+  "title": "Can direct scratchpad reads overlap at retirement and match the SNAX streamer without operand queues?",
+  "baseline": "Identical hardware packing job with the original eight-credit streamer S and a blocking unbuffered direct adapter D",
+  "falsification_criterion": "At gap four require 100 * C <= 102 * S and 100 * C <= 90 * D in complete job cycles for every matched reset triplet in both builds. Any valid miss falsifies. Invalid controls, incomplete or mismatched evidence are inconclusive.",
+  "track": "track2_memory_ai",
+  "tier": "CYCLE_ACCURATE_RTL_SIM",
+  "fixture_seed": 20261227,
+  "snax_revision": "b999090b9bb819d22ccf757f63f0383040392205",
+  "spike_revision": "98d2c29e431f3b14feefbda48c5f70c2f451acf2",
+  "cluster_icache": "d94589ebb6a9fd6b487dcf3a6534ba784b2a37ec",
+  "workload_id": "snax-ternary-256x256-two-mask-table-pack-v1",
+  "primary_gap": 4,
+  "diagnostic_gaps": [
+    0,
+    1,
+    16
+  ],
+  "trials": 2,
+  "required_builds": 2,
+  "drain_edges": 100,
+  "quiet_edges": 16,
+  "elf_sha256": "09161d540c3aa3dcc8527ab672d43f58e68b84ea2ca34585ec48f824b3a03aae",
+  "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+  "lookahead": {
+    "starts": [
+      "0x80002d00",
+      "0x80002d20",
+      "0x80002d40"
+    ],
+    "last_commit_limit": 1,
+    "alignment": 32,
+    "width": 64
+  },
+  "parent_commit": "acd6fe0bb5706e5b3ba07b6671a936e9c37147eb",
+  "parent_protocol_sha256": "d59db85227a8a67f367ced4e1222addfa4992df4989a7ea35f328d132cf78a5c",
+  "parent_result_sha256": "c104bebeac52dff827c254f212b28b315a36b3ca0846d194c52f1d441ddcfa6f",
+  "arms": [
+    "D",
+    "C",
+    "S"
+  ],
+  "descriptor": 1,
+  "attempts_per_build": 36,
+  "chain_stream_percent": 102,
+  "chain_blocking_percent": 90,
+  "wtile_sha256": "e2d9751d30cb6e91110fb50ce22506beaf077ee781e232cee480ddc77e3a6e76",
+  "packer_sha256": "29a713f7eb82e57820592e9218f2686b615f4c89b6832306299756de73721a6b",
+  "trace_sha256": "dc4b95866145412324450cde27d10ac9fe02346216fdf3b040d3eacb310d2e09"
+}

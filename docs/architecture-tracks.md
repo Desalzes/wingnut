@@ -139,6 +139,11 @@ Require at least 10% fewer whole-job cycles in both fresh primary replays with o
 
 **Inconclusive.** [All four mapped replays passed](../research/snax-controller/README.md). Both builds matched at each seed. All 10 reference routes and all 10 converter routes missed 50 MHz. The medians were 48.475 MHz and 45.175 MHz respectively. Every internal critical path ended at the scratchpad. Continue in simulation.
 
+#### `H2.14` Direct scratchpad operands without a streamer queue
+
+[EXP-077](../research/snax-demand/PROTOCOL.md) keeps the same hardware packing job. Compare blocking demand D, direct replacement on a guaranteed next demand C and the full SNAX streamer S. At service gap four require C to take at most 102% of S and 90% of D on all four matched whole-job triplets. A valid miss falsifies the hypothesis. Invalid or incomplete evidence leaves it inconclusive.
+**Supported in cycle-accurate RTL simulation.** [Four matched triplets](../research/snax-demand/README.md) each took 15,478 cycles for D, 13,432 for C and 13,366 for S. At gap four C saved 13.22% against D and took 0.49% more cycles than S. This result covers a single fixed traversal without local port denials.
+
 ---
 
 ### Track 3 -- Mathematical Computing Accelerators

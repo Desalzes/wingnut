@@ -17,8 +17,27 @@ from pathlib import Path
 from .runner import evaluate_capsule
 
 
+def _resolve_base_ref(ref: str) -> str:
+    """Pin every lookup and result row to one commit or fixture tree, peeling tags."""
+    return subprocess.check_output(
+        ["git", "rev-parse", "--verify", "--end-of-options", f"{ref}^{{}}"], text=True
+    ).strip()
+
+
 def _base_file(ref: str, path: str) -> bytes:
     return subprocess.check_output(["git", "show", f"{ref}:{path}"])
+
+
+def _legacy_base(ref: str) -> bool:
+    """Only the old inline grader can use the checkout's referees for both sides."""
+    paths = subprocess.check_output([
+        "git", "ls-tree", "-rz", "--name-only", "--full-tree", ref, "--",
+        "wingnut_bench/_referee.py", "capsules",
+    ]).split(b"\0")
+    if b"wingnut_bench/_referee.py" in paths or any(p.endswith(b"/referee.py") for p in paths):
+        return False
+    runner = _base_file(ref, "wingnut_bench/runner.py")
+    return b"def _verify_and_score_cap002(" in runner and b"def _verify_and_score_cap003(" in runner
 
 
 def _base_files(ref: str, folder: str) -> list[str]:
@@ -41,11 +60,11 @@ def _base_files(ref: str, folder: str) -> list[str]:
 
 def compare_holdouts(root: Path, base_ref: str, offsets: list[int]) -> list[dict]:
     """Score each candidate and its base submission on the same seeded instance."""
+    base_ref = _resolve_base_ref(base_ref)
     results = []
     for capsule in ("CAP-002", "CAP-003"):
-        # The baseline is graded by the BASE revision's own referee and metadata, never the
-        # candidate's, so the whole capsule folder comes from the base ref. A fixed public
-        # champion_score is deliberately NOT used for the gate.
+        # Use the complete base capsule and compare same-seed scores independently
+        # of the public champion.
         with tempfile.TemporaryDirectory(prefix="wingnut-holdout-") as tmp:
             baseline_dir = Path(tmp) / "capsules" / capsule
             baseline_dir.mkdir(parents=True)
@@ -54,8 +73,9 @@ def compare_holdouts(root: Path, base_ref: str, offsets: list[int]) -> list[dict
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(_base_file(base_ref, f"capsules/{capsule}/{name}"))
             if not (baseline_dir / "referee.py").exists():
-                # Only a base revision from before referees moved into capsule folders lacks one.
-                # Grade its submission with the candidate's referee so both sides share a grader.
+                if not _legacy_base(base_ref):
+                    raise ValueError(f"Base {base_ref} lacks {capsule}/referee.py after referee migration")
+                print(f"Legacy base {base_ref}: using checkout referee for {capsule}", file=sys.stderr)
                 shutil.copyfile(root / "capsules" / capsule / "referee.py", baseline_dir / "referee.py")
             for offset in offsets:
                 if offset == 0:

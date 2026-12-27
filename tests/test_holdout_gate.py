@@ -20,6 +20,7 @@ class TestHoldoutGate(unittest.TestCase):
             score = baseline[holdout_seed_offset] if is_baseline else candidate[holdout_seed_offset]
             return {"candidate_score": score, "submission_sha256": "same" if same_hash else ("base" if is_baseline else "candidate"),
                     "containment": {"enforced": True}}
+        self.enterContext(patch.object(holdout_gate, "_resolve_base_ref", return_value="base-sha"))
         with patch.object(holdout_gate, "_base_file", side_effect=fake_base_file), patch.object(
             holdout_gate, "_base_files", return_value=["submission.py", "capsule.json", "referee.py"]
         ), patch.object(
@@ -66,6 +67,7 @@ class TestHoldoutGate(unittest.TestCase):
                 seen.append(ref.read_bytes())
             return {"candidate_score": 10.0, "submission_sha256": "same", "containment": {"enforced": True}}
 
+        self.enterContext(patch.object(holdout_gate, "_resolve_base_ref", return_value="base-sha"))
         with patch.object(holdout_gate, "_base_file", side_effect=fake_base_file), patch.object(
             holdout_gate, "_base_files", return_value=["submission.py", "capsule.json", "referee.py"]
         ), patch.object(holdout_gate, "evaluate_capsule", side_effect=fake_evaluate):
@@ -108,6 +110,68 @@ class TestHoldoutGate(unittest.TestCase):
                 holdout_gate.compare_holdouts(self.root, tree, [1])
         self.assertEqual(seen, list(capsules))
 
+    def _legacy_tree(self):
+        import os
+
+        self.enterContext(chdir(self.root))
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        self.enterContext(patch.dict(os.environ, env, clear=True))
+        subprocess.run(["git", "init", "-q"], check=True)
+        runner = Path("wingnut_bench/runner.py")
+        runner.parent.mkdir()
+        runner.write_text("def _verify_and_score_cap002(): pass\ndef _verify_and_score_cap003(): pass\n")
+        capsules = getattr(holdout_gate, "SEEDED_CAPSULES", ("CAP-002", "CAP-003"))
+        folders = [Path("capsules") / c for c in capsules]
+        for folder in folders:
+            folder.mkdir(parents=True)
+            (folder / "submission.py").write_bytes(b"# old")
+        subprocess.run(["git", "add", "-f", "wingnut_bench", "capsules"], check=True)
+        for folder in folders:
+            (folder / "referee.py").write_bytes(b"# checkout")
+        return folders
+
+    def test_missing_referee_rejected_after_migration(self):
+        folders = self._legacy_tree()
+        loader = Path("wingnut_bench/_referee.py")
+        loader.touch()
+        legacy = subprocess.check_output(["git", "write-tree"], text=True).strip()
+        for path in (loader, folders[-1] / "referee.py", Path("wingnut_bench/runner.py")):
+            subprocess.run(["git", "read-tree", legacy], check=True)
+            if path.name == "runner.py":
+                path.write_text("from ._referee import load_referee_module\n")
+            subprocess.run(["git", "add", "-f", path], check=True)
+            tree = subprocess.check_output(["git", "write-tree"], text=True).strip()
+            with self.subTest(path=path), patch.object(
+                holdout_gate, "evaluate_capsule", side_effect=AssertionError("evaluated incomplete base")
+            ):
+                with self.assertRaisesRegex(ValueError, "CAP-002.*referee.py"):
+                    holdout_gate.compare_holdouts(self.root, tree, [1])
+
+    def test_legacy_referee_fallback_pins_moving_ref(self):
+        folders = self._legacy_tree()
+        tree = subprocess.check_output(["git", "write-tree"], text=True).strip()
+        ref = "refs/test/paired"
+        subprocess.run(["git", "update-ref", ref, tree], check=True)
+        for folder in folders:
+            (folder / "submission.py").write_bytes(b"# new")
+        subprocess.run(["git", "add", "-f", "capsules"], check=True)
+        later = subprocess.check_output(["git", "write-tree"], text=True).strip()
+        seen = []
+
+        def inspect(capsule, root, holdout_seed_offset):
+            if Path(root) != self.root:
+                folder = Path(root) / "capsules" / capsule
+                self.assertEqual((folder / "submission.py").read_bytes(), b"# old")
+                self.assertEqual((folder / "referee.py").read_bytes(), b"# checkout")
+                seen.append(capsule)
+                subprocess.run(["git", "update-ref", ref, later], check=True)
+            return {"candidate_score": 1, "submission_sha256": "stub", "containment": {"enforced": True}}
+
+        with patch.object(holdout_gate, "evaluate_capsule", side_effect=inspect):
+            rows = holdout_gate.compare_holdouts(self.root, ref, [1])
+        self.assertEqual(seen, [f.name for f in folders])
+        self.assertEqual({r["base_ref"] for r in rows}, {tree})
+
     def test_base_tree_rejects_unsupported_entries(self):
         for entry in (b"120000 blob abc\tlink", b"160000 commit abc\tmodule",
                       b"100644 blob abc\t../outside", b"100644 blob abc\t/outside"):
@@ -118,6 +182,7 @@ class TestHoldoutGate(unittest.TestCase):
                     holdout_gate._base_files("base", "capsules/CAP-002")
 
     def test_public_offset_is_rejected(self):
+        self.enterContext(patch.object(holdout_gate, "_resolve_base_ref", return_value="base-sha"))
         with patch.object(holdout_gate, "_base_file", return_value=b"placeholder"), patch.object(
             holdout_gate, "_base_files", return_value=["submission.py", "capsule.json", "referee.py"]
         ):

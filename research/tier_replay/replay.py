@@ -15,6 +15,8 @@ from collections import Counter, OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from timing import paired
+
 MIB = 1 << 20
 
 
@@ -121,7 +123,7 @@ def replay(fd, trace, size, slots, predict, delay_us, device=None):
         elapsed = (time.perf_counter_ns() - start) / 1e6
     for buf in cache.values():
         buf.close()
-    return dict(counts, wall_ms=round(elapsed, 3),
+    return dict(counts, wall_ms=elapsed,
                 median_wait_us=statistics.median(waits),
                 p95_wait_us=sorted(waits)[(95 * len(waits) - 1) // 100],
                 file_bytes=size * (counts["demand_reads"] + counts["speculative_reads"]),
@@ -202,7 +204,10 @@ def main():
         rows = [r for r in report["runs"] if r["workload"] == name]
         def median(policy, field):
             return statistics.median(r[field] for r in rows if r["policy"] == policy)
+        times = {(r["trial"], r["policy"]): r["wall_ms"] for r in rows}
+        pairs = [(times[i, "lru"], times[i, "predict"]) for i in range(a.trials)]
         report["summary"][name] = {
+            "timing": paired(pairs, any(r["speculative_reads"] for r in rows)),
             "wall_speedup": round(median("lru", "wall_ms") / median("predict", "wall_ms"), 3),
             "extra_read_mib": (median("predict", "file_bytes") - median("lru", "file_bytes")) / MIB}
     report["peak_process_rss_kib"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss

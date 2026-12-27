@@ -14,6 +14,9 @@ from pathlib import Path
 
 from .runner import evaluate_capsule
 
+SEEDED_CAPSULES = ("CAP-002", "CAP-003", "CAP-006")
+PUBLISHED_OFFSETS = (1, 77)
+
 
 def _base_file(ref: str, path: str) -> bytes:
     return subprocess.check_output(["git", "show", f"{ref}:{path}"])
@@ -22,8 +25,7 @@ def _base_file(ref: str, path: str) -> bytes:
 def compare_holdouts(root: Path, base_ref: str, offsets: list[int]) -> list[dict]:
     """Score each candidate and its base submission on the same seeded instance."""
     results = []
-    for capsule in ("CAP-002", "CAP-003"):
-        capdir = root / "capsules" / capsule
+    for capsule in SEEDED_CAPSULES:
         baseline_source = _base_file(base_ref, f"capsules/{capsule}/submission.py")
         # A fixed public champion_score is deliberately NOT used for the gate.
         # Baseline metadata comes from the base revision for reproducibility.
@@ -69,13 +71,45 @@ def compare_holdouts(root: Path, base_ref: str, offsets: list[int]) -> list[dict
     return results
 
 
+def _check_coverage(root: Path, results: list[dict], offsets: list[int]) -> None:
+    """Require a complete comparison and bind any EPFL win to the public source."""
+    expected = {(capsule, offset) for capsule in SEEDED_CAPSULES for offset in offsets}
+    actual = {(r["capsule_id"], r["offset"]) for r in results}
+    if not offsets or len(set(offsets)) != len(offsets) or actual != expected or len(results) != len(expected):
+        raise ValueError("incomplete or duplicate same-seed comparison rows")
+
+    epfl = [r for r in results if r["capsule_id"] == "CAP-006"]
+    sources = {(r["baseline_submission_sha256"], r["candidate_submission_sha256"]) for r in epfl}
+    if len(sources) != 1:
+        raise ValueError("CAP-006 source changed between comparisons")
+    baseline, candidate = sources.pop()
+    if baseline == candidate:
+        return
+    if not set(PUBLISHED_OFFSETS).issubset(offsets):
+        raise ValueError("a CAP-006 change requires both published offsets")
+
+    public = evaluate_capsule("CAP-006", root)
+    if not public.get("containment", {}).get("enforced"):
+        raise ValueError("CAP-006 public evaluation lacks containment")
+    if public["submission_sha256"] != candidate:
+        raise ValueError("CAP-006 public and paired sources differ")
+    if public["status"] != "VERIFIED_IMPROVEMENT":
+        raise ValueError("CAP-006 change must also improve the public score by at least 2%")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-ref", default="origin/main")
-    parser.add_argument("--offsets", nargs="+", type=int, default=[1, 77])
+    parser.add_argument("--offsets", nargs="+", type=int, default=list(PUBLISHED_OFFSETS))
     args = parser.parse_args()
-    results = compare_holdouts(Path(".").resolve(), args.base_ref, args.offsets)
+    root = Path(".").resolve()
+    results = compare_holdouts(root, args.base_ref, args.offsets)
     print(json.dumps(results, indent=2))
+    try:
+        _check_coverage(root, results, args.offsets)
+    except ValueError as exc:
+        print(f"FAIL: {exc}", file=sys.stderr)
+        return 1
     # No changed submission should get a free pass on any tested seed.
     # A genuine candidate must improve >=2% on every selected holdout.
     for item in results:

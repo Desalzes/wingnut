@@ -21,9 +21,9 @@ python3 -m unittest discover -s tests -p test_cap006.py -v
 
 The greedy fixture, AIGER reader and permutation logic are from Wingnut commit
 `5aa5b7689b7eaf90f9d3046f9fd084a3e2495f3c`. The registered baseline must
-match the frozen fixture byte for byte. Submissions remain closed until the
-mandatory paired gate includes CAP-006. During registration the tests check
-that both copies reproduce identical results at each published offset.
+match the frozen fixture byte for byte. Submissions remain closed while the
+baseline is pinned. The registration tests compare both copies at each
+published offset.
 
 The isolated worker calls `map_aig_to_lut4(num_inputs, and_gates, output_lits)`
 on each graph, with five seconds total mapping time. Each result contains a
@@ -40,5 +40,22 @@ output depth) separately for each graph.
 | cavlc | 327 | 10 | 6,540 |
 | Total | | | 9,897 |
 
-Activation requires a separate maintainer review and mandatory same-base
-comparisons on both published offsets. A fixture run cannot promote a mapper.
+## Verify paired results
+
+Use a base commit that already contains both registered CAP-006 files.
+Missing source or metadata fails the comparison. Once registration
+is on main, fetch the current base and run
+
+```sh
+git fetch origin main
+python3 -m wingnut_bench.holdout_gate --base-ref origin/main --offsets 1 77
+```
+
+Use the command's exit status for the overall verdict. Its JSON rows report
+individual measurements. Even two winning rows can accompany a nonzero exit
+if the public evaluation fails. An unchanged baseline must match on each
+offset. Any future change must improve the public score and each same-base
+offset by at least 2% under containment, with the same source throughout.
+
+Opening submissions requires a separate maintainer review. Neither a fixture
+run nor a successful baseline replay promotes a mapper.

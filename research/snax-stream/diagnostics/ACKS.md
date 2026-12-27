@@ -12,7 +12,7 @@ python3 -IB "$dir/dma.py" "${RUN_DIR:?}"
 
 The reader uses `logs/wn_{dma,wide,narrow,csr}.trace`. Its JSON records the last accepted DMA W beat, observed busy falls in the outbound phase, the terminal status response in each phase, final external output commit, final B, retirement, narrow success tag and the number of output writes strictly after that tag. An equal-edge tag also fails. CLI exit 0 means these diagnostic checks passed, 1 preserves a boundary or required-poll failure and 2 rejects invalid or missing evidence. A passing diagnostic cannot certify output bytes, prove program control flow or establish performance.
 
-The default accepts the original busy polling or a completed-ID poll. For a separately registered completed-ID wait, append `--require-completed` to require direct observations of IDs 3 and 4 in the respective wait intervals. A returned DMCPYI ID alone is insufficient. IDs here assume one channel, one fresh reset, the two fixed inbound copies and one outbound copy, with no wrap. Earlier or unrelated transfers invalidate this check.
+The default accepts the original busy polling or a completed-ID poll. For a separately registered completed-ID wait, append `--require-completed` to require direct observations of IDs 3 and 4 in the respective wait intervals. Each poll must use a nonzero destination register and each loop must leave on the first matching response. Check the branch and register use separately against the ELF and issued instructions. A returned DMCPYI ID alone is insufficient. IDs here assume one channel, one fresh reset, the two fixed inbound copies and one outbound copy, with no wrap. Earlier or unrelated transfers invalidate this check.
 
 ## Trace contract
 

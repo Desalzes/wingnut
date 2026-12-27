@@ -97,6 +97,19 @@ class Diagnostic(unittest.TestCase):
         self.assertEqual(data["problems"], [])
         self.assertEqual(data["outbound"]["last_poll_return"], 376)
 
+    def test_wait_must_observe_first_equality(self):
+        example(self.logs, completed=True)
+        path = self.logs/"wn_dma.trace"
+        text = path.read_text()
+        # An unused response sent to x0 cannot determine a branch.
+        path.write_text(text.replace("Q 375 80002ab 5", "Q 375 800002b 0")
+                        .replace("R 376 5 4", "R 376 0 4"))
+        with self.assertRaises(ValueError):
+            dma.check(self.run_dir, require_completed=True)
+        # Polling beyond the first equality contradicts the specified loop.
+        path.write_text(text.replace("END 400", "Q 377 80002ab 5 0 0\nR 378 5 4 0\nEND 400"))
+        self.assertTrue(dma.check(self.run_dir, require_completed=True)["problems"])
+
     def test_invalid_captures(self):
         for trace, old, new in [
                 ("dma", "RESET 2", "RESET 1"),

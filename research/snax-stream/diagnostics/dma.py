@@ -32,6 +32,7 @@ def read_dma(path):
     for line in lines[4:-1]:
         kind, tick, *words = line.split()
         order = ("S", "Q", "R", "F", "N", "A", "W", "B", "T")
+        require(kind in order, "unknown DMA event")
         i, t = order.index(kind), int(tick)
         require((last, rank) < (t, i) and 4 <= t <= end, "DMA event order")
         require(len(words) == (3, 4, 3, 3, 3, 5, 2, 2, 2)[i]
@@ -76,7 +77,7 @@ def commands(e):
             req.append((t, rd, nxt, None))
         else:
             selector = op >> 20 & 31
-            require(fn == 4 and selector < 3 and (op >> 15 & 31) == 0,
+            require(fn == 4 and rd != 0 and selector < 3 and (op >> 15 & 31) == 0,
                     "unexpected status instruction")
             req.append((t, rd, (completed, nxt, busy)[selector], selector))
     require(not regs and copies == e["F"] and tuple(x[1:] for x in copies) == TRANSFERS,
@@ -205,7 +206,11 @@ def check(run, *, require_completed=False):
         observed = [(t, u, sel, value) for t, u, sel, value in polls if after < t < before]
         require(observed and observed[-1][1] < before, "missing wait response")
         _, returned, sel, value = observed[-1]
-        completed = any((s, v) == (0, index+2) for _, _, s, v in observed)
+        # A completed-ID loop must actually test each returned value before
+        # polling again and stop at the first observation of its target.
+        completed = ((sel, value) == (0, index + 2)
+                     and all(a[2] == 0 and a[3] < value and a[1] < b[0]
+                             for a, b in zip(observed, observed[1:])))
         require((sel, value) in ((2, 0), (0, index+2)), "terminal DMA poll")
         phases.append(dict(completed_observed=completed, last_poll_return=returned,
                            selector=sel, value=value,
@@ -215,7 +220,7 @@ def check(run, *, require_completed=False):
     if payload[-1] >= tag:
         problems.append("success tag did not follow every external output commit")
     if require_completed and not all(p["completed_observed"] for p in phases):
-        problems.append("missing completed-ID polling evidence")
+        problems.append("missing or inconsistent completed-ID polling evidence")
     changes = [t for (t, _, _, busy), (_, _, _, old) in zip(e["S"][1:], e["S"])
                if busy != old and not busy and t >= e["F"][2][0]]
     require(changes, "no outbound busy fall")

@@ -86,13 +86,7 @@ Where to read more:
 - **If you are a model asked to reason about the research** (not to improve a capsule): [`docs/for-research-agents.md`](docs/for-research-agents.md).
 - **Roadmap and funding**: [`docs/90-day-roadmap.md`](docs/90-day-roadmap.md) and [`docs/funding-strategy.md`](docs/funding-strategy.md).
 
-To rerun the research baselines and verify their receipts:
-
-```bash
-python3 -m unittest discover -s tests -v
-python3 experiments/run_all_baselines.py
-python3 -m wingnut_registry verify --root .
-```
+[Verify the checked-in receipts in a disposable local clone](REPRODUCIBILITY.md#check-the-committed-receipts) before rerunning baselines. **Regeneration deletes the local registry and replaces result JSON files.** Keep it out of any checkout that holds your work.
 
 ## Related projects
 

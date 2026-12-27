@@ -6,21 +6,47 @@ Every quantitative table, figure, or architectural claim in `Desalzes/wingnut` m
 
 The Phase 0 software baselines (`EXP-001`, `EXP-002`, `EXP-003`) and SQLite WAL receipt registry (`wingnut_registry`) require **only Python >= 3.11 standard library** (`sqlite3`, `hashlib`, `unittest`, `json`, `random`, `collections`).
 
-From the repository root, run:
+### Check the committed receipts
+
+From the repository root, paste the whole block to verify the registered artifacts at `HEAD` in a fresh local clone. Check that the list includes the expected runs. Uncommitted changes and local registrations stay in your checkout.
 
 ```bash
-# 1. Execute bit-exactness, invariant, and negative-control unit tests
-python3 -m unittest discover -s tests -v
-
-# 2. Regenerate deterministic JSON artifacts and SQLite receipts
-python3 experiments/run_all_baselines.py
-
-# 3. Verify SHA-256 integrity of all registered artifacts
-python3 -m wingnut_registry verify --root .
-
-# 4. Inspect recorded experiment runs
-python3 -m wingnut_registry list
+(
+  set -e
+  rev=$(git rev-parse --verify HEAD)
+  copy=$(mktemp -d)
+  printf 'Checking %s in %s\n' "$rev" "$copy"
+  git clone --no-hardlinks --no-checkout . "$copy" || exit 1
+  cd "$copy" || exit 1
+  git checkout --detach "$rev"
+  test -s results/wingnut_registry.sqlite
+  python3 -m wingnut_registry verify --root .
+  python3 -m wingnut_registry list
+)
 ```
+
+### Regenerate only in a disposable clone
+
+**The baseline script deletes `results/wingnut_registry.sqlite` before computing any results and overwrites baseline JSON files and `results/initial_receipts_bundle.json`.** A failed run can still erase uncommitted registrations that Git cannot restore.
+
+For the full suite, paste the whole block from the same repository root after the check above passes. The detached checkout supplies the Git revision recorded in the new receipts. The last command checks only the regenerated artifacts.
+
+```bash
+(
+  set -e
+  rev=$(git rev-parse --verify HEAD)
+  copy=$(mktemp -d)
+  printf 'Regenerating %s in %s\n' "$rev" "$copy"
+  git clone --no-hardlinks --no-checkout . "$copy" || exit 1
+  cd "$copy" || exit 1
+  git checkout --detach "$rev"
+  python3 -m unittest discover -s tests -v
+  python3 experiments/run_all_baselines.py
+  python3 -m wingnut_registry verify --root .
+)
+```
+
+Both blocks leave the printed temporary directories in place. Check that the revisions match, save any evidence you need outside those directories, then discard only the disposable clones.
 
 ## 2. Determinism & Matched-Baseline Rules
 
@@ -30,11 +56,11 @@ python3 -m wingnut_registry list
 
 ## 3. Workstation Resource Hygiene (Shared Linux Hosts)
 
-When running synthesis (`yosys`, `nextpnr-ecp5`), compiled RTL simulation (`verilator`), or large trace sweeps on desktop workstations with bounded RAM (such as a 29-32 GiB Linux host):
+When running synthesis (`yosys`, `nextpnr-ecp5`), compiled RTL simulation (`verilator`), or large trace sweeps on desktop workstations with bounded RAM (such as a 29-32 GiB Linux host), limit memory and lower scheduling priority. This example applies the limits to the test suite.
 
 ```bash
 systemd-run --user --scope -p MemoryMax=18G -p MemorySwapMax=0 nice -n 15 \
-  python3 experiments/run_all_baselines.py
+  python3 -m unittest discover -s tests -v
 ```
 
 When benchmarking against local CUDA baselines, serialize GPU execution via `flock ~/.cache/gpu.lock` and log GPU clock, driver version, power draw (`nvidia-smi --query-gpu=power.draw,clocks.sm`), and ambient warmup state.

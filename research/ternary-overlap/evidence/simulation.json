@@ -1,0 +1,281 @@
+{
+  "arms": {
+    "pairs": {
+      "aborts": [
+        "setup",
+        "overlap",
+        "queue_tail",
+        "last_write",
+        "output_hold"
+      ],
+      "checked_output_sha256": "7662609f106c12d96bd377572909799d756af8adb7a02a7d505efa77af556684",
+      "cocotb": "2.1.0.dev0+41564633",
+      "edges": 20429,
+      "frames": [
+        {
+          "cycles": 2378,
+          "gaps": 0,
+          "holds": 0,
+          "input_wait": 0,
+          "inputs": 2112,
+          "name": "canonical",
+          "outputs": 256
+        },
+        {
+          "cycles": 2378,
+          "gaps": 0,
+          "holds": 0,
+          "input_wait": 0,
+          "inputs": 2112,
+          "name": "endpoints",
+          "outputs": 256
+        },
+        {
+          "cycles": 2378,
+          "gaps": 0,
+          "holds": 0,
+          "input_wait": 0,
+          "inputs": 2112,
+          "name": "all_masks",
+          "outputs": 256
+        },
+        {
+          "cycles": 3421,
+          "gaps": 821,
+          "holds": 229,
+          "input_wait": 0,
+          "inputs": 2112,
+          "name": "stalled_canonical",
+          "outputs": 256
+        },
+        {
+          "cycles": 3452,
+          "gaps": 795,
+          "holds": 285,
+          "input_wait": 0,
+          "inputs": 2112,
+          "name": "stalled_masks",
+          "outputs": 256
+        }
+      ],
+      "input_sha256": "588551b640ad00971e3ad9d5464497e52e738f24c982fd7fe91a0798b4328940",
+      "monitor": {
+        "aborts": 5,
+        "completed": 5,
+        "edges": 20429,
+        "frames": [
+          {
+            "builds": 512,
+            "cycles": 2378,
+            "input_gaps": 0,
+            "input_wait": 0,
+            "inputs": 2112,
+            "issues": 2048,
+            "last_issue": 2120,
+            "loads": 64,
+            "max_count": 8,
+            "output_gaps": 0,
+            "output_wait": 0,
+            "outputs": 256,
+            "overlaps": 441,
+            "pushes": 2048,
+            "schedule_misses": 0
+          },
+          {
+            "builds": 512,
+            "cycles": 2378,
+            "input_gaps": 0,
+            "input_wait": 0,
+            "inputs": 2112,
+            "issues": 2048,
+            "last_issue": 2120,
+            "loads": 64,
+            "max_count": 8,
+            "output_gaps": 0,
+            "output_wait": 0,
+            "outputs": 256,
+            "overlaps": 441,
+            "pushes": 2048,
+            "schedule_misses": 0
+          },
+          {
+            "builds": 512,
+            "cycles": 2378,
+            "input_gaps": 0,
+            "input_wait": 0,
+            "inputs": 2112,
+            "issues": 2048,
+            "last_issue": 2120,
+            "loads": 64,
+            "max_count": 8,
+            "output_gaps": 0,
+            "output_wait": 0,
+            "outputs": 256,
+            "overlaps": 441,
+            "pushes": 2048,
+            "schedule_misses": 0
+          },
+          {
+            "builds": 512,
+            "cycles": 3421,
+            "input_gaps": 821,
+            "input_wait": 0,
+            "inputs": 2112,
+            "issues": 2048,
+            "last_issue": 2934,
+            "loads": 64,
+            "max_count": 8,
+            "output_gaps": 0,
+            "output_wait": 229,
+            "outputs": 256,
+            "overlaps": 17,
+            "pushes": 2048,
+            "schedule_misses": 0
+          },
+          {
+            "builds": 512,
+            "cycles": 3452,
+            "input_gaps": 795,
+            "input_wait": 0,
+            "inputs": 2112,
+            "issues": 2048,
+            "last_issue": 2909,
+            "loads": 64,
+            "max_count": 8,
+            "output_gaps": 0,
+            "output_wait": 285,
+            "outputs": 256,
+            "overlaps": 18,
+            "pushes": 2048,
+            "schedule_misses": 0
+          }
+        ],
+        "max_count": 8,
+        "resets": 7
+      },
+      "negative_controls": [
+        {
+          "detail": "row 0: expected -36, got -35",
+          "expected_failure_detected": true,
+          "name": "observed output bit"
+        },
+        {
+          "detail": "edge 6445: wrong read bank",
+          "expected_failure_detected": true,
+          "name": "flipped overlap read bank"
+        },
+        {
+          "detail": "edge 6421: issued word differs from oldest accepted weight",
+          "expected_failure_detected": true,
+          "name": "repeated stale issue word"
+        }
+      ],
+      "sha256": {
+        "internal.jsonl": "bcf4eab04e878ee57f96606a6b0cf721f41ee81cc3ec4b98ea131dffa7c89273",
+        "offers.hex": "98553b4bfd4d7963a9c16a6e141d4783ee1d6f46d2d58cc951804f3d7cfd2b53",
+        "source.trace": "29b36ea53bd959d3b631908a8e57bcc7c54e0724560334a1b12c676631ecaebc"
+      },
+      "variant": "pairs",
+      "verilator": "Verilator 5.055 devel rev v5.054-642-g84128b1b7 (mod)",
+      "verilog_sha256": "14392847e33cddcde79a2bfccee111e981b2d67511e5017b6d45187486bc7f5d"
+    },
+    "tree": {
+      "aborts": [
+        "setup",
+        "overlap",
+        "queue_tail",
+        "last_write",
+        "output_hold"
+      ],
+      "checked_output_sha256": "7662609f106c12d96bd377572909799d756af8adb7a02a7d505efa77af556684",
+      "cocotb": "2.1.0.dev0+41564633",
+      "edges": 20382,
+      "frames": [
+        {
+          "cycles": 2370,
+          "gaps": 0,
+          "holds": 0,
+          "input_wait": 0,
+          "inputs": 2112,
+          "name": "canonical",
+          "outputs": 256
+        },
+        {
+          "cycles": 2370,
+          "gaps": 0,
+          "holds": 0,
+          "input_wait": 0,
+          "inputs": 2112,
+          "name": "endpoints",
+          "outputs": 256
+        },
+        {
+          "cycles": 2370,
+          "gaps": 0,
+          "holds": 0,
+          "input_wait": 0,
+          "inputs": 2112,
+          "name": "all_masks",
+          "outputs": 256
+        },
+        {
+          "cycles": 3420,
+          "gaps": 821,
+          "holds": 229,
+          "input_wait": 0,
+          "inputs": 2112,
+          "name": "stalled_canonical",
+          "outputs": 256
+        },
+        {
+          "cycles": 3450,
+          "gaps": 795,
+          "holds": 285,
+          "input_wait": 0,
+          "inputs": 2112,
+          "name": "stalled_masks",
+          "outputs": 256
+        }
+      ],
+      "input_sha256": "588551b640ad00971e3ad9d5464497e52e738f24c982fd7fe91a0798b4328940",
+      "negative_controls": [
+        {
+          "detail": "row 0: expected -36, got -35",
+          "expected_failure_detected": true,
+          "name": "observed output bit"
+        }
+      ],
+      "sha256": {
+        "offers.hex": "f2805feaf606a37c5b90fffcafa960e1c3cb7d1f77bc096bee1c10679e83d571",
+        "source.trace": "fd8cf0cf7b59a22880bb5d802443650782fce251f03fe51ab0203da1dd048ab7"
+      },
+      "variant": "tree",
+      "verilator": "Verilator 5.055 devel rev v5.054-642-g84128b1b7 (mod)",
+      "verilog_sha256": "3aeec4a69efa9653e54b9a5cacee07206029c009e2b3cc33a18e0101c784f4d9"
+    }
+  },
+  "code": {
+    "design.py": "4e54f697db7e6a055c35ce9279f6be3d10a3a16b8f0458d00ae9c74f250129bc",
+    "monitor.py": "04f39e53ebe0eeae10ff091ad21b978251af3d074ff5898f715a0a394d15b0a6",
+    "rtl_check.py": "0883345274fd5e4b5eea9b1ece7fd7b481b2b380032159e79f571f84c893a60f",
+    "source_check.py": "edce8ce902084d033146723f31ada9ec5526c99294f0a048ff5c5b6cc10c172b",
+    "stimulus.py": "ff41b78aa74c97cf163c153764ed102dbd175c40a239cde05c3c00b84973c348",
+    "tb_overlap.py": "e295f0bfd86c9ad078b3f2a01d96703f11044c65dcf7066f64ca7a36cad5d72b"
+  },
+  "protocol_sha256": "274f1e03ed9e4211191fbadfe9657b1794413a6dcaf14f83840f4e47917dd5a3",
+  "sources": {
+    "pairs": {
+      "ternary_tile.il": "6e55ce5ca3f5f3b6fe81a64b6e0143cec7328aec749813626d9d76049e2e215b",
+      "ternary_tile.v": "14392847e33cddcde79a2bfccee111e981b2d67511e5017b6d45187486bc7f5d"
+    },
+    "tree": {
+      "ternary_tile.il": "1c614ef46e1e1cb0222757f82b40be5c15bd54da465cb14335e56c545c9efdff",
+      "ternary_tile.v": "3aeec4a69efa9653e54b9a5cacee07206029c009e2b3cc33a18e0101c784f4d9"
+    }
+  },
+  "tools": {
+    "bin/tabbypy3": "76e89d5ea37ccf68a852116ed48c364e28cc69e193b769faa431bec7f7883684",
+    "bin/verilator": "40857ad61d850ea2306b8060f2cb4ea69b4b7db681f111ed0a6ec3f8ee56215d",
+    "libexec/verilator_bin": "1f99525a4e7bd1770871787de38772b0b27b28f2ced860ddd664538a778dda79"
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1609,
+      "path": "research/ternary-overlap/protocol.json",
+      "sha256": "274f1e03ed9e4211191fbadfe9657b1794413a6dcaf14f83840f4e47917dd5a3"
+    },
+    {
+      "bytes": 5408,
+      "path": "research/ternary-overlap/PROTOCOL.md",
+      "sha256": "6b7830b1fa7d9b7c23c6371908881fba8d718a046198ec4ff41bf11bff1935de"
+    },
+    {
+      "bytes": 8939,
+      "path": "research/ternary-overlap/design.py",
+      "sha256": "4e54f697db7e6a055c35ce9279f6be3d10a3a16b8f0458d00ae9c74f250129bc"
+    },
+    {
+      "bytes": 3823,
+      "path": "research/ternary-overlap/source_check.py",
+      "sha256": "edce8ce902084d033146723f31ada9ec5526c99294f0a048ff5c5b6cc10c172b"
+    },
+    {
+      "bytes": 6361,
+      "path": "research/ternary-overlap/stimulus.py",
+      "sha256": "ff41b78aa74c97cf163c153764ed102dbd175c40a239cde05c3c00b84973c348"
+    },
+    {
+      "bytes": 9034,
+      "path": "research/ternary-overlap/monitor.py",
+      "sha256": "04f39e53ebe0eeae10ff091ad21b978251af3d074ff5898f715a0a394d15b0a6"
+    },
+    {
+      "bytes": 5494,
+      "path": "research/ternary-overlap/rtl_check.py",
+      "sha256": "0883345274fd5e4b5eea9b1ece7fd7b481b2b380032159e79f571f84c893a60f"
+    },
+    {
+      "bytes": 2202,
+      "path": "research/ternary-overlap/tb_overlap.py",
+      "sha256": "e295f0bfd86c9ad078b3f2a01d96703f11044c65dcf7066f64ca7a36cad5d72b"
+    },
+    {
+      "bytes": 11226,
+      "path": "research/ternary-overlap/implementation.py",
+      "sha256": "d67d2cb7bb3ff90a9e343669075b2c997282c32277466378f4883978519af632"
+    },
+    {
+      "bytes": 8196,
+      "path": "research/ternary-overlap/mapped.py",
+      "sha256": "31e7d01bbf2d1806ff6922b21eb20cb7d25d7e56098c91bdbabc30c0d06660df"
+    },
+    {
+      "bytes": 11603,
+      "path": "research/ternary-overlap/measure.py",
+      "sha256": "d90cc3fde301cf69e39083531394b0d3ef9c207b8b28dd060a91ba2090fcf225"
+    },
+    {
+      "bytes": 5029,
+      "path": "research/ternary-overlap/test_measure.py",
+      "sha256": "fa5aaacae82b46aae9541e969c606da555b4bcdd3ae48804864800d99c4a3838"
+    },
+    {
+      "bytes": 8357,
+      "path": "research/ternary-overlap/evidence/simulation.json",
+      "sha256": "e1203505e7cb3e119e08c177e87c02c2d9029752300ad4625f57455d0017cc78"
+    },
+    {
+      "bytes": 7417,
+      "path": "research/ternary-overlap/evidence/mapped.json",
+      "sha256": "d43cd64bf09cd600e54f521d8176de9eec216e124b1eb22edc252880d298097a"
+    },
+    {
+      "bytes": 20642,
+      "path": "research/ternary-overlap/evidence/physical.json",
+      "sha256": "e0d45ba80492aef27951f94cb267e39b8f9b1f34060a9b7e9d02d76406159aff"
+    },
+    {
+      "bytes": 1163,
+      "path": "research/ternary-overlap/evidence/comparison.json",
+      "sha256": "06aa0d8fe9ec4f091b92572045d96bb3b40a6f79e59b132655788cc77505d1e7"
+    },
+    {
+      "bytes": 3059,
+      "path": "research/ternary-overlap/evidence/source-paths.json",
+      "sha256": "fdaefa432669f4f80e085ac1aba81de3e7fca0cf43a4c458fff95b96e0b47dd0"
+    },
+    {
+      "bytes": 7245,
+      "path": "research/ternary-tile/tile.py",
+      "sha256": "f4e4af2e4c4eacf27311e6643d58ff318c79b5215188f5ec107ff2bada4dbb6d"
+    },
+    {
+      "bytes": 7930,
+      "path": "research/ternary-tile/simulation.py",
+      "sha256": "6cb536bc71f1589ed58902bce0ebe6e473731d2a24810392c5bef37a756b0f74"
+    },
+    {
+      "bytes": 9626,
+      "path": "research/ternary-tile/flow.py",
+      "sha256": "0e3189bc639443795b92ef2635246a5facecf6b3a52f55e806682276e3584ac2"
+    },
+    {
+      "bytes": 898,
+      "path": "research/ternary-tile/mapped_bench.v",
+      "sha256": "3add4769ef18d0e226e6ef6e2d0ef588beb06687976655f324b8f10012c8cd64"
+    },
+    {
+      "bytes": 9325,
+      "path": "research/ternary-tile/mapped_check.py",
+      "sha256": "739cc5fc5e4da449173fdb2addb04f0127971008f8cdc36c7244cc4fa4dc3d42"
+    },
+    {
+      "bytes": 10113,
+      "path": "research/ternary-tile/report.py",
+      "sha256": "7b6719d7b2b2b0c27e6a23b43f6b456da88a4e4ce4ea67b2413912db52d9d5d6"
+    },
+    {
+      "bytes": 11556,
+      "path": "research/ternary-tile/collect.py",
+      "sha256": "8957e383d29715ee39e72ee34ad923d73f554b5b1bc2b40f4ab84b853921840a"
+    },
+    {
+      "bytes": 2551,
+      "path": "research/ternary-tile/source_paths.py",
+      "sha256": "d6e72330a6ecbc2504c1f9658ef1381624949f50692ebe58775557615c1007c7"
+    },
+    {
+      "bytes": 1032,
+      "path": "research/ternary-tile/protocol.json",
+      "sha256": "776945f187d20689e2947a45b4eadfde20d5c5326d32d3f84a49121b86a5bf3e"
+    },
+    {
+      "bytes": 4608,
+      "path": "research/ternary-tile/evidence/mapped.json",
+      "sha256": "b299c2c562341574c17cda9f332dacd6d4e30b758016d2d18ad15923e60a4158"
+    },
+    {
+      "bytes": 26499,
+      "path": "research/ternary-tile/evidence/physical.json",
+      "sha256": "4b129c247a2ff8e22f7e7caa967fc7895e0d558793c805c6f2e1d9b67d473171"
+    }
+  ],
+  "environment": {
+    "deterministic_seed": 20261227,
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python_version": "3.11.16",
+    "toolchain": {
+      "amaranth": "0.5.10",
+      "cocotb": "2.1.0.dev0+41564633",
+      "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-1613-g2b0fcee1c-dirty)",
+      "libexec_sha256": {
+        "nextpnr-ecp5": "2486a4c405d23b9c0bddd405d6c907ebd3f3f823815f98dac92d79b38f2be6cb",
+        "yosys": "495eae6e14478e1bba84b34104758284e16c3aa8c282bf03aa09fbc1d41d9a1b",
+        "yosys-abc": "f5a96577cf2a76d93a87f371ced16d2da31aa3b0489974ba0fd6c62bcc9b3630"
+      },
+      "nextpnr-ecp5": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version nextpnr-0.11.1-181-gd8576b42)",
+      "registry_source": "8de167c5fad7a2e2bce0bc4ce7962342650fdd85",
+      "suite": "20261216",
+      "toolchain_archive_sha256": "52d40f6797973d3a07b9f3575e3298188a917503537171ba45fbaa7349e757dc",
+      "verilator": "Verilator 5.055 devel rev v5.054-642-g84128b1b7 (mod)",
+      "wrapper_sha256": {
+        "nextpnr-ecp5": "ca7e27ea434997fd00996f80354e2e16f166070692c292678fe305761915d836",
+        "yosys": "7c3e3396b38c129dd7485be5a0a0f0da8e495a94c8fd486059e3bea043a588d6",
+        "yosys-abc": "9a47b87ed0f705246d61b289669c5540a42f31203da2c7971e35baed9fdfb4cf"
+      },
+      "yosys": "Yosys 0.72+19 (git sha1 d7ebcc3a7, Release, Clang /usr/bin/clang++ 21.1.8)"
+    }
+  },
+  "evidence_tier": "SYNTHESIS_PNR_ESTIMATE",
+  "experiment_id": "EXP-069",
+  "falsification_evaluation": {
+    "criterion": "For the single registered pair-buffer design at 50 MHz require strictly lower full-frame cycles times both (LUT4 + 120 EBR) and (TRELLIS_COMB + 120 EBR) than the matched tree. A tie or loss in either product falsifies H2.6. Missing controls, failed correctness, DSP use, a timing miss or incomplete placements are inconclusive.",
+    "notes": "Both products rose despite the predicted schedule. Two builds, ten placements per build at a common 50 MHz target. Automatic pins, unconstrained package I/O. No hardware or board claim. Faults injected in observed traces.",
+    "outcome": "FALSIFIED"
+  },
+  "git_commit": "a31a97882317328038ab2e9be52d0bc0fe38e2dd",
+  "hypothesis_id": "H2.6",
+  "matched_baseline": {
+    "name": "EXP-068 direct signed tree with identical two-mask wire protocol and accumulation",
+    "parameters": {
+      "builds": 2,
+      "ebram_cost": 120,
+      "pins": "automatic, no LPF or external I/O timing constraints",
+      "prephysical": "e3ff48c225bac7be9eeb8f588e38937ec91ea032",
+      "registered_commit": "3c38ede34bd1920068fd043c0161dc7181904651",
+      "registered_utc": "2026-12-27T18:22:05.137057+00:00",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "stall_seeds": [
+        20261228,
+        20261229
+      ],
+      "target": {
+        "MHz": 50,
+        "device": "25k",
+        "family": "ECP5",
+        "package": "CABGA381",
+        "speed": "6"
+      },
+      "variants": [
+        "tree",
+        "pairs"
+      ]
+    },
+    "workload_id": "ternary-two-masks-256x256-stream-8-overlap"
+  },
+  "metrics": {
+    "baseline": {
+      "comb": 1818,
+      "cost": {
+        "packed": 4308660,
+        "raw": 1711140
+      },
+      "cycles": 2370,
+      "dpr16x4": 80,
+      "ebr": 0,
+      "edges": 20382,
+      "ff": 346,
+      "fmax_mhz": [
+        106.48493194580078,
+        107.34220886230469,
+        112.17050170898438,
+        113.53315734863281,
+        106.08954620361328
+      ],
+      "lut4": 722,
+      "median_mhz": 107.34220886230469,
+      "stress_cycles": [
+        3420,
+        3450
+      ]
+    },
+    "candidate": {
+      "comb": 2298,
+      "cost": {
+        "packed": 5464644,
+        "raw": 2163980
+      },
+      "cycles": 2378,
+      "dpr16x4": 144,
+      "ebr": 0,
+      "edges": 20429,
+      "ff": 345,
+      "fmax_mhz": [
+        104.35145568847656,
+        110.01100158691406,
+        104.48229217529297,
+        107.23860931396484,
+        102.98661041259766
+      ],
+      "lut4": 910,
+      "median_mhz": 104.48229217529297,
+      "stress_cycles": [
+        3421,
+        3452
+      ]
+    },
+    "comparison": {
+      "all_meet_target": true,
+      "decision": "strict decrease of both cycle-area products",
+      "max_queued": 8,
+      "placements_per_build": 10,
+      "predicted_schedule": true,
+      "schedule_misses": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "negative_controls": [
+    {
+      "detail": "row 0: expected -36, got -35",
+      "expected_failure_detected": true,
+      "name": "observed output bit"
+    },
+    {
+      "detail": "edge 6445: wrong read bank",
+      "expected_failure_detected": true,
+      "name": "flipped overlap read bank"
+    },
+    {
+      "detail": "edge 6421: issued word differs from oldest accepted weight",
+      "expected_failure_detected": true,
+      "name": "repeated stale issue word"
+    },
+    {
+      "detail": "Reject invalid timing, DSP, missing, repeated and failed routes.",
+      "expected_failure_detected": true,
+      "name": "test_failure_is_not_a_loss"
+    },
+    {
+      "detail": "Detect exchanged timing observations with the same median and range.",
+      "expected_failure_detected": true,
+      "name": "test_seed_permutation_detected"
+    },
+    {
+      "detail": "Reject raw hash mismatch, missing normalized product and changed configuration.",
+      "expected_failure_detected": true,
+      "name": "test_locations_and_non_path_fields"
+    },
+    {
+      "detail": "Reject lost fault coverage, unsafe occupancy, and mismatched sources or traces.",
+      "expected_failure_detected": true,
+      "name": "test_simulation_and_mapped_controls"
+    },
+    {
+      "detail": "Reject ties and one-product wins. Charge EBRs in both products.",
+      "expected_failure_detected": true,
+      "name": "test_both_products_strict"
+    }
+  ],
+  "receipt_id": "rcpt-d450d308b0483af6",
+  "schema_version": "wingnut-experiment-receipt/1",
+  "timestamp_utc": "2026-12-27T18:40:50.504580+00:00",
+  "track": "track2_memory_ai"
+}

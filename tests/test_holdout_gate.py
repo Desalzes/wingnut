@@ -4,6 +4,7 @@ from __future__ import annotations
 import subprocess
 import tempfile
 import unittest
+from contextlib import chdir
 from pathlib import Path
 from unittest.mock import patch
 
@@ -52,21 +53,42 @@ class TestHoldoutGate(unittest.TestCase):
                          ["VERIFIED_IMPROVEMENT", "REGRESSION_VS_BASELINE"])
 
     def test_missing_epfl_base_cannot_be_treated_as_new(self):
-        def load(ref, path):
-            if path == missing:
-                raise subprocess.CalledProcessError(128, ["git", "show"])
-            return b"fixture"
+        import os
 
-        scored = {"containment": {"enforced": True}, "submission_sha256": "same", "candidate_score": 1}
-        for name in ("capsule.json", "submission.py"):
-            missing = f"capsules/CAP-006/{name}"
+        # A real tree must resolve first. A bad ref also raises CalledProcessError,
+        # but says nothing about whether either required file is checked.
+        folder = Path("capsules/CAP-006")
+        (self.root / folder).mkdir(parents=True)
+        for name in ("capsule.json", "submission.py", "referee.py"):
+            (self.root / folder / name).write_text("checkout must not supply a missing file")
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        for missing in ("capsule.json", "submission.py"):
             with (
-                self.subTest(name=name),
-                patch.object(holdout_gate, "_base_file", side_effect=load),
-                patch.object(holdout_gate, "evaluate_capsule", return_value=scored),
-                self.assertRaises(subprocess.CalledProcessError),
+                self.subTest(missing=missing),
+                tempfile.TemporaryDirectory() as repo,
+                chdir(repo),
+                patch.dict(os.environ, env, clear=True),
+                patch.object(holdout_gate, "SEEDED_CAPSULES", ("CAP-006",)),
             ):
-                holdout_gate.compare_holdouts(self.root, "base-sha", [1, 77])
+                subprocess.run(["git", "init", "-q"], check=True)
+                folder.mkdir(parents=True)
+                for path in (self.root / folder).iterdir():
+                    if path.name != missing:
+                        (folder / path.name).write_bytes(path.read_bytes())
+                subprocess.run(["git", "add", "-f", "capsules"], check=True)
+                tree = subprocess.check_output(["git", "write-tree"], text=True).strip()
+                present = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", tree], text=True)
+                self.assertEqual(set(present.splitlines()),
+                                 {str(folder / name) for name in ("capsule.json", "submission.py", "referee.py")
+                                  if name != missing})
+                with self.assertRaises((subprocess.CalledProcessError, FileNotFoundError)) as caught:
+                    holdout_gate.compare_holdouts(self.root, tree, [1, 77])
+                error = caught.exception
+                if isinstance(error, subprocess.CalledProcessError):
+                    self.assertEqual(error.cmd, ["git", "show", f"{tree}:{folder / missing}"])
+                else:
+                    # A recursively restored tree reaches the runner's required-file check.
+                    self.assertEqual(str(error), "Capsule CAP-006 missing capsule.json or submission.py")
 
     def test_zero_baseline_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "Baseline score must be positive"):

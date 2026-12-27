@@ -11,9 +11,11 @@ ulimit -c 0
 : "${STOCK1:?}" "${STOCK2:?}" "${TABLE1:?}" "${TABLE2:?}" "${OSS_CAD_SUITE:?}"
 OUT=$(realpath "$(mktemp -d)")
 echo "$OUT"
+git rev-parse --verify '5ec88980eff3ca41b9d91106f6c132b50d1534e6^{commit}' > "$OUT/registered.rev"
+git rev-parse --verify '537c0cf1a492c6c5e866f67a8c585b1c966a0fe1^{commit}' > "$OUT/apparatus.rev"
 cd research/snax-stream
 build_conversion_model() {
-    local id=$1 stock=$2 table=$3 work="$OUT/design-$1"
+    local id=$1 stock=$2 table=$3 work="$OUT/design-$1" app
     conversion_stage() {
         env -i PATH=/usr/bin:/bin PYTHONHASHSEED=4 nice -n 17 timeout -k 12s 25m \
             bash cluster.sh "$1" "$stock" "$work"

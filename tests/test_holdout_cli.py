@@ -24,7 +24,11 @@ class TestHoldoutCLI(unittest.TestCase):
         env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
         self.enterContext(patch.dict(os.environ, env, clear=True))
         subprocess.run(["git", "init", "-q"], check=True)
-        for capsule in ("CAP-002", "CAP-003"):
+        # The paired EPFL gate publishes its inventory. Older gates have
+        # only these two seeded capsules. Keep CAP-003 as the sole change.
+        self.capsules = getattr(holdout_gate, "SEEDED_CAPSULES", ("CAP-002", "CAP-003"))
+        self.assertTrue({"CAP-002", "CAP-003"}.issubset(self.capsules))
+        for capsule in self.capsules:
             folder = self.root / "capsules" / capsule
             folder.mkdir(parents=True)
             (folder / "submission.py").write_bytes(b"# original\n")
@@ -60,11 +64,12 @@ class TestHoldoutCLI(unittest.TestCase):
         ):
             code = holdout_gate.main()
         payload = json.loads(out.getvalue())
-        self.assertEqual(len(payload), 4)
+        self.assertEqual(len(payload), 2 * len(self.capsules))
         rows = {(row["capsule_id"], row["offset"]): row for row in payload}
-        self.assertEqual(set(rows), {(c, i) for c in ("CAP-002", "CAP-003") for i in (1, 23)})
-        for offset in (1, 23):
-            self.assertEqual(rows["CAP-002", offset]["status"], "MATCHES_BASELINE")
+        self.assertEqual(set(rows), {(c, i) for c in self.capsules for i in (1, 23)})
+        for (capsule, offset), row in rows.items():
+            if capsule != "CAP-003":
+                self.assertEqual(row["status"], "MATCHES_BASELINE", (capsule, offset))
         return code, rows, err.getvalue()
 
     def test_exact_threshold_on_both_offsets_passes(self):

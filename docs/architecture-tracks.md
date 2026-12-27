@@ -109,6 +109,8 @@ This document evaluates Wingnut's three research tracks on equal empirical footi
 
 [EXP-069](../research/ternary-overlap/PROTOCOL.md) compares one two-bank, eight-entry signed pair design with the unchanged EXP-068 tree. The 64-bit queue, setup and drain count toward cost. At 50 MHz both cycle-area products must be strictly lower than the tree, charging 120 units per EBR on top of raw LUT4 and packed combinational sites separately. A tie or worse in either falsifies this design. No board or external throughput conclusion follows.
 
+**Falsified for this implementation at the synthesis and place-and-route tier.** The predicted 2,378-cycle schedule held, eight cycles behind the tree. The tables and queue added 384 packed memory sites. Raw and packed cycle-area products rose 26.46% and 26.83%. All ten placements met the internal target. See the [matched results and replay](../research/ternary-overlap/README.md) and [negative receipt](../results/exp069_ternary_overlap_receipt.json).
+
 ---
 
 ### Track 3 -- Mathematical Computing Accelerators

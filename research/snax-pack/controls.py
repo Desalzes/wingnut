@@ -43,7 +43,10 @@ def check(path: Path, owner, flags, inbound, acc=None):
         start = request(975, 5, 1)
         require(start == owner["start"], "pack start not witnessed")
         for polls in range(1, 100_001):
-            edge, status = request(976, 4 if polls == 1 else 5)
+            # Q follows issue by one edge. A dependent issue waits for R+2
+            # (registered reply and scoreboard). The 0x7b4 loop has five
+            # instructions plus three edges for the immediately dependent BNE.
+            edge, status = request(976, 4 if polls == 1 else 8)
             # The final write return is consumed on the edge, so a Q accepted
             # on that same edge still observes the busy state.
             visible = edge > owner["last_return"]
@@ -68,12 +71,13 @@ def check(path: Path, owner, flags, inbound, acc=None):
         _, busy = request(971, 5)
         require(status == busy == 0, "stale tile")
         # Minimum instruction distances in the linked common compute path.
-        for k, (value, gap) in enumerate(zip(csr.CONFIG, (6,3,1,1,3,1,3,1,1,1), strict=True)):
+        for k, (value, gap) in enumerate(zip(csr.CONFIG, (7,3,1,1,3,1,3,1,1,1), strict=True)):
             request(960+k, gap, value)
         require(request(973, 1, 1) == acc["mode_we"] and request(970, 1, 1) == acc["start"],
                 "configuration mismatch")
         for polls in range(1, 100_001):
-            edge, status = request(974, 2 if polls == 1 else 8)
+            # Eight instructions from 0x83c to its repeat, five to 0x870.
+            edge, status = request(974, 2 if polls == 1 else 11)
             if polls == 1:
                 first = edge
             require(status == (11 if edge >= acc["done"] else 9), "wrong tile reply")
@@ -81,8 +85,9 @@ def check(path: Path, owner, flags, inbound, acc=None):
                 break
         else:
             raise ValueError("missing final tile reply")
-        idle, busy = request(971, 5)
-        require(busy == 0 and idle+4 <= finished, "premature tile completion")
+        idle, busy = request(971, 8)
+        # BUSY bypasses on Q. The fence and marker still follow its branch.
+        require(busy == 0 and idle+6 <= finished, "premature tile completion")
         compute = dict(initial=initial, polls=polls, first=first, terminal=edge, idle=idle)
     require(next(lines, b"") == f"END {end}\n".encode() and next(lines, None) is None,
             "trailing or missing CSR data")

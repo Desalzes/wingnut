@@ -78,6 +78,23 @@ class CommandControls(unittest.TestCase):
             with self.subTest(before=before), self.assertRaises(ValueError):
                 self.parse(1,False,r.replace(before,after))
 
+    def test_scoreboard_dependencies(self):
+        rows = generate(1,False)
+        # Each synthetic Q and R is individually valid. Leave insufficient
+        # time for the intervening data-dependent instructions in the ELF.
+        for old,new in ((400,227), (700,622), (710,707), (514,544)):
+            if old == 700:
+                # A busy reply keeps the poll live, so the fault is the gap.
+                changed = rows.replace("Q 700 ", "Q 622 974 0 00000000\nR 623 00000009\nQ 700 ")
+            else:
+                delta = int(old == 400)
+                changed = rows.replace(f"Q {old} ",f"Q {new} ").replace(
+                    f"R {old+delta} ",f"R {new+delta} ")
+            with self.subTest(old=old), self.assertRaisesRegex(ValueError,"request order"):
+                self.parse(1,False,changed)
+        with self.assertRaisesRegex(ValueError,"premature tile"):
+            self.parse(1,False,rows.replace("Q 710 ","Q 795 ").replace("R 710 ","R 795 "))
+
     def test_wrong_policy_omission_and_late_access(self):
         r = generate(1,False)
         for before, after in (("973 1 00000001","973 1 00000000"),

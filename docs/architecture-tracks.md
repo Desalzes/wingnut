@@ -93,6 +93,8 @@ This document evaluates Wingnut's three research tracks on equal empirical footi
 
 [EXP-067](../research/snitch-axpy/PROTOCOL.md) is an unranked follow-up to [#67](https://github.com/Desalzes/wingnut/issues/67). Compare the streamed and scalar fused AXPY loops on the same simulated Snitch cluster, including setup, argument DMA and final writeback. Require at least 10% fewer full-job cycles in both primary replays at 512 elements per tile, double buffering, one 64-byte transfer per four cycles and a one-cycle response delay. Verify all 2,560 outputs exactly. A valid miss falsifies this control. It cannot establish the low-bit projection claim in H2.3.
 
+**Supported in cycle-accurate RTL simulation.** Both primary replays took 5,595 scalar cycles and 4,752 streamed cycles, a 15.07% reduction. At a 16-cycle grant gap the same tile and buffering saved 3.04%. The [measurements and receipt](../research/snitch-axpy/README.md) cover one FP64 vector operation, including transfers. Continue in simulation before considering hardware.
+
 ---
 
 ### Track 3 -- Mathematical Computing Accelerators

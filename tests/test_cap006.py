@@ -43,7 +43,7 @@ class TestEpflBaseline(unittest.TestCase):
         # The parent of the registration commit has no capsule.json.
         # Check reproducibility only. This cannot certify an improvement.
         public = cap006.prepare(0)
-        for offset in (1, 77):
+        for offset, fixture_score in ((1, 9895), (77, 10012)):
             with self.subTest(offset=offset):
                 expected = [permute_aig_npn(*g, seed=20261216 + offset * 131 + i)
                             for i, g in enumerate(public)]
@@ -57,6 +57,8 @@ class TestEpflBaseline(unittest.TestCase):
                     self.assertTrue(result["containment"]["enforced"])
                     self.assertEqual(result["submission_sha256"], GREEDY_SHA256)
                     self.assertTrue(result["evaluation"]["details"]["exhaustive_all_truth_tables_verified"])
+                # Both runs share a scorer, so equality alone can miss a regression.
+                self.assertEqual(reference["candidate_score"], fixture_score)
                 self.assertEqual(registered["candidate_score"], reference["candidate_score"])
                 self.assertEqual(registered["evaluation"]["details"]["circuits"],
                                  reference["evaluation"]["details"]["circuits"])
@@ -99,6 +101,21 @@ class TestEpflBaseline(unittest.TestCase):
             with self.assertRaisesRegex(errors.CapsuleEvaluationError, "equivalence FAILED") as caught:
                 runner.evaluate_capsule("CAP-006", folder)
             self.assertEqual(caught.exception.code, errors.E_VERIFICATION_FAILED)
+
+    def test_unsupported_platform_requires_isolated_host(self):
+        with (
+            patch.dict(os.environ, {runner.UNSAFE_NO_SANDBOX_ENV: "0"}),
+            patch.object(sys, "platform", "darwin"),
+            patch.object(runner, "_run_in_worker", side_effect=AssertionError("unexpected worker")),
+            self.assertRaises(errors.CapsuleEvaluationError) as caught,
+        ):
+            runner.evaluate_capsule("CAP-006", FIXTURE)
+        self.assertEqual(caught.exception.code, errors.E_WORKER_CRASH)
+        message = caught.exception.detail
+        self.assertIn("darwin", message)
+        self.assertNotIn(runner.UNSAFE_NO_SANDBOX_ENV, message)
+        self.assertIn("CAP-006", message)
+        self.assertIn("Linux x86_64 or aarch64", message)
 
     def test_no_uncontained_import(self):
         with patch.dict(os.environ, {runner.UNSAFE_NO_SANDBOX_ENV: "1"}), patch.object(

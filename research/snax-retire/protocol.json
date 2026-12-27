@@ -1,0 +1,89 @@
+{
+  "hypothesis_id": "H2.8",
+  "experiment_id": "EXP-071",
+  "track": "track2_memory_ai",
+  "title": "Does read-ahead save 10% after a verified DMA completion wait?",
+  "baseline": "One-credit demand reads with the EXP-070 tile and completed-ID polls for the two inbound copies and outbound copy",
+  "falsification_criterion": "At a four-edge external service gap, require 100 * streaming cycles <= 90 * demand cycles in both fresh reset comparisons. A valid miss falsifies H2.8. An incomplete matrix, bad answer, early tag, absent response, missing completion evidence, changed program or nonrepeatable observation leaves H2.8 inconclusive.",
+  "tier": "CYCLE_ACCURATE_RTL_SIM",
+  "fixture_seed": 20261227,
+  "snax_revision": "b999090b9bb819d22ccf757f63f0383040392205",
+  "spike_revision": "98d2c29e431f3b14feefbda48c5f70c2f451acf2",
+  "toplevel": "ternary_tile",
+  "reference_revision": "0a0114abf6369d51014ef623c96a63671a4949aa",
+  "reference_rtl_sha256": "e2d9751d30cb6e91110fb50ce22506beaf077ee781e232cee480ddc77e3a6e76",
+  "workload_id": "snax-ternary-256x256-two-mask-table-retired-v1",
+  "rows": 256,
+  "columns": 256,
+  "group": 4,
+  "lanes": 8,
+  "setup_cycles": 16,
+  "scratch_bytes": 35584,
+  "tcdm_kib": 128,
+  "banks": 32,
+  "ports": 2,
+  "word_bytes": 8,
+  "external_beat_bytes": 64,
+  "layout": {
+    "weights": {
+      "base": "0x10000000",
+      "offset": "0x0",
+      "bytes": 16384,
+      "last_byte": "0x3fff",
+      "sha256": "df1382d15e3e984f28c0d977459241180e3ae23dcf0329f19c8c1beedecc86f3"
+    },
+    "x": {
+      "base": "0x10004000",
+      "offset": "0x4000",
+      "bytes": 256,
+      "last_byte": "0x40ff",
+      "sha256": "ef80abf928ee3d989637c4d4f6ef860c1096155675269d6c2029fd91107b4338"
+    },
+    "packed": {
+      "base": "0x10004100",
+      "offset": "0x4100",
+      "bytes": 16896,
+      "last_byte": "0x82ff",
+      "sha256": "2528c5ba4ede8fc07973b98ce83a5c58013b6fc90835d24b7570a170349fd7cc"
+    },
+    "y": {
+      "base": "0x10008300",
+      "offset": "0x8300",
+      "bytes": 2048,
+      "last_byte": "0x8aff",
+      "sha256": "432b2d98042b2853f26964343e546de92cdeea1fda2de77be8266e13da2c1c07"
+    }
+  },
+  "inputs": 2112,
+  "outputs": 256,
+  "primary_gap": 4,
+  "diagnostic_gaps": [
+    1,
+    16
+  ],
+  "trials": 2,
+  "modes": {
+    "demand": 0,
+    "stream": 1
+  },
+  "max_unconsumed": {
+    "demand": 1,
+    "stream": 8
+  },
+  "expected_payload_beats": 292,
+  "watchdog_edges": 5000000,
+  "prior_protocol_sha256": "437cd61124f98ac4828bb0677c84237cfe80cd351be4612c0a8a30e1121e3135",
+  "prior_kit_commit": "82ad7813cb74c1b64902724544811ed43f7cd30f",
+  "observer_harness_sha256": "6a3e0a503e3b35b63176e8e3eedd944266f03bab7da230ee89537eeeed887441",
+  "status_selector": 0,
+  "terminal_completed": [
+    3,
+    4
+  ],
+  "traced_gaps": [
+    0,
+    16
+  ],
+  "attempts_per_build": 21,
+  "required_builds": 2
+}

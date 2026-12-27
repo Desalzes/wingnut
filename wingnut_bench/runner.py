@@ -23,6 +23,7 @@ import subprocess
 import sys
 import time
 from collections import OrderedDict
+from fractions import Fraction
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -780,6 +781,16 @@ def _evaluate_isolated(
         raise CapsuleEvaluationError(errors.E_VERIFICATION_FAILED, str(exc)) from None
 
 
+def meets_improvement_threshold(baseline: float, score: float, *, lower_is_better: bool) -> bool:
+    """Compare the reported decimal scores at the inclusive 2% cutoff."""
+    # For example (10.0 - 9.8) / 10.0 is just below 0.02 in binary.
+    # Comparing exactly avoids both false rejections and an epsilon allowance.
+    reference = Fraction(str(baseline))
+    candidate = Fraction(str(score))
+    gain = reference - candidate if lower_is_better else candidate - reference
+    return gain * 100 >= reference * 2
+
+
 def evaluate_capsule(
     capsule_id: str,
     repo_root: Path | str = ".",
@@ -793,6 +804,9 @@ def evaluate_capsule(
         raise FileNotFoundError(f"Capsule {capsule_id} missing capsule.json or submission.py")
 
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    champ = float(meta["champion_score"])
+    if champ <= 0:
+        raise ValueError("Champion score must be positive")
     sub_bytes = sub_path.read_bytes()
     sub_sha256 = hashlib.sha256(sub_bytes).hexdigest()
 
@@ -801,10 +815,9 @@ def evaluate_capsule(
     else:
         res, containment = _evaluate_isolated(capsule_id, meta, sub_path, sub_bytes, holdout_seed_offset)
 
-    champ = float(meta["champion_score"])
     score = float(res["score"])
     rel_gain = (champ - score) / champ if res["lower_is_better"] else (score - champ) / champ
-    if rel_gain >= 0.02:
+    if meets_improvement_threshold(champ, score, lower_is_better=res["lower_is_better"]):
         status = "VERIFIED_IMPROVEMENT"
     elif abs(rel_gain) <= 1e-6:
         status = "MATCHES_CHAMPION_BASELINE"

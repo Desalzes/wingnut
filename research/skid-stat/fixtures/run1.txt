@@ -1,0 +1,21 @@
+3. Printing statistics.
+
+=== credit_skid_buffer ===
+
+        +----------Local Count, excluding submodules.
+        |
+       95 wires
+      137 wire bits
+       95 public wires
+      137 public wire bits
+       12 ports
+       28 port bits
+      120 cells
+       10   L6MUX21
+       57   LUT4
+       22   PFUMX
+       31   TRELLIS_FF
+
+End of script. Logfile hash: f74490178e, time: 0.63s, user: 0.37s, system: 0.10s, MEM: 36.61 MB peak
+Yosys 0.72+19 (git sha1 d7ebcc3a7, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 50% 20x read_verilog (0 sec), 14% 1x synth_lattice (0 sec), ...

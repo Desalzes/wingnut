@@ -40,6 +40,7 @@ jobs:
           test "$(git diff --name-only "$INFRA" "$STAGE")" = capsules/CAP-006/submission.py
           git diff --exit-code "$STAGE" "$PAIRED" -- 'capsules/*/submission.py'
           git diff --exit-code "$INFRA" "$PAIRED" -- .github/ results/
+          test "$(git rev-parse "$PAIRED":.github/workflows/verify-capsules.yml)" = c618308f80af9db1b8853dbb7844fa285fdb59ae
           git worktree add --detach "$RUNNER_TEMP/stage" "$STAGE"
           git worktree add --detach "$RUNNER_TEMP/registration" "$REGISTER"
       - name: Check source-only staging
@@ -58,6 +59,7 @@ jobs:
           cmp tests/fixtures/epfl/capsules/CAP-006/capsule.json capsules/CAP-006/capsule.json
           python3 -m unittest discover -s tests -p test_cap006.py -v
           python3 -m wingnut_bench evaluate CAP-006 --strict
+          python3 -m unittest -v tests.test_wingnut_capsules.TestWingnutCapsules.test_all_capsules_verify_without_regressing
       - name: Run the complete suite and registry verification on the paired revision
         shell: bash
         run: |

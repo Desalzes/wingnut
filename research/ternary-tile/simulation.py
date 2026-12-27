@@ -1,6 +1,7 @@
 """Independent EXP-068 integer oracle, ready/valid driver and Verilator entry point."""
 
 from hashlib import sha256
+import argparse
 from itertools import product
 import json
 import os
@@ -162,3 +163,14 @@ def run(verilog, output, variant, top="ternary_tile"):
     result.update(variant=variant, top=top, verilog_sha256=digest)
     (out / "simulation.json").write_text(json.dumps(result, sort_keys=True, indent=2) + "\n")
     return result
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--build", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    args.out.mkdir(parents=True)
+    for design in ("tree", "table", "parallel"):
+        data = run(args.build / design / "ternary_tile.v", args.out / design, design)
+        print(design, data["frame_cycles"], data["result_sha256"], flush=True)

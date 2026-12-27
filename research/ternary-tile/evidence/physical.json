@@ -1,0 +1,795 @@
+{
+  "corners": [
+    {
+      "clock": "$glbnet$clk$TRELLIS_IO_IN",
+      "comb_modes": {
+        "CCU2": 616,
+        "DPRAM": 320,
+        "LOGIC": 722,
+        "RAMW_BLOCK": 160
+      },
+      "constraint_mhz": 50,
+      "errors": [],
+      "fmax_mhz": 106.48493194580078,
+      "mapped": {
+        "ALU54B": 0,
+        "CCU2C": 230,
+        "DP16KD": 0,
+        "DPR16X4C": 0,
+        "LUT4": 722,
+        "MULT18X18D": 0,
+        "PDPW16KD": 0,
+        "PFUMX": 10,
+        "TRELLIS_DPR16X4": 80,
+        "TRELLIS_FF": 346,
+        "TRELLIS_RAM16X2": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "DP16KD": 0,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 1818,
+        "TRELLIS_FF": 346,
+        "TRELLIS_RAMW": 80
+      },
+      "route_status": 0,
+      "seed": 1,
+      "sha256": {
+        "design.config": "fba1c76b74198ee5a1dbb09ee406a90fe023fb68e399099104152456c9d159e9",
+        "report.json": "2e601b5f81d78023ab3ad390c32ab12a9edd90980a89c0baf628a97457f23121",
+        "route.log": "8e692003f392a42778665fe196e936cd888d9b096f5fa3ea5eb8315a9e70ec08",
+        "routed.json": "a686f82cd127834b49a2da402b7a92d838eb61c6fc8310584d9d484705ebf93f"
+      },
+      "synth_sha256": {
+        "mapped.json": "45e9dc4cb28af8f8a16b556d6790a1a1c305b790c190dac404eb8cc82bb0ff78",
+        "mapped.v": "37670ec72aa9883699d6e17bf17e52dccf174d20561cbe9b5b1a2e7b28a3d0c5",
+        "synth.log": "e6bc1341072f24d8f51be6837580cbfc5181eacb9cd13a4fb0b89670f77aa365",
+        "ternary_tile.il": "1c614ef46e1e1cb0222757f82b40be5c15bd54da465cb14335e56c545c9efdff"
+      },
+      "synth_status": 0,
+      "variant": "tree"
+    },
+    {
+      "clock": "$glbnet$clk$TRELLIS_IO_IN",
+      "comb_modes": {
+        "CCU2": 616,
+        "DPRAM": 320,
+        "LOGIC": 722,
+        "RAMW_BLOCK": 160
+      },
+      "constraint_mhz": 50,
+      "errors": [],
+      "fmax_mhz": 107.34220886230469,
+      "mapped": {
+        "ALU54B": 0,
+        "CCU2C": 230,
+        "DP16KD": 0,
+        "DPR16X4C": 0,
+        "LUT4": 722,
+        "MULT18X18D": 0,
+        "PDPW16KD": 0,
+        "PFUMX": 10,
+        "TRELLIS_DPR16X4": 80,
+        "TRELLIS_FF": 346,
+        "TRELLIS_RAM16X2": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "DP16KD": 0,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 1818,
+        "TRELLIS_FF": 346,
+        "TRELLIS_RAMW": 80
+      },
+      "route_status": 0,
+      "seed": 2,
+      "sha256": {
+        "design.config": "7d4aefc911200fe2c484caacc4b4aa9bc4487ce55b10262c21387349795fdfe7",
+        "report.json": "da5b18199499c86ab3588416e8bc33614e7f7cefa4977ead12f14707706a5b5f",
+        "route.log": "e151b9a40cc4190117fafa97f142ea2a7f787b97067f6a012f0e9ccfa1055778",
+        "routed.json": "61cc12592515bebc4ae41a9e86ed34b70db0a9013ca4c1d335c32b010040f455"
+      },
+      "synth_sha256": {
+        "mapped.json": "45e9dc4cb28af8f8a16b556d6790a1a1c305b790c190dac404eb8cc82bb0ff78",
+        "mapped.v": "37670ec72aa9883699d6e17bf17e52dccf174d20561cbe9b5b1a2e7b28a3d0c5",
+        "synth.log": "e6bc1341072f24d8f51be6837580cbfc5181eacb9cd13a4fb0b89670f77aa365",
+        "ternary_tile.il": "1c614ef46e1e1cb0222757f82b40be5c15bd54da465cb14335e56c545c9efdff"
+      },
+      "synth_status": 0,
+      "variant": "tree"
+    },
+    {
+      "clock": "$glbnet$clk$TRELLIS_IO_IN",
+      "comb_modes": {
+        "CCU2": 616,
+        "DPRAM": 320,
+        "LOGIC": 722,
+        "RAMW_BLOCK": 160
+      },
+      "constraint_mhz": 50,
+      "errors": [],
+      "fmax_mhz": 112.17050170898438,
+      "mapped": {
+        "ALU54B": 0,
+        "CCU2C": 230,
+        "DP16KD": 0,
+        "DPR16X4C": 0,
+        "LUT4": 722,
+        "MULT18X18D": 0,
+        "PDPW16KD": 0,
+        "PFUMX": 10,
+        "TRELLIS_DPR16X4": 80,
+        "TRELLIS_FF": 346,
+        "TRELLIS_RAM16X2": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "DP16KD": 0,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 1818,
+        "TRELLIS_FF": 346,
+        "TRELLIS_RAMW": 80
+      },
+      "route_status": 0,
+      "seed": 3,
+      "sha256": {
+        "design.config": "49c6ad5865411b63188ab838548a24e96127cc28008f1fb708e16dd5bfd001ee",
+        "report.json": "ff3fcb34a878497dd4ba290ea899990476fdbba79457c154e3b1f109073ab688",
+        "route.log": "5987755bd34d64d55b99fd28e5848fa64538e600a8511a141649915731861f0f",
+        "routed.json": "044f3573de64602b4076d63f9253f3d9ebb4b2301dfa4616894b49693bb5f3d3"
+      },
+      "synth_sha256": {
+        "mapped.json": "45e9dc4cb28af8f8a16b556d6790a1a1c305b790c190dac404eb8cc82bb0ff78",
+        "mapped.v": "37670ec72aa9883699d6e17bf17e52dccf174d20561cbe9b5b1a2e7b28a3d0c5",
+        "synth.log": "e6bc1341072f24d8f51be6837580cbfc5181eacb9cd13a4fb0b89670f77aa365",
+        "ternary_tile.il": "1c614ef46e1e1cb0222757f82b40be5c15bd54da465cb14335e56c545c9efdff"
+      },
+      "synth_status": 0,
+      "variant": "tree"
+    },
+    {
+      "clock": "$glbnet$clk$TRELLIS_IO_IN",
+      "comb_modes": {
+        "CCU2": 616,
+        "DPRAM": 320,
+        "LOGIC": 722,
+        "RAMW_BLOCK": 160
+      },
+      "constraint_mhz": 50,
+      "errors": [],
+      "fmax_mhz": 113.53315734863281,
+      "mapped": {
+        "ALU54B": 0,
+        "CCU2C": 230,
+        "DP16KD": 0,
+        "DPR16X4C": 0,
+        "LUT4": 722,
+        "MULT18X18D": 0,
+        "PDPW16KD": 0,
+        "PFUMX": 10,
+        "TRELLIS_DPR16X4": 80,
+        "TRELLIS_FF": 346,
+        "TRELLIS_RAM16X2": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "DP16KD": 0,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 1818,
+        "TRELLIS_FF": 346,
+        "TRELLIS_RAMW": 80
+      },
+      "route_status": 0,
+      "seed": 4,
+      "sha256": {
+        "design.config": "fdd26c19a3fc8ecc941e891b25373e37c6c972433df50ae1ba7e8a1491dc32f8",
+        "report.json": "308d070bdfc6ca1006bc23920354dc497477f479a3a218b29bc8cdfcae336297",
+        "route.log": "9fde230d189a2f71247bbf59a071b0a5d93136c53e02ba8e0354033f46401884",
+        "routed.json": "5d9f0075d094b29316825281a2bf80c87067c94170e6b4c4e759c396751a9e7a"
+      },
+      "synth_sha256": {
+        "mapped.json": "45e9dc4cb28af8f8a16b556d6790a1a1c305b790c190dac404eb8cc82bb0ff78",
+        "mapped.v": "37670ec72aa9883699d6e17bf17e52dccf174d20561cbe9b5b1a2e7b28a3d0c5",
+        "synth.log": "e6bc1341072f24d8f51be6837580cbfc5181eacb9cd13a4fb0b89670f77aa365",
+        "ternary_tile.il": "1c614ef46e1e1cb0222757f82b40be5c15bd54da465cb14335e56c545c9efdff"
+      },
+      "synth_status": 0,
+      "variant": "tree"
+    },
+    {
+      "clock": "$glbnet$clk$TRELLIS_IO_IN",
+      "comb_modes": {
+        "CCU2": 616,
+        "DPRAM": 320,
+        "LOGIC": 722,
+        "RAMW_BLOCK": 160
+      },
+      "constraint_mhz": 50,
+      "errors": [],
+      "fmax_mhz": 106.08954620361328,
+      "mapped": {
+        "ALU54B": 0,
+        "CCU2C": 230,
+        "DP16KD": 0,
+        "DPR16X4C": 0,
+        "LUT4": 722,
+        "MULT18X18D": 0,
+        "PDPW16KD": 0,
+        "PFUMX": 10,
+        "TRELLIS_DPR16X4": 80,
+        "TRELLIS_FF": 346,
+        "TRELLIS_RAM16X2": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "DP16KD": 0,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 1818,
+        "TRELLIS_FF": 346,
+        "TRELLIS_RAMW": 80
+      },
+      "route_status": 0,
+      "seed": 5,
+      "sha256": {
+        "design.config": "73c98e26acaf99b4302a26176614fc8f0afbb3aebdf62000ba03851081e037ff",
+        "report.json": "089b501d34714cfd7311f64104ff0b7e9367f64bff5b2718f0b393b90595e47f",
+        "route.log": "67faaf0ab8c908aacf8b838d520e0be48364e7234393e8bffbbeeb082770e41b",
+        "routed.json": "b90f0305eaf1950625658761310f68da549b59def1d94cfcff99c2290334b136"
+      },
+      "synth_sha256": {
+        "mapped.json": "45e9dc4cb28af8f8a16b556d6790a1a1c305b790c190dac404eb8cc82bb0ff78",
+        "mapped.v": "37670ec72aa9883699d6e17bf17e52dccf174d20561cbe9b5b1a2e7b28a3d0c5",
+        "synth.log": "e6bc1341072f24d8f51be6837580cbfc5181eacb9cd13a4fb0b89670f77aa365",
+        "ternary_tile.il": "1c614ef46e1e1cb0222757f82b40be5c15bd54da465cb14335e56c545c9efdff"
+      },
+      "synth_status": 0,
+      "variant": "tree"
+    },
+    {
+      "clock": "$glbnet$clk$TRELLIS_IO_IN",
+      "comb_modes": {
+        "CCU2": 382,
+        "DPRAM": 576,
+        "LOGIC": 452,
+        "RAMW_BLOCK": 288
+      },
+      "constraint_mhz": 50,
+      "errors": [],
+      "fmax_mhz": 104.90978240966797,
+      "mapped": {
+        "ALU54B": 0,
+        "CCU2C": 151,
+        "DP16KD": 0,
+        "DPR16X4C": 0,
+        "LUT4": 452,
+        "MULT18X18D": 0,
+        "PDPW16KD": 0,
+        "PFUMX": 8,
+        "TRELLIS_DPR16X4": 144,
+        "TRELLIS_FF": 458,
+        "TRELLIS_RAM16X2": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "DP16KD": 0,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 1698,
+        "TRELLIS_FF": 458,
+        "TRELLIS_RAMW": 144
+      },
+      "route_status": 0,
+      "seed": 1,
+      "sha256": {
+        "design.config": "7f70d1a501005387b301bee07153c47edf9c4b5e470864e0f70f5f2206018a0e",
+        "report.json": "409446ca7aa8de649c0b9882c28bcc9611dcddcb1833a811a3e0efd023bfe322",
+        "route.log": "56742ad9d614a2840e61e079e33e93a059ba0166cdd8e967ccf2242530accebd",
+        "routed.json": "40e1de3a41ac8c9af293dbbc80626565cce3592e2284c26bcd6c2f02688523e1"
+      },
+      "synth_sha256": {
+        "mapped.json": "92e7158d1d2c7e525084b52bff0fec12b4d664be6e41fa804292cd3de0638dac",
+        "mapped.v": "fa59da03c80ff27ae2757bc54e97ed99a721ea827705543b58b3cffb07a25951",
+        "synth.log": "cc90164d7b3a575f8b8846e551700bb562b3de64d0def76a60d6cd9d3e95fb9d",
+        "ternary_tile.il": "422849dc7dcf0723e254596575c47bc5213c41d0ab1ae98e484b0f541bc75ac5"
+      },
+      "synth_status": 0,
+      "variant": "table"
+    },
+    {
+      "clock": "$glbnet$clk$TRELLIS_IO_IN",
+      "comb_modes": {
+        "CCU2": 382,
+        "DPRAM": 576,
+        "LOGIC": 452,
+        "RAMW_BLOCK": 288
+      },
+      "constraint_mhz": 50,
+      "errors": [],
+      "fmax_mhz": 103.23113250732422,
+      "mapped": {
+        "ALU54B": 0,
+        "CCU2C": 151,
+        "DP16KD": 0,
+        "DPR16X4C": 0,
+        "LUT4": 452,
+        "MULT18X18D": 0,
+        "PDPW16KD": 0,
+        "PFUMX": 8,
+        "TRELLIS_DPR16X4": 144,
+        "TRELLIS_FF": 458,
+        "TRELLIS_RAM16X2": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "DP16KD": 0,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 1698,
+        "TRELLIS_FF": 458,
+        "TRELLIS_RAMW": 144
+      },
+      "route_status": 0,
+      "seed": 2,
+      "sha256": {
+        "design.config": "7547f8d0832d334311692888f177d95a61e00827f8ac28c75a060847d3847813",
+        "report.json": "8636f551c62dc4b949f462a345c0c6cc89f3ddf3484d73d670804b62e9cc4380",
+        "route.log": "9d7cb27c3045395f8a0987aff8d1cc5ab58a5b64e58c73e306b5e3ef7585440d",
+        "routed.json": "34231fb942635c65a1853ec95eafb71a0c823f6c7f1429532bd2b473777cee97"
+      },
+      "synth_sha256": {
+        "mapped.json": "92e7158d1d2c7e525084b52bff0fec12b4d664be6e41fa804292cd3de0638dac",
+        "mapped.v": "fa59da03c80ff27ae2757bc54e97ed99a721ea827705543b58b3cffb07a25951",
+        "synth.log": "cc90164d7b3a575f8b8846e551700bb562b3de64d0def76a60d6cd9d3e95fb9d",
+        "ternary_tile.il": "422849dc7dcf0723e254596575c47bc5213c41d0ab1ae98e484b0f541bc75ac5"
+      },
+      "synth_status": 0,
+      "variant": "table"
+    },
+    {
+      "clock": "$glbnet$clk$TRELLIS_IO_IN",
+      "comb_modes": {
+        "CCU2": 382,
+        "DPRAM": 576,
+        "LOGIC": 452,
+        "RAMW_BLOCK": 288
+      },
+      "constraint_mhz": 50,
+      "errors": [],
+      "fmax_mhz": 108.31888580322266,
+      "mapped": {
+        "ALU54B": 0,
+        "CCU2C": 151,
+        "DP16KD": 0,
+        "DPR16X4C": 0,
+        "LUT4": 452,
+        "MULT18X18D": 0,
+        "PDPW16KD": 0,
+        "PFUMX": 8,
+        "TRELLIS_DPR16X4": 144,
+        "TRELLIS_FF": 458,
+        "TRELLIS_RAM16X2": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "DP16KD": 0,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 1698,
+        "TRELLIS_FF": 458,
+        "TRELLIS_RAMW": 144
+      },
+      "route_status": 0,
+      "seed": 3,
+      "sha256": {
+        "design.config": "115457252c7f91f53a64bd3a9321a7331a4b33eb6da9e037f8b7b70a12852e59",
+        "report.json": "87ea023863709203ec69fb5235edb01dcb7f1a7ce00b723126e628cf117073da",
+        "route.log": "5a151ab5552bb891d8b7ecb318be5cb35c96a8fe52fd52a08d26ac60c3b7147d",
+        "routed.json": "42fe2b5596cb72731bfc8111a7c91190bf1dd81deb876a37122fc4a76e3486e7"
+      },
+      "synth_sha256": {
+        "mapped.json": "92e7158d1d2c7e525084b52bff0fec12b4d664be6e41fa804292cd3de0638dac",
+        "mapped.v": "fa59da03c80ff27ae2757bc54e97ed99a721ea827705543b58b3cffb07a25951",
+        "synth.log": "cc90164d7b3a575f8b8846e551700bb562b3de64d0def76a60d6cd9d3e95fb9d",
+        "ternary_tile.il": "422849dc7dcf0723e254596575c47bc5213c41d0ab1ae98e484b0f541bc75ac5"
+      },
+      "synth_status": 0,
+      "variant": "table"
+    },
+    {
+      "clock": "$glbnet$clk$TRELLIS_IO_IN",
+      "comb_modes": {
+        "CCU2": 382,
+        "DPRAM": 576,
+        "LOGIC": 452,
+        "RAMW_BLOCK": 288
+      },
+      "constraint_mhz": 50,
+      "errors": [],
+      "fmax_mhz": 104.32968139648438,
+      "mapped": {
+        "ALU54B": 0,
+        "CCU2C": 151,
+        "DP16KD": 0,
+        "DPR16X4C": 0,
+        "LUT4": 452,
+        "MULT18X18D": 0,
+        "PDPW16KD": 0,
+        "PFUMX": 8,
+        "TRELLIS_DPR16X4": 144,
+        "TRELLIS_FF": 458,
+        "TRELLIS_RAM16X2": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "DP16KD": 0,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 1698,
+        "TRELLIS_FF": 458,
+        "TRELLIS_RAMW": 144
+      },
+      "route_status": 0,
+      "seed": 4,
+      "sha256": {
+        "design.config": "9bd2f2833c194eca53ccf867f5bb1bd2babad91142514ebc26d2980a74b08c5b",
+        "report.json": "eafeb0d89db8dc1b7414b2937be0a522bdf7d125feece4e9719890ce75066d01",
+        "route.log": "1c2e8cbaf7371865487d24566d4c347977375fa50eefd1ceadd89cdde6b15d1f",
+        "routed.json": "d2de0cb89d116bedc91f7e4ae0ee7d9f83edc36a1f9872630682748b665f36ce"
+      },
+      "synth_sha256": {
+        "mapped.json": "92e7158d1d2c7e525084b52bff0fec12b4d664be6e41fa804292cd3de0638dac",
+        "mapped.v": "fa59da03c80ff27ae2757bc54e97ed99a721ea827705543b58b3cffb07a25951",
+        "synth.log": "cc90164d7b3a575f8b8846e551700bb562b3de64d0def76a60d6cd9d3e95fb9d",
+        "ternary_tile.il": "422849dc7dcf0723e254596575c47bc5213c41d0ab1ae98e484b0f541bc75ac5"
+      },
+      "synth_status": 0,
+      "variant": "table"
+    },
+    {
+      "clock": "$glbnet$clk$TRELLIS_IO_IN",
+      "comb_modes": {
+        "CCU2": 382,
+        "DPRAM": 576,
+        "LOGIC": 452,
+        "RAMW_BLOCK": 288
+      },
+      "constraint_mhz": 50,
+      "errors": [],
+      "fmax_mhz": 104.10160064697266,
+      "mapped": {
+        "ALU54B": 0,
+        "CCU2C": 151,
+        "DP16KD": 0,
+        "DPR16X4C": 0,
+        "LUT4": 452,
+        "MULT18X18D": 0,
+        "PDPW16KD": 0,
+        "PFUMX": 8,
+        "TRELLIS_DPR16X4": 144,
+        "TRELLIS_FF": 458,
+        "TRELLIS_RAM16X2": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "DP16KD": 0,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 1698,
+        "TRELLIS_FF": 458,
+        "TRELLIS_RAMW": 144
+      },
+      "route_status": 0,
+      "seed": 5,
+      "sha256": {
+        "design.config": "13cdcf3c587c017503708ba4b8b06e7a4eb2a72170eb4dfc4784ab84d296803c",
+        "report.json": "9a588a4bed6722abb117ecac2f068acd8fa190af3691f1e685ce9b8951ce4836",
+        "route.log": "c194dd7e2a9aa932a0a176238ae17e58610dc2360f9d63354ba93c1285681e3c",
+        "routed.json": "2a9ba14df281e3a3133a4ba956aa49dfaaed0dfeef22d3a2054bf306732acf7f"
+      },
+      "synth_sha256": {
+        "mapped.json": "92e7158d1d2c7e525084b52bff0fec12b4d664be6e41fa804292cd3de0638dac",
+        "mapped.v": "fa59da03c80ff27ae2757bc54e97ed99a721ea827705543b58b3cffb07a25951",
+        "synth.log": "cc90164d7b3a575f8b8846e551700bb562b3de64d0def76a60d6cd9d3e95fb9d",
+        "ternary_tile.il": "422849dc7dcf0723e254596575c47bc5213c41d0ab1ae98e484b0f541bc75ac5"
+      },
+      "synth_status": 0,
+      "variant": "table"
+    },
+    {
+      "clock": "$glbnet$clk$TRELLIS_IO_IN",
+      "comb_modes": {
+        "CCU2": 490,
+        "DPRAM": 320,
+        "LOGIC": 2218,
+        "RAMW_BLOCK": 160
+      },
+      "constraint_mhz": 50,
+      "errors": [],
+      "fmax_mhz": 111.06175231933594,
+      "mapped": {
+        "ALU54B": 0,
+        "CCU2C": 185,
+        "DP16KD": 0,
+        "DPR16X4C": 0,
+        "LUT4": 2218,
+        "MULT18X18D": 0,
+        "PDPW16KD": 0,
+        "PFUMX": 129,
+        "TRELLIS_DPR16X4": 80,
+        "TRELLIS_FF": 466,
+        "TRELLIS_RAM16X2": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "DP16KD": 0,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 3188,
+        "TRELLIS_FF": 466,
+        "TRELLIS_RAMW": 80
+      },
+      "route_status": 0,
+      "seed": 1,
+      "sha256": {
+        "design.config": "28599594c8493a3a70e70e4fc17d9203216cc6018c5014ee0a6d9b301971f48c",
+        "report.json": "7a28e721ca9060c6f2a8701a1331ae9a27f8317a9bd91a6370784e0f76174d33",
+        "route.log": "336ae2be1133479f158bb689dc8abba9a047d4e2e5940efb7b92575c1a860b54",
+        "routed.json": "2a4dfef7620c9e1da817cdc4f9512c8f76b22fee1935db43604ae0185e6cd0f4"
+      },
+      "synth_sha256": {
+        "mapped.json": "e2673cce5c80877bd78bc97219983b8c9d671f9fcf8bc9cd3d43c9b423db289d",
+        "mapped.v": "8523c14428370334ef7986bfd506af5b79895b130eb0b3a28a28c57a8af19bf0",
+        "synth.log": "5bb002f2762c38f61cc5762d5a82311d8368923de7b87d53310cbddebedf48b6",
+        "ternary_tile.il": "d01ac428f0ade533a0f4855351ae1a27f3f852801abca40fee5fa47a589ced72"
+      },
+      "synth_status": 0,
+      "variant": "parallel"
+    },
+    {
+      "clock": "$glbnet$clk$TRELLIS_IO_IN",
+      "comb_modes": {
+        "CCU2": 490,
+        "DPRAM": 320,
+        "LOGIC": 2218,
+        "RAMW_BLOCK": 160
+      },
+      "constraint_mhz": 50,
+      "errors": [],
+      "fmax_mhz": 110.6439437866211,
+      "mapped": {
+        "ALU54B": 0,
+        "CCU2C": 185,
+        "DP16KD": 0,
+        "DPR16X4C": 0,
+        "LUT4": 2218,
+        "MULT18X18D": 0,
+        "PDPW16KD": 0,
+        "PFUMX": 129,
+        "TRELLIS_DPR16X4": 80,
+        "TRELLIS_FF": 466,
+        "TRELLIS_RAM16X2": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "DP16KD": 0,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 3188,
+        "TRELLIS_FF": 466,
+        "TRELLIS_RAMW": 80
+      },
+      "route_status": 0,
+      "seed": 2,
+      "sha256": {
+        "design.config": "1843bb357bceb6846696312cc00dc3bb09be52427011605fbb61547cbe4c10df",
+        "report.json": "71b0fbdf6d78fbc76ada9dcd41a00a29e262c958b9536eb77bbf3a1c0175e07b",
+        "route.log": "4a216ab78c819125a5084cdb17122832df95882be2c6e3968b8ff96f20c3e088",
+        "routed.json": "2ea5be540d10ca124ed1a913d1bd1630404deae3a51c379d2d65fe41247af295"
+      },
+      "synth_sha256": {
+        "mapped.json": "e2673cce5c80877bd78bc97219983b8c9d671f9fcf8bc9cd3d43c9b423db289d",
+        "mapped.v": "8523c14428370334ef7986bfd506af5b79895b130eb0b3a28a28c57a8af19bf0",
+        "synth.log": "5bb002f2762c38f61cc5762d5a82311d8368923de7b87d53310cbddebedf48b6",
+        "ternary_tile.il": "d01ac428f0ade533a0f4855351ae1a27f3f852801abca40fee5fa47a589ced72"
+      },
+      "synth_status": 0,
+      "variant": "parallel"
+    },
+    {
+      "clock": "$glbnet$clk$TRELLIS_IO_IN",
+      "comb_modes": {
+        "CCU2": 490,
+        "DPRAM": 320,
+        "LOGIC": 2218,
+        "RAMW_BLOCK": 160
+      },
+      "constraint_mhz": 50,
+      "errors": [],
+      "fmax_mhz": 107.97970581054688,
+      "mapped": {
+        "ALU54B": 0,
+        "CCU2C": 185,
+        "DP16KD": 0,
+        "DPR16X4C": 0,
+        "LUT4": 2218,
+        "MULT18X18D": 0,
+        "PDPW16KD": 0,
+        "PFUMX": 129,
+        "TRELLIS_DPR16X4": 80,
+        "TRELLIS_FF": 466,
+        "TRELLIS_RAM16X2": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "DP16KD": 0,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 3188,
+        "TRELLIS_FF": 466,
+        "TRELLIS_RAMW": 80
+      },
+      "route_status": 0,
+      "seed": 3,
+      "sha256": {
+        "design.config": "434d7b1e2047cb61e2a02f4e300493c736f91de9ff6526fa6ffde11e9090664c",
+        "report.json": "9137820d6c8357162dbbee782fc7c3248ac5627c1f4c10671a49b45fa1a8889d",
+        "route.log": "aff886957c88db0cf16761b6d53df56fe72f08fb8d3055c5444172617f1f38a8",
+        "routed.json": "c475a1963cee5a4fc2a42ff5fee1f07b3b12efa2a64fe407383243c108beb963"
+      },
+      "synth_sha256": {
+        "mapped.json": "e2673cce5c80877bd78bc97219983b8c9d671f9fcf8bc9cd3d43c9b423db289d",
+        "mapped.v": "8523c14428370334ef7986bfd506af5b79895b130eb0b3a28a28c57a8af19bf0",
+        "synth.log": "5bb002f2762c38f61cc5762d5a82311d8368923de7b87d53310cbddebedf48b6",
+        "ternary_tile.il": "d01ac428f0ade533a0f4855351ae1a27f3f852801abca40fee5fa47a589ced72"
+      },
+      "synth_status": 0,
+      "variant": "parallel"
+    },
+    {
+      "clock": "$glbnet$clk$TRELLIS_IO_IN",
+      "comb_modes": {
+        "CCU2": 490,
+        "DPRAM": 320,
+        "LOGIC": 2218,
+        "RAMW_BLOCK": 160
+      },
+      "constraint_mhz": 50,
+      "errors": [],
+      "fmax_mhz": 109.95051574707031,
+      "mapped": {
+        "ALU54B": 0,
+        "CCU2C": 185,
+        "DP16KD": 0,
+        "DPR16X4C": 0,
+        "LUT4": 2218,
+        "MULT18X18D": 0,
+        "PDPW16KD": 0,
+        "PFUMX": 129,
+        "TRELLIS_DPR16X4": 80,
+        "TRELLIS_FF": 466,
+        "TRELLIS_RAM16X2": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "DP16KD": 0,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 3188,
+        "TRELLIS_FF": 466,
+        "TRELLIS_RAMW": 80
+      },
+      "route_status": 0,
+      "seed": 4,
+      "sha256": {
+        "design.config": "e05644db8f49f5e034dbc208b3fb946a568a9496142f0b918ae360e064b84a19",
+        "report.json": "a57e5ca22a92f2273ba9c35ef7ebca0860b6e50a37b4ee8618face4a42834ff9",
+        "route.log": "aac7206abbda994687c4c1ab0cb9f1ad9e05efecc938062889182e1027648d9f",
+        "routed.json": "ad035332e8f4996bdcc6de0976d7364c1918c144f90029ec06fadace2e7acf04"
+      },
+      "synth_sha256": {
+        "mapped.json": "e2673cce5c80877bd78bc97219983b8c9d671f9fcf8bc9cd3d43c9b423db289d",
+        "mapped.v": "8523c14428370334ef7986bfd506af5b79895b130eb0b3a28a28c57a8af19bf0",
+        "synth.log": "5bb002f2762c38f61cc5762d5a82311d8368923de7b87d53310cbddebedf48b6",
+        "ternary_tile.il": "d01ac428f0ade533a0f4855351ae1a27f3f852801abca40fee5fa47a589ced72"
+      },
+      "synth_status": 0,
+      "variant": "parallel"
+    },
+    {
+      "clock": "$glbnet$clk$TRELLIS_IO_IN",
+      "comb_modes": {
+        "CCU2": 490,
+        "DPRAM": 320,
+        "LOGIC": 2218,
+        "RAMW_BLOCK": 160
+      },
+      "constraint_mhz": 50,
+      "errors": [],
+      "fmax_mhz": 113.67511749267578,
+      "mapped": {
+        "ALU54B": 0,
+        "CCU2C": 185,
+        "DP16KD": 0,
+        "DPR16X4C": 0,
+        "LUT4": 2218,
+        "MULT18X18D": 0,
+        "PDPW16KD": 0,
+        "PFUMX": 129,
+        "TRELLIS_DPR16X4": 80,
+        "TRELLIS_FF": 466,
+        "TRELLIS_RAM16X2": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "DP16KD": 0,
+        "MULT18X18D": 0,
+        "TRELLIS_COMB": 3188,
+        "TRELLIS_FF": 466,
+        "TRELLIS_RAMW": 80
+      },
+      "route_status": 0,
+      "seed": 5,
+      "sha256": {
+        "design.config": "953d3d2fa100250ee61ec46110dc1fc189268945c80e429a70a7cf9e1bc77acf",
+        "report.json": "cc25f0452180eef14a89aedb4a78e7e000e648f4226f891643ef4060e97a6c35",
+        "route.log": "83f63ea91e25ed15407ddd979935fc0fc4a77d057e832401d47e4d004eadb537",
+        "routed.json": "0d704dc11b33592393315fc285a774caaf6b3208708e7990a5bee52172960bd5"
+      },
+      "synth_sha256": {
+        "mapped.json": "e2673cce5c80877bd78bc97219983b8c9d671f9fcf8bc9cd3d43c9b423db289d",
+        "mapped.v": "8523c14428370334ef7986bfd506af5b79895b130eb0b3a28a28c57a8af19bf0",
+        "synth.log": "5bb002f2762c38f61cc5762d5a82311d8368923de7b87d53310cbddebedf48b6",
+        "ternary_tile.il": "d01ac428f0ade533a0f4855351ae1a27f3f852801abca40fee5fa47a589ced72"
+      },
+      "synth_status": 0,
+      "variant": "parallel"
+    }
+  ],
+  "flow_sha256": "0e3189bc639443795b92ef2635246a5facecf6b3a52f55e806682276e3584ac2",
+  "pins": "automatic, no LPF or external I/O timing constraints",
+  "protocol_sha256": "776945f187d20689e2947a45b4eadfde20d5c5326d32d3f84a49121b86a5bf3e",
+  "spec": {
+    "amaranth": "0.5.10",
+    "baseline": "tree, direct signed pass, negate or zero with matched accumulation and transport",
+    "bus_bits": 64,
+    "columns": 256,
+    "ebram_cost": 120,
+    "experiment_id": "EXP-068",
+    "falsification_criterion": "At 50 MHz with all placements meeting the clock, the serially built distributed table must exceed the tree in both GOPS per (LUT4 + 120 EBR) and GOPS per (TRELLIS_COMB + 120 EBR). A ratio at or below 1 in either falsifies H2.5 for this design. Incomplete controls or unmet timing make the comparison inconclusive.",
+    "fixture_seed": 20261227,
+    "group": 4,
+    "hypothesis_id": "H2.5",
+    "lanes": 8,
+    "primary": "table",
+    "rows": 256,
+    "secondary": "parallel",
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "target": {
+      "MHz": 50,
+      "device": "25k",
+      "family": "ECP5",
+      "package": "CABGA381",
+      "speed": "6"
+    },
+    "title": "Two subset reads per ternary group on a streamed ECP5 tile",
+    "toolchain_archive_sha256": "52d40f6797973d3a07b9f3575e3298188a917503537171ba45fbaa7349e757dc",
+    "track": "track2_memory_ai"
+  },
+  "tools": {
+    "libexec_sha256": {
+      "nextpnr-ecp5": "2486a4c405d23b9c0bddd405d6c907ebd3f3f823815f98dac92d79b38f2be6cb",
+      "yosys": "495eae6e14478e1bba84b34104758284e16c3aa8c282bf03aa09fbc1d41d9a1b",
+      "yosys-abc": "f5a96577cf2a76d93a87f371ced16d2da31aa3b0489974ba0fd6c62bcc9b3630"
+    },
+    "nextpnr-ecp5": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version nextpnr-0.11.1-181-gd8576b42)",
+    "suite": "20261216",
+    "wrapper_sha256": {
+      "nextpnr-ecp5": "ca7e27ea434997fd00996f80354e2e16f166070692c292678fe305761915d836",
+      "yosys": "7c3e3396b38c129dd7485be5a0a0f0da8e495a94c8fd486059e3bea043a588d6",
+      "yosys-abc": "9a47b87ed0f705246d61b289669c5540a42f31203da2c7971e35baed9fdfb4cf"
+    },
+    "yosys": "Yosys 0.72+19 (git sha1 d7ebcc3a7, Release, Clang /usr/bin/clang++ 21.1.8)"
+  },
+  "variants": [
+    "tree",
+    "table",
+    "parallel"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "designs": {
+    "parallel": {
+      "comb": 3188,
+      "cost": {
+        "packed": 7555560,
+        "raw": 5256660
+      },
+      "cycles": 2370,
+      "ebr": 0,
+      "gops": 2.765232,
+      "lut4": 2218,
+      "mhz_min_median_max": [
+        107.979706,
+        110.643944,
+        113.675117
+      ],
+      "relative_efficiency": {
+        "packed": 0.570263,
+        "raw": 0.325518
+      }
+    },
+    "table": {
+      "comb": 1698,
+      "cost": {
+        "packed": 5763012,
+        "raw": 1534088
+      },
+      "cycles": 3394,
+      "ebr": 0,
+      "gops": 1.930937,
+      "lut4": 452,
+      "mhz_min_median_max": [
+        103.231133,
+        104.329681,
+        108.318886
+      ],
+      "relative_efficiency": {
+        "packed": 0.74764,
+        "raw": 1.115412
+      }
+    },
+    "tree": {
+      "comb": 1818,
+      "cost": {
+        "packed": 4308660,
+        "raw": 1711140
+      },
+      "cycles": 2370,
+      "ebr": 0,
+      "gops": 2.765232,
+      "lut4": 722,
+      "mhz_min_median_max": [
+        106.089546,
+        107.342209,
+        113.533157
+      ],
+      "relative_efficiency": {
+        "packed": 1.0,
+        "raw": 1.0
+      }
+    }
+  },
+  "outcome": "FALSIFIED"
+}

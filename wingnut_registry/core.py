@@ -36,12 +36,55 @@ VALID_OUTCOMES = (
 )
 
 
-def sha256_file(path: Path | str) -> str:
+def _digest_and_size(path: Path | str) -> tuple[str, int]:
     h = hashlib.sha256()
+    size = 0
     with open(path, "rb") as f:
         for chunk in iter(lambda: f.read(65536), b""):
             h.update(chunk)
-    return h.hexdigest()
+            size += len(chunk)
+    return h.hexdigest(), size
+
+
+def sha256_file(path: Path | str) -> str:
+    return _digest_and_size(path)[0]
+
+
+_ArtifactRow = tuple[str, str, str, int]
+
+
+def _artifact_rows(conn: sqlite3.Connection) -> list[_ArtifactRow]:
+    rows = conn.execute("SELECT receipt_id, rel_path, sha256, bytes FROM artifacts")
+    return [tuple(row) for row in rows]
+
+
+def _verify_artifact_rows(root: Path, rows: list[_ArtifactRow]) -> list[str]:
+    """Check each recorded expectation against one digest and size per path."""
+    observed: dict[Path, tuple[str, int] | str] = {}
+    errors = []
+    for receipt_id, path, expected_digest, expected_size in rows:
+        target = root / path
+        if target not in observed:
+            try:
+                observed[target] = _digest_and_size(target)
+            except FileNotFoundError:
+                observed[target] = f"missing artifact {path}"
+            except (OSError, ValueError) as exc:
+                observed[target] = f"cannot read artifact {path}: {exc}"
+        result = observed[target]
+        if isinstance(result, str):
+            errors.append(f"{receipt_id}: {result}")
+            continue
+        digest, size = result
+        if digest != expected_digest:
+            errors.append(
+                f"{receipt_id}: sha256 mismatch on {path} (expected {expected_digest}, got {digest})"
+            )
+        elif size != expected_size:
+            errors.append(
+                f"{receipt_id}: byte count mismatch on {path} (expected {expected_size}, got {size})"
+            )
+    return errors
 
 
 class ExperimentRegistry:
@@ -233,22 +276,9 @@ class ExperimentRegistry:
 
     def verify_artifacts(self, repo_root: Path | str) -> List[str]:
         """Re-hash all registered artifacts and return any mismatch errors."""
-        root = Path(repo_root)
-        errors: List[str] = []
         with self._connect() as conn:
-            rows = conn.execute("SELECT receipt_id, rel_path, sha256 FROM artifacts").fetchall()
-        for row in rows:
-            target = root / row["rel_path"]
-            if not target.exists():
-                errors.append(f"{row['receipt_id']}: missing artifact {row['rel_path']}")
-                continue
-            actual = sha256_file(target)
-            if actual != row["sha256"]:
-                errors.append(
-                    f"{row['receipt_id']}: sha256 mismatch on {row['rel_path']} "
-                    f"(expected {row['sha256']}, got {actual})"
-                )
-        return errors
+            rows = _artifact_rows(conn)
+        return _verify_artifact_rows(Path(repo_root), rows)
 
     def list_runs(self) -> List[Dict[str, Any]]:
         with self._connect() as conn:

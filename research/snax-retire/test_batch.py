@@ -134,6 +134,39 @@ class Replay(unittest.TestCase):
         with self.assertRaises(ValueError):
             batch.inventory(raw, True, False)
 
+    def test_bind_both_before_launch(self):
+        a, b = ([self.path/f"{tag}-{k}" for k in ("work", "checks", "out")] for tag in "ab")
+        for row in (a, b):
+            for p in row[:2]:
+                p.mkdir()
+        with patch.object(batch, "freeze", return_value=fixture("a")[0]), \
+                patch.object(compare, "independent"), patch("builtins.print"):
+            compare.bind(a, b, True)
+            self.assertEqual(compare.bind(a, b)["second"]["out"], str(b[2]))
+            with self.assertRaises(ValueError):
+                compare.bind(b, a)
+            alternate = [*a[:2], self.path/"retry"]
+            batch.matrix(*alternate, "freeze")
+            with self.assertRaises(ValueError):
+                compare.bind(alternate, b)
+            with patch.object(batch, "trial", side_effect=ValueError("bad job")) as invoke:
+                with self.assertRaisesRegex(ValueError, "bad job"):
+                    compare.launch(a, b, "first")
+                with self.assertRaises(FileExistsError):
+                    compare.launch(a, b, "first")
+                invoke.assert_called_once()
+            (a[1]/"retire-pair.json").write_bytes(b"{}")
+            with self.assertRaises(ValueError):
+                compare.launch(a, b, "second")
+            self.assertFalse((b[0]/"retire-started.json").exists())
+
+    def test_identical_repetition_drift(self):
+        a, b = fixture("A"), fixture("B")
+        for _, runs in (a, b):
+            runs["gap-4-0-2"]["files"]["logs/wn_dma.trace"] = "common drift"
+        with self.assertRaises(ValueError):
+            compare.common(a, b)
+
     def test_no_resumption_or_changed_freeze(self):
         work, checks, out = (self.path/k for k in ("work", "checks", "out"))
         work.mkdir()

@@ -2,7 +2,9 @@
 
 import argparse
 from hashlib import sha256
+import os
 from pathlib import Path
+import resource
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -42,6 +44,8 @@ def common(first, second):
     hashes, times, rows = {}, {}, []
     for job in batch.JOBS:
         name, m, g, traced = job
+        for _, data in (first, second):
+            batch.check_replay(job, data)
         a, b = [normalized(data[name], plan) for plan, data in (first, second)]
         payload = measure.encode(a)
         require(a["job"] == job and payload == measure.encode(b), f"inconsistent build replay {name}")
@@ -75,17 +79,60 @@ def independent(first, second):
         require(not models[0].samefile(models[1]), "shared build artifact")
 
 
-def compare(first, second):
+def bind(first, second, freeze=False):
+    # Claim the exact builds and control directories. A failed run cannot
+    # acquire a fresh sibling output by changing the capture name.
+    if freeze:
+        for row in (first, second):
+            batch.matrix(*row, "freeze")
     independent(first, second)
+    expected = {}
+    common_plan = None
+    for name, row in zip(("first", "second"), (first, second)):
+        work, checks, out = (p.resolve(strict=True) for p in row)
+        plan = batch.freeze(work, checks)
+        measure.receipt(out/"frozen.json", plan, False)
+        portable = measure.encode(portable_plan(plan))
+        require(common_plan is None or portable == common_plan, "different pretrial plans")
+        common_plan = portable
+        expected[name] = dict(work=str(work), checks=str(checks), out=str(out),
+                              frozen_sha256=identity.digest(out/"frozen.json"))
+    for work, checks, _ in (first, second):
+        for folder in (work, checks):
+            measure.receipt(folder/"retire-pair.json", expected, freeze)
+    return expected
+
+
+def launch(first, second, name):
+    require(name in ("first", "second"), "unknown build")
+    pair = bind(first, second)
+    row = first if name == "first" else second
+    measure.receipt(row[0]/"retire-started.json", pair[name], True)
+    batch.matrix(*row, "run")
+
+
+def compare(first, second):
+    pair = bind(first, second)
+    for name, row in zip(("first", "second"), (first, second)):
+        measure.receipt(row[0]/"retire-started.json", pair[name], False)
     result = common(batch.matrix(*first, "verify"), batch.matrix(*second, "verify"))
     result["summaries"] = [identity.digest(row[2].resolve() / "summary.json") for row in (first, second)]
     return result
 
 
 if __name__ == "__main__":
+    os.umask(0o077)
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     parser = argparse.ArgumentParser(description=__doc__)
+    command = parser.add_mutually_exclusive_group()
+    command.add_argument("--freeze", action="store_true")
+    command.add_argument("--run", choices=("first", "second"))
     for flag in ("--first", "--second"):
         parser.add_argument(flag, type=Path, nargs=3, metavar=("WORK", "CHECKS", "OUT"), required=True)
     args = parser.parse_args()
-    result = compare(args.first, args.second)
-    sys.stdout.buffer.write(measure.encode(result))
+    if args.freeze:
+        sys.stdout.buffer.write(measure.encode(bind(args.first, args.second, True)))
+    elif args.run:
+        launch(args.first, args.second, args.run)
+    else:
+        sys.stdout.buffer.write(measure.encode(compare(args.first, args.second)))

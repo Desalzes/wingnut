@@ -1,14 +1,11 @@
 """Freeze, capture or replay one EXP-071 matrix. No single-build verdict."""
 
-import argparse
 import ast
 from hashlib import sha256
 import json
-import os
 from pathlib import Path
 import platform
 import re
-import resource
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -151,13 +148,3 @@ def matrix(work, checks, out, action):
     require({p.name for p in out.iterdir()} == set(runs) | {"frozen.json", "summary.json"},
             "unexpected matrix files")
     return frozen, runs
-
-
-if __name__ == "__main__":
-    os.umask(0o077)
-    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("freeze", "run", "verify"))
-    for key in ("work", "checks", "out"):
-        parser.add_argument(key, type=Path)
-    matrix(**vars(parser.parse_args()))

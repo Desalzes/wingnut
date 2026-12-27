@@ -112,8 +112,24 @@ def read(path):
         return list(reader)
 
 
+def compare_replay(rows, reference_rows):
+    """Compare all observations by name across two independently checked builds."""
+    report = summarize(rows)
+    summarize(reference_rows)
+    expected = {row["name"]: row for row in reference_rows}
+    for row in rows:
+        name = row["name"]
+        for key in COUNTS + PORT_FIELDS + ("output",):
+            if row[key] != expected[name][key]:
+                raise ValueError(f"Replay differs for {name} in {key}")
+    return report
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("table", type=Path)
+    parser.add_argument("--compare", type=Path, help="Check every counter and output against a second table")
     args = parser.parse_args()
-    print(json.dumps(summarize(read(args.table)), indent=2))
+    data = read(args.table)
+    result = compare_replay(data, read(args.compare)) if args.compare else summarize(data)
+    print(json.dumps(result, indent=2))

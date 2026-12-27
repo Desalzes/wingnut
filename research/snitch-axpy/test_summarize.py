@@ -5,7 +5,7 @@ import hashlib
 import unittest
 
 from grid import PHASES, cases
-from summarize import COUNTS, EXPECTED_OUTPUT, PORT_FIELDS, decision, summarize
+from summarize import COUNTS, EXPECTED_OUTPUT, PORT_FIELDS, compare_replay, decision, summarize
 
 
 def fixture():
@@ -33,6 +33,25 @@ def fixture():
 
 
 class SummaryTests(unittest.TestCase):
+    def test_compare_independent_builds(self):
+        original = fixture()
+        rebuilt = copy.deepcopy(original[::-1])
+        for row in rebuilt:
+            row["model"] = hashlib.sha256(row["model"].encode()).hexdigest()
+            row["elf"] = hashlib.sha256(row["elf"].encode()).hexdigest()
+        self.assertEqual(compare_replay(rebuilt, original), summarize(original))
+        with self.assertRaisesRegex(ValueError, "observation"):
+            compare_replay(rebuilt, original[1:])
+
+    def test_compare_detects_drift_outside_primary(self):
+        rows = fixture()
+        for row in rows:
+            if row["name"].startswith("g16-l1-t128-opt-b1-"):
+                row["dma_write_wait"] += 1
+        self.assertEqual(summarize(rows), summarize(fixture()))
+        with self.assertRaisesRegex(ValueError, "g16-l1-t128-opt-b1-.*dma_write_wait"):
+            compare_replay(rows, fixture())
+
     def test_primary_boundary(self):
         self.assertEqual(decision([100, 100], [90, 90]), "SUPPORTED_IN_TIER")
         self.assertEqual(decision([100, 100], [91, 91]), "FALSIFIED")

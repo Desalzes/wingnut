@@ -30,10 +30,13 @@ python3 grid.py matrix --binary "$LAB/model-32/snitch_cluster_bin.vlt" \
 sha256sum -c "$LAB/registration.sha256"
 python3 collect.py --source "$SNITCH" --models "$LAB" --apps "$AXPY_MATRIX" \
   --captures "$AXPY_CAPTURES" --out "$LAB/measured"
-python3 summarize.py "$LAB/measured/runs.csv" | cmp - "$LAB/measured/comparison.json"
+set -o pipefail
+python3 summarize.py "$LAB/measured/runs.csv" --compare evidence/runs.csv | cmp - "$LAB/measured/comparison.json"
 cmp "$LAB/measured/comparison.json" evidence/comparison.json
 python3 -m unittest discover -s . -v
 ```
+
+The two JSON summaries report the primary comparison only. The `--compare` check also matches all 136 rows by name, checks each table independently and compares every counter and output hash. Build and trace hashes must be consistent within each table. They can differ across builds.
 
 The bridge control compares the original testbench with the instrumented version at the same depth, gap and response delay. Require agreement before interpreting the depth-32 matrix. The original run used [simulate.py](simulate.py) individually for the stock and depth-1 runs. The phase commands enumerate the same cases.
 

@@ -1,4 +1,4 @@
-"""Deterministic zero-trust evaluator for Wingnut Challenge Capsules (CAP-001..003).
+"""Deterministic zero-trust evaluator for Wingnut Challenge Capsules (CAP-001..003 and CAP-006).
 
 Verifies:
 1. Static AST sandbox safety (`wingnut_bench.sandbox_guard`) before import.
@@ -9,6 +9,7 @@ Verifies:
      skewed, mid-stream topic shift, and uniform routing regimes with hard capacity checks.
    - CAP-003: Exhaustive 65,536-row (all 2^16 inputs) bit-parallel truth-table formal
      equivalence checking of synthesized 4-input FPGA LUT4 netlists.
+   - CAP-006: Exhaustive verification of three EPFL AIGs mapped to LUT4 networks.
 """
 
 from __future__ import annotations
@@ -26,7 +27,7 @@ from collections import OrderedDict
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-from . import _seccomp, errors
+from . import _seccomp, cap006, errors
 from .errors import CapsuleEvaluationError
 from .sandbox_guard import SandboxViolationError, assert_safe_submission
 
@@ -743,7 +744,7 @@ def _evaluate_isolated(
     holdout_seed_offset: int,
 ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """Statically check, then run the submission out-of-process and score its output."""
-    if capsule_id not in ("CAP-001", "CAP-002", "CAP-003"):
+    if capsule_id not in ("CAP-001", "CAP-002", "CAP-003", "CAP-006"):
         raise ValueError(f"Unknown capsule_id: {capsule_id}")
     assert_safe_submission(sub_path, max_nonempty_lines=meta.get("max_nonempty_lines", 250))
     unsupported = _seccomp.unsupported_reason()
@@ -766,6 +767,11 @@ def _evaluate_isolated(
         if capsule_id == "CAP-002":
             task.update(meta=meta, seed_base=seed_base)
             return _run_in_worker(task)
+        if capsule_id == "CAP-006":
+            graphs = cap006.prepare(holdout_seed_offset)
+            task.update(graphs=graphs)
+            out, containment = _run_in_worker(task)
+            return cap006.score(graphs, out), containment
         num_vars, output_anf = _generate_cap003_anf_target(seed_base)
         task.update(num_vars=num_vars, output_anf=[[list(m) for m in terms] for terms in output_anf])
         out, containment = _run_in_worker(task)
@@ -813,6 +819,8 @@ def evaluate_capsule(
     sub_sha256 = hashlib.sha256(sub_bytes).hexdigest()
 
     if os.environ.get(UNSAFE_NO_SANDBOX_ENV) == "1":
+        if capsule_id == "CAP-006":
+            raise CapsuleEvaluationError(errors.E_SANDBOX_VIOLATION, "CAP-006 requires an isolated worker")
         res, containment = _evaluate_in_process(capsule_id, meta, sub_path, holdout_seed_offset)
     else:
         res, containment = _evaluate_isolated(capsule_id, meta, sub_path, sub_bytes, holdout_seed_offset)

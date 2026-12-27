@@ -32,15 +32,23 @@ def image(mode, fault):
 
 def job_flags(events, mode, errors, owners, start, tag):
     """The read mask is not meaningful. Select the half using the actual address."""
-    rows = []
+    rows, reads, cleared = [], [], []
     for e in events:
+        if not start < e.edge < tag and FLAGS <= e.addr < FLAGS+16:
+            lane = e.addr & 4
+            require(e.edge < start and e.write and e.commit and e.mask == 15 << lane and
+                    (e.wdata >> (8*lane)) & 0xffffffff == 0, "unexpected uncharged flag access")
+            cleared.append(e.addr)
         if start < e.edge < tag:
             require(FLAGS <= e.addr < FLAGS+16 and not e.addr % 4 and e.commit,
                     "unknown charged runtime request")
             lane = e.addr & 4
             require(not e.write or e.mask == 15 << lane, "wrong flag strobe")
             data = (e.wdata if e.write else e.rdata) >> (8*lane)
+            if not e.write:
+                reads.append(e.rdata)
             rows.append((e.edge, e.addr-FLAGS, e.write, data & 0xffffffff))
+    require(cleared == list(range(FLAGS, FLAGS+16, 4)), "startup flag clear")
     require(len(rows) == 11, "flag access count")
     keys = [r[1:] for r in rows]
     require(keys[:4] == [(0,1,mode), (4,1,0), (0,0,mode), (0,0,mode)], "mode handoff")
@@ -49,6 +57,8 @@ def job_flags(events, mode, errors, owners, start, tag):
     code = errors[0] | errors[1]
     require(keys[6:] == [(8,0,errors[0]), (12,0,errors[1]), (4,1,code), (4,0,code), (4,0,code)],
             "result rendezvous")
+    require(reads == [mode]*2 + [errors[0] | (errors[1] << 32)]*2 + [mode | (code << 32)]*2,
+            "corrupt companion word")
     edges = [e for e, *_ in rows]
     require(edges[3] < owners["conversion"] and owners["last_return"] < edges[6],
             "flag timing or incomplete conversion")
@@ -56,6 +66,12 @@ def job_flags(events, mode, errors, owners, start, tag):
         require(edges[7] < owners["markers"][1] < owners["markers"][2] < edges[8],
                 "status outside compute boundaries")
     write_edges = {str((delta-8)//4): edge for edge,delta,_,_ in rows[4:6]}
+    if mode:
+        # The DMA hart can publish zero while the packer is still running.
+        require(write_edges["0"] > owners["last_return"], "early hardware flag")
+    else:
+        require(all(write_edges[str(i)] > owners["stripe_last"][i] for i in (0,1)),
+                "early stripe flag")
     return dict(shared=edges[0], read_mode=edges[2:4], stripes=write_edges,
                 joined=edges[6:8], error=edges[8], published=edges[9:])
 

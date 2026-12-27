@@ -1,0 +1,13 @@
+# Local evaluations and receipts compare these files with exact Git bytes.
+/capsules/*/*.py                  text eol=lf
+/capsules/*/capsule.json          text eol=lf
+/tests/fixtures/**/capsules/*/*.py          text eol=lf
+/tests/fixtures/**/capsules/*/capsule.json  text eol=lf
+/wingnut_bench/**/*.py            text eol=lf
+/results/*.json                   text eol=lf
+/LEADERBOARD.md                   text eol=lf
+/research/**                      text=auto eol=lf
+
+# Preserve binary inputs and the historical registry verbatim.
+/wingnut_bench/data/**/*.aig      -text
+/results/*.sqlite                 -text

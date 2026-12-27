@@ -16,6 +16,8 @@ import sys
 
 HERE = Path(__file__).resolve().parent.parent
 CLOCK = "$glbnet$clk_i$TRELLIS_IO_IN"
+INPUTS = {"clk_i", "rst_ni", "req_data_i", "req_valid_i", "rsp_ready_i",
+          "allow_read_i", "allow_write_i"}
 PINS = "a5a6aa5e4d3244d50aab00fae8ae54bdb39b5f89ff263e6120643c3c748b1630"
 # nextpnr serializes a transformed state, not the CLI seed. Same five words
 # for all three EXP-068 circuits with the registered OSS CAD Suite release.
@@ -72,7 +74,7 @@ def pads(m, log):
     bits = {}
     for key, port in m["ports"].items():
         width = 64 if key in ("req_data_i", "rsp_data_o") else 1
-        direction = "input" if key.endswith("_i") else "output"
+        direction = "input" if key in INPUTS else "output"
         require(len(port["bits"]) == width and port["direction"] == direction, f"port {key}")
         for i, bit in enumerate(port["bits"]):
             bits[f"{key}[{i}]" if width > 1 else key] = bit
@@ -233,7 +235,7 @@ def configuration(raw, cells):
     require(len(ids) == sum(c["type"] == "DP16KD" for c in cells.values()) and
             len(headers) == len(words) == len(ids) == len(re.findall(r"^\.tile_group ", text, re.M))
             and {int(w[::-1], 2) for w in words} == ids and
-            {name for name, _ in headers} in ({str(i) for i in ids}, {f"{i:x}" for i in ids})
+            {name for name, _ in headers} == {str(i) for i in ids}
             and all(len(data.split()) == 2048 for _, data in headers)
             and len(re.findall(r"^enum: EBR\d+\.MODE (?:DP16KD|PDPW16KD)$", text, re.M)) == len(ids),
             "config RAM")

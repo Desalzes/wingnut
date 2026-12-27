@@ -26,9 +26,10 @@ def specimen(mhz=50):
                            connections=signals)
         return cells[name]
 
+    outputs = ("req_ready_o", "rsp_valid_o", "rsp_data_o", "rsp_error_o")
     for i, (name, (site, bel)) in enumerate(r.pins().items(), 1):
         key = name.split("[")[0]
-        direction = "input" if key.endswith("_i") else "output"
+        direction = "output" if key in outputs else "input"
         ports.setdefault(key, dict(direction=direction, bits=[]))["bits"].append(i)
         nets[name] = dict(bits=[i], attributes={"ROUTING": " "})
         pad = cell(name + "$tr_io", "TRELLIS_IO", bel, B=[i])
@@ -41,15 +42,15 @@ def specimen(mhz=50):
         nets[name] = dict(bits=[i], attributes={"ROUTING": "X1/Y1/X;;1"})
     cell("clk", "DCCA", "X31/Y0/TDCC2", CLKI=[138], CLKO=[139])
     cell("ram", "DP16KD", "X4/Y25/EBR0", CLKA=[139], CLKB=[139], DOB13=[140])[
-        "attributes"]["WID"] = f"{3:032b}"
+        "attributes"]["WID"] = f"{10:032b}"
     cell("ff", "TRELLIS_FF", "X4/Y24/SLICEA.FF0", CLK=[139], DI=[140])
     cell("lut", "TRELLIS_COMB", "X4/Y24/SLICEA.K0")
     top = dict(cells=cells, netnames=nets, ports=ports, settings=settings, attributes={})
     design = dict(modules=dict(top=top),
                   creator="Next Generation Place and Route (Version nextpnr-0.11.1-181-gd8576b42)")
-    config += ["", ".bram_init 3"] + [" ".join(["000"]*8)]*256
+    config += ["", ".bram_init 10"] + [" ".join(["000"]*8)]*256
     config += ["", ".tile_group MIB_R25C4:MIB_EBR0 MIB_R25C5:MIB_EBR1",
-               "word: EBR0.WID 110000000", "enum: EBR0.MODE PDPW16KD", "enum: EBR0.OCEBMUX OCEB", "", ""]
+               "word: EBR0.WID 010100000", "enum: EBR0.MODE PDPW16KD", "enum: EBR0.OCEBMUX OCEB", "", ""]
     src = dict(cell="ram", loc=[4, 25], port="DOB13")
     dst = dict(cell="ff", loc=[4, 24], port="DI")
     path = [{"from": src, "to": src, "delay": 5, "type": "clk-to-q"},
@@ -106,6 +107,21 @@ class TestSeed(unittest.TestCase):
                 with self.subTest(key=key), self.assertRaises((OSError, ValueError)):
                     run(files)
 
+    def test_reset_direction(self):
+        files = specimen()
+        design = json.loads(files["routed.json"])
+        top = design["modules"]["top"]
+        self.assertEqual(top["ports"]["rst_ni"]["direction"], "input")
+        self.assertEqual(top["cells"]["rst_ni$tr_io"]["parameters"]["DIR"], "INPUT")
+        top["cells"]["rst_ni$tr_io"]["parameters"]["DIR"] = "OUTPUT"
+        files["routed.json"] = json.dumps(design)
+        with self.assertRaisesRegex(ValueError, "pad rst_ni"):
+            run(files)
+        top["ports"]["rst_ni"]["direction"] = "output"
+        files["routed.json"] = json.dumps(design)
+        with self.assertRaisesRegex(ValueError, "port rst_ni"):
+            run(files)
+
     def test_mutations(self):
         for key, old, new in [
             ("report.json", '"achieved": 50', '"achieved": 49.999'),
@@ -118,6 +134,7 @@ class TestSeed(unittest.TestCase):
             ("routed.json", "LVCMOS33", "LVCMOS18"), ("routed.json", "CABGA381", "CABGA256"),
             ("routed.json", "../pins.lpf", "other.lpf"), ("routed.json", '"CLK": [139]', '"CLK": [138]'),
             ("routed.json", "50000000", "40000000"), ("routed.json", "DP16KD", "GND"),
+            ("design.config", ".bram_init 10", ".bram_init a"),
             ("design.config", "000 000 000", "000 000"), ("design.config", "25F", "45F"),
             ("nextpnr.log", "Info: pin", "Info: missing"), ("nextpnr.log", "Routing complete.", "failed"),
             ("nextpnr.log", "0 warnings", "ERROR: further error\n0 warnings"),

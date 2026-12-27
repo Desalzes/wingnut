@@ -70,6 +70,17 @@ class TestBus(unittest.TestCase):
                 self.assertEqual(result["last_vector_response_ps"], (14+962*gap+latency)*1000)
         self.assertEqual(self.replay(records())["text_read_bytes"], 64)
 
+    def test_grants_in_job_window(self):
+        args = (records(), 32, 4, 8, SYMS, TEXT)
+        result = bus._events(*args, window=(22000, 3900000))
+        self.assertEqual(result["job_vector_bytes"], 61440)
+        self.assertEqual(result["other_bytes"], 130)
+        self.assertEqual(result["job_other_bytes"], 64)
+        self.assertEqual(result["job_text_reads"], 0)
+        for window in [(23000, 3900000), (14000, 3870000)]:
+            with self.assertRaisesRegex(ValueError, "window"):
+                bus._events(*args, window=window)
+
     def test_stock_has_no_overlay(self):
         self.req["stock"] = True
         self.assertEqual(self.replay([]), {"stock": True})

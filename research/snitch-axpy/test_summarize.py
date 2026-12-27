@@ -24,7 +24,8 @@ def fixture():
                        fpu_fmas=2560, frep=(8*2560//c.tile if c.kernel == "opt" else 0),
                        dma_requests=1 + 3*(2560//c.tile), dma_payload=61480)
             row.update(dict.fromkeys(PORT_FIELDS, "") if phase == "stock" else dict(
-                       vector_bytes=61440, other_bytes=128, text_reads=64, wide_wait=0, vector_wait=0))
+                       vector_bytes=61440, other_bytes=128, text_reads=64,
+                       job_other_bytes=64, job_text_reads=0, wide_wait=0, vector_wait=0))
             rows.append(row)
     return rows
 

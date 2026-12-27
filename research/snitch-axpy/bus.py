@@ -1,6 +1,7 @@
 """Validate the pinned Snitch wide-port trace for one EXP-067 capture.
 
-All counts span the complete simulator log. active_cycles counts edges with a
+The job_* fields include grants in [start_ps, stop_ps). Other counts span
+the complete simulator log. active_cycles counts edges with a
 backing request (granted or blocked). stall_cycles counts the blocked subset,
 excluding any upstream wait for AXI credits. Vector stalls are attributed to
 the beat eventually granted. Timestamps refer to sampled rising edges in ps.
@@ -48,7 +49,7 @@ def _layout(app, manifest, request):
     return start, start + length
 
 
-def _events(records, depth, gap, latency, symbols, text):
+def _events(records, depth, gap, latency, symbols, text, window=None):
     vectors = {symbols[k] + off: k for k in "xyz" for off in range(0, SIZE, BEAT)}
     if len(vectors) != 3 * SIZE // BEAT or symbols["args"] in vectors:
         raise ValueError("Overlapping buffers")
@@ -99,6 +100,9 @@ def _events(records, depth, gap, latency, symbols, text):
         counts["stall_cycles"] += stalls
         counts["read_bytes" if rw == "R" else "write_bytes"] += size
         vector = vectors.get(addr)
+        in_job = window is not None and window[0] <= ps < window[1]
+        if in_job:
+            counts["job_vector_bytes" if vector else "job_other_bytes"] += size
         pending.append((cycle + latency, vector))
         if vector:
             if addr in seen or rw != ("W" if vector == "z" else "R") or size != BEAT:
@@ -120,6 +124,8 @@ def _events(records, depth, gap, latency, symbols, text):
                 if rw != "R":
                     raise ValueError("Write into executable section")
                 counts["text_read_bytes"] += size
+                if in_job:
+                    counts["job_text_reads"] += size
             else:
                 counts["remaining_read_bytes" if rw == "R" else "remaining_write_bytes"] += size
 
@@ -129,6 +135,12 @@ def _events(records, depth, gap, latency, symbols, text):
         raise ValueError(f"Incomplete vector or argument traffic ({len(seen)} vector beats)")
     counts["active_cycles"] = counts["accepted_beats"] + counts["stall_cycles"]
     counts["argument_payload_bytes"] = 40
+    if window is not None:
+        counts.setdefault("job_text_reads", 0)
+        if (counts["job_vector_bytes"] != counts["vector_bytes"]
+                or not window[0] <= counts["argument_ps"] < window[1]
+                or counts["last_vector_response_ps"] >= window[1]):
+            raise ValueError("Transfer outside the measurement window")
     for k in ("text_read_bytes", "remaining_read_bytes", "remaining_write_bytes"):
         counts.setdefault(k, 0)
     digest = hashlib.sha256(("\n".join(records) + "\n").encode()).hexdigest()
@@ -136,7 +148,7 @@ def _events(records, depth, gap, latency, symbols, text):
             "trace_sha256": digest, **counts}
 
 
-def analyze(run_dir, app_dir):
+def analyze(run_dir, app_dir, window=None):
     """Return JSON-compatible complete-run accounting or raise on inconsistent traces."""
     run, app = Path(run_dir), Path(app_dir)
     req = json.loads((run / "request.json").read_text())
@@ -158,4 +170,4 @@ def analyze(run_dir, app_dir):
             or run.name not in {f"{label}-{variant}-r1", f"{label}-{variant}-r2"}):
         raise ValueError("Run name or controls disagree with experiment")
     text = _layout(app, manifest, req)
-    return _events(records, 1 if control else 32, gap, latency, manifest["symbols"], text)
+    return _events(records, 1 if control else 32, gap, latency, manifest["symbols"], text, window)

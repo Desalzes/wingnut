@@ -32,7 +32,7 @@ def verify_run(folder, application, case, binary_hash):
     job = harts.analyze(folder, application)
     cores, mover = job["harts"][:8], job["harts"][8]
     copies = dma.analyze(folder, job, case.tile)
-    port = bus.analyze(folder, application)
+    port = bus.analyze(folder, application, (job["start_ps"], job["stop_ps"]))
     if not (job["start_ps"] <= copies["first_request_ps"]
             < copies["last_response_ps"] <= mover["final_barrier_ps"] < job["stop_ps"]):
         raise ValueError("DMA outside the job or after the final barrier")
@@ -57,6 +57,7 @@ def verify_run(folder, application, case, binary_hash):
         dma_request_wait=copies["request_wait"], dma_read_wait=copies["read_wait"],
         dma_write_wait=copies["write_wait"], vector_bytes=port.get("vector_bytes", ""),
         other_bytes=port.get("other_bytes", ""), text_reads=port.get("text_read_bytes", ""),
+        job_other_bytes=port.get("job_other_bytes", ""), job_text_reads=port.get("job_text_reads", ""),
         wide_wait=port.get("stall_cycles", ""), vector_wait=port.get("vector_stall_cycles", ""))
 
 

@@ -10,7 +10,8 @@ import re
 from grid import PHASES, PROTOCOL, Case, cases, reference
 
 IDENTITIES = ("name", "model", "elf", "traces", "wide", "output")
-PORT_FIELDS = ("vector_bytes", "other_bytes", "text_reads", "wide_wait", "vector_wait")
+PORT_FIELDS = ("vector_bytes", "other_bytes", "text_reads", "job_other_bytes", "job_text_reads",
+               "wide_wait", "vector_wait")
 COUNTS = ("start_ps", "stop_ps", "cycles", "min_compute", "max_compute", "dma_in",
           "dma_out", "fpu_fmas", "frep", "dma_requests", "dma_payload", "dma_request_wait",
           "dma_read_wait", "dma_write_wait")
@@ -48,7 +49,8 @@ def normalized(case, row):
             or not 0 < values["dma_in"] + values["dma_out"] <= values["cycles"]):
         raise ValueError("Invalid timing")
     if not stock and (values["vector_bytes"] != 24*n or values["vector_wait"] > values["wide_wait"]
-                      or values["other_bytes"] < 64 + values["text_reads"]):
+                      or not 64 + values["job_text_reads"] <= values["job_other_bytes"] <= values["other_bytes"]
+                      or not values["job_text_reads"] <= values["text_reads"] <= values["other_bytes"] - 64):
         raise ValueError("Invalid port accounting")
     return values
 

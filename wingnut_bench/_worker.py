@@ -16,7 +16,7 @@ wall-clock timeout and sends one JSON task on stdin. The worker:
 5. returns plain JSON data on its real stdout after one marker line.
 
 The submission's own prints go to an in-memory buffer, so it cannot forge the
-result line by printing. For CAP-001 and CAP-003 the worker only calls the
+result line by printing. For CAP-001, CAP-003 and CAP-006 the worker calls the
 submission and returns its output as plain ints and strings; the parent does
 all of the verification and scoring. CAP-002 is interactive (the policy is
 consulted every simulated step), so its simulation runs here.
@@ -270,6 +270,34 @@ def _run_cap003(module, num_vars: int, output_anf: list) -> dict:
     return {"luts": plain_luts, "out_wires": [_int_or_none(w) for w in out_wires], "elapsed_s": elapsed_s}
 
 
+def _run_cap006(module, graphs: list) -> dict:
+    """Map all three public or transformed graphs under one cumulative budget."""
+    if not hasattr(module, "map_aig_to_lut4"):
+        raise ValueError("submission.py must define map_aig_to_lut4(num_inputs, and_gates, output_lits)")
+    elapsed = 0.0
+    nets = []
+    for n_in, gates, outputs in graphs:
+        # Restore the AIGER parser's tuple pairs after JSON transport.
+        pairs = [tuple(g) for g in gates]
+        output_count = len(outputs)
+        start = time.perf_counter()
+        luts, wires = module.map_aig_to_lut4(n_in, pairs, list(outputs))
+        elapsed += time.perf_counter() - start
+        if elapsed > runner.cap006.MAP_SECONDS:
+            raise TimeoutError("map_aig_to_lut4() exceeded 5.0s cumulative limit")
+        if type(luts) is not list or type(wires) is not list or len(wires) != output_count:
+            raise ValueError("Expected LUT list and one output wire per AIG output")
+        if len(luts) > runner.cap006.MAX_LUTS:
+            raise ValueError("Too many LUT4 gates")
+        plain = []
+        for gate in luts:
+            if type(gate) is not tuple or len(gate) != 5:
+                raise ValueError("Expected a five-integer LUT4 tuple")
+            plain.append([_int_or_none(pin) for pin in gate])
+        nets.append({"luts": plain, "out_wires": [_int_or_none(w) for w in wires]})
+    return {"netlists": nets, "elapsed_s": elapsed}
+
+
 def _classify(exc: BaseException) -> str:
     if _tripped or isinstance(exc, SandboxRuntimeViolation):
         return errors.E_SANDBOX_VIOLATION
@@ -307,6 +335,8 @@ def main() -> int:
             payload = runner._verify_and_score_cap002(module, task["meta"], seed_base=task["seed_base"])
         elif kind == "CAP-003":
             payload = _run_cap003(module, task["num_vars"], task["output_anf"])
+        elif kind == "CAP-006":
+            payload = _run_cap006(module, task["graphs"])
         else:
             raise ValueError(f"Unknown capsule_id: {kind}")
         if _tripped:

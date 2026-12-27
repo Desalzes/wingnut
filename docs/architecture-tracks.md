@@ -137,6 +137,8 @@ Require at least 10% fewer whole-job cycles in both fresh primary replays with o
 
 [EXP-076](../research/snax-controller/PROTOCOL.md) applies one register attribute to both reduced designs. Repeat the H2.12 comparison on the same ECP5 device at 50 MHz, after matching both complete RTL transcripts to their earlier controls. Condition on all ten reference placements passing. Any valid converter miss then falsifies retention. Support requires all 20 passes. A failed reference or broken evidence leaves it inconclusive.
 
+**Inconclusive.** [All four mapped replays passed](../research/snax-controller/README.md). Both builds matched at each seed. All 10 reference routes and all 10 converter routes missed 50 MHz. The medians were 48.475 MHz and 45.175 MHz respectively. Every internal critical path ended at the scratchpad. Continue in simulation.
+
 ---
 
 ### Track 3 -- Mathematical Computing Accelerators

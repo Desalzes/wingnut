@@ -107,6 +107,8 @@ Require at least 10% fewer whole-job cycles in both fresh primary replays with o
 
 [EXP-071](../research/snax-retire/PROTOCOL.md) repeats the H2.7 comparison with completed-ID waits and direct write response evidence in both arms. Preserve the same full-job boundary and four-edge primary service gap. Require at least 10% fewer cycles for read-ahead in both repetitions across two builds. A valid miss falsifies H2.8. An early tag or missing completion evidence makes the comparison inconclusive.
 
+**Inconclusive in cycle-accurate RTL simulation.** The first gap-four job committed all 32 output beats before the success tag. At [shutdown](../research/snax-retire/README.md) one read outside the job was due to return on the next edge. The verifier required that return. The run stopped after 13 verified jobs, before a primary pair or the second capture.
+
 ---
 
 ### Track 3 -- Mathematical Computing Accelerators

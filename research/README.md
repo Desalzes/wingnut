@@ -8,6 +8,8 @@ Pick a question from the [architecture tracks](../docs/architecture-tracks.md) o
 
 **Example** — The [cache migration study](cache-migration-audit/README.md) asks what happens when moving data has a cost. Reproduce one workload with and without transfer charges, then compare the policy ranking. A result that disappears under realistic costs is worth publishing.
 
+To check a two-hart accelerator setup before changing the RTL, run the [stock SNAX ALU control](snax-stream/STOCK.md). It checks the operands linked into the program, both DMA requests on hart 1 and 100 result comparisons on hart 0.
+
 ## Contributions
 
 These are Wingnut investigations. The linked pull requests track our work. Upstream maintainers decide what belongs in their projects.

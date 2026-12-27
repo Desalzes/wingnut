@@ -1,0 +1,172 @@
+packages:
+  apb:
+    revision: 77ddf073f194d44b9119949d2421be59789e69ae
+    version: 0.2.4
+    source:
+      Git: https://github.com/pulp-platform/apb.git
+    dependencies:
+    - common_cells
+  axi:
+    revision: fccffb5953ec8564218ba05e20adbedec845e014
+    version: 0.39.1
+    source:
+      Git: https://github.com/pulp-platform/axi.git
+    dependencies:
+    - common_cells
+    - common_verification
+    - tech_cells_generic
+  axi_riscv_atomics:
+    revision: 97a1dd2ac643c276880420a0cf8eea697f228aa9
+    version: 0.8.3
+    source:
+      Git: https://github.com/pulp-platform/axi_riscv_atomics
+    dependencies:
+    - axi
+    - common_cells
+    - common_verification
+  axi_stream:
+    revision: 54891ff40455ca94a37641b9da4604647878cc07
+    version: 0.1.1
+    source:
+      Git: https://github.com/pulp-platform/axi_stream.git
+    dependencies:
+    - common_cells
+  cgra:
+    revision: 52e99080cbb31175e2b269edbbca57fc570eef84
+    version: null
+    source:
+      Git: https://github.com/KULeuven-MICAS/snax_cgra.git
+    dependencies: []
+  cluster_icache:
+    revision: d94589ebb6a9fd6b487dcf3a6534ba784b2a37ec
+    version: null
+    source:
+      Git: https://github.com/KULeuven-MICAS/cluster_icache
+    dependencies:
+    - axi
+    - common_cells
+    - scm
+    - tech_cells_generic
+  common_cells:
+    revision: 1281545696eb3fcba50ec5b4275993476a3c710e
+    version: 1.40.0
+    source:
+      Git: https://github.com/pulp-platform/common_cells
+    dependencies:
+    - common_verification
+    - tech_cells_generic
+  common_verification:
+    revision: fb1885f48ea46164a10568aeff51884389f67ae3
+    version: 0.2.5
+    source:
+      Git: https://github.com/pulp-platform/common_verification.git
+    dependencies: []
+  dimc:
+    revision: b6313b4e9a7e69ca8791f97c50b7e7e9fe128441
+    version: null
+    source:
+      Git: https://github.com/KULeuven-MICAS/snax-dimc.git
+    dependencies: []
+  fpnew:
+    revision: e5aa6a01b5bbe1675c3aa8872e1203413ded83d1
+    version: null
+    source:
+      Git: https://github.com/pulp-platform/cvfpu.git
+    dependencies:
+    - common_cells
+    - fpu_div_sqrt_mvp
+  fpu_div_sqrt_mvp:
+    revision: 86e1f558b3c95e91577c41b2fc452c86b04e85ac
+    version: 1.0.4
+    source:
+      Git: https://github.com/pulp-platform/fpu_div_sqrt_mvp.git
+    dependencies:
+    - common_cells
+  hwpe-ctrl:
+    revision: 1916c72f024175f1fe351acc3db3c6e9925a117d
+    version: 1.7.3
+    source:
+      Git: https://github.com/pulp-platform/hwpe-ctrl.git
+    dependencies:
+    - tech_cells_generic
+  hwpe-mac-engine:
+    revision: 5d3b4525b665169fc8321c8a811f3c83ad3c72e8
+    version: null
+    source:
+      Git: https://github.com/KULeuven-MICAS/hwpe-mac-engine.git
+    dependencies:
+    - hwpe-ctrl
+    - hwpe-stream
+  hwpe-stream:
+    revision: 05cb8303693065812e9d6bfe10976220fb455666
+    version: 1.10.0
+    source:
+      Git: https://github.com/pulp-platform/hwpe-stream.git
+    dependencies:
+    - tech_cells_generic
+  hypercorex:
+    revision: 444432f921624e7180f94eceacf703c7be63e6d9
+    version: null
+    source:
+      Git: https://github.com/KULeuven-MICAS/hypercorex.git
+    dependencies: []
+  idma:
+    revision: e859ffc3dd5bdf726111ac2b202845ef5e8ef800
+    version: null
+    source:
+      Git: https://github.com/KULeuven-MICAS/iDMA
+    dependencies:
+    - axi
+    - axi_stream
+    - common_cells
+    - common_verification
+    - obi
+    - register_interface
+  obi:
+    revision: 0155fc34e900c7c884e081c0a1114a247937ff69
+    version: 0.1.7
+    source:
+      Git: https://github.com/pulp-platform/obi.git
+    dependencies:
+    - common_cells
+    - common_verification
+  register_interface:
+    revision: d6e1d4cdaab7870f4faf3f88a1c788eaf5ac129d
+    version: 0.4.7
+    source:
+      Git: https://github.com/pulp-platform/register_interface
+    dependencies:
+    - apb
+    - axi
+    - common_cells
+    - common_verification
+  riscv-dbg:
+    revision: 358f90110220adf7a083f8b65d157e836d706236
+    version: 0.8.1
+    source:
+      Git: https://github.com/pulp-platform/riscv-dbg
+    dependencies:
+    - common_cells
+    - tech_cells_generic
+  scm:
+    revision: 1976c7efb4979271eee2abe262fde0f9a20e2557
+    version: 1.2.1
+    source:
+      Git: https://github.com/pulp-platform/scm.git
+    dependencies:
+    - tech_cells_generic
+  tech_cells_generic:
+    revision: 3a3de73632a06826b1bd9c65a0a2e92b32016845
+    version: 0.2.14
+    source:
+      Git: https://github.com/pulp-platform/tech_cells_generic
+    dependencies:
+    - common_verification
+  xdma_axi_adapter:
+    revision: ef0f00eeaf44998d71333574641b630039df70df
+    version: null
+    source:
+      Git: https://github.com/KULeuven-MICAS/xdma_axi_adapter.git
+    dependencies:
+    - axi
+    - common_cells

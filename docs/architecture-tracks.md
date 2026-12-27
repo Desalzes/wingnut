@@ -121,6 +121,10 @@ Require at least 10% fewer whole-job cycles in both fresh primary replays with o
 
 **Inconclusive.** The first illegal-input control stopped on a [wide read at `0x80002d40`](../research/snax-pack/README.md). The 64 returned bytes match read-only data in the linked image. The frozen reader excluded that address. Neither a timed job nor the second lab ran.
 
+#### `H2.11` Conversion with an explicit read-only cache-line check
+
+[EXP-074](../research/snax-lookahead/PROTOCOL.md) keeps the H2.10 converter, two-hart baseline, complete job and 20% target. Check one possible next-line read against the linked image without expanding executable bounds. Two new builds must first reproduce the stopped control byte for byte, apart from the verified local ELF path. At gap four require at least 20% fewer hardware-path cycles on both resets in both builds. A valid miss falsifies H2.11. Incomplete or inconsistent evidence leaves it inconclusive.
+
 ---
 
 ### Track 3 -- Mathematical Computing Accelerators

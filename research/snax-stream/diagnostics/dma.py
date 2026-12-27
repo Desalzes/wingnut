@@ -153,9 +153,10 @@ def external(path, wide, end):
                 all(p[3] == MASK for p in payload[-32:]), "wide payload map")
         return [p[0] for p in payload]
     require(len(payload) == 2 and payload[0][1:3] == (0x81000000, 0)
-            and payload[0][5] in (0, 1) and payload[1][1:4] == (0x81000040, 1, 15)
+            and payload[0][5] in (0xa5a5a5a500000000, 0xa5a5a5a500000001)
+            and payload[1][1:4] == (0x81000040, 1, 15)
             and payload[1][4] & 0xffffffff == 0x51a70001, "descriptor or success tag")
-    return payload[0][0], payload[0][5], payload[1][0]
+    return payload[0][0], payload[0][5] & 0xffffffff, payload[1][0]
 
 
 def csr(path, mode, end):

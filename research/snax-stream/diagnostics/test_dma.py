@@ -56,7 +56,7 @@ def example(logs, *, completed=False, tag=380):
     wide += [f"REQ {11+i} 0 1 1 {0x81001000+i*64:x} 0 0 0" for i in range(260)]
     wide += [f"REQ {340+i} 1 1 1 {0x81006000+i*64:x} ffffffffffffffff 0 0" for i in range(32)]
     (logs/"wn_wide.trace").write_text("\n".join(wide)+"\n")
-    narrow = ["CONFIG 64 0", *dma.RESET, "REQ 5 0 1 1 81000000 0 0 1",
+    narrow = ["CONFIG 64 0", *dma.RESET, "REQ 5 0 1 1 81000000 f0 0 a5a5a5a500000001",
               f"REQ {tag} 1 1 1 81000040 0f 51a70001 0"]
     (logs/"wn_narrow.trace").write_text("\n".join(narrow)+"\n")
     (logs/"wn_csr.trace").write_text(
@@ -126,6 +126,8 @@ class Diagnostic(unittest.TestCase):
                 ("wide", "REQ 371", "REQ 374"),
                 ("wide", "REQ 370 1 1 1", "REQ 370 1 1 0"),
                 ("narrow", "51a70001", "51a70000"),
+                ("narrow", "a5a5a5a500000001", "0000000000000001"),
+                ("narrow", "a5a5a5a500000001", "a5a5a5a500000002"),
                 ("csr", "R 313 b", "R 313 9"),
                 ("csr", "Q 291 968 1 100", "Q 291 968 1 101")]:
             with self.subTest(old=old):

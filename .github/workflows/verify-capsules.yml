@@ -27,7 +27,7 @@ jobs:
       - name: Guard against verifier tampering in capsule PRs
         if: github.event_name == 'pull_request'
         run: |
-          CHANGED="$(git diff --name-only origin/${{ github.base_ref }}...HEAD)"
+          CHANGED="$(git diff --no-renames --name-only origin/${{ github.base_ref }}...HEAD)"
           echo "Changed files:"
           echo "$CHANGED"
           if echo "$CHANGED" | grep -q '^capsules/CAP-.*/submission\.py$'; then
@@ -35,6 +35,15 @@ jobs:
               echo "ERROR: Capsule submission PRs may ONLY modify capsules/CAP-xxx/submission.py"
               exit 1
             fi
+            # Inspect the tested tree. A deleted path also produces an empty entry.
+            while IFS= read -r path; do
+              entry="$(git ls-tree --full-tree HEAD -- "$path")" || exit 1
+              case "$entry" in
+                '100644 blob '*|'100755 blob '*) ;;
+                *) echo "ERROR: $path must be a regular Git file (100644 or 100755)." >&2
+                   exit 1 ;;
+              esac
+            done <<< "$CHANGED"
           fi
 
       - name: Run unit tests and negative-control suite

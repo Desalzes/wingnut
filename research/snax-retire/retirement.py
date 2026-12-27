@@ -125,9 +125,12 @@ def check(run: Path, mode: int, banks: dict, ext: dict) -> dict:
     def wait(i, before):
         group = [p for p in polls if e["F"][i][0] < p[0] < before]
         target = i+2
-        require(group and group[-1][1] < before and group[-1][3] == target and
+        # After R the registered result, dependent branch, fence and barrier
+        # each take at least one edge. A taken branch must reissue through
+        # the registered request path. Extra stalls are permitted.
+        require(group and group[-1][1]+4 < before and group[-1][3] == target and
                 transfers[i]["completed"] <= group[-1][0] and
-                all(a[3] < target and a[1] < b[0] for a, b in zip(group, group[1:])),
+                all(a[3] < target and a[1]+4 <= b[0] for a, b in zip(group, group[1:])),
                 f"missing, premature or repeated completion wait for {target}")
         return dict(target=target, polls=len(group), first_request=group[0][0],
                     last_request=group[-1][0], last_reply=group[-1][1])

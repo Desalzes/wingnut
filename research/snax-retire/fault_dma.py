@@ -83,12 +83,14 @@ def commands(e, descriptor, conversion):
             and [row[1:] for row in e["N"]] == copies
             and all(front[0] <= nd[0] for front, nd in zip(e["F"], e["N"])),
             "fault DMA enqueue or issue")
-    previous = 0
+    previous = None
     for request, response in zip(q[6:], e["R"][2:], strict=True):
         t, u = request[0], response[0]
         # A poll at T sees the old counter. A later reply still carries that sample.
         expected = 1 + bisect_left(retire, t)
-        require(request[1:] == (0x080002ab, 5, 0, 0) and previous < t < u < conversion
+        # Registered result, dependent branch, fence and barrier precede conversion.
+        require(request[1:] == (0x080002ab, 5, 0, 0) and t < u and u+4 < conversion
+                and (previous is None or t >= previous+4)
                 and response[1:] == (5, expected, 0) and (expected == 3) == (u == e["R"][-1][0]),
                 "wrong completed-ID polling or first equality")
         previous = u

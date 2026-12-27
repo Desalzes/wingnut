@@ -36,8 +36,8 @@ def example(run, mode=0):
         emit("B", first+size+1, 0, 0)
         if i >= 3:
             emit("T", first+size+1, 1, 0)
-    # Deliberately sample the old counter on all three retirement edges.
-    for t, value in [(23, 1), (283, 1), (287, 2), (291, 3), (450, 3), (459, 3), (463, 4)]:
+    # Deliberately sample the old counter at the two wait targets' retirement edges.
+    for t, value in [(23, 1), (282, 1), (287, 2), (292, 3), (450, 3), (459, 3), (464, 4)]:
         emit("Q", t, 0x080002ab, 5, 0, 0)
         emit("R", t+1, 5, value, 0)
     reset = ["RESET 1", "RESET 2", "RESET 3"]
@@ -104,17 +104,28 @@ class Retirement(unittest.TestCase):
                 bank, ext = self.banks, self.ext
             result = retirement.check(path, mode, bank, ext)
             self.assertEqual([x["retirement"] for x in result["transfers"]], [283, 287, 459])
-            self.assertEqual(result["inbound"]["last_reply"], 292)
-            self.assertEqual(result["outbound"]["last_reply"], 464)
+            self.assertEqual(result["inbound"]["last_reply"], 293)
+            self.assertEqual(result["outbound"]["last_reply"], 465)
+
+    def test_minimum_poll_and_barrier_spacing(self):
+        path = self.run_dir/"logs/wn_dma.trace"
+        original = path.read_text()
+        for old, new in [("Q 292", "Q 291"), ("R 293", "R 296"),
+                         ("Q 464", "Q 463"), ("R 465", "R 466")]:
+            with self.subTest(old=old):
+                self.assertIn(old, original)
+                path.write_text(original.replace(old, new))
+                with self.assertRaises(ValueError):
+                    self.check()
 
     def test_dma_mutations(self):
         path = self.run_dir/"logs/wn_dma.trace"
         original = path.read_text()
         for old, new in [
-                ("Q 291 80002ab", "Q 291 82002ab"), ("Q 291 80002ab", "Q 291 800032b"),
-                ("Q 291 80002ab 5", "Q 291 800002b 0"),
-                ("Q 291 80002ab 5 0 0", "Q 291 80002ab 5 1 0"),
-                ("R 288 5 2", "R 288 5 3"), ("R 464 5 4 0\n", ""),
+                ("Q 292 80002ab", "Q 292 82002ab"), ("Q 292 80002ab", "Q 292 800032b"),
+                ("Q 292 80002ab 5", "Q 292 800002b 0"),
+                ("Q 292 80002ab 5 0 0", "Q 292 80002ab 5 1 0"),
+                ("R 288 5 2", "R 288 5 3"), ("R 465 5 4 0\n", ""),
                 ("END 475", "Q 466 80002ab 5 0 0\nR 467 5 4 0\nEND 475"),
                 ("ffffffff81001000", "81001000"), ("F 14 81001000", "F 14 81001040"),
                 ("N 22 81005000", "N 22 81005040"), ("R 15 a 2", "R 15 a 3"),

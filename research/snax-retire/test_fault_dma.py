@@ -28,7 +28,7 @@ def example(run):
         for kind in "FN":
             emit(kind, t+(kind == "N"), f"{src:012x} {dst:012x} {size:012x}")
         emit("R", t+1, f"0a {ident:016x} 0")
-    for t, value in [(24, 1), (283, 1), (287, 2), (291, 3)]:
+    for t, value in [(24, 1), (282, 1), (287, 2), (292, 3)]:
         emit("Q", t, f"080002ab 05 {0:016x} {0:016x}")
         emit("R", t+1, f"05 {value:016x} 0")
     for i, size in enumerate([64, 64, 64, 64, 4]):
@@ -74,7 +74,7 @@ class FaultDMA(unittest.TestCase):
     def test_first_match_with_retirement_edge_polls(self):
         result = self.check()
         self.assertEqual(result["retirements"], [283, 287])
-        self.assertEqual((result["last_b"], result["last_reply"], result["polls"]), (287, 292, 4))
+        self.assertEqual((result["last_b"], result["last_reply"], result["polls"]), (287, 293, 4))
 
     def reject(self, changes):
         for old, new in changes:
@@ -93,14 +93,17 @@ class FaultDMA(unittest.TestCase):
                      ("S 288 00000004 00000003 0\n", ""), ("S 284", "S 285"),
                      ("S 286 00000004 00000002 0", "S 286 00000004 00000003 0")])
 
+    def test_minimum_poll_and_barrier_spacing(self):
+        self.reject([("Q 292", "Q 291"), ("R 293", "R 296")])
+
     def test_commands_and_polls(self):
         self.reject([("ffffffff81001000", "0000000081001000"), ("Q 14 0407052b", "Q 14 040705ab"),
                      ("R 15 0a 0000000000000002", "R 15 0a 0000000000000003"),
                      ("F 14", "F 13"), ("N 22 000081005000", "N 22 000081006000"),
                      ("Q 24 080002ab", "Q 24 082002ab"), ("080002ab 05", "0800002b 00"),
-                     ("R 284 05 0000000000000001", "R 284 05 0000000000000002"),
-                     ("R 292 05 0000000000000003 0\n", ""),
-                     ("R 292", "R 300"),
+                     ("R 283 05 0000000000000001", "R 283 05 0000000000000002"),
+                     ("R 293 05 0000000000000003 0\n", ""),
+                     ("R 293", "R 300"),
                      ("END 399", "Q 295 080002ab 05 0000000000000000 0000000000000000\n"
                                  "R 296 05 0000000000000003 0\nEND 399"),
                      ("END 399", "F 320 000010008300 000081006000 000000000800\nEND 399")])

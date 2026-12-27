@@ -11,6 +11,20 @@ Two runs of the unchanged width-8 FIFO in [PR #24](https://github.com/Desalzes/w
 | LUT4 + 2 × TRELLIS_FF | 119 | 119 | 126 |
 | PFUMX + L6MUX21 | 32 | 32 | 40 |
 
+## Which reference changed?
+
+The historical [#18 source](https://github.com/Desalzes/wingnut/blob/77c468600f9c95fdc83436d062e0bcab670d4b7c/formal_capsules/CAP-005/submission_amaranth.py) and the [#24 source](https://github.com/Desalzes/wingnut/blob/4451f462a8b95119cbade0462b4824ee7700cae5/formal_capsules/CAP-005/submission_amaranth.py) differ on lines 6 and 7 of the module docstring. The 2,856 bytes after the closing docstring are identical. The difference in reported counts therefore cannot be attributed to an edit of this controller's logic between those two commits. The surrounding runner and choice of tools can differ.
+
+To inspect the two Git objects without executing them, run the following from a Wingnut clone. The fetch makes the PR commits available locally and leaves branches and the checkout unchanged.
+
+```sh
+git fetch --no-tags --no-write-fetch-head origin refs/pull/18/head refs/pull/24/head
+git diff 77c468600f9c95fdc83436d062e0bcab670d4b7c 4451f462a8b95119cbade0462b4824ee7700cae5 \
+  -- formal_capsules/CAP-005/submission_amaranth.py
+```
+
+For a future gate, pin a native toolchain and reproduce the exact stock cell inventory first. A missing final table or a baseline that appears to improve on itself should block comparisons. The stock equality check applies only to the reference. A new design needs separate functional verification and scoring.
+
 ## Check the saved observations
 
 From the repository root, use Python 3.11 or newer. Both commands run offline with the standard library.

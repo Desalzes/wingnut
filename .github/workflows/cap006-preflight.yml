@@ -1,0 +1,98 @@
+# Standalone, branch-only diagnostic for the public #65 integration commits.
+# Do not merge this branch. Required PR checks and owner review remain separate.
+name: CAP-006 public checkout rehearsal
+on:
+  push:
+    branches: [ci/cap-006-public-preflight]
+    paths: [.github/workflows/cap006-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  epfl-public-rehearsal:
+    if: github.repository == 'Desalzes/wingnut'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      INFRA: '21210b28861e3021118876f4e01b4be986780ed2'
+      STAGE: '42cb574118c68aa47f62b334854c97c46d04d754'
+      REGISTER: 'ea0976025a63f80e9c7a3ee860f57e823eaa6a98'
+      PAIRED: '4af2055c9aa9a6c177716b1b2a18fcd5179fff90'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '4af2055c9aa9a6c177716b1b2a18fcd5179fff90'
+          fetch-depth: 5
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Verify exact history and submission separation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PAIRED"
+          test "$(git rev-parse HEAD^)" = "$REGISTER"
+          test "$(git rev-parse HEAD^^)" = "$STAGE"
+          test "$(git rev-parse HEAD^^^)" = "$INFRA"
+          test "$(git diff --name-only "$INFRA" "$STAGE")" = capsules/CAP-006/submission.py
+          git diff --exit-code "$STAGE" "$PAIRED" -- 'capsules/*/submission.py'
+          git diff --exit-code "$INFRA" "$PAIRED" -- .github/ results/
+          test "$(git rev-parse "$PAIRED":.github/workflows/verify-capsules.yml)" = c618308f80af9db1b8853dbb7844fa285fdb59ae
+          git worktree add --detach "$RUNNER_TEMP/stage" "$STAGE"
+          git worktree add --detach "$RUNNER_TEMP/registration" "$REGISTER"
+      - name: Check source-only staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/stage"
+          cmp tests/fixtures/epfl/capsules/CAP-006/submission.py capsules/CAP-006/submission.py
+          test ! -e capsules/CAP-006/capsule.json
+          python3 -m unittest discover -s tests -p test_cap006.py -v
+      - name: Check pinned registration and isolated public CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/registration"
+          cmp tests/fixtures/epfl/capsules/CAP-006/capsule.json capsules/CAP-006/capsule.json
+          python3 -m unittest discover -s tests -p test_cap006.py -v
+          python3 -m wingnut_bench evaluate CAP-006 --strict
+          python3 -m unittest -v tests.test_wingnut_capsules.TestWingnutCapsules.test_all_capsules_verify_without_regressing
+      - name: Run the complete suite and registry verification on the paired revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -v
+          python3 -m wingnut_registry verify --root .
+      - name: Check strict public scores and both registered offsets
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m wingnut_bench evaluate --all --strict > "$RUNNER_TEMP/public.json"
+          python3 -m wingnut_bench.holdout_gate --base-ref "$REGISTER" --offsets 1 77 > "$RUNNER_TEMP/paired.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          directory = Path(os.environ["RUNNER_TEMP"])
+          public = json.loads((directory / "public.json").read_text())
+          pairs = json.loads((directory / "paired.json").read_text())
+          assert [r["capsule_id"] for r in public] == ["CAP-001", "CAP-002", "CAP-003", "CAP-006"]
+          assert all(r["containment"]["enforced"] for r in public)
+          epfl = public[-1]
+          assert epfl["status"] == "MATCHES_CHAMPION_BASELINE"
+          assert epfl["candidate_score"] == epfl["champion_score"] == 9897
+          assert epfl["submission_sha256"] == "f246f74c146f93a24f689a1fb7bf434c0dac7ae034c0a635e4443223838da87c"
+          expected = {(c, i) for c in ("CAP-002", "CAP-003", "CAP-006") for i in (1, 77)}
+          assert len(pairs) == len(expected)
+          assert {(r["capsule_id"], r["offset"]) for r in pairs} == expected
+          for row in pairs:
+              assert row["base_ref"] == os.environ["REGISTER"]
+              assert row["containment_enforced"] and row["status"] == "MATCHES_BASELINE"
+              assert row["baseline_submission_sha256"] == row["candidate_submission_sha256"]
+              assert row["baseline_score"] == row["candidate_score"]
+              if row["capsule_id"] == "CAP-006":
+                  assert row["candidate_submission_sha256"] == epfl["submission_sha256"]
+          print("All four public evaluations contained. CAP-006 baseline 9897. Six same-base matches.")
+          PY

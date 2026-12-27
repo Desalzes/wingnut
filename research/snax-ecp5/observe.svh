@@ -23,6 +23,11 @@ always @(posedge clk_i) begin
             $fatal(1,"packer guard");
 `endif
         if (dut.store.running || dut.store.packing) begin
+            $fdisplay(events, "D %0d %0d %08h %b %b%b %b%b %016h %016h", frame, tick,
+                dut.device.status, dut.device.busy, dut.device.to_valid, dut.device.to_ready,
+                dut.device.from_valid, dut.device.from_ready,
+                dut.device.to_valid ? dut.device.to_tile : 64'd0,
+                dut.device.from_valid ? dut.device.from_tile : 64'd0);
             $fdisplay(events, "M %0d %0d %b%b %b%b %b%b %b%b %b%b %05h %05h %016h %016h",
                 frame, tick, dut.store.packing, dut.store.running,
                 dut.allow_w, dut.allow_r,

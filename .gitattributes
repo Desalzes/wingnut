@@ -5,6 +5,7 @@
 /tests/fixtures/**/capsules/*/capsule.json  text eol=lf
 /wingnut_bench/**/*.py            text eol=lf
 /results/*.json                   text eol=lf
+/LEADERBOARD.md                   text eol=lf
 /research/**                      text=auto eol=lf
 
 # Preserve binary inputs and the historical registry verbatim.

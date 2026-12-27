@@ -28,6 +28,6 @@ When reasoning across this project, treat the three tracks not as isolated silos
 
 ### 4. Routing by User Intent
 
-- **To spend compute/tokens optimizing an active benchmark**: Read `AGENTS.md` and the target `capsules/CAP-xxx/` directory, operating strictly within the zero-trust AST sandbox (`submission.py` only).
+- **To improve a capsule**, check [which challenges accept submissions](../CONTRIBUTING.md#a-capsule-pr-in-five-steps) first. A leaderboard entry alone does not open a challenge. Read [the agent guide](../AGENTS.md), the target directory and the [scorecard requirements](capsule-scorecard.md). Edit only that capsule's `submission.py`.
 - **To critique, falsify, or propose architectural hypotheses**: Read `docs/architecture-tracks.md`, `docs/shared-architecture.md`, and `docs/ai-research-methodology.md`, preserving `schemas/experiment-receipt-v1.schema.json` verification tiers and mandatory negative controls.
 - **To advise on grant strategy or research roadmap**: Read `docs/funding-strategy.md` and `docs/90-day-roadmap.md`.

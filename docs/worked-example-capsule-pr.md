@@ -11,9 +11,9 @@ Suppose you want to share more subexpressions between outputs. Check existing is
 Use a trusted checkout on Linux x86_64 or aarch64 with kernel isolation and Python 3.11 or newer. These commands assume `origin` is the project remote. Use the upstream remote for the base if you work from a fork. Stop on any command failure.
 
 ```bash
-git fetch origin main
-git switch -c feat/cap-003-yourhandle origin/main
-base=$(git rev-parse origin/main)
+git fetch origin refs/heads/main
+base=$(git rev-parse --verify 'FETCH_HEAD^{commit}')
+git switch -c feat/cap-003-yourhandle "$base"
 echo "$base"
 python3 -m wingnut_bench evaluate CAP-003
 ```
@@ -22,7 +22,7 @@ At `f1a46c8`, the public evaluation reported 41 LUT4s at depth 3 in `evaluation.
 
 ## 3. Read the paired results
 
-The gate compares each seeded submission with the same base on each published offset. Here is the baseline check. Use these instances for verification only. Do not tune to them.
+The gate compares CAP-003 and the other [listed capsules](capsule-scorecard.md#check-the-paired-rows) with the PR base on each published offset. Use these instances for verification only. Do not tune to them.
 
 ```bash
 python3 -m wingnut_bench.holdout_gate --base-ref "$base" --offsets 1 77

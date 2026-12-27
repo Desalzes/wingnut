@@ -23,9 +23,9 @@ RTL and synthesis work also needs Yosys, nextpnr and Verilator at pinned version
 
 CAP-001, CAP-002 and CAP-003 accept submissions. [CAP-006 (#65)](https://github.com/Desalzes/wingnut/issues/65) is closed to submissions until maintainers explicitly open it. A registered baseline or leaderboard entry alone does not open a challenge.
 
-Fetch the project's main branch with `git fetch origin main`. If `origin` points to your fork, use the project remote instead. Replace `<your-handle>` including the angle brackets before running the example.
+Fetch the project's main branch with `git fetch origin refs/heads/main`. If `origin` points to your fork, use the project remote instead. Stop on a fetch error. Before any other fetch, record the commit with `base=$(git rev-parse --verify 'FETCH_HEAD^{commit}')`. Replace `<your-handle>` including the angle brackets before running the example.
 
-1. Branch from main: `git switch -c feat/cap-003-<your-handle> origin/main`.
+1. Branch from the recorded commit with `git switch -c feat/cap-003-<your-handle> "$base"`.
 2. Edit **only** `capsules/CAP-xxx/submission.py`. Stdlib imports only, at most 250 non-blank, non-comment lines, deterministic, under 5 seconds.
 3. Score it: `python3 -m wingnut_bench evaluate CAP-xxx`. You need `"status": "VERIFIED_IMPROVEMENT"`, which means at least 2% better than `champion_score` in `capsule.json`.
 4. For CAP-002 and CAP-003, compare the final candidate with the PR base at offsets 1 and 77. The [paired check](docs/capsule-scorecard.md) must succeed and each offset must improve by at least 2%. CAP-001 uses algebraic verification and has no offset rows.
@@ -38,7 +38,7 @@ The required `deterministic-gate` job runs the following checks.
 - Rejects changes that mix submission paths with other files. Keep your PR to one target.
 - Runs the unit tests and negative controls, then verifies the experiment registry.
 - Re-scores registered capsules under containment with `evaluate --all --strict`.
-- Compares seeded capsules against the PR base on the same published offsets. Do not tune to these instances.
+- Compares the capsules in the [paired gate](docs/capsule-scorecard.md#check-the-paired-rows) against the PR base at offsets 1 and 77. Do not tune to these instances.
 
 If a step fails, check its log and the [workflow commands](.github/workflows/verify-capsules.yml). A first CI run from a new contributor may need maintainer approval.
 

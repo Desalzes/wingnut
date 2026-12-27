@@ -7,8 +7,8 @@ Run from a trusted repository root on Linux x86_64 or aarch64 with kernel isolat
 For a new PR targeting main, fetch the project's main branch. These examples assume `origin` points to Wingnut. If it points to your fork, use the project remote instead.
 
 ```bash
-git fetch origin main
-base=$(git rev-parse origin/main)
+git fetch origin refs/heads/main
+base=$(git rev-parse --verify 'FETCH_HEAD^{commit}')
 echo "$base"
 ```
 
@@ -16,7 +16,7 @@ To reproduce a specific CI run, use the full PR base SHA from that run and the c
 
 ## Check the final candidate
 
-Replace CAP-002 with the open capsule you changed. For CAP-001, omit the offset command and the two offset rows from your scorecard. CI still checks the other seeded capsules.
+Replace CAP-002 with the open capsule you changed. For CAP-001, omit the offset command and the two offset rows from your scorecard. CI still runs the paired gate for the other capsules.
 
 ```bash
 python3 -m wingnut_bench evaluate CAP-002
@@ -24,9 +24,23 @@ python3 -m wingnut_bench.holdout_gate --base-ref "$base" --offsets 1 77
 python3 -m unittest discover -s tests
 ```
 
-The paired command checks every seeded capsule. Require a zero exit status even if it prints favorable JSON rows. Unchanged submissions should report `MATCHES_BASELINE` on each offset. Copy only your target's rows.
+## Check the paired rows
 
-[CAP-006 (#65)](https://github.com/Desalzes/wingnut/issues/65) remains closed until maintainers explicitly open it. If the paired gate includes CAP-006, its base must already contain both the registered `capsule.json` and `submission.py`. Keep the frozen fixture checks intact. A successful replay is a baseline check only.
+The [paired gate](../wingnut_bench/holdout_gate.py) selects its own comparison list. At offsets 1 and 77, expect two rows per listed capsule. Require a zero exit status even if the command prints favorable rows.
+
+| CAP-006 stage in the checkout | Capsules compared with the PR base | Total rows |
+|---|---|---:|
+| Absent, fixture only or source staged | CAP-002, CAP-003 | 4 |
+| Registered for public evaluation, pairing pending | CAP-002, CAP-003 | 4 |
+| Included in the paired gate | CAP-002, CAP-003, CAP-006 | 6 |
+
+Registration makes CAP-006 visible to `evaluate --all`. A test comparing the greedy source to a fixture in the same checkout cannot establish a comparison against the PR base. Once pairing is enabled, stop if either CAP-006 row is missing.
+
+[CAP-006 (#65)](https://github.com/Desalzes/wingnut/issues/65) remains closed until maintainers explicitly open it. Its paired comparison requires a base containing both the registered `capsule.json` and `submission.py`. If the base uses capsule-local referees, check for its `referee.py` too. Keep the frozen fixture checks intact.
+
+## Fill in the scorecard
+
+Unchanged submissions should report `MATCHES_BASELINE` at each offset. Copy only your target's rows.
 
 | PR row | Reference | Required containment | Passing status for changed submission |
 |---|---|---|---|

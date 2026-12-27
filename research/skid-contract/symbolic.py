@@ -43,20 +43,23 @@ def require(ok, message):
 def verdict(log, rc, name):
     """A failed subprocess is insufficient evidence of an assertion failure."""
     statuses = re.findall(r"  Status: (\S+)", log)
-    if (rc, statuses) not in ((0, ["PASSED"]), (1, ["FAILED"])):
+    if ((rc, statuses) not in ((0, ["PASSED"]), (1, ["FAILED"]))
+            or not log.rstrip().endswith("  Status: " + statuses[0])):
         raise RuntimeError(f"{name}: incomplete or inconsistent tool result ({rc}, {statuses})")
+    # A replay with --check-witness succeeds *by* forcing a BMC failure.
+    expected_failure = name in ("canary", "named_replay", "replay")
+    require(log.count("  BMC failed!") == int(expected_failure), f"{name}: inconsistent BMC result")
+    require(log.count("  Checking witness constraints...") == int(name == "replay"),
+            f"{name}: inconsistent witness check")
     failures = re.findall(r"  Assert failed in (.*)", log)
     if name in ("canary", "named_replay"):
-        require(rc == 1 and failures == ["symbolic: ready_exact"] and "BMC failed!" in log,
+        require(rc == 1 and failures == ["symbolic: ready_exact"],
                 "expected exactly the ready_exact counterexample")
     else:
         require(rc == 0 and not failures, f"{name}: unexpected proof failure")
         if name == "induction":
             require("Temporal induction successful." in log, "missing induction result")
             return
-        if name == "replay":
-            require("Checking witness constraints..." in log and "BMC failed!" in log,
-                    "witness did not force a failure")
     count = DEPTH if name == "base" else 4
     for check in ("assumptions", "assertions"):
         steps = re.findall(rf"  Checking {check} in step (\d+)\.\.", log)

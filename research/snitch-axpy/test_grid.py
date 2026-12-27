@@ -6,11 +6,29 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from grid import cases, PHASES, reference, verify_vectors
+from grid import cases, check_model, PHASES, PROTOCOL, reference, verify_vectors
 from simulate import run
 
 
 class GridTests(unittest.TestCase):
+    def test_diagnostic_build_excluded_from_registered_grid(self):
+        with tempfile.TemporaryDirectory() as path:
+            folder = Path(path)
+            binary = folder / "model"
+            binary.write_bytes(b"test")
+            (folder / "tb_memory_axi.sv").write_bytes(b"overlay")
+            model = dict(depth=32, revision=PROTOCOL["source"],
+                         binary_sha256=hashlib.sha256(b"test").hexdigest(),
+                         overlay_sha256=hashlib.sha256(b"overlay").hexdigest())
+            record = folder / "model.json"
+            record.write_text(json.dumps(model))
+            self.assertEqual(check_model(binary, "matrix"), model["binary_sha256"])
+            with self.assertRaises(ValueError):
+                check_model(binary, "control")
+            record.write_text(json.dumps(dict(model, observer_sha256="diagnostic")))
+            with self.assertRaises(ValueError):
+                check_model(binary, "matrix")
+
     def test_registered_grid(self):
         groups = [list(cases(key)) for key in PHASES]
         self.assertEqual([len(group) for group in groups], [8, 8, 120])

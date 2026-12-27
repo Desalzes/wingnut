@@ -13,7 +13,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def build(source, out, depth, jobs):
+def build(source, out, depth, jobs, observer=None):
     protocol = json.loads(Path(__file__).with_name("protocol.json").read_text())
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=source, text=True).strip()
     if head != protocol["source"] or digest(source / "cfg/default.json") != protocol["config_sha256"]:
@@ -34,6 +34,12 @@ def build(source, out, depth, jobs):
     overlay = out / original.name
     generate(original, overlay, depth)
     paths[paths.index(str(original))] = str(overlay)
+    if observer is not None:
+        # Use a separate build for passive observation. Keep the recorded
+        # source beside the executable, independent of later working edits.
+        probe = out / "observe.sv"
+        probe.write_bytes(observer.read_bytes())
+        paths.append(str(probe))
     filelist = out / "verilator.f"
     filelist.write_text("\n".join(paths) + "\n")
 
@@ -55,6 +61,8 @@ def build(source, out, depth, jobs):
     record = {"depth": depth, "revision": head, "overlay_sha256": digest(overlay),
               "binary_sha256": digest(binary), "base_list_sha256": digest(source_list),
               "verilator": subprocess.check_output(["verilator", "--version"], text=True).strip()}
+    if observer is not None:
+        record["observer_sha256"] = digest(probe)
     (out / "model.json").write_text(json.dumps(record, indent=2) + "\n")
     print(record, flush=True)
 
@@ -65,5 +73,6 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--depth", type=int, choices=(1, 32), required=True)
     parser.add_argument("--jobs", type=int, choices=(1, 2), default=2)
+    parser.add_argument("--observer", type=Path, help="Add observe.sv to a separate diagnostic build")
     args = parser.parse_args()
-    build(args.source.resolve(), args.out.resolve(), args.depth, args.jobs)
+    build(args.source.resolve(), args.out.resolve(), args.depth, args.jobs, args.observer)

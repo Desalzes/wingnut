@@ -76,7 +76,7 @@ def check_model(binary, phase):
     digest = sha256(binary)
     if phase != "stock":
         manifest = json.loads((binary.parent / "model.json").read_text())
-        if (manifest["revision"] != PROTOCOL["source"]
+        if ("observer_sha256" in manifest or manifest["revision"] != PROTOCOL["source"]
                 or manifest["depth"] != next(cases(phase)).depth
                 or manifest["binary_sha256"] != digest
                 or manifest["overlay_sha256"] != sha256(binary.parent / "tb_memory_axi.sv")):

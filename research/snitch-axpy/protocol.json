@@ -1,0 +1,23 @@
+{
+  "experiment_id": "EXP-067",
+  "hypothesis_id": "H2.4",
+  "track": "track2_memory_ai",
+  "evidence_tier": "CYCLE_ACCURATE_RTL_SIM",
+  "title": "Full-job benefit of hardware streams and repetition on one Snitch cluster",
+  "baseline": "axpy_fma with the same data, tile size, buffering, RTL, bus service and reset",
+  "falsification_criterion": "At the primary point, 100 * streamed cycles must be at most 90 * baseline cycles in each independent replay. A valid miss falsifies H2.4. Incomplete, inconsistent or unverifiable evidence is inconclusive.",
+  "source": "8142c0f2da6b08dd60f2169d15fb4079a9f44a76",
+  "occamy_reference": "d5d0d8320bb633c36319e5477006d4c17cf0e448",
+  "config_sha256": "40323b21011798199565b441bec9848c47ccbdf594b3c8c795a063fae6d09cc1",
+  "n": 2560,
+  "hart_count": 9,
+  "tiles": [128, 256, 512],
+  "buffers": [1, 2],
+  "kernels": ["fma", "opt"],
+  "gap_latency": [[1, 1], [4, 1], [16, 1], [4, 8], [4, 32]],
+  "bridge_buffer_depth": 32,
+  "replays": 2,
+  "primary": {"tile": 512, "buffers": 2, "gap": 4, "latency": 1},
+  "stock_control": {"tile": 512, "gap": 1, "latency": 1, "bridge_buffer_depth": 1},
+  "deterministic_seed": 0
+}

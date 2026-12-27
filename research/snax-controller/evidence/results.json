@@ -1,0 +1,4131 @@
+{
+  "grade": {
+    "by_build": {
+      "01": {
+        "A": {
+          "max_MHz": 48.863914489746094,
+          "median_MHz": 48.47544860839844,
+          "min_MHz": 47.66671371459961,
+          "misses": [
+            {
+              "seed": 1,
+              "shortfall_MHz": 1.1360855102539062
+            },
+            {
+              "seed": 2,
+              "shortfall_MHz": 1.5245513916015625
+            },
+            {
+              "seed": 3,
+              "shortfall_MHz": 2.3332862854003906
+            },
+            {
+              "seed": 4,
+              "shortfall_MHz": 1.477508544921875
+            },
+            {
+              "seed": 5,
+              "shortfall_MHz": 1.9692611694335938
+            }
+          ]
+        },
+        "B": {
+          "max_MHz": 48.447261810302734,
+          "median_MHz": 45.1752815246582,
+          "min_MHz": 44.11116027832031,
+          "misses": [
+            {
+              "seed": 1,
+              "shortfall_MHz": 4.824718475341797
+            },
+            {
+              "seed": 2,
+              "shortfall_MHz": 3.7550888061523438
+            },
+            {
+              "seed": 3,
+              "shortfall_MHz": 1.5527381896972656
+            },
+            {
+              "seed": 4,
+              "shortfall_MHz": 5.642299652099609
+            },
+            {
+              "seed": 5,
+              "shortfall_MHz": 5.8888397216796875
+            }
+          ]
+        }
+      },
+      "02": {
+        "A": {
+          "max_MHz": 48.863914489746094,
+          "median_MHz": 48.47544860839844,
+          "min_MHz": 47.66671371459961,
+          "misses": [
+            {
+              "seed": 1,
+              "shortfall_MHz": 1.1360855102539062
+            },
+            {
+              "seed": 2,
+              "shortfall_MHz": 1.5245513916015625
+            },
+            {
+              "seed": 3,
+              "shortfall_MHz": 2.3332862854003906
+            },
+            {
+              "seed": 4,
+              "shortfall_MHz": 1.477508544921875
+            },
+            {
+              "seed": 5,
+              "shortfall_MHz": 1.9692611694335938
+            }
+          ]
+        },
+        "B": {
+          "max_MHz": 48.447261810302734,
+          "median_MHz": 45.1752815246582,
+          "min_MHz": 44.11116027832031,
+          "misses": [
+            {
+              "seed": 1,
+              "shortfall_MHz": 4.824718475341797
+            },
+            {
+              "seed": 2,
+              "shortfall_MHz": 3.7550888061523438
+            },
+            {
+              "seed": 3,
+              "shortfall_MHz": 1.5527381896972656
+            },
+            {
+              "seed": 4,
+              "shortfall_MHz": 5.642299652099609
+            },
+            {
+              "seed": 5,
+              "shortfall_MHz": 5.8888397216796875
+            }
+          ]
+        }
+      }
+    },
+    "misses": {
+      "A": 10,
+      "B": 10
+    },
+    "outcome": "INCONCLUSIVE"
+  },
+  "placement_delta": [
+    {
+      "comb_modes": {
+        "CCU2": 84,
+        "DPRAM": 0,
+        "LOGIC": 633,
+        "RAMW_BLOCK": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "CLKDIVF": 0,
+        "DCCA": 0,
+        "DCSC": 0,
+        "DDRDLL": 0,
+        "DLLDELD": 0,
+        "DP16KD": 0,
+        "DQSBUFM": 0,
+        "DTR": 0,
+        "ECLKBRIDGECS": 0,
+        "ECLKSYNCB": 0,
+        "EHXPLLL": 0,
+        "EXTREFB": 0,
+        "GND": 0,
+        "GSR": 0,
+        "IOLOGIC": 0,
+        "JTAGG": 0,
+        "MULT18X18D": 0,
+        "OSCG": 0,
+        "PCSCLKDIV": 0,
+        "SEDGA": 0,
+        "SIOLOGIC": 0,
+        "TRELLIS_COMB": 717,
+        "TRELLIS_ECLKBUF": 0,
+        "TRELLIS_FF": 533,
+        "TRELLIS_IO": 0,
+        "TRELLIS_RAMW": 0,
+        "USRMCLK": 0,
+        "VCC": 0
+      },
+      "seed": 1
+    },
+    {
+      "comb_modes": {
+        "CCU2": 84,
+        "DPRAM": 0,
+        "LOGIC": 633,
+        "RAMW_BLOCK": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "CLKDIVF": 0,
+        "DCCA": 0,
+        "DCSC": 0,
+        "DDRDLL": 0,
+        "DLLDELD": 0,
+        "DP16KD": 0,
+        "DQSBUFM": 0,
+        "DTR": 0,
+        "ECLKBRIDGECS": 0,
+        "ECLKSYNCB": 0,
+        "EHXPLLL": 0,
+        "EXTREFB": 0,
+        "GND": 0,
+        "GSR": 0,
+        "IOLOGIC": 0,
+        "JTAGG": 0,
+        "MULT18X18D": 0,
+        "OSCG": 0,
+        "PCSCLKDIV": 0,
+        "SEDGA": 0,
+        "SIOLOGIC": 0,
+        "TRELLIS_COMB": 717,
+        "TRELLIS_ECLKBUF": 0,
+        "TRELLIS_FF": 533,
+        "TRELLIS_IO": 0,
+        "TRELLIS_RAMW": 0,
+        "USRMCLK": 0,
+        "VCC": 0
+      },
+      "seed": 2
+    },
+    {
+      "comb_modes": {
+        "CCU2": 84,
+        "DPRAM": 0,
+        "LOGIC": 633,
+        "RAMW_BLOCK": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "CLKDIVF": 0,
+        "DCCA": 0,
+        "DCSC": 0,
+        "DDRDLL": 0,
+        "DLLDELD": 0,
+        "DP16KD": 0,
+        "DQSBUFM": 0,
+        "DTR": 0,
+        "ECLKBRIDGECS": 0,
+        "ECLKSYNCB": 0,
+        "EHXPLLL": 0,
+        "EXTREFB": 0,
+        "GND": 0,
+        "GSR": 0,
+        "IOLOGIC": 0,
+        "JTAGG": 0,
+        "MULT18X18D": 0,
+        "OSCG": 0,
+        "PCSCLKDIV": 0,
+        "SEDGA": 0,
+        "SIOLOGIC": 0,
+        "TRELLIS_COMB": 717,
+        "TRELLIS_ECLKBUF": 0,
+        "TRELLIS_FF": 533,
+        "TRELLIS_IO": 0,
+        "TRELLIS_RAMW": 0,
+        "USRMCLK": 0,
+        "VCC": 0
+      },
+      "seed": 3
+    },
+    {
+      "comb_modes": {
+        "CCU2": 84,
+        "DPRAM": 0,
+        "LOGIC": 633,
+        "RAMW_BLOCK": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "CLKDIVF": 0,
+        "DCCA": 0,
+        "DCSC": 0,
+        "DDRDLL": 0,
+        "DLLDELD": 0,
+        "DP16KD": 0,
+        "DQSBUFM": 0,
+        "DTR": 0,
+        "ECLKBRIDGECS": 0,
+        "ECLKSYNCB": 0,
+        "EHXPLLL": 0,
+        "EXTREFB": 0,
+        "GND": 0,
+        "GSR": 0,
+        "IOLOGIC": 0,
+        "JTAGG": 0,
+        "MULT18X18D": 0,
+        "OSCG": 0,
+        "PCSCLKDIV": 0,
+        "SEDGA": 0,
+        "SIOLOGIC": 0,
+        "TRELLIS_COMB": 717,
+        "TRELLIS_ECLKBUF": 0,
+        "TRELLIS_FF": 533,
+        "TRELLIS_IO": 0,
+        "TRELLIS_RAMW": 0,
+        "USRMCLK": 0,
+        "VCC": 0
+      },
+      "seed": 4
+    },
+    {
+      "comb_modes": {
+        "CCU2": 84,
+        "DPRAM": 0,
+        "LOGIC": 633,
+        "RAMW_BLOCK": 0
+      },
+      "packed": {
+        "ALU54B": 0,
+        "CLKDIVF": 0,
+        "DCCA": 0,
+        "DCSC": 0,
+        "DDRDLL": 0,
+        "DLLDELD": 0,
+        "DP16KD": 0,
+        "DQSBUFM": 0,
+        "DTR": 0,
+        "ECLKBRIDGECS": 0,
+        "ECLKSYNCB": 0,
+        "EHXPLLL": 0,
+        "EXTREFB": 0,
+        "GND": 0,
+        "GSR": 0,
+        "IOLOGIC": 0,
+        "JTAGG": 0,
+        "MULT18X18D": 0,
+        "OSCG": 0,
+        "PCSCLKDIV": 0,
+        "SEDGA": 0,
+        "SIOLOGIC": 0,
+        "TRELLIS_COMB": 717,
+        "TRELLIS_ECLKBUF": 0,
+        "TRELLIS_FF": 533,
+        "TRELLIS_IO": 0,
+        "TRELLIS_RAMW": 0,
+        "USRMCLK": 0,
+        "VCC": 0
+      },
+      "seed": 5
+    }
+  ],
+  "raw_delta": {
+    "ALU54B": 0,
+    "CCU2C": 32,
+    "DP16KD": 0,
+    "L6MUX21": -74,
+    "LUT4": 633,
+    "MULT18X18D": 0,
+    "PDPW16KD": 0,
+    "PFUMX": 66,
+    "TRELLIS_DPR16X4": 0,
+    "TRELLIS_FF": 533
+  },
+  "routes": {
+    "01": {
+      "A": [
+        {
+          "achieved_MHz": 48.863914489746094,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 942,
+            "DPRAM": 744,
+            "LOGIC": 2936,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "0bb35d4e86603fb6ef598bec9e890650a06542f7f5c51dbb1fd9acd56d331670",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 4994,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1446,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 20.465000085532665,
+            "from": {
+              "cell": "device.i_stream.i_snax_alu_streamer_top.reader_0.addressgen.outputBuffer.queues_0.ram_ext.Memory.0.0_DI_CCU2C_S1_B1_CCU2C_B1_A1_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q_2",
+              "loc": [
+                37,
+                5
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 7.363000027835369,
+            "routing_ns": 13.102000057697296,
+            "segments": 87,
+            "sha256": "d3f15af52fd808077ce7147bc3845f7fa4c7dc883a10de29ec9c91efca95ee0e",
+            "to": {
+              "cell": "store.mem.0.15",
+              "loc": [
+                4,
+                25
+              ],
+              "port": "ADA2"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "10311d91b743f37b0aceae975a0524db217548a9a2e52a2637aac0e0a9ebdf2f",
+          "route_sha256": "58c00d81339a576b74efb0f355f5bb1675227507d2cfac16e3fc591736212b33",
+          "seed": 1,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 4994
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1446
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        },
+        {
+          "achieved_MHz": 48.47544860839844,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 942,
+            "DPRAM": 744,
+            "LOGIC": 2936,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "40caa4686b73f31aef5f2bca4ad9925861b682e4890cc0924428a11bd170d099",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 4994,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1446,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 20.62900010496378,
+            "from": {
+              "cell": "device.i_stream.i_snax_alu_streamer_top.reader_0.addressgen.outputBuffer.queues_0.ram_ext.Memory.0.0_DI_CCU2C_S1_B1_CCU2C_B1_A1_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q_1",
+              "loc": [
+                33,
+                8
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 6.3730000630021095,
+            "routing_ns": 14.25600004196167,
+            "segments": 75,
+            "sha256": "6a4fe97d6faa2be7766763889dc3a40c793e1a64a8ed6247d47c33e865cf845c",
+            "to": {
+              "cell": "store.mem.0.2",
+              "loc": [
+                13,
+                37
+              ],
+              "port": "CEB"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "c97d62abc89be08424b24fa3ec542c76c9a067f7d7e2a3c42d128ba03d0aeacb",
+          "route_sha256": "784fe055c1d976b114321f26aaeff8d457e10e7dca1828e71f68d5a49cdec7f5",
+          "seed": 2,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 4994
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1446
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        },
+        {
+          "achieved_MHz": 47.66671371459961,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 942,
+            "DPRAM": 744,
+            "LOGIC": 2936,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "a05d74e83774118c083fc16362f2115f437308156e981997e666b62db4bdaeeb",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 4994,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1446,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 20.979000113904476,
+            "from": {
+              "cell": "device.i_stream.i_snax_alu_streamer_top.reader_0.addressgen.outputBuffer.queues_0.ram_ext.Memory.0.0_DI_CCU2C_S1_B1_CCU2C_B1_A1_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q_1",
+              "loc": [
+                34,
+                4
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 6.646000050008297,
+            "routing_ns": 14.33300006389618,
+            "segments": 71,
+            "sha256": "8b1a811a0c3ba5fe49bccd49fd20380c2d60d407a1b7703bc7e4b3e32aa9f11c",
+            "to": {
+              "cell": "store.mem.0.17",
+              "loc": [
+                4,
+                25
+              ],
+              "port": "ADA3"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "e382c3e5bea4d2bcbe637e1d6b27e532a1adbf58258a117461e714123d6dbc4e",
+          "route_sha256": "dcb6a0082a6a3686051667264af27ff6a93cb11e85d2ab30490f29a25c977e15",
+          "seed": 3,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 4994
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1446
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        },
+        {
+          "achieved_MHz": 48.522491455078125,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 942,
+            "DPRAM": 744,
+            "LOGIC": 2936,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "13d4752d1730fd08e4a60d7fbad988ac219542a7acb0787f41fcddd2dcaba731",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 4994,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1446,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 20.609000019729137,
+            "from": {
+              "cell": "device.i_stream.i_snax_alu_streamer_top.reader_0.addressgen.outputBuffer.queues_0.ram_ext.Memory.0.0_DI_CCU2C_S1_B1_CCU2C_B1_A1_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q_1",
+              "loc": [
+                38,
+                7
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 7.3600000366568565,
+            "routing_ns": 13.24899998307228,
+            "segments": 93,
+            "sha256": "f8b06c01c2c2ab241b0d84da0909b2b5e6613fd7c0a41f46dfe06bf62313facd",
+            "to": {
+              "cell": "store.mem.0.7",
+              "loc": [
+                17,
+                37
+              ],
+              "port": "ADA2"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "1cae75841d08e3b6476a7ed2925e02d11e8a5694fafaf5d46892e988b622b513",
+          "route_sha256": "0f0eda7cbb14ec247cfa9ad5438734c79985d18e71a9b5b710e799eea49c184f",
+          "seed": 4,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 4994
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1446
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        },
+        {
+          "achieved_MHz": 48.030738830566406,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 942,
+            "DPRAM": 744,
+            "LOGIC": 2936,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "b8930aebac718c2aeeed05d1b5c18603973532c26d3a29157f167684bf438917",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 4994,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1446,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 20.82000008970499,
+            "from": {
+              "cell": "device.i_stream.i_snax_alu_streamer_top.reader_0.addressgen.outputBuffer.queues_0.ram_ext.Memory.0.0_DI_CCU2C_S1_B1_CCU2C_B1_A1_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q_2",
+              "loc": [
+                46,
+                7
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 7.36300004273653,
+            "routing_ns": 13.45700004696846,
+            "segments": 89,
+            "sha256": "a27ad65dd9a01abfce354679facac8467782ce42d7666747235ba0cffbae66e2",
+            "to": {
+              "cell": "store.mem.0.3",
+              "loc": [
+                10,
+                25
+              ],
+              "port": "ADA3"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "ae4147126ff547e5d414495d8568c2172227806ba9e92924947adb537c7c8f53",
+          "route_sha256": "3a21f83bae58c814e8709d1411eab7f62e53d2abe93bbe0ce88f365e274834f0",
+          "seed": 5,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 4994
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1446
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        }
+      ],
+      "B": [
+        {
+          "achieved_MHz": 45.1752815246582,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 1026,
+            "DPRAM": 744,
+            "LOGIC": 3569,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "e014a48d3211186d134d267bcf9929625858b8cf99e6a72867cf15f1bf33e2b8",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 5711,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1979,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 22.13600005209446,
+            "from": {
+              "cell": "rst_ni_LUT4_C_D_LUT4_Z_D_TRELLIS_FF_CE_Q_LUT4_B_Z_LUT4_D_Z_PFUMX_Z_C0_L6MUX21_SD_Z_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q",
+              "loc": [
+                29,
+                8
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 5.988000050187111,
+            "routing_ns": 16.14800000190735,
+            "segments": 61,
+            "sha256": "88d277c5e5b4117de1d426a117c7dfb284452fe8298cef73670f85d2e96bd5cd",
+            "to": {
+              "cell": "store.mem.0.6",
+              "loc": [
+                28,
+                25
+              ],
+              "port": "ADA3"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "0ff14f210bc28b911e27a0030c9da81c6b5d5db16a1308cb32a025db0dd2e0e5",
+          "route_sha256": "a506e9077cab85a532b651918e3c9766d0ac3a344a216ab26e481915f58f0e8c",
+          "seed": 1,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 5711
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1979
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        },
+        {
+          "achieved_MHz": 46.244911193847656,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 1026,
+            "DPRAM": 744,
+            "LOGIC": 3569,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "0de1be21735048e62f49053145c85897305892568f8ebf6762ec50a54a4798fa",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 5711,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1979,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 21.62400008738041,
+            "from": {
+              "cell": "rst_ni_LUT4_C_D_LUT4_Z_D_TRELLIS_FF_CE_Q_LUT4_B_Z_LUT4_D_Z_PFUMX_Z_C0_L6MUX21_SD_Z_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q",
+              "loc": [
+                34,
+                11
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 6.373000040650368,
+            "routing_ns": 15.251000046730042,
+            "segments": 65,
+            "sha256": "6abc7effe80797dcd05984b2fdadc7b604c8e21b6540093d1d1d5c2d4a4ab88b",
+            "to": {
+              "cell": "store.mem.0.0",
+              "loc": [
+                39,
+                25
+              ],
+              "port": "ADA2"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "da7a7536d21becf7346eae4347b529094bac95e233be5ca83ae8a78979d86837",
+          "route_sha256": "efe10c78f9cad40e5ea48f4d2b94fb3c5dcbc19e8f442e58ae8edc3d9e87dc0a",
+          "seed": 2,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 5711
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1979
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        },
+        {
+          "achieved_MHz": 48.447261810302734,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 1026,
+            "DPRAM": 744,
+            "LOGIC": 3569,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "4cfab146b097da7668e05af9cca0ee19374eeee8a31f272bdaf0261d9e1c1325",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 5711,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1979,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 20.641000121831894,
+            "from": {
+              "cell": "rst_ni_LUT4_C_D_LUT4_Z_D_TRELLIS_FF_CE_Q_LUT4_B_Z_LUT4_D_Z_PFUMX_Z_C0_L6MUX21_SD_Z_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q",
+              "loc": [
+                29,
+                14
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 6.1680000722408295,
+            "routing_ns": 14.473000049591064,
+            "segments": 69,
+            "sha256": "e5f0c8e35da822c89f7238c618dfa03a6b9576c67e3555018648a05940f069db",
+            "to": {
+              "cell": "store.mem.0.9",
+              "loc": [
+                15,
+                37
+              ],
+              "port": "CEB"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "f70c364f8bfabe370729d32fa54be9675045fc8a852598214fb064c3efd7a1a5",
+          "route_sha256": "9195de6e37b86acc99d9dde0d380a8c4a1d421550b993920a0da5077707a01f0",
+          "seed": 3,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 5711
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1979
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        },
+        {
+          "achieved_MHz": 44.35770034790039,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 1026,
+            "DPRAM": 744,
+            "LOGIC": 3569,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "1975290320289c43704e90977e361a27ff4353027c67c2462af7d3f262f68cbe",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 5711,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1979,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 22.54400012642145,
+            "from": {
+              "cell": "rst_ni_LUT4_C_D_LUT4_Z_D_TRELLIS_FF_CE_Q_LUT4_B_Z_LUT4_D_Z_PFUMX_Z_C0_L6MUX21_SD_Z_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q_1",
+              "loc": [
+                22,
+                2
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 6.780000068247318,
+            "routing_ns": 15.764000058174133,
+            "segments": 77,
+            "sha256": "9fb06ab3970c0fc63cbf4cd60deaee5cca27ccc05a8add2ff9c3f6936ee8b6f5",
+            "to": {
+              "cell": "store.mem.0.17",
+              "loc": [
+                6,
+                37
+              ],
+              "port": "CEB"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "50c58976e53b976b77fd9602d12e867c8efe6540aa7582ab6e788737847cf018",
+          "route_sha256": "16eacedd3121ec84a52a02b72c16ea7d9b703786430408081edb135cad2d0c4a",
+          "seed": 4,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 5711
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1979
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        },
+        {
+          "achieved_MHz": 44.11116027832031,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 1026,
+            "DPRAM": 744,
+            "LOGIC": 3569,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "b33a85ae9cabcbd6c67cdd95faba1bef1097a1957f688dd11b5f05f9ed2f30b5",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 5711,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1979,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 22.670000165700912,
+            "from": {
+              "cell": "rst_ni_LUT4_C_D_LUT4_Z_D_TRELLIS_FF_CE_Q_LUT4_B_Z_LUT4_D_Z_PFUMX_Z_C0_L6MUX21_SD_Z_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q",
+              "loc": [
+                13,
+                2
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 6.378000050783157,
+            "routing_ns": 16.292000114917755,
+            "segments": 71,
+            "sha256": "fb5cb98716f7d1d3cbe241d4c4df69429e9fefc85d4cd60d373dbb67061d57ac",
+            "to": {
+              "cell": "store.mem.0.9",
+              "loc": [
+                6,
+                37
+              ],
+              "port": "ADA3"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "10f5bf3820ada3eac9a6f442d8477ca49369f55c8ef4a1bd1db1af95aef7d34e",
+          "route_sha256": "8ec4912ec37f61c2f0ba0be4dfa1814777b3ac36a3726ecdb94518a75c0aaccb",
+          "seed": 5,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 5711
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1979
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        }
+      ]
+    },
+    "02": {
+      "A": [
+        {
+          "achieved_MHz": 48.863914489746094,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 942,
+            "DPRAM": 744,
+            "LOGIC": 2936,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "0bb35d4e86603fb6ef598bec9e890650a06542f7f5c51dbb1fd9acd56d331670",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 4994,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1446,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 20.465000085532665,
+            "from": {
+              "cell": "device.i_stream.i_snax_alu_streamer_top.reader_0.addressgen.outputBuffer.queues_0.ram_ext.Memory.0.0_DI_CCU2C_S1_B1_CCU2C_B1_A1_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q_2",
+              "loc": [
+                37,
+                5
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 7.363000027835369,
+            "routing_ns": 13.102000057697296,
+            "segments": 87,
+            "sha256": "d3f15af52fd808077ce7147bc3845f7fa4c7dc883a10de29ec9c91efca95ee0e",
+            "to": {
+              "cell": "store.mem.0.15",
+              "loc": [
+                4,
+                25
+              ],
+              "port": "ADA2"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "10311d91b743f37b0aceae975a0524db217548a9a2e52a2637aac0e0a9ebdf2f",
+          "route_sha256": "58c00d81339a576b74efb0f355f5bb1675227507d2cfac16e3fc591736212b33",
+          "seed": 1,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 4994
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1446
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        },
+        {
+          "achieved_MHz": 48.47544860839844,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 942,
+            "DPRAM": 744,
+            "LOGIC": 2936,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "40caa4686b73f31aef5f2bca4ad9925861b682e4890cc0924428a11bd170d099",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 4994,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1446,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 20.62900010496378,
+            "from": {
+              "cell": "device.i_stream.i_snax_alu_streamer_top.reader_0.addressgen.outputBuffer.queues_0.ram_ext.Memory.0.0_DI_CCU2C_S1_B1_CCU2C_B1_A1_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q_1",
+              "loc": [
+                33,
+                8
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 6.3730000630021095,
+            "routing_ns": 14.25600004196167,
+            "segments": 75,
+            "sha256": "6a4fe97d6faa2be7766763889dc3a40c793e1a64a8ed6247d47c33e865cf845c",
+            "to": {
+              "cell": "store.mem.0.2",
+              "loc": [
+                13,
+                37
+              ],
+              "port": "CEB"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "c97d62abc89be08424b24fa3ec542c76c9a067f7d7e2a3c42d128ba03d0aeacb",
+          "route_sha256": "784fe055c1d976b114321f26aaeff8d457e10e7dca1828e71f68d5a49cdec7f5",
+          "seed": 2,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 4994
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1446
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        },
+        {
+          "achieved_MHz": 47.66671371459961,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 942,
+            "DPRAM": 744,
+            "LOGIC": 2936,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "a05d74e83774118c083fc16362f2115f437308156e981997e666b62db4bdaeeb",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 4994,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1446,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 20.979000113904476,
+            "from": {
+              "cell": "device.i_stream.i_snax_alu_streamer_top.reader_0.addressgen.outputBuffer.queues_0.ram_ext.Memory.0.0_DI_CCU2C_S1_B1_CCU2C_B1_A1_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q_1",
+              "loc": [
+                34,
+                4
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 6.646000050008297,
+            "routing_ns": 14.33300006389618,
+            "segments": 71,
+            "sha256": "8b1a811a0c3ba5fe49bccd49fd20380c2d60d407a1b7703bc7e4b3e32aa9f11c",
+            "to": {
+              "cell": "store.mem.0.17",
+              "loc": [
+                4,
+                25
+              ],
+              "port": "ADA3"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "e382c3e5bea4d2bcbe637e1d6b27e532a1adbf58258a117461e714123d6dbc4e",
+          "route_sha256": "dcb6a0082a6a3686051667264af27ff6a93cb11e85d2ab30490f29a25c977e15",
+          "seed": 3,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 4994
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1446
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        },
+        {
+          "achieved_MHz": 48.522491455078125,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 942,
+            "DPRAM": 744,
+            "LOGIC": 2936,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "13d4752d1730fd08e4a60d7fbad988ac219542a7acb0787f41fcddd2dcaba731",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 4994,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1446,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 20.609000019729137,
+            "from": {
+              "cell": "device.i_stream.i_snax_alu_streamer_top.reader_0.addressgen.outputBuffer.queues_0.ram_ext.Memory.0.0_DI_CCU2C_S1_B1_CCU2C_B1_A1_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q_1",
+              "loc": [
+                38,
+                7
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 7.3600000366568565,
+            "routing_ns": 13.24899998307228,
+            "segments": 93,
+            "sha256": "f8b06c01c2c2ab241b0d84da0909b2b5e6613fd7c0a41f46dfe06bf62313facd",
+            "to": {
+              "cell": "store.mem.0.7",
+              "loc": [
+                17,
+                37
+              ],
+              "port": "ADA2"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "1cae75841d08e3b6476a7ed2925e02d11e8a5694fafaf5d46892e988b622b513",
+          "route_sha256": "0f0eda7cbb14ec247cfa9ad5438734c79985d18e71a9b5b710e799eea49c184f",
+          "seed": 4,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 4994
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1446
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        },
+        {
+          "achieved_MHz": 48.030738830566406,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 942,
+            "DPRAM": 744,
+            "LOGIC": 2936,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "b8930aebac718c2aeeed05d1b5c18603973532c26d3a29157f167684bf438917",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 4994,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1446,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 20.82000008970499,
+            "from": {
+              "cell": "device.i_stream.i_snax_alu_streamer_top.reader_0.addressgen.outputBuffer.queues_0.ram_ext.Memory.0.0_DI_CCU2C_S1_B1_CCU2C_B1_A1_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q_2",
+              "loc": [
+                46,
+                7
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 7.36300004273653,
+            "routing_ns": 13.45700004696846,
+            "segments": 89,
+            "sha256": "a27ad65dd9a01abfce354679facac8467782ce42d7666747235ba0cffbae66e2",
+            "to": {
+              "cell": "store.mem.0.3",
+              "loc": [
+                10,
+                25
+              ],
+              "port": "ADA3"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "ae4147126ff547e5d414495d8568c2172227806ba9e92924947adb537c7c8f53",
+          "route_sha256": "3a21f83bae58c814e8709d1411eab7f62e53d2abe93bbe0ce88f365e274834f0",
+          "seed": 5,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 4994
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1446
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        }
+      ],
+      "B": [
+        {
+          "achieved_MHz": 45.1752815246582,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 1026,
+            "DPRAM": 744,
+            "LOGIC": 3569,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "e014a48d3211186d134d267bcf9929625858b8cf99e6a72867cf15f1bf33e2b8",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 5711,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1979,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 22.13600005209446,
+            "from": {
+              "cell": "rst_ni_LUT4_C_D_LUT4_Z_D_TRELLIS_FF_CE_Q_LUT4_B_Z_LUT4_D_Z_PFUMX_Z_C0_L6MUX21_SD_Z_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q",
+              "loc": [
+                29,
+                8
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 5.988000050187111,
+            "routing_ns": 16.14800000190735,
+            "segments": 61,
+            "sha256": "88d277c5e5b4117de1d426a117c7dfb284452fe8298cef73670f85d2e96bd5cd",
+            "to": {
+              "cell": "store.mem.0.6",
+              "loc": [
+                28,
+                25
+              ],
+              "port": "ADA3"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "0ff14f210bc28b911e27a0030c9da81c6b5d5db16a1308cb32a025db0dd2e0e5",
+          "route_sha256": "a506e9077cab85a532b651918e3c9766d0ac3a344a216ab26e481915f58f0e8c",
+          "seed": 1,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 5711
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1979
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        },
+        {
+          "achieved_MHz": 46.244911193847656,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 1026,
+            "DPRAM": 744,
+            "LOGIC": 3569,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "0de1be21735048e62f49053145c85897305892568f8ebf6762ec50a54a4798fa",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 5711,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1979,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 21.62400008738041,
+            "from": {
+              "cell": "rst_ni_LUT4_C_D_LUT4_Z_D_TRELLIS_FF_CE_Q_LUT4_B_Z_LUT4_D_Z_PFUMX_Z_C0_L6MUX21_SD_Z_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q",
+              "loc": [
+                34,
+                11
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 6.373000040650368,
+            "routing_ns": 15.251000046730042,
+            "segments": 65,
+            "sha256": "6abc7effe80797dcd05984b2fdadc7b604c8e21b6540093d1d1d5c2d4a4ab88b",
+            "to": {
+              "cell": "store.mem.0.0",
+              "loc": [
+                39,
+                25
+              ],
+              "port": "ADA2"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "da7a7536d21becf7346eae4347b529094bac95e233be5ca83ae8a78979d86837",
+          "route_sha256": "efe10c78f9cad40e5ea48f4d2b94fb3c5dcbc19e8f442e58ae8edc3d9e87dc0a",
+          "seed": 2,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 5711
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1979
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        },
+        {
+          "achieved_MHz": 48.447261810302734,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 1026,
+            "DPRAM": 744,
+            "LOGIC": 3569,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "4cfab146b097da7668e05af9cca0ee19374eeee8a31f272bdaf0261d9e1c1325",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 5711,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1979,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 20.641000121831894,
+            "from": {
+              "cell": "rst_ni_LUT4_C_D_LUT4_Z_D_TRELLIS_FF_CE_Q_LUT4_B_Z_LUT4_D_Z_PFUMX_Z_C0_L6MUX21_SD_Z_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q",
+              "loc": [
+                29,
+                14
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 6.1680000722408295,
+            "routing_ns": 14.473000049591064,
+            "segments": 69,
+            "sha256": "e5f0c8e35da822c89f7238c618dfa03a6b9576c67e3555018648a05940f069db",
+            "to": {
+              "cell": "store.mem.0.9",
+              "loc": [
+                15,
+                37
+              ],
+              "port": "CEB"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "f70c364f8bfabe370729d32fa54be9675045fc8a852598214fb064c3efd7a1a5",
+          "route_sha256": "9195de6e37b86acc99d9dde0d380a8c4a1d421550b993920a0da5077707a01f0",
+          "seed": 3,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 5711
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1979
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        },
+        {
+          "achieved_MHz": 44.35770034790039,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 1026,
+            "DPRAM": 744,
+            "LOGIC": 3569,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "1975290320289c43704e90977e361a27ff4353027c67c2462af7d3f262f68cbe",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 5711,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1979,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 22.54400012642145,
+            "from": {
+              "cell": "rst_ni_LUT4_C_D_LUT4_Z_D_TRELLIS_FF_CE_Q_LUT4_B_Z_LUT4_D_Z_PFUMX_Z_C0_L6MUX21_SD_Z_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q_1",
+              "loc": [
+                22,
+                2
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 6.780000068247318,
+            "routing_ns": 15.764000058174133,
+            "segments": 77,
+            "sha256": "9fb06ab3970c0fc63cbf4cd60deaee5cca27ccc05a8add2ff9c3f6936ee8b6f5",
+            "to": {
+              "cell": "store.mem.0.17",
+              "loc": [
+                6,
+                37
+              ],
+              "port": "CEB"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "50c58976e53b976b77fd9602d12e867c8efe6540aa7582ab6e788737847cf018",
+          "route_sha256": "16eacedd3121ec84a52a02b72c16ea7d9b703786430408081edb135cad2d0c4a",
+          "seed": 4,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 5711
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1979
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        },
+        {
+          "achieved_MHz": 44.11116027832031,
+          "clock": "$glbnet$clk_i$TRELLIS_IO_IN",
+          "comb_modes": {
+            "CCU2": 1026,
+            "DPRAM": 744,
+            "LOGIC": 3569,
+            "RAMW_BLOCK": 372
+          },
+          "config_sha256": "b33a85ae9cabcbd6c67cdd95faba1bef1097a1957f688dd11b5f05f9ed2f30b5",
+          "counts": {
+            "ALU54B": 0,
+            "CLKDIVF": 0,
+            "DCCA": 1,
+            "DCSC": 0,
+            "DDRDLL": 0,
+            "DLLDELD": 0,
+            "DP16KD": 18,
+            "DQSBUFM": 0,
+            "DTR": 0,
+            "ECLKBRIDGECS": 0,
+            "ECLKSYNCB": 0,
+            "EHXPLLL": 0,
+            "EXTREFB": 0,
+            "GND": 1,
+            "GSR": 0,
+            "IOLOGIC": 0,
+            "JTAGG": 0,
+            "MULT18X18D": 0,
+            "OSCG": 0,
+            "PCSCLKDIV": 0,
+            "SEDGA": 0,
+            "SIOLOGIC": 0,
+            "TRELLIS_COMB": 5711,
+            "TRELLIS_ECLKBUF": 0,
+            "TRELLIS_FF": 1979,
+            "TRELLIS_IO": 137,
+            "TRELLIS_RAMW": 186,
+            "USRMCLK": 0,
+            "VCC": 1
+          },
+          "critical_path": {
+            "delay_ns": 22.670000165700912,
+            "from": {
+              "cell": "rst_ni_LUT4_C_D_LUT4_Z_D_TRELLIS_FF_CE_Q_LUT4_B_Z_LUT4_D_Z_PFUMX_Z_C0_L6MUX21_SD_Z_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_B_Z_TRELLIS_FF_Q",
+              "loc": [
+                13,
+                2
+              ],
+              "port": "Q"
+            },
+            "logic_ns": 6.378000050783157,
+            "routing_ns": 16.292000114917755,
+            "segments": 71,
+            "sha256": "fb5cb98716f7d1d3cbe241d4c4df69429e9fefc85d4cd60d373dbb67061d57ac",
+            "to": {
+              "cell": "store.mem.0.9",
+              "loc": [
+                6,
+                37
+              ],
+              "port": "ADA3"
+            }
+          },
+          "pads_sha256": "7ff42a1434c9ac5172699113b56dcf93d2d009b8b3c447ee46c6fbfdd712f75e",
+          "pass": false,
+          "paths_sha256": "10f5bf3820ada3eac9a6f442d8477ca49369f55c8ef4a1bd1db1af95aef7d34e",
+          "route_sha256": "8ec4912ec37f61c2f0ba0be4dfa1814777b3ac36a3726ecdb94518a75c0aaccb",
+          "seed": 5,
+          "target_MHz": 50,
+          "utilization": {
+            "ALU54B": {
+              "available": 14,
+              "used": 0
+            },
+            "CLKDIVF": {
+              "available": 4,
+              "used": 0
+            },
+            "DCCA": {
+              "available": 56,
+              "used": 1
+            },
+            "DCSC": {
+              "available": 2,
+              "used": 0
+            },
+            "DDRDLL": {
+              "available": 4,
+              "used": 0
+            },
+            "DLLDELD": {
+              "available": 8,
+              "used": 0
+            },
+            "DP16KD": {
+              "available": 56,
+              "used": 18
+            },
+            "DQSBUFM": {
+              "available": 8,
+              "used": 0
+            },
+            "DTR": {
+              "available": 1,
+              "used": 0
+            },
+            "ECLKBRIDGECS": {
+              "available": 2,
+              "used": 0
+            },
+            "ECLKSYNCB": {
+              "available": 10,
+              "used": 0
+            },
+            "EHXPLLL": {
+              "available": 2,
+              "used": 0
+            },
+            "EXTREFB": {
+              "available": 1,
+              "used": 0
+            },
+            "GND": {
+              "available": 1,
+              "used": 1
+            },
+            "GSR": {
+              "available": 1,
+              "used": 0
+            },
+            "IOLOGIC": {
+              "available": 128,
+              "used": 0
+            },
+            "JTAGG": {
+              "available": 1,
+              "used": 0
+            },
+            "MULT18X18D": {
+              "available": 28,
+              "used": 0
+            },
+            "OSCG": {
+              "available": 1,
+              "used": 0
+            },
+            "PCSCLKDIV": {
+              "available": 2,
+              "used": 0
+            },
+            "SEDGA": {
+              "available": 1,
+              "used": 0
+            },
+            "SIOLOGIC": {
+              "available": 69,
+              "used": 0
+            },
+            "TRELLIS_COMB": {
+              "available": 24288,
+              "used": 5711
+            },
+            "TRELLIS_ECLKBUF": {
+              "available": 8,
+              "used": 0
+            },
+            "TRELLIS_FF": {
+              "available": 24288,
+              "used": 1979
+            },
+            "TRELLIS_IO": {
+              "available": 197,
+              "used": 137
+            },
+            "TRELLIS_RAMW": {
+              "available": 3036,
+              "used": 186
+            },
+            "USRMCLK": {
+              "available": 1,
+              "used": 0
+            },
+            "VCC": {
+              "available": 1,
+              "used": 1
+            }
+          }
+        }
+      ]
+    }
+  }
+}

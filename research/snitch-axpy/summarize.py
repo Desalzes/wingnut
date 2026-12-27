@@ -48,7 +48,13 @@ def normalized(case, row):
             or not 0 < values["min_compute"] <= values["max_compute"] <= values["cycles"]
             or not 0 < values["dma_in"] + values["dma_out"] <= values["cycles"]):
         raise ValueError("Invalid timing")
+    # Even with no startup or interference there must be an argument read,
+    # 960 distinct vector grants, and a response before the stop marker.
+    if values["cycles"] < (24*n // 64) * case.gap + case.latency + 1:
+        raise ValueError("Job shorter than its required transfers")
     if not stock and (values["vector_bytes"] != 24*n or values["vector_wait"] > values["wide_wait"]
+                      or values["vector_wait"] > (24*n // 64) * (case.gap - 1)
+                      or values["cycles"] <= (24*n // 64 + (values["job_other_bytes"] - 1)//64) * case.gap
                       or not 64 + values["job_text_reads"] <= values["job_other_bytes"] <= values["other_bytes"]
                       or not values["job_text_reads"] <= values["text_reads"] <= values["other_bytes"] - 64):
         raise ValueError("Invalid port accounting")

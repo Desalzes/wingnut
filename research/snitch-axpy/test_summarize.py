@@ -16,6 +16,8 @@ def fixture():
     for phase in PHASES:
         for c in cases(phase):
             cycles = 9000 if c.kernel == "opt" else 10000
+            if c.gap == 16:
+                cycles += 10000
             row = dict.fromkeys(COUNTS, 0)
             row.update(name=c.name, model=digest(c.phase), elf=digest(c.variant),
                        traces=digest(c.variant), wide="" if phase == "stock" else digest("wide"),
@@ -53,6 +55,14 @@ class SummaryTests(unittest.TestCase):
         for changed in (rows[1:], rows[:-1] + [rows[0]], rows + [rows[0]]):
             with self.assertRaisesRegex(ValueError, "observation"):
                 summarize(changed)
+
+    def test_impossible_bus_timing(self):
+        rows = fixture()
+        for row in rows:
+            if row["name"].startswith("g16-l1-t128-opt-b1-"):
+                row.update(cycles=15361, stop_ps=15363000)
+        with self.assertRaisesRegex(ValueError, "required transfers"):
+            summarize(rows)
 
     def test_corruption(self):
         rows = fixture()

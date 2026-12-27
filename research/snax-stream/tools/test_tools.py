@@ -3,6 +3,7 @@
 import hashlib
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -75,6 +76,29 @@ class Pins(unittest.TestCase):
 
 
 class Smoke(unittest.TestCase):
+    def test_build_inventory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lab = Path(tmp)
+            root = lab / "snax_cluster"
+            names = ["target/snitch_cluster/" + suffix for suffix in (
+                "bin/snitch_cluster.vlt", "work-vlt/files", "sw/apps/snax-alu/data/data.h",
+                "sw/apps/snax-alu/build/snax-alu.elf")]
+            for name in names:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(name)
+            cmd = [sys.executable, "-IB", verify.KIT / "smoke.py", "--build-id", lab]
+            computed = subprocess.check_output(cmd)
+            self.assertEqual(computed, subprocess.check_output(["sha256sum", *names], cwd=root))
+            lines = computed.splitlines(keepends=True)
+            for altered in (lines[:-1], lines[::-1], lines + lines[:1], lines[:-1] + [lines[-1][:12]]):
+                manifest = lab / "built.sha256"
+                manifest.write_bytes(b"".join(altered))
+                result = subprocess.run(["cmp", "-s", "-", manifest], input=computed)
+                self.assertEqual(result.returncode, 1)
+            (root / names[-1]).write_text("different ELF")
+            self.assertNotEqual(computed, subprocess.check_output(cmd))
+
     def test_addition(self):
         header = "uint64_t MODE = 0; uint64_t DATA_LEN = 100; uint64_t LOOP_ITER = 25;"
         for name, num in (("A", 1), ("B", 3), ("OUT", 4)):
@@ -101,21 +125,14 @@ class Smoke(unittest.TestCase):
             log = valid["sim.txt"]
             for name, text in [("status", "137\n"), ("wrapper.txt", "All tests passed!\n"),
                                ("sim.txt", log * 2), ("sim.txt", log.replace(": 0", ": 1")),
-                               ("sim.txt", log + "%Error: example\n"), ("sim.txt", log[:-1])]:
+                               ("sim.txt", log + "%Error: example\n"), ("sim.txt", log[:-1]),
+                               ("sim.txt", log + "Simulation interrupted\n"),
+                               ("sim.txt", log + "Timed out\n"), ("sim.txt", log + "SIGTERM\n"),
+                               ("sim.txt", log + "Received signal 15\n")]:
                 (run / name).write_text(text)
                 with self.assertRaises(ValueError):
                     smoke.report(run, "model", "elf")
                 (run / name).write_text(valid[name])
-
-    def test_exit_after_printf(self):
-        def store(value):
-            return ("0 DASM(00002023) {'is_store': 0x1, 'source': 0x0, 'stall': 0x0, "
-                    "'exception': 0x0, 'alu_result': 0x3000, 'gpr_rdata_1': " + hex(value) + "}\n")
-        smoke.exit_store([store(8), store(1)], 0x3000)
-        for trace in [[], [store(8)], [store(1)] * 2, [store(3)], [store(1).rstrip()],
-                      [store(1).replace("'stall': 0x0", "'stall': 0x1")]]:
-            with self.assertRaises(ValueError):
-                smoke.exit_store(trace, 0x3000)
 
 
 if __name__ == "__main__":

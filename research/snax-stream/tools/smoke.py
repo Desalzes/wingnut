@@ -4,7 +4,11 @@ import argparse
 import hashlib
 from pathlib import Path
 import re
-import subprocess
+import sys
+
+# -I omits the script directory. Import only the sibling reader.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import linked
 
 
 def require(ok, message):
@@ -25,6 +29,7 @@ def vectors(text):
     a, b, out = values
     require(all(0 <= x < 100 for x in a + b), "out-of-range inputs")
     require(out == [x + y for x, y in zip(a, b, strict=True)], "incorrect golden sums")
+    return dict(A=a, B=b, OUT=out, MODE=[0], DATA_LEN=[100], LOOP_ITER=[25])
 
 
 def report(run, model, elf):
@@ -36,7 +41,9 @@ def report(run, model, elf):
     log = (run / "sim.txt").read_text()
     require(log.endswith("\n"), "truncated simulator output")
     fatal = r"\[FAILURE\]|%Error|%Fatal|Assertion failed|^Error:|^Fatal:|Traceback |Segmentation fault"
-    require(not re.search(fatal, log, re.I | re.M), "simulator error")
+    fatal += r"|\b(?:timeout|timed out|interrupt(?:ed|ion)?|killed|aborted|terminated)\b"
+    fatal += r"|\b(?:SIGINT|SIGTERM|SIGKILL|SIGABRT|signal\s+\d+)\b"
+    require(not re.search(fatal, log, re.I | re.M), "simulator error or interruption")
     lines = [s.strip() for s in log.splitlines()
              if s.strip().startswith(("Accelerator", "Number of errors"))]
     require(len(lines) == 3 and lines[0] == "Accelerator Done!" and
@@ -45,49 +52,35 @@ def report(run, model, elf):
     require(counter and 25 <= int(counter[1]) < 2**31, "unexpected ALU counter")
 
 
-def exit_store(lines, address):
-    """The last retired tohost store must report success, even if the wrapper exited 0."""
-    require(address > 0 and address % 4 == 0, "invalid tohost address")
-    writes = []
-    for line in lines:
-        require(line.endswith("\n"), "truncated hart trace")
-        if "'is_store': 0x1," not in line:
-            continue
-        pairs = re.findall(r"'([a-z0-9_]+)': (0x[0-9a-f]+)", line)
-        row = {k: int(v, 16) for k, v in pairs}
-        require(len(row) == len(pairs), "duplicate trace fields")
-        if row["source"] or row["stall"] or row["exception"] or row["alu_result"] != address:
-            continue
-        insn = re.search(r" DASM\(([0-9a-f]+)\)", line)
-        require(insn and int(insn[1], 16) & 0x707f == 0x2023, "unexpected tohost access")
-        writes.append(row["gpr_rdata_1"])
-    require(writes and writes[-1] == 1 and all(x % 2 == 0 for x in writes[:-1]),
-            "missing, duplicate or nonzero exit")
+def inventory(root, paths):
+    for path in paths:
+        with path.open("rb") as stream:
+            print(hashlib.file_digest(stream, "sha256").hexdigest(), "  ", path.relative_to(root), sep="")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("lab", type=Path)
-    lab = parser.parse_args().lab.resolve(strict=True)
+    parser.add_argument("--build-id", action="store_true", help="print the exact pre-run build inventory")
+    args = parser.parse_args()
+    lab = args.lab.resolve(strict=True)
     target = lab / "snax_cluster/target/snitch_cluster"
     model = target / "bin/snitch_cluster.vlt"
     app = target / "sw/apps/snax-alu"
     elf = app / "build/snax-alu.elf"
     header = app / "data/data.h"
+    if args.build_id:
+        inventory(lab / "snax_cluster", [model, target / "work-vlt/files", header, elf])
+        return
     run = lab / "run"
     report(run, model, elf)
-    vectors(header.read_text())
+    inputs = vectors(header.read_text())
     harts = [run / f"logs/trace_chip_00_hart_{i:05d}.dasm" for i in range(2)]
     require(sorted((run / "logs").glob("trace_chip*_hart*.dasm")) == harts and
             all(p.stat().st_size for p in harts), "unexpected hart traces")
-    symbols = subprocess.check_output(["readelf", "-Ws", elf], text=True)
-    address, = [int(row.split()[1], 16) for row in symbols.splitlines()
-                if row.endswith(" tohost") and " UND " not in row]
-    with harts[0].open() as stream:
-        exit_store(stream, address)
-    for path in [model, elf, header, run / "sim.txt", run / "wrapper.txt", *harts]:
-        with path.open("rb") as stream:
-            print(hashlib.file_digest(stream, "sha256").hexdigest(), " ", path.relative_to(lab), sep="")
+    linked.check(elf, inputs, harts)
+    inventory(lab, [model, elf, header, run / "sim.txt", run / "wrapper.txt", *harts,
+                    run / "status", run / "logs/.rtlbinary"])
 
 
 if __name__ == "__main__":

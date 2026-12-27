@@ -2,7 +2,7 @@
 
 One local **CYCLE_ACCURATE_RTL_SIM** smoke run completed the upstream integer addition test with zero mismatches across 100 elements. This establishes that the stock software, streamer, ALU and testbench worked together on that input. It says nothing about low-bit arithmetic, throughput, energy or silicon.
 
-The [upstream generic LLVM recipe](https://github.com/KULeuven-MICAS/snax_cluster/blob/b999090b9bb819d22ccf757f63f0383040392205/.github/workflows/ci.yml#L132-L234) builds several software targets. This guide restricts the run to the [one ALU test](https://github.com/KULeuven-MICAS/snax_cluster/blob/b999090b9bb819d22ccf757f63f0383040392205/target/snitch_cluster/sw/snax-alu-run.yaml). The kit packages commands from that successful manual run. Its standalone checks were tested offline. A fresh end-to-end invocation of the packaged script remains unverified.
+The [upstream generic LLVM recipe](https://github.com/KULeuven-MICAS/snax_cluster/blob/b999090b9bb819d22ccf757f63f0383040392205/.github/workflows/ci.yml#L132-L234) builds several software targets. This guide restricts the run to the [one ALU test](https://github.com/KULeuven-MICAS/snax_cluster/blob/b999090b9bb819d22ccf757f63f0383040392205/target/snitch_cluster/sw/snax-alu-run.yaml). The kit packages commands from that successful manual run. The standalone reader was checked against the archived run and synthetic failures. A fresh end-to-end invocation of the packaged script remains unverified.
 
 ## Fresh native build
 
@@ -18,6 +18,7 @@ printf 'Keep this lab for inspection: %s\n' "$LAB"
 bash -n "$KIT/stock.sh"
 env -i PATH=/usr/bin:/bin nice -n 17 timeout -k 12s 30m bash "$KIT/stock.sh" prepare "$LAB"
 python3 -I "$KIT/verify.py" rtl "$LAB"
+python3 -IB "$KIT/smoke.py" --build-id "$LAB" | cmp - "$LAB/built.sha256"
 ```
 
 The prepare step requires a nonexistent lab. It creates private home, temporary, cache and tool directories, then checks out [SNAX b999090](https://github.com/KULeuven-MICAS/snax_cluster/tree/b999090b9bb819d22ccf757f63f0383040392205) and its three exact gitlinks. It installs [Pixi 0.87.0](https://github.com/prefix-dev/pixi/releases/tag/v0.87.0) locally after checking the release archive. It uses `install --no-config --locked` and `run --no-config --frozen`. It copies the [resolved Bender lock](tools/Bender.lock) before checkout. Keep this file intact because upstream includes floating references. The upstream AXI override selects 0.39.1.
@@ -31,12 +32,17 @@ Use the same shell and lab. This step refuses an existing run directory. It invo
 ```bash
 env -i PATH=/usr/bin:/bin nice -n 17 timeout -k 12s 5m bash "$KIT/stock.sh" smoke "$LAB"
 cat "$LAB/run/wrapper.txt" "$LAB/run/sim.txt"
-python3 -I "$KIT/smoke.py" "$LAB" | cmp - "$LAB/smoke.sha256"
+python3 -IB "$KIT/smoke.py" --build-id "$LAB" | cmp - "$LAB/built.sha256"
+python3 -IB "$KIT/smoke.py" "$LAB" | cmp - "$LAB/smoke.sha256"
 ```
+
+The launcher compares all four entries of `built.sha256` before and after the run, covering the model, RTL file list, generated header and ELF. The nine entries of `smoke.sha256` cover the model, ELF, header, simulator and wrapper output, two hart traces, command status and recorded ELF path. Compare complete inventories in their original order to catch missing, duplicate or partial records.
 
 The [generator](https://github.com/KULeuven-MICAS/snax_cluster/blob/b999090b9bb819d22ccf757f63f0383040392205/target/snitch_cluster/sw/apps/snax-alu/data/datagen.py) draws unseeded inputs. Preserve `snax_cluster/target/snitch_cluster/sw/apps/snax-alu/{data/data.h,build/snax-alu.elf}`. Rebuilding can change their hashes. The original header SHA256 was `05dc71c84c4dde90330921909ce6277392c03794e0b6bbbcdf29694cdc0f4658` and the ELF SHA256 was `e064c1533b621328c5beb31c032e8b9b24fb7c1b28b7a470e41696865c2fae80`. These identify one observation only.
 
-The [firmware](https://github.com/KULeuven-MICAS/snax_cluster/blob/b999090b9bb819d22ccf757f63f0383040392205/target/snitch_cluster/sw/apps/snax-alu/src/snax-alu.c) loads both arrays, waits, synchronizes, programs the accelerator and checks local outputs. The [smoke reader](tools/smoke.py) checks mode 0, 25 four-lane iterations, the 100 golden additions, one exact passing invocation and unique successful output. It checks both hart traces exist and reads the final successful host store from hart 0 at the ELF's `tohost` symbol. This catches an apparent success after a premature stop. The ALU counter is a sanity check only. The manual run also compared the generated values to the ELF load segments. The portable reader checks the header and retains file hashes without repeating that extra comparison.
+The [firmware](https://github.com/KULeuven-MICAS/snax_cluster/blob/b999090b9bb819d22ccf757f63f0383040392205/target/snitch_cluster/sw/apps/snax-alu/src/snax-alu.c) loads both arrays, waits, synchronizes, programs the accelerator and checks local outputs. The [smoke reader](tools/smoke.py) checks mode 0, 25 four-lane iterations, the 100 golden additions, one exact passing invocation and unique successful output. It rejects explicit interruption and timeout diagnostics. The ALU counter is a sanity check only.
+
+The [linked reader](tools/linked.py) checks the three scalars and all three arrays against their ELF32 `PT_LOAD` images, including zero fill. It locates the pinned DMA setup and comparison instructions in `main`. Hart 1 must issue both 800-byte transfers from the linked arrays to the expected TCDM addresses. Hart 0 must issue 100 ordered comparisons with 400 word loads at the expected addresses. Each high and low XOR operand must match the corresponding half of the independently checked sum, with the error count staying zero. The last issued store to the ELF's `tohost` symbol must report success after those comparisons. These checks require normal host termination and the pinned instruction and trace formats. Review any compiler drift before accepting a new format. The traces show what the harts issued and compared. They do not directly record accelerator write strobes.
 
 ## Reuse the pinned inputs
 
@@ -58,5 +64,5 @@ Warnings included math library diagnostics, multi-register generation, wide dyna
 Run the synthetic controls without fetching dependencies from the Wingnut root.
 
 ```bash
-python3 -B -m unittest discover -s research/snax-stream/tools -p test_tools.py -v
+python3 -IB -m unittest discover -s research/snax-stream/tools -p 'test_*.py' -v
 ```

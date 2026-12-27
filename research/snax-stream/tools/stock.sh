@@ -45,12 +45,13 @@ rev=b999090b9bb819d22ccf757f63f0383040392205
 spike=98d2c29e431f3b14feefbda48c5f70c2f451acf2
 target=target/snitch_cluster
 verify() { python3 -I "$KIT/verify.py" "$1" "$LAB"; }
+build_id() { python3 -IB "$KIT/smoke.py" --build-id "$LAB"; }
 frozen() { pixi run --no-config --frozen "$@"; }
 
 if [[ $1 == smoke ]]; then
     cd "$SNAX"
     verify rtl
-    sha256sum -c "$LAB/built.sha256"
+    build_id | cmp - "$LAB/built.sha256"
     export RUN="$LAB/run"
     rc=0
     frozen bash -ec 'cd "$SNAX/target/snitch_cluster"
@@ -58,10 +59,9 @@ if [[ $1 == smoke ]]; then
         sw/snax-alu-run.yaml --run-dir "$RUN" -j 1 > "$RUN/wrapper.txt" 2>&1' || rc=$?
     echo "$rc" > "$RUN/status"
     if (( rc != 0 )); then exit "$rc"; fi
-    sha256sum -c "$LAB/built.sha256"
-    python3 -I "$KIT/smoke.py" "$LAB" > "$LAB/smoke.sha256"
-    cd "$LAB"
-    sha256sum -c smoke.sha256
+    build_id | cmp - "$LAB/built.sha256"
+    python3 -IB "$KIT/smoke.py" "$LAB" > "$LAB/smoke.sha256"
+    python3 -IB "$KIT/smoke.py" "$LAB" | cmp - "$LAB/smoke.sha256"
     exit 0
 fi
 
@@ -107,5 +107,4 @@ frozen make -C "$target/sw" -j1 CFG_OVERRIDE="$cfg" math runtime/rtl-generic sna
 frozen make -C "$target/sw/apps/snax-alu" -j1 CFG_OVERRIDE="$cfg" all
 frozen make -C "$target" -j2 CFG_OVERRIDE="$cfg" bin/snitch_cluster.vlt
 verify rtl
-sha256sum "$target"/{bin/snitch_cluster.vlt,work-vlt/files,sw/apps/snax-alu/{data/data.h,build/snax-alu.elf}} \
-    > "$LAB/built.sha256"
+build_id > "$LAB/built.sha256"

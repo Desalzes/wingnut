@@ -131,6 +131,8 @@ Require at least 10% fewer whole-job cycles in both fresh primary replays with o
 
 [EXP-075](../research/snax-ecp5/PROTOCOL.md) compares two reduced ECP5-25F designs with the same SNAX streamer, table, registered 137-pin interface and 35,584-byte local store. Add the packer in B. Test the 50 MHz internal clock target across two builds and seeds 1 to 5. If every A placement passes, any valid B miss falsifies retention. Incomplete evidence or a failing reference leaves the comparison inconclusive. The estimate excludes the cluster, DMA and off-chip timing.
 
+**Inconclusive.** [All four RTL controls passed](../research/snax-ecp5/README.md). Yosys stopped on an assertion during the first reference synthesis. No mapped netlist or timing estimate was produced.
+
 ---
 
 ### Track 3 -- Mathematical Computing Accelerators

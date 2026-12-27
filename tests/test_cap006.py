@@ -102,6 +102,21 @@ class TestEpflBaseline(unittest.TestCase):
                 runner.evaluate_capsule("CAP-006", folder)
             self.assertEqual(caught.exception.code, errors.E_VERIFICATION_FAILED)
 
+    def test_unsupported_platform_requires_isolated_host(self):
+        with (
+            patch.dict(os.environ, {runner.UNSAFE_NO_SANDBOX_ENV: "0"}),
+            patch.object(sys, "platform", "darwin"),
+            patch.object(runner, "_run_in_worker", side_effect=AssertionError("unexpected worker")),
+            self.assertRaises(errors.CapsuleEvaluationError) as caught,
+        ):
+            runner.evaluate_capsule("CAP-006", FIXTURE)
+        self.assertEqual(caught.exception.code, errors.E_WORKER_CRASH)
+        message = caught.exception.detail
+        self.assertIn("darwin", message)
+        self.assertNotIn(runner.UNSAFE_NO_SANDBOX_ENV, message)
+        self.assertIn("CAP-006", message)
+        self.assertIn("Linux x86_64 or aarch64", message)
+
     def test_no_uncontained_import(self):
         with patch.dict(os.environ, {runner.UNSAFE_NO_SANDBOX_ENV: "1"}), patch.object(
             runner, "_load_submission_module", side_effect=AssertionError("unexpected import")

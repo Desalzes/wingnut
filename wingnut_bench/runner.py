@@ -749,8 +749,11 @@ def _evaluate_isolated(
     assert_safe_submission(sub_path, max_nonempty_lines=meta.get("max_nonempty_lines", 250))
     unsupported = _seccomp.unsupported_reason()
     if unsupported:
+        guidance = _PLATFORM_HELP
+        if capsule_id == "CAP-006":
+            guidance = f"{capsule_id} requires an isolated worker on Linux x86_64 or aarch64."
         raise CapsuleEvaluationError(
-            errors.E_WORKER_CRASH, f"cannot establish kernel isolation: {unsupported}. {_PLATFORM_HELP}"
+            errors.E_WORKER_CRASH, f"cannot establish kernel isolation: {unsupported}. {guidance}"
         )
     task: Dict[str, Any] = {
         "capsule_id": capsule_id,

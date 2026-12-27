@@ -1,0 +1,263 @@
+{
+  "files": {
+    "01/A/.local/state/yosys/history": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "01/A/build.argv": "5e364e18f993d823e2b7b970355d7d8edc27a4d232bf4a08d9130a3e738f1a59",
+    "01/A/build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "01/A/build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "01/A/cells.v": "10f2c2cf3931914b7cba32236fea42d20c7997b45ea9f38e3a6173c0a63b43cd",
+    "01/A/dump.argv": "4684b7c13bca9c2ce546c378372c9e61fa2938762834d645296ed5a06ee521d3",
+    "01/A/dump.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "01/A/dump.log": "b46ef05912275d61d1001e2b8cf7dde25dc47028b8fba803204c6fb77ccf52ab",
+    "01/A/host.log": "d86d47b406d5103664905e3daae12552db4f76978b2b115716b3581013a7897b",
+    "01/A/mapped.json": "1ad395ac35a7817a5eec411e4152181d09e3c42c45fe0413dcd2d70564d1d0de",
+    "01/A/mapped.v": "5788f53805ad89d86b070725427952ebb9cf066b44a3d0a71fcab7fde7edce36",
+    "01/A/pins.lpf": "d5807f53f3c267066a1f14be0125e35f86cb7e93dbb61300cb6fd6346d854955",
+    "01/A/program.txt": "1f676f679ff9ad3890af6da5ec2b061c03612b636a7747ceab8373f78d59c0b8",
+    "01/A/replay.argv": "350193a1aea8cffff1f5e132581732b119348f1cd98e452546c411268cc6264f",
+    "01/A/replay.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "01/A/replay.log": "edb9d55c0ff4f612ff4a272c67985eae3940548abe341f7cb7695609c41c3ede",
+    "01/A/scratch.sv": "67488e20a1bea16a6398ad1b9cb15e65857bebca41df35b1bb9975c648a919a4",
+    "01/A/shell.sv": "bee3eff5b77998594b64da04b056ac8dea9cb7bb37f10533fbf3675170047bfe",
+    "01/A/sim.vvp": "aea5e01de0aeed5416e7d381af1f4f4e9c95894cbdea5fb283565c938d013672",
+    "01/A/snax_alu_Streamer.sv": "c3595889c72474fb850ad1ede010ee5039fa0209e9884a551ff59ae9eb466b81",
+    "01/A/snax_alu_streamer_wrapper.sv": "9f5ef47eccc7cc6851ef644b73530bc6f099358db64e2572b4b0c06ee0babeca",
+    "01/A/snax_alu_wrapper.sv": "d3f772381c2ec35adf3243756d1dab54697a060fd6e8113814f93319d030ecce",
+    "01/A/synth.argv": "0407a39cbe53082af0bdb51c2d6dc7d6ee5f8df7996fb7dd939e241527f6d796",
+    "01/A/synth.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "01/A/synth.log": "6a27ce0f1955d81ee637ffefbafbc3a9c9bc06cc6d3a076931768a63b0d117a4",
+    "01/A/tb.sv": "06704f323826b5b5b65a7e990d4f163368a070a770dd65b7ea229a70ad2309ea",
+    "01/A/ternary_tile.v": "e2d9751d30cb6e91110fb50ce22506beaf077ee781e232cee480ddc77e3a6e76",
+    "01/A/types.sv": "6bb7613bed52b98fc9baec760f3a97337b919b9a0426b0b20fea98f2d2462529",
+    "01/A/wn_attachment.sv": "6307ada17e42aaf099c5a08ace80148a004a80f7c76688045e2d58b8fd8ae28f",
+    "01/B/.local/state/yosys/history": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "01/B/build.argv": "5e364e18f993d823e2b7b970355d7d8edc27a4d232bf4a08d9130a3e738f1a59",
+    "01/B/build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "01/B/build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "01/B/cells.v": "10f2c2cf3931914b7cba32236fea42d20c7997b45ea9f38e3a6173c0a63b43cd",
+    "01/B/dump.argv": "4684b7c13bca9c2ce546c378372c9e61fa2938762834d645296ed5a06ee521d3",
+    "01/B/dump.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "01/B/dump.log": "b46ef05912275d61d1001e2b8cf7dde25dc47028b8fba803204c6fb77ccf52ab",
+    "01/B/host.log": "e63e211698a2ff91fcb85493f1342fd2c783ce22a06b60f4e7ed3336cc441109",
+    "01/B/mapped.json": "8f77676282685b2bef16643302880f1d779e2e69f0fc050d1ea48d992579b774",
+    "01/B/mapped.v": "cb3581b5acd3db44846bd164fd494b4373dfef8cbbf3b10b702bbca172fc8d11",
+    "01/B/pins.lpf": "d5807f53f3c267066a1f14be0125e35f86cb7e93dbb61300cb6fd6346d854955",
+    "01/B/program.txt": "0fbaf02620ba6afdcf1003e23871984b3bcb26098649a33a5b59bbaeca59cd82",
+    "01/B/replay.argv": "350193a1aea8cffff1f5e132581732b119348f1cd98e452546c411268cc6264f",
+    "01/B/replay.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "01/B/replay.log": "dcafa32668659f5180bc96ef83a6e9bea7d0d72a7f509b50767d05c4c53aca9a",
+    "01/B/scratch.sv": "67488e20a1bea16a6398ad1b9cb15e65857bebca41df35b1bb9975c648a919a4",
+    "01/B/shell.sv": "bee3eff5b77998594b64da04b056ac8dea9cb7bb37f10533fbf3675170047bfe",
+    "01/B/sim.vvp": "f2f7a03f363a72e102f2db5be46c973ce08970c2d6da8bf0497a00879c1dcb69",
+    "01/B/snax_alu_Streamer.sv": "c3595889c72474fb850ad1ede010ee5039fa0209e9884a551ff59ae9eb466b81",
+    "01/B/snax_alu_streamer_wrapper.sv": "9f5ef47eccc7cc6851ef644b73530bc6f099358db64e2572b4b0c06ee0babeca",
+    "01/B/snax_alu_wrapper.sv": "bb66906edd4cbc2bd698d29916c3d6c1b543efd982f129b7fd21840811e1dd12",
+    "01/B/synth.argv": "9aa537108a01f2b4b07a243db9e134ac8148e374433d7ac09d546055e77cd79f",
+    "01/B/synth.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "01/B/synth.log": "9e579a99bcc7af3ddc736aee370481d3970275231296f874526dc7c9ac579e5f",
+    "01/B/tb.sv": "06704f323826b5b5b65a7e990d4f163368a070a770dd65b7ea229a70ad2309ea",
+    "01/B/ternary_tile.v": "e2d9751d30cb6e91110fb50ce22506beaf077ee781e232cee480ddc77e3a6e76",
+    "01/B/types.sv": "6bb7613bed52b98fc9baec760f3a97337b919b9a0426b0b20fea98f2d2462529",
+    "01/B/wn_attachment.sv": "6307ada17e42aaf099c5a08ace80148a004a80f7c76688045e2d58b8fd8ae28f",
+    "01/B/wn_packer.sv": "29a713f7eb82e57820592e9218f2686b615f4c89b6832306299756de73721a6b",
+    "02/A/.local/state/yosys/history": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "02/A/build.argv": "5e364e18f993d823e2b7b970355d7d8edc27a4d232bf4a08d9130a3e738f1a59",
+    "02/A/build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "02/A/build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "02/A/cells.v": "10f2c2cf3931914b7cba32236fea42d20c7997b45ea9f38e3a6173c0a63b43cd",
+    "02/A/dump.argv": "4684b7c13bca9c2ce546c378372c9e61fa2938762834d645296ed5a06ee521d3",
+    "02/A/dump.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "02/A/dump.log": "b46ef05912275d61d1001e2b8cf7dde25dc47028b8fba803204c6fb77ccf52ab",
+    "02/A/host.log": "d86d47b406d5103664905e3daae12552db4f76978b2b115716b3581013a7897b",
+    "02/A/mapped.json": "1ad395ac35a7817a5eec411e4152181d09e3c42c45fe0413dcd2d70564d1d0de",
+    "02/A/mapped.v": "5788f53805ad89d86b070725427952ebb9cf066b44a3d0a71fcab7fde7edce36",
+    "02/A/pins.lpf": "d5807f53f3c267066a1f14be0125e35f86cb7e93dbb61300cb6fd6346d854955",
+    "02/A/program.txt": "1f676f679ff9ad3890af6da5ec2b061c03612b636a7747ceab8373f78d59c0b8",
+    "02/A/replay.argv": "350193a1aea8cffff1f5e132581732b119348f1cd98e452546c411268cc6264f",
+    "02/A/replay.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "02/A/replay.log": "edb9d55c0ff4f612ff4a272c67985eae3940548abe341f7cb7695609c41c3ede",
+    "02/A/scratch.sv": "67488e20a1bea16a6398ad1b9cb15e65857bebca41df35b1bb9975c648a919a4",
+    "02/A/shell.sv": "bee3eff5b77998594b64da04b056ac8dea9cb7bb37f10533fbf3675170047bfe",
+    "02/A/sim.vvp": "fdf01a36a88f5dff6481d52eebca3bc211ea0e2b36f2f5fe6b20a8f55b5eeba4",
+    "02/A/snax_alu_Streamer.sv": "c3595889c72474fb850ad1ede010ee5039fa0209e9884a551ff59ae9eb466b81",
+    "02/A/snax_alu_streamer_wrapper.sv": "9f5ef47eccc7cc6851ef644b73530bc6f099358db64e2572b4b0c06ee0babeca",
+    "02/A/snax_alu_wrapper.sv": "d3f772381c2ec35adf3243756d1dab54697a060fd6e8113814f93319d030ecce",
+    "02/A/synth.argv": "0407a39cbe53082af0bdb51c2d6dc7d6ee5f8df7996fb7dd939e241527f6d796",
+    "02/A/synth.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "02/A/synth.log": "e231339a775dded862496df949a44fd11ccdb91e40661ef5af7d3620bb153d78",
+    "02/A/tb.sv": "06704f323826b5b5b65a7e990d4f163368a070a770dd65b7ea229a70ad2309ea",
+    "02/A/ternary_tile.v": "e2d9751d30cb6e91110fb50ce22506beaf077ee781e232cee480ddc77e3a6e76",
+    "02/A/types.sv": "6bb7613bed52b98fc9baec760f3a97337b919b9a0426b0b20fea98f2d2462529",
+    "02/A/wn_attachment.sv": "6307ada17e42aaf099c5a08ace80148a004a80f7c76688045e2d58b8fd8ae28f",
+    "02/B/.local/state/yosys/history": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "02/B/build.argv": "5e364e18f993d823e2b7b970355d7d8edc27a4d232bf4a08d9130a3e738f1a59",
+    "02/B/build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "02/B/build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "02/B/cells.v": "10f2c2cf3931914b7cba32236fea42d20c7997b45ea9f38e3a6173c0a63b43cd",
+    "02/B/dump.argv": "4684b7c13bca9c2ce546c378372c9e61fa2938762834d645296ed5a06ee521d3",
+    "02/B/dump.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "02/B/dump.log": "b46ef05912275d61d1001e2b8cf7dde25dc47028b8fba803204c6fb77ccf52ab",
+    "02/B/host.log": "e63e211698a2ff91fcb85493f1342fd2c783ce22a06b60f4e7ed3336cc441109",
+    "02/B/mapped.json": "8f77676282685b2bef16643302880f1d779e2e69f0fc050d1ea48d992579b774",
+    "02/B/mapped.v": "cb3581b5acd3db44846bd164fd494b4373dfef8cbbf3b10b702bbca172fc8d11",
+    "02/B/pins.lpf": "d5807f53f3c267066a1f14be0125e35f86cb7e93dbb61300cb6fd6346d854955",
+    "02/B/program.txt": "0fbaf02620ba6afdcf1003e23871984b3bcb26098649a33a5b59bbaeca59cd82",
+    "02/B/replay.argv": "350193a1aea8cffff1f5e132581732b119348f1cd98e452546c411268cc6264f",
+    "02/B/replay.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "02/B/replay.log": "dcafa32668659f5180bc96ef83a6e9bea7d0d72a7f509b50767d05c4c53aca9a",
+    "02/B/scratch.sv": "67488e20a1bea16a6398ad1b9cb15e65857bebca41df35b1bb9975c648a919a4",
+    "02/B/shell.sv": "bee3eff5b77998594b64da04b056ac8dea9cb7bb37f10533fbf3675170047bfe",
+    "02/B/sim.vvp": "7b90533965777602715333bb1d2cd1817deab8e9490f291b676ba8fd20aedfb9",
+    "02/B/snax_alu_Streamer.sv": "c3595889c72474fb850ad1ede010ee5039fa0209e9884a551ff59ae9eb466b81",
+    "02/B/snax_alu_streamer_wrapper.sv": "9f5ef47eccc7cc6851ef644b73530bc6f099358db64e2572b4b0c06ee0babeca",
+    "02/B/snax_alu_wrapper.sv": "bb66906edd4cbc2bd698d29916c3d6c1b543efd982f129b7fd21840811e1dd12",
+    "02/B/synth.argv": "9aa537108a01f2b4b07a243db9e134ac8148e374433d7ac09d546055e77cd79f",
+    "02/B/synth.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "02/B/synth.log": "3be15e79e10445486309645632969039191139200074a3ad43522bfb0175132d",
+    "02/B/tb.sv": "06704f323826b5b5b65a7e990d4f163368a070a770dd65b7ea229a70ad2309ea",
+    "02/B/ternary_tile.v": "e2d9751d30cb6e91110fb50ce22506beaf077ee781e232cee480ddc77e3a6e76",
+    "02/B/types.sv": "6bb7613bed52b98fc9baec760f3a97337b919b9a0426b0b20fea98f2d2462529",
+    "02/B/wn_attachment.sv": "6307ada17e42aaf099c5a08ace80148a004a80f7c76688045e2d58b8fd8ae28f",
+    "02/B/wn_packer.sv": "29a713f7eb82e57820592e9218f2686b615f4c89b6832306299756de73721a6b",
+    "freeze.json": "86e3be22ae936a60f57ef6942d69cdd117da5216dcc9b221d6c435f511b00d30",
+    "inputs.json": "89b93d531da1e9cc240129b0ae3082bee48a5e7600a0b62d72178dd5181f9bde",
+    "map.started": "7b264c0abfaaf44eda943883cbe7a5d6b77cd39c9723ccbee7950e9b10b60fb7"
+  },
+  "records": {
+    "01": {
+      "A": {
+        "cells_sha256": "10f2c2cf3931914b7cba32236fea42d20c7997b45ea9f38e3a6173c0a63b43cd",
+        "host": {
+          "commands": 27722,
+          "edges": 207589,
+          "held_edges": 41322,
+          "log": "d86d47b406d5103664905e3daae12552db4f76978b2b115716b3581013a7897b",
+          "readback": 17792,
+          "rejected": 34
+        },
+        "json_sha256": "1ad395ac35a7817a5eec411e4152181d09e3c42c45fe0413dcd2d70564d1d0de",
+        "logic_sha256": "edb582172b16788e212bd6167c335fce54037ac3da23d0416829cad0600cf56a",
+        "memory": {
+          "clock_bit": 2,
+          "dp16kd": 18,
+          "widths": {
+            "36": 18
+          }
+        },
+        "raw": {
+          "ALU54B": 0,
+          "CCU2C": 365,
+          "DP16KD": 18,
+          "L6MUX21": 177,
+          "LUT4": 2936,
+          "MULT18X18D": 0,
+          "PDPW16KD": 0,
+          "PFUMX": 477,
+          "TRELLIS_DPR16X4": 186,
+          "TRELLIS_FF": 1446
+        },
+        "verilog_sha256": "5788f53805ad89d86b070725427952ebb9cf066b44a3d0a71fcab7fde7edce36"
+      },
+      "B": {
+        "cells_sha256": "10f2c2cf3931914b7cba32236fea42d20c7997b45ea9f38e3a6173c0a63b43cd",
+        "host": {
+          "commands": 91447,
+          "edges": 684280,
+          "held_edges": 135827,
+          "log": "e63e211698a2ff91fcb85493f1342fd2c783ce22a06b60f4e7ed3336cc441109",
+          "readback": 57600,
+          "rejected": 112
+        },
+        "json_sha256": "8f77676282685b2bef16643302880f1d779e2e69f0fc050d1ea48d992579b774",
+        "logic_sha256": "7c17b90f0c96fd0da68eb60f6d2f4c84fb175d5dceb77133ca09c12fe0ec1c0b",
+        "memory": {
+          "clock_bit": 2,
+          "dp16kd": 18,
+          "widths": {
+            "36": 18
+          }
+        },
+        "raw": {
+          "ALU54B": 0,
+          "CCU2C": 397,
+          "DP16KD": 18,
+          "L6MUX21": 103,
+          "LUT4": 3569,
+          "MULT18X18D": 0,
+          "PDPW16KD": 0,
+          "PFUMX": 543,
+          "TRELLIS_DPR16X4": 186,
+          "TRELLIS_FF": 1979
+        },
+        "verilog_sha256": "cb3581b5acd3db44846bd164fd494b4373dfef8cbbf3b10b702bbca172fc8d11"
+      }
+    },
+    "02": {
+      "A": {
+        "cells_sha256": "10f2c2cf3931914b7cba32236fea42d20c7997b45ea9f38e3a6173c0a63b43cd",
+        "host": {
+          "commands": 27722,
+          "edges": 207589,
+          "held_edges": 41322,
+          "log": "d86d47b406d5103664905e3daae12552db4f76978b2b115716b3581013a7897b",
+          "readback": 17792,
+          "rejected": 34
+        },
+        "json_sha256": "1ad395ac35a7817a5eec411e4152181d09e3c42c45fe0413dcd2d70564d1d0de",
+        "logic_sha256": "edb582172b16788e212bd6167c335fce54037ac3da23d0416829cad0600cf56a",
+        "memory": {
+          "clock_bit": 2,
+          "dp16kd": 18,
+          "widths": {
+            "36": 18
+          }
+        },
+        "raw": {
+          "ALU54B": 0,
+          "CCU2C": 365,
+          "DP16KD": 18,
+          "L6MUX21": 177,
+          "LUT4": 2936,
+          "MULT18X18D": 0,
+          "PDPW16KD": 0,
+          "PFUMX": 477,
+          "TRELLIS_DPR16X4": 186,
+          "TRELLIS_FF": 1446
+        },
+        "verilog_sha256": "5788f53805ad89d86b070725427952ebb9cf066b44a3d0a71fcab7fde7edce36"
+      },
+      "B": {
+        "cells_sha256": "10f2c2cf3931914b7cba32236fea42d20c7997b45ea9f38e3a6173c0a63b43cd",
+        "host": {
+          "commands": 91447,
+          "edges": 684280,
+          "held_edges": 135827,
+          "log": "e63e211698a2ff91fcb85493f1342fd2c783ce22a06b60f4e7ed3336cc441109",
+          "readback": 57600,
+          "rejected": 112
+        },
+        "json_sha256": "8f77676282685b2bef16643302880f1d779e2e69f0fc050d1ea48d992579b774",
+        "logic_sha256": "7c17b90f0c96fd0da68eb60f6d2f4c84fb175d5dceb77133ca09c12fe0ec1c0b",
+        "memory": {
+          "clock_bit": 2,
+          "dp16kd": 18,
+          "widths": {
+            "36": 18
+          }
+        },
+        "raw": {
+          "ALU54B": 0,
+          "CCU2C": 397,
+          "DP16KD": 18,
+          "L6MUX21": 103,
+          "LUT4": 3569,
+          "MULT18X18D": 0,
+          "PDPW16KD": 0,
+          "PFUMX": 543,
+          "TRELLIS_DPR16X4": 186,
+          "TRELLIS_FF": 1979
+        },
+        "verilog_sha256": "cb3581b5acd3db44846bd164fd494b4373dfef8cbbf3b10b702bbca172fc8d11"
+      }
+    }
+  }
+}

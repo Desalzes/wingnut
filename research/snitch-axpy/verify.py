@@ -58,12 +58,19 @@ def verify_receipt(directory, comparison):
     receipt = json.loads((directory / "receipt.json").read_text())
     for key in ("experiment_id", "hypothesis_id", "track", "evidence_tier"):
         require(receipt[key] == PROTOCOL[key], f"Wrong {key}")
+    require(receipt["matched_baseline"]["parameters"]["primary"] == PROTOCOL["primary"]
+            and receipt["environment"]["toolchain"]["snitch"] == PROTOCOL["source"]
+            and receipt["environment"]["toolchain"]["default_config_sha256"] == PROTOCOL["config_sha256"],
+            "Mismatched primary or Snitch configuration")
     verdict = receipt["falsification_evaluation"]
     require(verdict["criterion"] == PROTOCOL["falsification_criterion"]
             and verdict["outcome"] == comparison["outcome"], "Decision drift")
     metrics = receipt["metrics"]
+    saved_pct = round(100 * comparison["cycles_saved"] / comparison["fma_cycles"][0], 6)
     require(metrics["baseline"]["cycles"] == comparison["fma_cycles"]
             and metrics["candidate"]["cycles"] == comparison["opt_cycles"]
+            and metrics["comparison"]["cycle_reduction_percent"] == saved_pct
+            and metrics["comparison"]["observations"] == comparison["observations"]
             and metrics["comparison"]["cycles_saved"] == comparison["cycles_saved"],
             "Receipt counters differ")
     require(receipt["negative_controls"] and all(

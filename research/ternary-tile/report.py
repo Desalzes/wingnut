@@ -8,12 +8,15 @@ import math
 from pathlib import Path
 import re
 from statistics import median
+import sys
 
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import collect
 import flow
 import mapped_check
 import simulation
 
-HERE = Path(__file__).resolve().parent
 SPEC = simulation.SPEC
 VARIANTS = flow.VARIANTS
 FILES = ("simulation.json", "mapped.json", "physical.json")
@@ -41,26 +44,15 @@ def counts(values, names):
             "Invalid counts")
 
 
-@cache
-def oracle():
-    frames = simulation.fixtures()
-    stimulus = b"".join(w.to_bytes(8, "little") for words, _ in frames for w in words)
-    outputs = b"".join(d.to_bytes(4, "little", signed=True) for _, dots in frames for d in dots)
-    return digest(stimulus), digest(outputs), frames[-1][1][0]
+oracle = cache(collect.fixture)
 
 
 def simulation_cycles(name, data):
     require(data["top"] == "ternary_tile" and data["variant"] == name
             and data["seed"] == SPEC["fixture_seed"], "Simulation identity mismatch")
-    require(data["verilator"] == "Verilator 5.055 devel rev v5.054-642-g84128b1b7 (mod)"
-            and data["cocotb"] == "2.1.0.dev0+41564633", "Simulation version mismatch")
-    stimulus, outputs, first = oracle()
-    require(data["input_sha256"] == stimulus and data["result_sha256"] == outputs,
-            "Wrong input or signed dot products")
-    control, = data["negative_controls"]
-    require(control["name"] == "flipped output bit" and control["expected_failure_detected"] is True
-            and control["detail"] == f"row 0: expected {first}, got {first ^ 1}",
-            "Missing observed-bit control")
+    require(data["verilator"] == collect.VERILATOR and data["cocotb"] == collect.COCOTB,
+            "Simulation version mismatch")
+    collect.same({k: data[k] for k in oracle()}, oracle(), "simulation vectors or failure control")
     primary = data["frame_cycles"]
     require(type(primary) is int and primary > 0, "Invalid frame cycles")
     for label, frame in zip(("canonical", "endpoints", "all_masks"), data["frames"], strict=True):
@@ -72,7 +64,8 @@ def simulation_cycles(name, data):
                 + frame["input_gaps"] + frame["input_wait"] + frame["output_wait"],
                 "Frame accounting mismatch")
         if label == "all_masks":
-            require(frame["input_gaps"] and frame["output_wait"], "Missing stalled transfers")
+            require(frame["input_gaps"] and frame["output_wait"]
+                    and frame["input_wait"] <= data["frames"][0]["input_wait"], "Invalid stalled transfers")
         else:
             require(frame["cycles"] == primary and not frame["input_gaps"] and not frame["output_wait"],
                     "Unmatched unstalled frames")
@@ -112,8 +105,7 @@ def inventory(physical):
             and physical["protocol_sha256"] == flow.PROTOCOL_SHA == flow.sha(HERE / "protocol.json")
             and physical["pins"] == "automatic, no LPF or external I/O timing constraints",
             "Physical flow or protocol mismatch")
-    require(tools["suite"] == "20261216" and tools["libexec_sha256"] == flow.BINARIES
-            and tools["wrapper_sha256"] == flow.WRAPPERS, "Toolchain identity mismatch")
+    collect.same(tools, collect.TOOLS, "Toolchain identity")
     by_design = {name: {} for name in VARIANTS}
     for row in physical["corners"]:
         name, seed = row["variant"], row["seed"]
@@ -171,8 +163,7 @@ def summarize(sim, mapped, physical):
             and mapped["protocol_sha256"] == flow.PROTOCOL_SHA
             and mapped["checker_sha256"] == flow.sha(HERE / "mapped_check.py"),
             "Missing simulations or mapped checks")
-    require(digest(json.dumps(mapped["toolchain"], sort_keys=True).encode())
-            == "e27df4f44c02d9f478edda5cd2cb35d204a9475f213a1326c21ec829ffa251d2",
+    require(digest(json.dumps(mapped["toolchain"], sort_keys=True).encode()) == collect.IVL_ID,
             "Unexpected Icarus toolchain")
     placements = inventory(physical)
     metrics = {}
@@ -193,14 +184,31 @@ def summarize(sim, mapped, physical):
 
 
 def read_tables(directory):
-    return [json.loads((directory / file).read_text()) for file in FILES]
+    return [collect.load(directory / file) for file in FILES]
+
+
+def compare_replay(tables, reference):
+    """Compare every seed and counter. Build-path-sensitive file digests can differ."""
+    results = []
+    for sim, mapped, physical in (tables, reference):
+        metrics = summarize(sim, mapped, physical)
+        counters = {name: sim[name]["frames"] for name in VARIANTS}
+        rows = {f"{r['variant']}-{r['seed']}": {k: v for k, v in r.items()
+                                             if k not in ("synth_sha256", "sha256")}
+                for r in physical["corners"]}
+        results.append((metrics, counters, rows))
+    collect.same(*results, "per-seed or functional replay")
+    return results[0][0]
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, nargs="?", default=HERE / "evidence")
+    parser.add_argument("--compare", type=Path, help="Require agreement with this second measurement bundle")
+    args = parser.parse_args()
     try:
-        report = summarize(*read_tables(parser.parse_args().directory))
+        tables = read_tables(args.directory)
+        report = compare_replay(tables, read_tables(args.compare)) if args.compare else summarize(*tables)
     except (ValueError, KeyError, TypeError, AttributeError, OSError, OverflowError) as exc:
         parser.error(f"INCONCLUSIVE: {exc}")
     print(json.dumps(report, indent=2, sort_keys=True))

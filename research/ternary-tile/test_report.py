@@ -89,3 +89,13 @@ class StudyTests(unittest.TestCase):
         tables[2]["corners"][0]["mapped"]["LUT4"] -= 1
         with self.assertRaisesRegex(ValueError, "Inconsistent"):
             report.summarize(*tables)
+
+    def test_replay_catches_seed_drift_hidden_by_summary(self):
+        tables = deepcopy(self.tables)
+        rows = tables[2]["corners"]
+        rows[0]["sha256"]["route.log"] = "a"*64
+        self.assertEqual(report.compare_replay(tables, self.tables), report.summarize(*self.tables))
+        rows[0]["fmax_mhz"], rows[1]["fmax_mhz"] = rows[1]["fmax_mhz"], rows[0]["fmax_mhz"]
+        self.assertEqual(report.summarize(*tables), report.summarize(*self.tables))
+        with self.assertRaisesRegex(ValueError, "replay"):
+            report.compare_replay(tables, self.tables)

@@ -21,6 +21,7 @@ export LANG=C.UTF-8
 here=$PWD
 python3 -IB design.py > "$out/kit.sha256"
 python3 -IB design.py "$work" > "$out/design.json"
+python3 -IB versions.py "$stock" "$suite" > "$out/versions.json"
 export WN_RETIRE_ELF="$work/snax_cluster/target/snitch_cluster/sw/apps/wingnut-stream/build/wingnut-stream.elf"
 export WN_RETIRE_WORK="$work"
 python3 -IB -m unittest discover -s . -p 'test_*.py' -v > "$out/retire.log" 2>&1
@@ -81,4 +82,4 @@ python3 -IB "$here/design.py" "$work" | cmp - "$out/design.json"
 cd "$out"
 sha256sum stock.log host.log sw.log rtl.log external.log structure.json icarus.log \
     compile.log attachment.log memory.log > checks.sha256
-sha256sum retire.log diagnostics.log design.json kit.sha256 > retire.sha256
+sha256sum retire.log diagnostics.log design.json kit.sha256 versions.json > retire.sha256

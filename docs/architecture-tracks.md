@@ -127,6 +127,18 @@ Require at least 10% fewer whole-job cycles in both fresh primary replays with o
 
 **Supported in cycle-accurate RTL simulation.** [Both builds and both resets](../research/snax-lookahead/README.md) measured 56,028 cycles with two RV32 harts converting the matrix and 13,366 cycles with the fixed hardware packer, a 76.1441% reduction. Conversion and synchronization account for 42,649 of the 42,662 saved cycles. Both paths have the same hardware present. Area and clock cost remain open.
 
+#### `H2.12` Retain the internal clock when the packer is included
+
+[EXP-075](../research/snax-ecp5/PROTOCOL.md) compares two reduced ECP5-25F designs with the same SNAX streamer, table, registered 137-pin interface and 35,584-byte local store. Add the packer in B. Test the 50 MHz internal clock target across two builds and seeds 1 to 5. If every A placement passes, any valid B miss falsifies retention. Incomplete evidence or a failing reference leaves the comparison inconclusive. The estimate excludes the cluster, DMA and off-chip timing.
+
+**Inconclusive.** [All four RTL controls passed](../research/snax-ecp5/README.md). Yosys stopped on an assertion during the first reference synthesis. No mapped netlist or timing estimate was produced.
+
+#### `H2.13` Clock retention with the bus state register excluded from extraction
+
+[EXP-076](../research/snax-controller/PROTOCOL.md) applies one register attribute to both reduced designs. Repeat the H2.12 comparison on the same ECP5 device at 50 MHz, after matching both complete RTL transcripts to their earlier controls. Condition on all ten reference placements passing. Any valid converter miss then falsifies retention. Support requires all 20 passes. A failed reference or broken evidence leaves it inconclusive.
+
+**Inconclusive.** [All four mapped replays passed](../research/snax-controller/README.md). Both builds matched at each seed. All 10 reference routes and all 10 converter routes missed 50 MHz. The medians were 48.475 MHz and 45.175 MHz respectively. Every internal critical path ended at the scratchpad. Continue in simulation.
+
 ---
 
 ### Track 3 -- Mathematical Computing Accelerators

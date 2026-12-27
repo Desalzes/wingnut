@@ -1,0 +1,503 @@
+{
+  "artifacts": [
+    {
+      "bytes": 4021,
+      "path": "research/snax-ecp5/BUILD.md",
+      "sha256": "cc951fd60f0a2d75fe0a7c2c63870182c20f4ce871111e6214334f3b1e555ac1"
+    },
+    {
+      "bytes": 8111,
+      "path": "research/snax-ecp5/PROTOCOL.md",
+      "sha256": "4e42b3e2cb79f810d98ec96d57481e54e0f3791a7e6485ba727740d38650cc13"
+    },
+    {
+      "bytes": 4352,
+      "path": "research/snax-ecp5/README.md",
+      "sha256": "2bcf12c9592bd7f226057e4be34137a231e35a494a27b5be0e78baf25075e648"
+    },
+    {
+      "bytes": 8284,
+      "path": "research/snax-ecp5/campaign.py",
+      "sha256": "36c3a120fece5b56a3e973298efa95b94a16861968c4d9ad6b1d5788f4efc09f"
+    },
+    {
+      "bytes": 1104,
+      "path": "research/snax-ecp5/control/README.md",
+      "sha256": "77eb9cf4b75e716ac281b188df8f8adb4a7dcce0ab0c753253585f9b6237a1e3"
+    },
+    {
+      "bytes": 3820,
+      "path": "research/snax-ecp5/control/check.py",
+      "sha256": "57ee34d06e66984fadc1555ed716a8fec96f90040ec66be1b6b023ccc7c7b371"
+    },
+    {
+      "bytes": 5228,
+      "path": "research/snax-ecp5/control/tb_scratch.sv",
+      "sha256": "1aaa91cfcadd2a6ca99fcaa6ef2b43d703177eafb4d9dd1718659c82f33e869f"
+    },
+    {
+      "bytes": 2997,
+      "path": "research/snax-ecp5/evidence/capture.py",
+      "sha256": "b374b9fb5ecfd4b5549dd1c0bd4f5f3d79e03689bb1b85edda49d1f6edc2c34f"
+    },
+    {
+      "bytes": 3116,
+      "path": "research/snax-ecp5/evidence/check.py",
+      "sha256": "4374c56ee293a4f8743aecb3fffa994bdb70ee14dc914e6189255b4a589940a9"
+    },
+    {
+      "bytes": 39401,
+      "path": "research/snax-ecp5/evidence/record.json",
+      "sha256": "c8d4b8abb3f78ed93aebfe38da1d62b4501f9a4cad63ece8fbf5223fa9f71d71"
+    },
+    {
+      "bytes": 75309,
+      "path": "research/snax-ecp5/evidence/synthesis.txt",
+      "sha256": "030ce194fc382d33af4f3db2c88fd097e11423c6bc8192d74b69a0e13770d986"
+    },
+    {
+      "bytes": 1771,
+      "path": "research/snax-ecp5/evidence/test_check.py",
+      "sha256": "09af00fd844e8e66612fc6e3a20a1d4c6e01da57b7b5aa4a5a36045168b6502b"
+    },
+    {
+      "bytes": 4911,
+      "path": "research/snax-ecp5/faults.py",
+      "sha256": "bbb15bc13878fc3f84a62997803a4f7ed8caf02d7f03f79765fbc422b3572a71"
+    },
+    {
+      "bytes": 5080,
+      "path": "research/snax-ecp5/jobs.py",
+      "sha256": "d2116b49573713039cf2c81a201144bae39a4509438089dcc7b52e5c0db338a2"
+    },
+    {
+      "bytes": 5228,
+      "path": "research/snax-ecp5/mapping.py",
+      "sha256": "c34dae59c32d4b880aac351536874b99bcbb1e1610359fe5da5eccc48bdcd812"
+    },
+    {
+      "bytes": 2940,
+      "path": "research/snax-ecp5/observe.svh",
+      "sha256": "836d7cc61bd7bbb97b6af9ae4faaf377cdf2e49d14609afa8034e7aa300b5924"
+    },
+    {
+      "bytes": 3918,
+      "path": "research/snax-ecp5/pins.csv",
+      "sha256": "a5a6aa5e4d3244d50aab00fae8ae54bdb39b5f89ff263e6120643c3c748b1630"
+    },
+    {
+      "bytes": 3957,
+      "path": "research/snax-ecp5/placement.py",
+      "sha256": "90d3eb9ad1c6f0a8eda468346b2c86e4e7ed194ff944f79d1a3696ea4be0f8cf"
+    },
+    {
+      "bytes": 8212,
+      "path": "research/snax-ecp5/preflight.py",
+      "sha256": "57fec8d650288cbe1c8357ac2d10ea9a42253fb07de667f681148bcaed8aeba6"
+    },
+    {
+      "bytes": 2562,
+      "path": "research/snax-ecp5/protocol.json",
+      "sha256": "37bdb22545e1453f9d649166c419569c1a5ff529a7e763e01e6e1cfefb9187d7"
+    },
+    {
+      "bytes": 2701,
+      "path": "research/snax-ecp5/ram/README.md",
+      "sha256": "dcbf83ec2b1fffedf6ac146bf396b6697b8bb6c6f3cf71d53943773e1ad60f50"
+    },
+    {
+      "bytes": 2669,
+      "path": "research/snax-ecp5/ram/dp16kd.svh",
+      "sha256": "d98ac7c642694dbbf07dabe97ed1a20eb32b24af5ea6384c4141b871b65aa234"
+    },
+    {
+      "bytes": 7632,
+      "path": "research/snax-ecp5/ram/model.py",
+      "sha256": "f4a945f5927549ee6b80767415afb1dff778966d67d9b589e63091a2fb043a69"
+    },
+    {
+      "bytes": 3749,
+      "path": "research/snax-ecp5/ram/tb.sv",
+      "sha256": "9dcd965fff708f18e557c704b5713c9f7f8a3a108148b27d57806164ba0969a3"
+    },
+    {
+      "bytes": 8015,
+      "path": "research/snax-ecp5/ram/test_model.py",
+      "sha256": "d5c82720a32c0d62a43b262603d8c86c5ea48b4127e8dc9a7e3c482b75309c6b"
+    },
+    {
+      "bytes": 11771,
+      "path": "research/snax-ecp5/readback.py",
+      "sha256": "806391050a5be3b945f812df7a0f3f00aa4a0dd86173da53c7d30665a786b2b2"
+    },
+    {
+      "bytes": 2854,
+      "path": "research/snax-ecp5/recover/README.md",
+      "sha256": "a198bb9aaedef783e6b5cab3493ea4d949203a6270c4f329e8cc47e21fc39a21"
+    },
+    {
+      "bytes": 5126,
+      "path": "research/snax-ecp5/recover/check.py",
+      "sha256": "56a74740069610eab6f5e8b625553af76c3caf800c705b73d32683c0e92ebd30"
+    },
+    {
+      "bytes": 2429,
+      "path": "research/snax-ecp5/recover/generate.sh",
+      "sha256": "27f70d82aa4a077eac88cc72868ce4d82b3d5f386e4ec81ece6075efd7e05a39"
+    },
+    {
+      "bytes": 1580,
+      "path": "research/snax-ecp5/recover/inside.sh",
+      "sha256": "edb50db7f096eaad88915f07272a3334a8efba62cd37530463c8cb99690483f1"
+    },
+    {
+      "bytes": 489,
+      "path": "research/snax-ecp5/recover/kit.sha256",
+      "sha256": "7827a8b18b01e9a2318a2881793e3efe37b9060bb25d7967be2111c3e6d76b8c"
+    },
+    {
+      "bytes": 3663,
+      "path": "research/snax-ecp5/recover/test_recover.py",
+      "sha256": "e647517d993d295056a2dfd21254af66b7c9423aefb7a6119bb680521e30b05a"
+    },
+    {
+      "bytes": 562,
+      "path": "research/snax-ecp5/register.py",
+      "sha256": "cedc0ab523d39b2d53325067181000b148dff99e4bccea2a3c7c258a477120bd"
+    },
+    {
+      "bytes": 13936,
+      "path": "research/snax-ecp5/route/inspect_route.py",
+      "sha256": "513cd33df8c743a11434cef24b04d36a50cc3f7d31fa5ce74962dc927418ae3e"
+    },
+    {
+      "bytes": 8349,
+      "path": "research/snax-ecp5/route/test_route.py",
+      "sha256": "1a8e14a18f26c384c20fd9b29b6db4ced4e803df7c905b9b2d67adb441689788"
+    },
+    {
+      "bytes": 2832,
+      "path": "research/snax-ecp5/scratch.sv",
+      "sha256": "67488e20a1bea16a6398ad1b9cb15e65857bebca41df35b1bb9975c648a919a4"
+    },
+    {
+      "bytes": 7273,
+      "path": "research/snax-ecp5/shell.sv",
+      "sha256": "33a4837c4e7b7c59eb56f898ae084707ec21d88100e82932cd49b85eb717b74d"
+    },
+    {
+      "bytes": 4636,
+      "path": "research/snax-ecp5/source.py",
+      "sha256": "06859269e9f750909fa4e623334264a4e89585e92438caa972eba4e59816c9ce"
+    },
+    {
+      "bytes": 2123,
+      "path": "research/snax-ecp5/suite.json",
+      "sha256": "7ad57b99015f9c48d2171e55bb6c1bb3466ae52ee653f62c142fef4434c79d7e"
+    },
+    {
+      "bytes": 4996,
+      "path": "research/snax-ecp5/tb.sv",
+      "sha256": "06704f323826b5b5b65a7e990d4f163368a070a770dd65b7ea229a70ad2309ea"
+    },
+    {
+      "bytes": 8637,
+      "path": "research/snax-ecp5/test_campaign.py",
+      "sha256": "c16a16db36398d89382ddc0c410eb2180fbd4721aed39d50dcedaa658ddd177b"
+    },
+    {
+      "bytes": 724,
+      "path": "research/snax-ecp5/types.sv",
+      "sha256": "6bb7613bed52b98fc9baec760f3a97337b919b9a0426b0b20fea98f2d2462529"
+    },
+    {
+      "bytes": 3737,
+      "path": "research/snax-pack/packer/wn_packer.sv",
+      "sha256": "29a713f7eb82e57820592e9218f2686b615f4c89b6832306299756de73721a6b"
+    },
+    {
+      "bytes": 7025,
+      "path": "research/snax-pack/packer/wrapper_body.svh",
+      "sha256": "dcd670b683ecb90fd46c7973d83ab32e4f1ce11499b3b366918447f4466c4684"
+    },
+    {
+      "bytes": 3221,
+      "path": "research/snax-pack/protocol.json",
+      "sha256": "0af5102da12805cdab514c9cc647b48a0f541070cd2b7f30b6b0c0f64bf745fd"
+    },
+    {
+      "bytes": 9402,
+      "path": "research/snax-stream/STOCK.md",
+      "sha256": "51056eff062320f372c101ae5f1195454b50a90c8e197bd87940029f38e7c1f8"
+    },
+    {
+      "bytes": 3142,
+      "path": "research/snax-stream/TABLE.md",
+      "sha256": "d979706b537e2f73f6d81628f6459138632f13a776e8f05436bc1540151c37f7"
+    },
+    {
+      "bytes": 1851,
+      "path": "research/snax-stream/external/overlay.py",
+      "sha256": "5e14d3dcc70f35f77af4a13d5ce2888216eacc8f7b3472750ff54122e4308301"
+    },
+    {
+      "bytes": 2743,
+      "path": "research/snax-stream/host.py",
+      "sha256": "c7d11f8fa292b9d85d5f27086a8d11217ce16ddf6dc147fd991198e481466544"
+    },
+    {
+      "bytes": 6429,
+      "path": "research/snax-stream/integrate.py",
+      "sha256": "0d2b32e2c57f8386a068e79bc8356c4f6f6676dd474e79a51239b91fefb4f8b2"
+    },
+    {
+      "bytes": 2453,
+      "path": "research/snax-stream/protocol.json",
+      "sha256": "437cd61124f98ac4828bb0677c84237cfe80cd351be4612c0a8a30e1121e3135"
+    },
+    {
+      "bytes": 5519,
+      "path": "research/snax-stream/rtl/wn_attachment.sv",
+      "sha256": "6307ada17e42aaf099c5a08ace80148a004a80f7c76688045e2d58b8fd8ae28f"
+    },
+    {
+      "bytes": 4640,
+      "path": "research/snax-stream/rtl/wrapper_body.svh",
+      "sha256": "28827140568b7ec45aff4ee75addfff60898cc97866799d0c3083cc93a922812"
+    },
+    {
+      "bytes": 4642,
+      "path": "research/snax-stream/stage.py",
+      "sha256": "c7d075a4380a309f1080798c5f8ce0209c25d606746e9d56fa61fe33ba777940"
+    },
+    {
+      "bytes": 3765,
+      "path": "research/snax-stream/table_source.py",
+      "sha256": "8e0178f1fb51cad2165116ad142a6d4ac54a75da7bdf285ebfb2125edffdbe47"
+    },
+    {
+      "bytes": 4671,
+      "path": "research/snax-stream/tools/Bender.lock",
+      "sha256": "7fd988453ef93b83ef933260b54ab0500ccebc852bb00ca51a19afb99e955c06"
+    },
+    {
+      "bytes": 92860,
+      "path": "research/snax-stream/tools/jvm.sha256",
+      "sha256": "2bab38f111f29b914a58b41da98633e86d617e09cc0062d26638d7bbcdab525e"
+    },
+    {
+      "bytes": 5432,
+      "path": "research/snax-stream/tools/verify.py",
+      "sha256": "e6e46c6bbccd881ca9fed863f7352058c698244e6c545730d68603690d000915"
+    }
+  ],
+  "environment": {
+    "deterministic_seed": 20261227,
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python_version": "3.11.16",
+    "toolchain": {
+      "amaranth": "0.5.10",
+      "bender": "bender 0.28.1",
+      "cc": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "chisel": "6.4.0",
+      "clang": "clang version 21.1.6 (https://github.com/conda-forge/clangdev-feedstock 579f79cc874469ea5b381200f0ab981e771884a4)",
+      "control_python": "3.11.16",
+      "cxx": "c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "ecppack": "Project Trellis ecppack Version 1.4-94-g8e1feb3",
+      "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-1613-g2b0fcee1c-dirty)",
+      "java": "openjdk 23.0.2-internal 2025-01-21",
+      "nextpnr-ecp5": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version nextpnr-0.11.1-181-gd8576b42)",
+      "oss_cad_suite": "20261216",
+      "python3": "Python 3.12.11",
+      "registry_source": "8de167c5fad7a2e2bce0bc4ce7962342650fdd85",
+      "scala_sbt": "1.11.3",
+      "slang": "slang version 12.1.0+42710c788",
+      "snax": "b999090b9bb819d22ccf757f63f0383040392205",
+      "stock_verilator": "Verilator 5.034 2025-02-24 rev conda-forge build 0",
+      "suite_manifest_sha256": "7ad57b99015f9c48d2171e55bb6c1bb3466ae52ee653f62c142fef4434c79d7e",
+      "unused": [
+        "cocotb"
+      ],
+      "verilator": "Verilator 5.055 devel rev v5.054-642-g84128b1b7 (mod)",
+      "versions_only": [
+        "nextpnr-ecp5",
+        "ecppack"
+      ],
+      "yosys": "Yosys 0.72+19 (git sha1 d7ebcc3a7, Release, Clang /usr/bin/clang++ 21.1.8)",
+      "yosys_slang_sha256": "028e7b66cf72cfe7eefd7e41896486f927b40bf82bb96af978825e095cdcfc8f"
+    }
+  },
+  "evidence_tier": "SYNTHESIS_PNR_ESTIMATE",
+  "experiment_id": "EXP-075",
+  "falsification_evaluation": {
+    "criterion": "Condition on A meeting the 50 MHz internal clock in all ten placements. A valid B miss on any build or seed falsifies retention. Require both designs to meet the target in every placement for support. Invalid controls, incomplete or inconsistent runs or a failed reference leave the comparison inconclusive.",
+    "notes": "Both builds passed functional RTL checks. First reference map stopped inside Yosys FSM extraction on a consteval.h assertion. No mapped replay or eligible placement. No frequency, capacity, resource or board inference.",
+    "outcome": "INCONCLUSIVE"
+  },
+  "git_commit": "6037981a86d9e181b61933a797596f60792f716e",
+  "hypothesis_id": "H2.12",
+  "matched_baseline": {
+    "name": "A, same streamer, eight-credit attachment, serial table, one local 4448-word 1R1W memory and registered host interface without the packer",
+    "parameters": {
+      "builds": [
+        "01",
+        "02"
+      ],
+      "designs": [
+        "A",
+        "B"
+      ],
+      "freeze_sha256": "ae0e6e4a136ed4e743cdd681fb8eab577091ae63b5d6b4a0dd19b812050bc5a5",
+      "local_words": 4448,
+      "measurement_commit": "d88ee96e6dc765f6a417c20cdf82d6168e44201f",
+      "pins": 137,
+      "preflight_sha256": "cf200f80146f36d75d2026e517e90c53524d8912e83cd068de14eaf4c06b42f0",
+      "registered_commit": "e486f8b58619ef3b1941874988ebe48d07aa029e",
+      "registered_utc": "2026-12-27T21:04:22.313559+00:00",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "target": {
+        "MHz": 50,
+        "clock_site": "B11",
+        "device": "25k",
+        "family": "ECP5",
+        "io_type": "LVCMOS33",
+        "package": "CABGA381",
+        "speed": "6"
+      }
+    },
+    "workload_id": "snax-ternary-256x256-two-mask-table-pack-v1"
+  },
+  "metrics": {
+    "baseline": {
+      "attempted_maps": 1,
+      "name": "A",
+      "raw_console_sha256": "d5b16d0529767eab63e9a817bb8af4d07db240d6e8bc1b1345d5e47bf7d21c51",
+      "rtl_per_build": {
+        "commands": 27722,
+        "edges": 207589,
+        "readback": 17792,
+        "rejected": 34
+      },
+      "stop": {
+        "case": "01/A",
+        "diagnostic": "ERROR: Assert `cell->hasPort(ID::Y)' failed in /work/_builds/linux-x64/yosys/yosys/kernel/consteval.h:136.",
+        "error_line": 1292,
+        "last_pass_line": 1086,
+        "stage": "synth",
+        "status": 1
+      }
+    },
+    "candidate": {
+      "attempted_maps": 0,
+      "name": "B",
+      "rtl_per_build": {
+        "commands": 91447,
+        "edges": 684280,
+        "readback": 57600,
+        "rejected": 112
+      }
+    },
+    "comparison": {
+      "completed_maps": 0,
+      "mapped_replays": 0,
+      "normalized_console_sha256": "030ce194fc382d33af4f3db2c88fd097e11423c6bc8192d74b69a0e13770d986",
+      "placements": 0,
+      "planned_placements": 20,
+      "portable_sha256": "c8d4b8abb3f78ed93aebfe38da1d62b4501f9a4cad63ece8fbf5223fa9f71d71",
+      "rtl_builds": 2,
+      "signed_outputs_checked": 3072
+    }
+  },
+  "negative_controls": [
+    {
+      "detail": "Rejected altered observation with premature completion.",
+      "expected_failure_detected": true,
+      "name": "early status"
+    },
+    {
+      "detail": "Rejected altered observation with writer offer.",
+      "expected_failure_detected": true,
+      "name": "empty queue"
+    },
+    {
+      "detail": "Rejected altered observation with reader offer.",
+      "expected_failure_detected": true,
+      "name": "read at full credit"
+    },
+    {
+      "detail": "Rejected altered observation with return identity.",
+      "expected_failure_detected": true,
+      "name": "read payload"
+    },
+    {
+      "detail": "Rejected altered observation with return identity.",
+      "expected_failure_detected": true,
+      "name": "read acknowledgment"
+    },
+    {
+      "detail": "Rejected altered observation with service.",
+      "expected_failure_detected": true,
+      "name": "stall grant"
+    },
+    {
+      "detail": "Rejected altered observation with CSR trace.",
+      "expected_failure_detected": true,
+      "name": "delayed status"
+    },
+    {
+      "detail": "Rejected altered observation with CSR trace.",
+      "expected_failure_detected": true,
+      "name": "immediate busy"
+    },
+    {
+      "detail": "Rejected altered observation with tile data or order.",
+      "expected_failure_detected": true,
+      "name": "one-bit dot"
+    },
+    {
+      "detail": "Rejected altered observation with write data.",
+      "expected_failure_detected": true,
+      "name": "converter store"
+    },
+    {
+      "detail": "Rejected altered observation with host program.",
+      "expected_failure_detected": true,
+      "name": "trailing program"
+    },
+    {
+      "detail": "Rejected altered observation with wrong reply.",
+      "expected_failure_detected": true,
+      "name": "host result"
+    },
+    {
+      "detail": "Independent benches caught lost replies and a write to a denied address.",
+      "expected_failure_detected": true,
+      "name": "Store protocol"
+    },
+    {
+      "detail": "Synthetic route mutations rejected reversed reset direction, changed pad and timing bindings.",
+      "expected_failure_detected": true,
+      "name": "Pad map"
+    },
+    {
+      "detail": "Isolated stub pulses detected indeterminate handshake bits and unsolicited replies.",
+      "expected_failure_detected": true,
+      "name": "Host handshake"
+    },
+    {
+      "detail": "Portable checker rejected changed command, missing assertion, later launch and altered log digest.",
+      "expected_failure_detected": true,
+      "name": "Artifact record"
+    }
+  ],
+  "receipt_id": "rcpt-8497a60d2dbdb987",
+  "schema_version": "wingnut-experiment-receipt/1",
+  "timestamp_utc": "2026-12-27T21:34:12.153080+00:00",
+  "track": "track2_memory_ai"
+}

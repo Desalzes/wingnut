@@ -119,6 +119,8 @@ Require at least 10% fewer whole-job cycles in both fresh primary replays with o
 
 [EXP-073](../research/snax-pack/PROTOCOL.md) compares a fixed 8 × 8 byte packer with two RV32 harts converting disjoint stripes. Both arms share the eight-credit mover, linked image, canonical row-major input, DMA completion waits and job boundary. In cycle-accurate RTL simulation at gap four, require at least 20% fewer complete-job cycles on both reset pairs in both builds. Any valid miss falsifies H2.10. Incomplete evidence leaves it inconclusive. The [prior art](../research/snax-pack/BACKGROUND.md) motivates an experiment about this particular layout and conversion cost.
 
+**Inconclusive.** The first illegal-input control stopped on a [wide read at `0x80002d40`](../research/snax-pack/README.md). The 64 returned bytes match read-only data in the linked image. The frozen reader excluded that address. Neither a timed job nor the second lab ran.
+
 ---
 
 ### Track 3 -- Mathematical Computing Accelerators

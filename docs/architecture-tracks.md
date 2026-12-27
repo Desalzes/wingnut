@@ -1,6 +1,6 @@
 # Architecture Tracks and Scored Hypothesis Registry
 
-This document evaluates Wingnut's three research tracks on equal empirical footing, registers **ten falsifiable hypotheses** (`H1.1`--`H1.3`, `H2.1`--`H2.3`, `H3.1`--`H3.4`), scores each across six engineering and strategic criteria, and ranks which experiments merit immediate implementation.
+This document evaluates Wingnut's three research tracks on equal empirical footing, registers **ten ranked hypotheses** (`H1.1`--`H1.3`, `H2.1`--`H2.3`, `H3.1`--`H3.4`), scores each across six engineering and strategic criteria, and ranks which experiments merit immediate implementation.
 
 ---
 
@@ -88,6 +88,14 @@ This document evaluates Wingnut's three research tracks on equal empirical footi
 - **Falsification Conditions**: Falsified if distributed LUTRAM/EBR replication overhead reduces `GOPS / (LUT4 + 120 * EBR)` below an ordinary ternary adder/mux tree (`+x, 0, -x` muxing without precomputed LUTs).
 
 **Follow-up H2.5**. [EXP-068](../research/ternary-tile/PROTOCOL.md) reserves 16 logical subset-table reads for eight signed four-weight groups per beat. Charge table construction and all replication. At a shared 50 MHz require higher throughput per charged LUT and per packed combinational site than the direct ternary tree, including setup and drain. Both denominators charge 120 units per EBR. Preserve the separate parallel-table control regardless of the outcome.
+
+---
+
+#### `H2.4` Single-cluster streaming control for H2.3
+
+[EXP-067](../research/snitch-axpy/PROTOCOL.md) is an unranked follow-up to [#67](https://github.com/Desalzes/wingnut/issues/67). Compare the streamed and scalar fused AXPY loops on the same simulated Snitch cluster, including setup, argument DMA and final writeback. Require at least 10% fewer full-job cycles in both primary replays at 512 elements per tile, double buffering, one 64-byte transfer per four cycles and a one-cycle response delay. Verify all 2,560 outputs exactly. A valid miss falsifies this control. It cannot establish the low-bit projection claim in H2.3.
+
+**Supported in cycle-accurate RTL simulation.** Both primary replays took 5,595 scalar cycles and 4,752 streamed cycles, a 15.07% reduction. At a 16-cycle grant gap the same tile and buffering saved 3.04%. The [measurements and receipt](../research/snitch-axpy/README.md) cover one FP64 vector operation, including transfers. Continue in simulation before considering hardware.
 
 ---
 

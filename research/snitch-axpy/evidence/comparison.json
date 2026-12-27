@@ -1,0 +1,19 @@
+{
+  "observations": 136,
+  "primary": {
+    "tile": 512,
+    "buffers": 2,
+    "gap": 4,
+    "latency": 1
+  },
+  "fma_cycles": [
+    5595,
+    5595
+  ],
+  "opt_cycles": [
+    4752,
+    4752
+  ],
+  "cycles_saved": 843,
+  "outcome": "SUPPORTED_IN_TIER"
+}

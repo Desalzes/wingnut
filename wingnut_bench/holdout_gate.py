@@ -12,7 +12,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .runner import evaluate_capsule
+from .runner import evaluate_capsule, meets_improvement_threshold
 
 
 def _base_file(ref: str, path: str) -> bytes:
@@ -51,6 +51,7 @@ def compare_holdouts(root: Path, base_ref: str, offsets: list[int]) -> list[dict
                 if base_score <= 0:
                     raise ValueError("Baseline score must be positive")
                 improvement = (base_score - score) / base_score
+                passes = meets_improvement_threshold(base_score, score, lower_is_better=True)
                 results.append({
                     "capsule_id": capsule,
                     "offset": offset,
@@ -61,7 +62,7 @@ def compare_holdouts(root: Path, base_ref: str, offsets: list[int]) -> list[dict
                     "baseline_score": base_score,
                     "candidate_score": score,
                     "relative_improvement_pct": round(100 * improvement, 3),
-                    "status": ("VERIFIED_IMPROVEMENT" if improvement >= 0.02
+                    "status": ("VERIFIED_IMPROVEMENT" if passes
                                else "MATCHES_BASELINE" if abs(improvement) <= 1e-9
                                else "MARGINAL_GAIN_BELOW_2PCT_THRESHOLD" if improvement > 0
                                else "REGRESSION_VS_BASELINE"),

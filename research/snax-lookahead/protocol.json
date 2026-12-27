@@ -1,0 +1,48 @@
+{
+  "hypothesis_id": "H2.11",
+  "experiment_id": "EXP-074",
+  "track": "track2_memory_ai",
+  "title": "Can the fixed scratchpad packer save 20% with full image-read validation?",
+  "baseline": "Both RV32 harts convert disjoint stripes after DMA retirement with the same eight-credit mover and hardware present but idle",
+  "falsification_criterion": "At external service gap four require 100 * hardware cycles <= 80 * software cycles on both reset pairs in both builds. Any valid miss falsifies H2.11. Failed controls, incomplete or inconsistent observations, unretired work, timeout or incorrect data leave the comparison inconclusive.",
+  "tier": "CYCLE_ACCURATE_RTL_SIM",
+  "fixture_seed": 20261227,
+  "snax_revision": "b999090b9bb819d22ccf757f63f0383040392205",
+  "spike_revision": "98d2c29e431f3b14feefbda48c5f70c2f451acf2",
+  "workload_id": "snax-ternary-256x256-two-mask-table-pack-v1",
+  "primary_gap": 4,
+  "diagnostic_gaps": [
+    0,
+    1,
+    16
+  ],
+  "trials": 2,
+  "attempts_per_build": 24,
+  "required_builds": 2,
+  "drain_edges": 100,
+  "quiet_edges": 16,
+  "converter_primary_fraction": [
+    80,
+    100
+  ],
+  "prior_protocol_sha256": "0af5102da12805cdab514c9cc647b48a0f541070cd2b7f30b6b0c0f64bf745fd",
+  "prior_kit_commit": "537c0cf1a492c6c5e866f67a8c585b1c966a0fe1",
+  "prior_kit_manifest_sha256": "cfe47cdbb83597c6a60ce9ea133759227d408e1a286b163e9898bea53e7fa6fd",
+  "prior_report_commit": "11956b51253005f4298571d041c4a9a526d76505",
+  "prior_report_sha256": "8248179e12c43cf742038ec17b2d14d8b01a227e238831907df278f2e7fa08a4",
+  "elf_sha256": "09161d540c3aa3dcc8527ab672d43f58e68b84ea2ca34585ec48f824b3a03aae",
+  "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+  "cluster_icache": "d94589ebb6a9fd6b487dcf3a6534ba784b2a37ec",
+  "lookahead": {
+    "starts": [
+      "0x80002d00",
+      "0x80002d20",
+      "0x80002d40"
+    ],
+    "last_commit_limit": 1,
+    "alignment": 32,
+    "width": 64
+  },
+  "historical_control": "illegal-first-0",
+  "historical_files": 11
+}

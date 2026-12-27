@@ -1,0 +1,1137 @@
+{
+  "artifacts": [
+    {
+      "bytes": 5057,
+      "path": "research/snax-drain/PROTOCOL.md",
+      "sha256": "2ed473cd24a54379bd7a79d66703211c3e2d2124fc80e2a8f9ae8b72d77c10c2"
+    },
+    {
+      "bytes": 6512,
+      "path": "research/snax-drain/README.md",
+      "sha256": "e240cfe6eef2b7a6baffd4a0859a8269e3f27d5003ee8ce611a8ff3d159ac66f"
+    },
+    {
+      "bytes": 6128,
+      "path": "research/snax-drain/campaign.py",
+      "sha256": "686b3bd3e6f27f7d8a5c4473e57bb5a417cdf1e2a46b638843fc89bdd46b2729"
+    },
+    {
+      "bytes": 7503,
+      "path": "research/snax-drain/driver.py",
+      "sha256": "78b584cf8de9ecaebf4776508ccc173a972e6df3cb8317735e1bc1758e8bb615"
+    },
+    {
+      "bytes": 301,
+      "path": "research/snax-drain/driver.sh",
+      "sha256": "8135578c9be82ffc943174ce79413378cb561c60d036eb0d64a675f565d9508c"
+    },
+    {
+      "bytes": 4790,
+      "path": "research/snax-drain/hart.py",
+      "sha256": "3913cf9a7f37c5cb3eb5ea2a0bcc7d04f8fef48a768482835fbdac7a264f09a7"
+    },
+    {
+      "bytes": 6237,
+      "path": "research/snax-drain/job.py",
+      "sha256": "cae70889ce463c4dd56585cc6ad86569e9ff224f071ebf39fe4e23db1ceb576d"
+    },
+    {
+      "bytes": 4695,
+      "path": "research/snax-drain/plans.py",
+      "sha256": "1880cb0c74338358a51ac9bf9931ba91db5e787bbca8133a6dceec878110805b"
+    },
+    {
+      "bytes": 7274,
+      "path": "research/snax-drain/prefix.py",
+      "sha256": "f8b402cffbb53bce4dc83bb126853e1b13fc081e2c56e06daf9815ef72a39657"
+    },
+    {
+      "bytes": 3034,
+      "path": "research/snax-drain/protocol.json",
+      "sha256": "9c7585e9ba73dbe7b56cf685f14a5d8b04eaa2807ed892b1743374b186836a9a"
+    },
+    {
+      "bytes": 596,
+      "path": "research/snax-drain/register.py",
+      "sha256": "897b9266f41a88371ceac7bb363f605c8a67c70576c53f2959a9024da9d33f83"
+    },
+    {
+      "bytes": 9269,
+      "path": "research/snax-drain/shutdown.py",
+      "sha256": "5151b072bd81424e9d5b8f683c8cf4b26befa2c2aeda8f289eb7e832c597d465"
+    },
+    {
+      "bytes": 5333,
+      "path": "research/snax-drain/test_campaign.py",
+      "sha256": "45c78da2e6e198cd42082e2a80d89fda10386c688fe4a2167d082180b57b3d64"
+    },
+    {
+      "bytes": 5854,
+      "path": "research/snax-drain/test_driver.py",
+      "sha256": "36786f5dc12273476a419ea74411930715e70ccc8e5d0a9e9abec4b5eb59d0cc"
+    },
+    {
+      "bytes": 4712,
+      "path": "research/snax-drain/test_hart.py",
+      "sha256": "56d50f4e346c5114cb42e2193cb1dbf4f6bae87a64a6b0477735651db4c8a2b6"
+    },
+    {
+      "bytes": 5481,
+      "path": "research/snax-drain/test_prefix.py",
+      "sha256": "4e3776e21ba2bd8aa49df046142442be08fa7ad1f7dacf521d3d27cf33efc235"
+    },
+    {
+      "bytes": 3413,
+      "path": "research/snax-drain/test_shutdown.py",
+      "sha256": "6b340988fbfdf583bd5d3b5bd5d0ddfdef7595162364f3ba9e8db895cd9fa955"
+    },
+    {
+      "bytes": 4381,
+      "path": "research/snax-lookahead/BUILD.md",
+      "sha256": "36ccaa5d86e63fc35a65abc988f5a4c59f9357a8a9e7413fc877a503b61a791e"
+    },
+    {
+      "bytes": 4907,
+      "path": "research/snax-lookahead/PROTOCOL.md",
+      "sha256": "c58bfdf7f7a67e5bfc8b104249ac9c05aa21c3a5efa23ee7006c0812102f394e"
+    },
+    {
+      "bytes": 5355,
+      "path": "research/snax-lookahead/README.md",
+      "sha256": "3e514eb9c949c6c88f11de22c8efbcbd8f12d9020deb599528faffea09d52678"
+    },
+    {
+      "bytes": 5775,
+      "path": "research/snax-lookahead/binding.py",
+      "sha256": "ec97d1fbf2f9500cff9bcb1824b85817d1180ff9621b38396e87c0a860a1de12"
+    },
+    {
+      "bytes": 9436,
+      "path": "research/snax-lookahead/evidence/check.py",
+      "sha256": "d9b8d957db45c2272b982e223524654306957f103684198e1e5a46534977bdf1"
+    },
+    {
+      "bytes": 3618,
+      "path": "research/snax-lookahead/evidence/collect.py",
+      "sha256": "85b014a23729c9606365f478e405e05cf72688b5401142145c2ebdf18e459ff8"
+    },
+    {
+      "bytes": 19173,
+      "path": "research/snax-lookahead/evidence/files.json",
+      "sha256": "f477214c85693a98e6b8201fced93272bfcf3c4af602ddea8a0b6b5856f3c79a"
+    },
+    {
+      "bytes": 4588,
+      "path": "research/snax-lookahead/evidence/test_check.py",
+      "sha256": "456de17cdd52a160ef434798614e373f9d505e878144b7b808e950694d805234"
+    },
+    {
+      "bytes": 184917,
+      "path": "research/snax-lookahead/evidence/verified.json",
+      "sha256": "c104bebeac52dff827c254f212b28b315a36b3ca0846d194c52f1d441ddcfa6f"
+    },
+    {
+      "bytes": 7581,
+      "path": "research/snax-lookahead/image_bus.py",
+      "sha256": "e68a215878981649b8acc17a4538e15bca72889c7a012cfcc34afa13f35475e9"
+    },
+    {
+      "bytes": 3352,
+      "path": "research/snax-lookahead/observation.py",
+      "sha256": "202b7229b11011dfa02958cb386bd6b8f9144e55ccd95a9106256d11953c8732"
+    },
+    {
+      "bytes": 2022,
+      "path": "research/snax-lookahead/protocol.json",
+      "sha256": "d59db85227a8a67f367ced4e1222addfa4992df4989a7ea35f328d132cf78a5c"
+    },
+    {
+      "bytes": 592,
+      "path": "research/snax-lookahead/register.py",
+      "sha256": "3711383c0c03777dd2e35b4b500911fd431c33282afed3ec6b92076b7a0a1d09"
+    },
+    {
+      "bytes": 3916,
+      "path": "research/snax-lookahead/replicate.py",
+      "sha256": "854e2c9597e3e274fec23ce815576850b8a660cc3fc72faf1d67a5af4f66c777"
+    },
+    {
+      "bytes": 3391,
+      "path": "research/snax-lookahead/test_binding.py",
+      "sha256": "c71ae76de1ca65b7784d8ab3081d33f74161df0399b6df6da3edabf170ea4b4c"
+    },
+    {
+      "bytes": 8926,
+      "path": "research/snax-lookahead/test_image_bus.py",
+      "sha256": "6c52337c61cd3ce4b0a405d849272cd2965989207b7bfaa3325e4daa27214b87"
+    },
+    {
+      "bytes": 2895,
+      "path": "research/snax-lookahead/test_replication.py",
+      "sha256": "2d58c52466322d12e8e1d9b3245bd96311d93929c2be65f2a58d7d93681f3000"
+    },
+    {
+      "bytes": 2576,
+      "path": "research/snax-pack/BACKGROUND.md",
+      "sha256": "678b80172ad2f883265f8fc95fb6fe43bead801a072dac80947a4d65d5bc8be1"
+    },
+    {
+      "bytes": 3881,
+      "path": "research/snax-pack/BUILD.md",
+      "sha256": "1e2a7d2e348d14607f8c4895e682ae820b86c659f93fbb761133c87225764bae"
+    },
+    {
+      "bytes": 7726,
+      "path": "research/snax-pack/PROTOCOL.md",
+      "sha256": "536606f7fc2c149793ea53d14b8ef682e6e5128a79b6d8e7cb5dba02334d4de1"
+    },
+    {
+      "bytes": 3528,
+      "path": "research/snax-pack/README.md",
+      "sha256": "a1c692e0fe266523e340c001e7ae9bd6cffda7f56a8de37d0cc22cd89645450a"
+    },
+    {
+      "bytes": 3622,
+      "path": "research/snax-pack/attach.py",
+      "sha256": "35f9afd6b5693345c816e0056e6758b45026d0c6c0ef3dfd8e199342b5c11583"
+    },
+    {
+      "bytes": 4255,
+      "path": "research/snax-pack/checks.sh",
+      "sha256": "e890590f1d6f14f3a9e1edc4cc423e4270db93570eac3f5b76117e5e1279226d"
+    },
+    {
+      "bytes": 4754,
+      "path": "research/snax-pack/controls.py",
+      "sha256": "ca65d31a3546af54405dbb6d0f7d24cf7e42d4ac6e6cd47dad0a4876905d19f5"
+    },
+    {
+      "bytes": 2450,
+      "path": "research/snax-pack/firmware/README.md",
+      "sha256": "474c2fc6b81126107001622c1a9583b00c2ab929a40876cc61874ec4d0a1a6c2"
+    },
+    {
+      "bytes": 11012,
+      "path": "research/snax-pack/firmware/elf.py",
+      "sha256": "fc251c131d768d148f322ba28af133ddfceed7da296e33453289cf796190d260"
+    },
+    {
+      "bytes": 19188,
+      "path": "research/snax-pack/firmware/execution.py",
+      "sha256": "6d25919313eb576414f21edf870e05f8944936c5588cd4d71a5812765a15ad09"
+    },
+    {
+      "bytes": 1778,
+      "path": "research/snax-pack/firmware/install.py",
+      "sha256": "26dbfa590ba53e88109200185ae82d9af3f3e575f3e049ec63bbe9d52337494b"
+    },
+    {
+      "bytes": 1428,
+      "path": "research/snax-pack/firmware/stripe.h",
+      "sha256": "9c6a804f7ea589bf0d943590519fa9981336b6f4de9e3e6c38d5090eafb9a71e"
+    },
+    {
+      "bytes": 5278,
+      "path": "research/snax-pack/firmware/test_application.py",
+      "sha256": "7e50b8923fcd8b17bfbb27f00284b5bca36cb5aa28e84a4cb082e229dfcea171"
+    },
+    {
+      "bytes": 11973,
+      "path": "research/snax-pack/firmware/test_execution.py",
+      "sha256": "f4a35239286e494e024c09e45da0461d50bfec88b6b51e09c72c0ed967124660"
+    },
+    {
+      "bytes": 2337,
+      "path": "research/snax-pack/firmware/test_stripe.c",
+      "sha256": "3c5eb79ea68616f7941da6dd7ffa914353a8561292a0359f19e38cfcc2cb7b9c"
+    },
+    {
+      "bytes": 5440,
+      "path": "research/snax-pack/firmware/wingnut-stream.c",
+      "sha256": "0a90d5aa3638cd30d9ce265cbc9dbca78773c043304d4b5913a8a37df9dbcfc3"
+    },
+    {
+      "bytes": 5772,
+      "path": "research/snax-pack/owners/evidence.py",
+      "sha256": "2c8765cbbcbf8c941a7d75580b9f75cbfaac7858670b07277531dc10b596887d"
+    },
+    {
+      "bytes": 8877,
+      "path": "research/snax-pack/owners/ports.py",
+      "sha256": "3d3b0f6fb85f0e32c34a169f23b7405779789bc5172d037c90e1cbcbf6f434e6"
+    },
+    {
+      "bytes": 3123,
+      "path": "research/snax-pack/owners/ports.svh",
+      "sha256": "9ea7bc9ec86c7ca6f0558a19582e22e7cd91873809f79579f9a45a07d41077ff"
+    },
+    {
+      "bytes": 9350,
+      "path": "research/snax-pack/owners/test_ports.py",
+      "sha256": "537edc28fac2d2788a20049b2a1d6e828c1f20cbcc148f42aec27a21e8c52869"
+    },
+    {
+      "bytes": 2186,
+      "path": "research/snax-pack/packer/README.md",
+      "sha256": "2ac0a50fc3ff26b09cf046355feb524f353ea1902899b7d8818b92398fa2e99a"
+    },
+    {
+      "bytes": 5329,
+      "path": "research/snax-pack/packer/check.py",
+      "sha256": "f6a67ce06212497141cce22f9eb3c26997521ee35d6594bc93592858511c648c"
+    },
+    {
+      "bytes": 8596,
+      "path": "research/snax-pack/packer/tb_packer.sv",
+      "sha256": "81c0bed77aa0772a85c8dc4429f65a06f365104fc425b166453d0797132be62c"
+    },
+    {
+      "bytes": 3737,
+      "path": "research/snax-pack/packer/wn_packer.sv",
+      "sha256": "29a713f7eb82e57820592e9218f2686b615f4c89b6832306299756de73721a6b"
+    },
+    {
+      "bytes": 7025,
+      "path": "research/snax-pack/packer/wrapper_body.svh",
+      "sha256": "dcd670b683ecb90fd46c7973d83ab32e4f1ce11499b3b366918447f4466c4684"
+    },
+    {
+      "bytes": 8806,
+      "path": "research/snax-pack/packio.py",
+      "sha256": "baa29e155bac71b11e21bed89c996b773d0a5ac242a7ba07a4c3803f432eb57d"
+    },
+    {
+      "bytes": 3221,
+      "path": "research/snax-pack/protocol.json",
+      "sha256": "0af5102da12805cdab514c9cc647b48a0f541070cd2b7f30b6b0c0f64bf745fd"
+    },
+    {
+      "bytes": 597,
+      "path": "research/snax-pack/register.py",
+      "sha256": "a4f0180eec74bc8e6014a863c9572362c04ca9d5580d72d2e3c3b29b64f566f0"
+    },
+    {
+      "bytes": 9737,
+      "path": "research/snax-pack/release.py",
+      "sha256": "260aa5ff9bf964ae4b8c9b7b9c198c1be81991de4f5a796f5f3bebe4689111a2"
+    },
+    {
+      "bytes": 8246,
+      "path": "research/snax-pack/run_pair.py",
+      "sha256": "b549cf9c81e948bc3099ce87395171d902aa57ed81d6b5279569642421b2effa"
+    },
+    {
+      "bytes": 10758,
+      "path": "research/snax-pack/structure.py",
+      "sha256": "806ff6ba523020b8c74fd4574e50e37d650fc6ecddb7f9e1da834ed2d4dd23c2"
+    },
+    {
+      "bytes": 5026,
+      "path": "research/snax-pack/test_controls.py",
+      "sha256": "b01f82d1bea67ca377653453cfdbce1d7ba6fc93f268a06e0355e416af4a0198"
+    },
+    {
+      "bytes": 7419,
+      "path": "research/snax-pack/test_packio.py",
+      "sha256": "d9abe09af435001698b95372cfe4d990ba9b9cdc3914868b40f7575dbcf46835"
+    },
+    {
+      "bytes": 5218,
+      "path": "research/snax-pack/test_run_pair.py",
+      "sha256": "67d2012a3cd82fe3bf8527b8bdf274dc31c96eb346d8a006b2f3920953f792cb"
+    },
+    {
+      "bytes": 2787,
+      "path": "research/snax-pack/test_structure.py",
+      "sha256": "598aae7c6313f46483102f8b09e13f7fe8491b15eddaa93d373eb3ac4c71332b"
+    },
+    {
+      "bytes": 3409,
+      "path": "research/snax-pack/test_trial.py",
+      "sha256": "01e91fbaed3c553cccc6e68cae7e47daa1f963e8d02bb5ca0b1a508c0e982a51"
+    },
+    {
+      "bytes": 6692,
+      "path": "research/snax-pack/trial.py",
+      "sha256": "72c6543341b95b6628b2c69bde830ac343de7e1ea1a2c266d6b33a84a906c16a"
+    },
+    {
+      "bytes": 6603,
+      "path": "research/snax-pack-report/check.py",
+      "sha256": "434e146174e378921833dfbede35678ab4c6b01aa045d4532f2c9770fc29192d"
+    },
+    {
+      "bytes": 3243,
+      "path": "research/snax-pack-report/stopped.json",
+      "sha256": "8248179e12c43cf742038ec17b2d14d8b01a227e238831907df278f2e7fa08a4"
+    },
+    {
+      "bytes": 2405,
+      "path": "research/snax-pack-report/test_check.py",
+      "sha256": "a63bc95c564f2bd2717ce1ee212d82b02b73d237d9835996945285305b1fd4b0"
+    },
+    {
+      "bytes": 6691,
+      "path": "research/snax-retire/batch.py",
+      "sha256": "a7b6a23a4febe803ed75637ef5b1132c3c41c14dfebe77daf67c47ee8effad72"
+    },
+    {
+      "bytes": 4020,
+      "path": "research/snax-retire/checks.sh",
+      "sha256": "8d60c8e69f8b192d24ee7ddc2edf4a4bbfa13ea5a7c7d24312f3391a5cf7d4a5"
+    },
+    {
+      "bytes": 6069,
+      "path": "research/snax-retire/compare.py",
+      "sha256": "b292372ee890054fc77fa57ea777bac822a7763a49b91262d48881ae187c0e35"
+    },
+    {
+      "bytes": 5118,
+      "path": "research/snax-retire/design.py",
+      "sha256": "b7f1ec77c291d643e552c9fb6a129737608e5bc978a5d5561bdf39a8ae38c188"
+    },
+    {
+      "bytes": 6769,
+      "path": "research/snax-retire/fault_dma.py",
+      "sha256": "d15ab93bece11361ef90eeddb9e9a18ca19168cc6d149385bea9aceb94a8138f"
+    },
+    {
+      "bytes": 9047,
+      "path": "research/snax-retire/firmware.py",
+      "sha256": "f5c095e1e50ff0eed706f463eff1d2d2e925d14f59b5749c902ff6bf7c959637"
+    },
+    {
+      "bytes": 15207,
+      "path": "research/snax-retire/instructions.py",
+      "sha256": "34b0c882caf4d27172a7a4907a9e64f2ae2c9d30db10e133e718fe4990449e10"
+    },
+    {
+      "bytes": 4435,
+      "path": "research/snax-retire/observe.py",
+      "sha256": "3d508abb090d4c15b670d8aaf061460e41edef250192baf8dc328168c8eed8eb"
+    },
+    {
+      "bytes": 2849,
+      "path": "research/snax-retire/protocol.json",
+      "sha256": "fd73b1ae54afac397df13750457d23b5e1e387abd2241f2d5efcc1cbad1e0182"
+    },
+    {
+      "bytes": 597,
+      "path": "research/snax-retire/register.py",
+      "sha256": "84550ec1286958ed858f5be514c6e1587263a1d283549acec0cc2b4add660d66"
+    },
+    {
+      "bytes": 7551,
+      "path": "research/snax-retire/retirement.py",
+      "sha256": "55846843ce294c89d824d0e0580719d55b3f0773de60bf66109f19e673a16e2c"
+    },
+    {
+      "bytes": 9148,
+      "path": "research/snax-retire/test_batch.py",
+      "sha256": "50e22efb6fa54399545aa8758fd929d0b95f87c2c522708695b6a22c83bfb2cf"
+    },
+    {
+      "bytes": 5823,
+      "path": "research/snax-retire/test_fault_dma.py",
+      "sha256": "feb75625d7a3b10a66104771c94f6155ce27a35e171a95bb19f603222aef3131"
+    },
+    {
+      "bytes": 5501,
+      "path": "research/snax-retire/test_firmware.py",
+      "sha256": "5d5da1b870634f3b25d34b92e8cd5b26611d802859c61fc04d748592e45d1689"
+    },
+    {
+      "bytes": 7977,
+      "path": "research/snax-retire/test_instructions.py",
+      "sha256": "8440f8bed3b947b169315cd8b80080a8c0f46560442d6173354a49662bca8df8"
+    },
+    {
+      "bytes": 3108,
+      "path": "research/snax-retire/test_observe.py",
+      "sha256": "659d9703ea332bfc44f8f3fb21e225f96fba24e03c2eebc8f33b66c70e904b73"
+    },
+    {
+      "bytes": 8219,
+      "path": "research/snax-retire/test_retirement.py",
+      "sha256": "572bec52cefcd2a825b2ed05f256af6e2df3b1565f84597ecce9650bf4006fba"
+    },
+    {
+      "bytes": 1583,
+      "path": "research/snax-retire/versions.py",
+      "sha256": "bdb9a7ce9929f5bc0d917793de72057bab973e10b41cddcd5861cfe7a46b4e21"
+    },
+    {
+      "bytes": 6953,
+      "path": "research/snax-stream/PROTOCOL.md",
+      "sha256": "26d2b4923dd22502d9e862356760b07cfab027ca1e5135220f7018e887d3b909"
+    },
+    {
+      "bytes": 9402,
+      "path": "research/snax-stream/STOCK.md",
+      "sha256": "51056eff062320f372c101ae5f1195454b50a90c8e197bd87940029f38e7c1f8"
+    },
+    {
+      "bytes": 3142,
+      "path": "research/snax-stream/TABLE.md",
+      "sha256": "d979706b537e2f73f6d81628f6459138632f13a776e8f05436bc1540151c37f7"
+    },
+    {
+      "bytes": 3076,
+      "path": "research/snax-stream/cluster.sh",
+      "sha256": "a3317f8feb3f3525e2e676d6912a0da7851979022c9c2c6d5001b811b7c88bf7"
+    },
+    {
+      "bytes": 3255,
+      "path": "research/snax-stream/controls.sh",
+      "sha256": "5068b5eb6f8f22731048fccd83bde43ad113a70c3d04fb6f6dfcd2ac1eec0815"
+    },
+    {
+      "bytes": 5239,
+      "path": "research/snax-stream/diagnostics/ACKS.md",
+      "sha256": "8467eb299f6b4c6c226d9039ed94fd4c3cc70ffc4e80954060f568fbf9fcd41e"
+    },
+    {
+      "bytes": 11466,
+      "path": "research/snax-stream/diagnostics/dma.py",
+      "sha256": "4821cc88d8e54e0d5d0fef06c4a8b0e93c957a9e1c47d43c75d0ea152e575033"
+    },
+    {
+      "bytes": 3232,
+      "path": "research/snax-stream/diagnostics/dma.svh",
+      "sha256": "1f5b5e4ac68c6e10e71bc602949fbfb731240be9a679fe28309781704cb8b043"
+    },
+    {
+      "bytes": 3164,
+      "path": "research/snax-stream/diagnostics/export.py",
+      "sha256": "5a87b9acd3d1430fa0346088f30310724c52fda9f3b8599cbecd0d385cf29212"
+    },
+    {
+      "bytes": 3598,
+      "path": "research/snax-stream/diagnostics/failure.py",
+      "sha256": "80c4bf2c56e04642c8b763c0bcbd70513227046fb512ac2eb7421f32fcfeb86b"
+    },
+    {
+      "bytes": 6711,
+      "path": "research/snax-stream/diagnostics/instructions.py",
+      "sha256": "f6d1dabf971590f2c31502318d237f2ad9d5c7534fb742adc41a305bb21524b3"
+    },
+    {
+      "bytes": 2099,
+      "path": "research/snax-stream/diagnostics/instrument.py",
+      "sha256": "ab71363bbd1dae671e08c35bb5f9d3cab484e799c6d2bf01cd4738d1b2c0238d"
+    },
+    {
+      "bytes": 5680,
+      "path": "research/snax-stream/diagnostics/probe.py",
+      "sha256": "c7d0da81cc39adfad97c07ea370f0aff85fc5e30cfa7766d73d40bb15ff7994d"
+    },
+    {
+      "bytes": 6032,
+      "path": "research/snax-stream/diagnostics/test_dma.py",
+      "sha256": "7a06f97275e7c702ee30d2c32a497da54746a0977dd2a5e64d66f635332f27bf"
+    },
+    {
+      "bytes": 3823,
+      "path": "research/snax-stream/diagnostics/test_instructions.py",
+      "sha256": "92983962a05b928b71b4f1f92e292e107373f26be4e1c91ba92eba36f7d5c6af"
+    },
+    {
+      "bytes": 4068,
+      "path": "research/snax-stream/diagnostics/test_stop.py",
+      "sha256": "299d4e9840134279333266022d2b99306889b0bef320728040f109dbc9fea475"
+    },
+    {
+      "bytes": 4505,
+      "path": "research/snax-stream/diagnostics/test_visibility.py",
+      "sha256": "3fb78035d7d08f661e373c972961bfa73a39f363873a00eaab2c0d26d60c563b"
+    },
+    {
+      "bytes": 3879,
+      "path": "research/snax-stream/diagnostics/visibility.py",
+      "sha256": "ba3365f4a513f9502312175d4317b09b444bbee7d7bfc154aabf158fb7078b80"
+    },
+    {
+      "bytes": 10608,
+      "path": "research/snax-stream/external/banks.py",
+      "sha256": "34b4140dd3ee93cfa61b341f82527c081dd9a79606a9b0b43f9fbba4e3e78549"
+    },
+    {
+      "bytes": 2910,
+      "path": "research/snax-stream/external/gate.svh",
+      "sha256": "220b36710429828c1624597f984790cbf7bb16c449368fca2ef0ee0c7c46ecf4"
+    },
+    {
+      "bytes": 1001,
+      "path": "research/snax-stream/external/memory_test.cpp",
+      "sha256": "264479c9659c46c9101f3360d2e46407ab408ab3543bf979c632ad308b0f8c3c"
+    },
+    {
+      "bytes": 2803,
+      "path": "research/snax-stream/external/memory_test.sv",
+      "sha256": "20fcc7636fe4af576a86106356fda70a00d5ffc4c1e2287882b0ede6af4468bb"
+    },
+    {
+      "bytes": 1851,
+      "path": "research/snax-stream/external/overlay.py",
+      "sha256": "5e14d3dcc70f35f77af4a13d5ce2888216eacc8f7b3472750ff54122e4308301"
+    },
+    {
+      "bytes": 6858,
+      "path": "research/snax-stream/external/test_banks.py",
+      "sha256": "8b147fc1b8e4f62c1f8a5b00f2644ac0f345c0d2e7bf010d15ee55f8434eb309"
+    },
+    {
+      "bytes": 5777,
+      "path": "research/snax-stream/external/test_overlay.py",
+      "sha256": "5036e1d360be7037054f19497a2d1039af15b04f698cab0eecb5b109c67a461b"
+    },
+    {
+      "bytes": 9124,
+      "path": "research/snax-stream/external/test_trace.py",
+      "sha256": "a65cf3ec19a55f72dd9eb2177e59af642027a153f561d0da9a1ffc2c88ba361b"
+    },
+    {
+      "bytes": 9138,
+      "path": "research/snax-stream/external/trace.py",
+      "sha256": "ddf8ff3059bf71a0c29ee5c3e7d445cac9af7859271bb4b7981abc757fb41e17"
+    },
+    {
+      "bytes": 2743,
+      "path": "research/snax-stream/host.py",
+      "sha256": "c7d11f8fa292b9d85d5f27086a8d11217ce16ddf6dc147fd991198e481466544"
+    },
+    {
+      "bytes": 5933,
+      "path": "research/snax-stream/identity.py",
+      "sha256": "3ad8ed6ff0ad16595962fd587a0024a936d6562b5d1c0f5c9cbe2595373683c0"
+    },
+    {
+      "bytes": 6429,
+      "path": "research/snax-stream/integrate.py",
+      "sha256": "0d2b32e2c57f8386a068e79bc8356c4f6f6676dd474e79a51239b91fefb4f8b2"
+    },
+    {
+      "bytes": 8301,
+      "path": "research/snax-stream/measure.py",
+      "sha256": "d774afef38f7982ea0f35eb4d90babfe32a78cb78f0bce614cf8e56ff8eca7a5"
+    },
+    {
+      "bytes": 2453,
+      "path": "research/snax-stream/protocol.json",
+      "sha256": "437cd61124f98ac4828bb0677c84237cfe80cd351be4612c0a8a30e1121e3135"
+    },
+    {
+      "bytes": 9373,
+      "path": "research/snax-stream/readout.py",
+      "sha256": "45b3665c0f328eb07a326a30c85a3bf2f34b5e8f23689b5834a7efa898eef04b"
+    },
+    {
+      "bytes": 601,
+      "path": "research/snax-stream/register.py",
+      "sha256": "f3b2b489816dd625fca78815c30e6e7085290337879d85441abd233f36122315"
+    },
+    {
+      "bytes": 2033,
+      "path": "research/snax-stream/rtl/banks.svh",
+      "sha256": "104dc43265ce9bf06e8bebb21402f3958f1e448c55a895998d698feb0af52b0e"
+    },
+    {
+      "bytes": 19686,
+      "path": "research/snax-stream/rtl/elaboration.py",
+      "sha256": "3670aef983e0eaab44976a3b6e4931eba2d95f809df15aac95a2685324f5d025"
+    },
+    {
+      "bytes": 7301,
+      "path": "research/snax-stream/rtl/tb_attachment.sv",
+      "sha256": "6d8bc6c5ccfb237b92bbbfdbaf43f8d9a4bfa4df1ed20af8fb4c9785ce71c1b5"
+    },
+    {
+      "bytes": 5078,
+      "path": "research/snax-stream/rtl/test_elaboration.py",
+      "sha256": "be804fbd641e4749ae764c5dd6c833b6ac9d9b1adb9184ec86234a2554c17b19"
+    },
+    {
+      "bytes": 9194,
+      "path": "research/snax-stream/rtl/test_trace.py",
+      "sha256": "2907a4e68030227a5c140772c17fc8d5d78599746ab4bc4f4e644f1fd2bfaace"
+    },
+    {
+      "bytes": 9360,
+      "path": "research/snax-stream/rtl/trace.py",
+      "sha256": "8a163bf16318bcf17aede27c428a6c80e810ea403b02cf4b7ab8d3050115b05c"
+    },
+    {
+      "bytes": 3065,
+      "path": "research/snax-stream/rtl/trace.svh",
+      "sha256": "dc4b95866145412324450cde27d10ac9fe02346216fdf3b040d3eacb310d2e09"
+    },
+    {
+      "bytes": 5519,
+      "path": "research/snax-stream/rtl/wn_attachment.sv",
+      "sha256": "6307ada17e42aaf099c5a08ace80148a004a80f7c76688045e2d58b8fd8ae28f"
+    },
+    {
+      "bytes": 4640,
+      "path": "research/snax-stream/rtl/wrapper_body.svh",
+      "sha256": "28827140568b7ec45aff4ee75addfff60898cc97866799d0c3083cc93a922812"
+    },
+    {
+      "bytes": 4642,
+      "path": "research/snax-stream/stage.py",
+      "sha256": "c7d075a4380a309f1080798c5f8ce0209c25d606746e9d56fa61fe33ba777940"
+    },
+    {
+      "bytes": 105,
+      "path": "research/snax-stream/sw/Makefile",
+      "sha256": "312a3e826c41d7458d91452c5c5035ce10c08f0fb014267a05ba3a5265510e21"
+    },
+    {
+      "bytes": 979,
+      "path": "research/snax-stream/sw/control.h",
+      "sha256": "4103dde2fe83515f2728e2efb72138c51cd04cd57c6d0eabd7e804018fded95f"
+    },
+    {
+      "bytes": 4784,
+      "path": "research/snax-stream/sw/csr.py",
+      "sha256": "0a54e98da3172b6bf79e01dda680e28af14411477d3dc1ae0da1bf0da91be195"
+    },
+    {
+      "bytes": 6937,
+      "path": "research/snax-stream/sw/fault.py",
+      "sha256": "d015764e50658a8c2e3391cb71ea70725b53b0d35a5449847bbb1524e0e28f68"
+    },
+    {
+      "bytes": 10839,
+      "path": "research/snax-stream/sw/issued.py",
+      "sha256": "51d7b3b3c6982fd9fa824a5297f46ecdb1295d2f4de9c0874364051815701810"
+    },
+    {
+      "bytes": 739,
+      "path": "research/snax-stream/sw/overlay.py",
+      "sha256": "99c02334d4bed90ab56fea8ad6fd774cad3e942ca37b180d0f034a950ea6d576"
+    },
+    {
+      "bytes": 1822,
+      "path": "research/snax-stream/sw/pack.h",
+      "sha256": "c94c1f25f1834a2d17a7bee4abe0efa95be610e63feb61340ec0d5802fbf74e7"
+    },
+    {
+      "bytes": 1458,
+      "path": "research/snax-stream/sw/test_contract.c",
+      "sha256": "da1b67ff252f6165e61c1cd44db51ee5ceeb7931c31b118794cf9ba6a0418da9"
+    },
+    {
+      "bytes": 4895,
+      "path": "research/snax-stream/sw/test_csr.py",
+      "sha256": "918ffbe19df079c5b674f6c280f8c6761b575c07178c4a29c38ed38e8fafb44e"
+    },
+    {
+      "bytes": 4957,
+      "path": "research/snax-stream/sw/test_elf.py",
+      "sha256": "762e4f7f646125babe3370b5c76def318e91456db2ef3af3b1171b44449e4b4c"
+    },
+    {
+      "bytes": 5222,
+      "path": "research/snax-stream/sw/test_fault.py",
+      "sha256": "ab1488944a034b72fb06c92cbd68bd07fc9cd068c108e722fa6a0eb42afa225e"
+    },
+    {
+      "bytes": 5266,
+      "path": "research/snax-stream/sw/test_issued.py",
+      "sha256": "336dad770eba0e75662afa7b8e06b5e41b57183fd0d80d699f442e9d7a0c666d"
+    },
+    {
+      "bytes": 3025,
+      "path": "research/snax-stream/sw/test_sw.py",
+      "sha256": "e103a9f148fcf49acaa71af866c03e54f74ef2ff9fcaef3c55b3b121645d0270"
+    },
+    {
+      "bytes": 8953,
+      "path": "research/snax-stream/sw/verify_elf.py",
+      "sha256": "6f041ec88a425a2c33bb9a3541dacea7ff03c87e7f0cb721d54cb5f0d940736a"
+    },
+    {
+      "bytes": 4307,
+      "path": "research/snax-stream/sw/wingnut-stream.c",
+      "sha256": "3204943a98d263887f3a9b6d20d6d79f93e9d576e7813ebebe2c7a4b71df4118"
+    },
+    {
+      "bytes": 3765,
+      "path": "research/snax-stream/table_source.py",
+      "sha256": "8e0178f1fb51cad2165116ad142a6d4ac54a75da7bdf285ebfb2125edffdbe47"
+    },
+    {
+      "bytes": 2107,
+      "path": "research/snax-stream/test_host.py",
+      "sha256": "d9c5d3bd90ed597134065b16d11f1cd6ef0094b75c8fef35708d1229e7b5666d"
+    },
+    {
+      "bytes": 4872,
+      "path": "research/snax-stream/test_measure.py",
+      "sha256": "cd719929373bb8b9be7bb8dc86313ebbfeb8521851fddb661c6a51ab5e7f75ba"
+    },
+    {
+      "bytes": 6558,
+      "path": "research/snax-stream/test_readout.py",
+      "sha256": "034763338127d456a4428dbecc02b09af6cd0f5c06343970fd846e47c7e679cd"
+    },
+    {
+      "bytes": 4671,
+      "path": "research/snax-stream/tools/Bender.lock",
+      "sha256": "7fd988453ef93b83ef933260b54ab0500ccebc852bb00ca51a19afb99e955c06"
+    },
+    {
+      "bytes": 92860,
+      "path": "research/snax-stream/tools/jvm.sha256",
+      "sha256": "2bab38f111f29b914a58b41da98633e86d617e09cc0062d26638d7bbcdab525e"
+    },
+    {
+      "bytes": 9942,
+      "path": "research/snax-stream/tools/linked.py",
+      "sha256": "795798c9d608a3f435e726e9d4684014975f309fd8fca1e3c48be14c22dfc8ae"
+    },
+    {
+      "bytes": 3907,
+      "path": "research/snax-stream/tools/smoke.py",
+      "sha256": "d61eb8b2b89e0143b3647be65ba0837a157d5e9bfbc6f25f67565097aa92cd0c"
+    },
+    {
+      "bytes": 4710,
+      "path": "research/snax-stream/tools/stock.sh",
+      "sha256": "56f2b5f9ea8aaa9131b15abc2c5c50d2e7f71504feb17ff50f7c0eabf21f6eb5"
+    },
+    {
+      "bytes": 7674,
+      "path": "research/snax-stream/tools/test_linked.py",
+      "sha256": "3619ae92d986e7357ee047a526b2b98817854925d9e3d93fc7a7a5912d909f14"
+    },
+    {
+      "bytes": 6826,
+      "path": "research/snax-stream/tools/test_tools.py",
+      "sha256": "40d651fa662618788f235b2a50a452ddc644163eb91f50a8226dc000224dc18d"
+    },
+    {
+      "bytes": 5432,
+      "path": "research/snax-stream/tools/verify.py",
+      "sha256": "e6e46c6bbccd881ca9fed863f7352058c698244e6c545730d68603690d000915"
+    }
+  ],
+  "environment": {
+    "deterministic_seed": 20261227,
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python_version": "3.11.16",
+    "toolchain": {
+      "amaranth": "0.5.10",
+      "bender": "bender 0.28.1",
+      "cc": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "chisel": "6.4.0",
+      "clang": "clang version 21.1.6 (https://github.com/conda-forge/clangdev-feedstock 579f79cc874469ea5b381200f0ab981e771884a4)",
+      "cluster_icache": "d94589ebb6a9fd6b487dcf3a6534ba784b2a37ec",
+      "component_verilator": "Verilator 5.055 devel rev v5.054-642-g84128b1b7 (mod)",
+      "control_python": "3.14.4",
+      "cxx": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "ecppack": "Project Trellis ecppack Version 1.4-94-g8e1feb3",
+      "idma": "e859ffc3dd5bdf726111ac2b202845ef5e8ef800",
+      "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-1613-g2b0fcee1c-dirty)",
+      "java": "openjdk 23.0.2-internal 2025-01-21",
+      "nextpnr-ecp5": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version nextpnr-0.11.1-181-gd8576b42)",
+      "oss_cad_suite": "20261216",
+      "python3": "Python 3.12.11",
+      "registry_source": "8de167c5fad7a2e2bce0bc4ce7962342650fdd85",
+      "scala_sbt": "1.11.3",
+      "snax": "b999090b9bb819d22ccf757f63f0383040392205",
+      "spike": "98d2c29e431f3b14feefbda48c5f70c2f451acf2",
+      "unused": [
+        "cocotb"
+      ],
+      "verilator": "Verilator 5.034 2025-02-24 rev conda-forge build 0",
+      "versions_only": [
+        "nextpnr-ecp5",
+        "ecppack"
+      ],
+      "yosys": "Yosys 0.72+19 (git sha1 d7ebcc3a7, Release, Clang /usr/bin/clang++ 21.1.8)"
+    }
+  },
+  "evidence_tier": "CYCLE_ACCURATE_RTL_SIM",
+  "experiment_id": "EXP-074",
+  "falsification_evaluation": {
+    "criterion": "At external service gap four require 100 * hardware cycles <= 80 * software cycles on both reset pairs in both builds. Any valid miss falsifies H2.11. Failed controls, incomplete or inconsistent observations, unretired work, timeout or incorrect data leave the comparison inconclusive.",
+    "notes": "Gap four took 56028 software cycles and 13366 hardware cycles on every reset pair in both builds. Both simulated paths have identical hardware present. One fixed fixture. No FPGA, frequency, area, energy or silicon claim. EXP-073 stays inconclusive.",
+    "outcome": "SUPPORTED_IN_TIER"
+  },
+  "git_commit": "d281f21cd743f54872b2d9f43db558634630d6a6",
+  "hypothesis_id": "H2.11",
+  "matched_baseline": {
+    "name": "Both RV32 harts convert disjoint stripes after DMA retirement with the same eight-credit mover and hardware present but idle",
+    "parameters": {
+      "builds": [
+        {
+          "elf_sha256": "09161d540c3aa3dcc8527ab672d43f58e68b84ea2ca34585ec48f824b3a03aae",
+          "frozen_sha256": "c9624cff3d243766190abc5e4449ec121c88f214e4fbaf18dda60f83d2e76ecc",
+          "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+          "model_sha256": "1c09d0ef20ac73c992ebdcb8b0e889d925b238ed085bdea106e44e44f7990232"
+        },
+        {
+          "elf_sha256": "09161d540c3aa3dcc8527ab672d43f58e68b84ea2ca34585ec48f824b3a03aae",
+          "frozen_sha256": "e421424b5e04a1efad1419c79aad357cca26196958dbc6dbaa67d847acc6eb61",
+          "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+          "model_sha256": "04d90551e657e42655b2fd50dbd63e94ae673ca1ac54b662fbbc91201aa580ac"
+        }
+      ],
+      "diagnostic_gaps": [
+        0,
+        1,
+        16
+      ],
+      "measurement_commit": "f5dbf5d339e2b1227b40e36740eca7dc90411fd5",
+      "post_poll_edges": 100,
+      "primary_gap": 4,
+      "registered_commit": "a356c43ccd2486cb782ff3084313df4ac50ab942",
+      "registered_utc": "2026-12-27T20:41:34.104195+00:00",
+      "repetitions": 2
+    },
+    "workload_id": "snax-ternary-256x256-two-mask-table-pack-v1"
+  },
+  "metrics": {
+    "baseline": {
+      "charged_image_reads": 37,
+      "conversion_accesses": {
+        "headers": 128,
+        "masks": 16384,
+        "per_hart": [
+          10336,
+          10336
+        ],
+        "reads": 4160,
+        "returns": 20672,
+        "stalls": 0,
+        "w_reads": 4096,
+        "writes": 16512,
+        "x_reads": 64
+      },
+      "cycles": 56028,
+      "mode": "two_harts",
+      "payload": {
+        "read_stalls": 777,
+        "reads": 260,
+        "stalls": 870,
+        "write_bytes": 2048,
+        "write_stalls": 93,
+        "writes": 32
+      },
+      "phases": {
+        "configuration": 56,
+        "conversion_and_sync": 51179,
+        "egress": 226,
+        "ingress": 1123,
+        "mover": 3400,
+        "poll_tail": 44
+      }
+    },
+    "candidate": {
+      "charged_image_reads": 21,
+      "conversion_accesses": {
+        "headers": 64,
+        "masks": 2048,
+        "per_hart": [
+          0,
+          0
+        ],
+        "reads": 2080,
+        "returns": 4192,
+        "stalls": 0,
+        "w_reads": 2048,
+        "writes": 2112,
+        "x_reads": 32
+      },
+      "cycles": 13366,
+      "mode": "hardware_packer",
+      "payload": {
+        "read_stalls": 777,
+        "reads": 260,
+        "stalls": 870,
+        "write_bytes": 2048,
+        "write_stalls": 93,
+        "writes": 32
+      },
+      "phases": {
+        "configuration": 43,
+        "conversion_and_sync": 8530,
+        "egress": 226,
+        "ingress": 1123,
+        "mover": 3400,
+        "poll_tail": 44
+      }
+    },
+    "comparison": {
+      "accepted_jobs": 48,
+      "files_sha256": "f477214c85693a98e6b8201fced93272bfcf3c4af602ddea8a0b6b5856f3c79a",
+      "illegal_controls": 8,
+      "legal_captures": 40,
+      "minimum_quiet_edges": 90,
+      "paired_cycles": [
+        {
+          "gap": 0,
+          "hardware": 12491,
+          "lab": "01",
+          "rep": 0,
+          "software": 55153
+        },
+        {
+          "gap": 0,
+          "hardware": 12491,
+          "lab": "01",
+          "rep": 1,
+          "software": 55153
+        },
+        {
+          "gap": 1,
+          "hardware": 12491,
+          "lab": "01",
+          "rep": 0,
+          "software": 55153
+        },
+        {
+          "gap": 1,
+          "hardware": 12491,
+          "lab": "01",
+          "rep": 1,
+          "software": 55153
+        },
+        {
+          "gap": 4,
+          "hardware": 13366,
+          "lab": "01",
+          "rep": 0,
+          "software": 56028
+        },
+        {
+          "gap": 4,
+          "hardware": 13366,
+          "lab": "01",
+          "rep": 1,
+          "software": 56028
+        },
+        {
+          "gap": 16,
+          "hardware": 16887,
+          "lab": "01",
+          "rep": 0,
+          "software": 59569
+        },
+        {
+          "gap": 16,
+          "hardware": 16887,
+          "lab": "01",
+          "rep": 1,
+          "software": 59569
+        },
+        {
+          "gap": 0,
+          "hardware": 12491,
+          "lab": "02",
+          "rep": 0,
+          "software": 55153
+        },
+        {
+          "gap": 0,
+          "hardware": 12491,
+          "lab": "02",
+          "rep": 1,
+          "software": 55153
+        },
+        {
+          "gap": 1,
+          "hardware": 12491,
+          "lab": "02",
+          "rep": 0,
+          "software": 55153
+        },
+        {
+          "gap": 1,
+          "hardware": 12491,
+          "lab": "02",
+          "rep": 1,
+          "software": 55153
+        },
+        {
+          "gap": 4,
+          "hardware": 13366,
+          "lab": "02",
+          "rep": 0,
+          "software": 56028
+        },
+        {
+          "gap": 4,
+          "hardware": 13366,
+          "lab": "02",
+          "rep": 1,
+          "software": 56028
+        },
+        {
+          "gap": 16,
+          "hardware": 16887,
+          "lab": "02",
+          "rep": 0,
+          "software": 59569
+        },
+        {
+          "gap": 16,
+          "hardware": 16887,
+          "lab": "02",
+          "rep": 1,
+          "software": 59569
+        }
+      ],
+      "portable_sha256": "c104bebeac52dff827c254f212b28b315a36b3ca0846d194c52f1d441ddcfa6f",
+      "primary_pairs": 4,
+      "saved_by_phase": {
+        "configuration": 13,
+        "conversion_and_sync": 42649,
+        "egress": 0,
+        "ingress": 0,
+        "mover": 0,
+        "poll_tail": 0
+      },
+      "saved_cycles": 42662,
+      "signed_dot_checks": 10240,
+      "threshold_percent": 20
+    }
+  },
+  "negative_controls": [
+    {
+      "detail": "Both modes rejected the low bits of the first byte and the high bits of the last byte in each lab. No output DMA or legal timing.",
+      "expected_failure_detected": true,
+      "name": "Illegal ternary inputs"
+    },
+    {
+      "detail": "Both labs reject illegal repeat and later image reads and corrupted returned bytes in dedicated controls.",
+      "expected_failure_detected": true,
+      "name": "Image reader"
+    },
+    {
+      "detail": "The checker rejects altered phase boundaries, missing jobs, false outcomes, counter drift and replaced operand digests.",
+      "expected_failure_detected": true,
+      "name": "Portable receipt mutations"
+    },
+    {
+      "detail": "Each lab rejected all 49 changed source, geometry and monitor variants.",
+      "expected_failure_detected": true,
+      "name": "Elaboration mutations"
+    },
+    {
+      "detail": "Each component run detected eight invalid request or response sequences and four altered traces.",
+      "expected_failure_detected": true,
+      "name": "Isolated converter"
+    },
+    {
+      "detail": "Each lab detected five deliberately invalid memory simulations.",
+      "expected_failure_detected": true,
+      "name": "External register bus"
+    }
+  ],
+  "receipt_id": "rcpt-c84cf680dae1ec1e",
+  "schema_version": "wingnut-experiment-receipt/1",
+  "timestamp_utc": "2026-12-27T21:00:49.824990+00:00",
+  "track": "track2_memory_ai"
+}

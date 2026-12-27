@@ -1,0 +1,7907 @@
+{
+  "cycles": [
+    {
+      "gap": 0,
+      "hardware": 12491,
+      "lab": "01",
+      "rep": 0,
+      "software": 55153
+    },
+    {
+      "gap": 0,
+      "hardware": 12491,
+      "lab": "01",
+      "rep": 1,
+      "software": 55153
+    },
+    {
+      "gap": 1,
+      "hardware": 12491,
+      "lab": "01",
+      "rep": 0,
+      "software": 55153
+    },
+    {
+      "gap": 1,
+      "hardware": 12491,
+      "lab": "01",
+      "rep": 1,
+      "software": 55153
+    },
+    {
+      "gap": 4,
+      "hardware": 13366,
+      "lab": "01",
+      "rep": 0,
+      "software": 56028
+    },
+    {
+      "gap": 4,
+      "hardware": 13366,
+      "lab": "01",
+      "rep": 1,
+      "software": 56028
+    },
+    {
+      "gap": 16,
+      "hardware": 16887,
+      "lab": "01",
+      "rep": 0,
+      "software": 59569
+    },
+    {
+      "gap": 16,
+      "hardware": 16887,
+      "lab": "01",
+      "rep": 1,
+      "software": 59569
+    },
+    {
+      "gap": 0,
+      "hardware": 12491,
+      "lab": "02",
+      "rep": 0,
+      "software": 55153
+    },
+    {
+      "gap": 0,
+      "hardware": 12491,
+      "lab": "02",
+      "rep": 1,
+      "software": 55153
+    },
+    {
+      "gap": 1,
+      "hardware": 12491,
+      "lab": "02",
+      "rep": 0,
+      "software": 55153
+    },
+    {
+      "gap": 1,
+      "hardware": 12491,
+      "lab": "02",
+      "rep": 1,
+      "software": 55153
+    },
+    {
+      "gap": 4,
+      "hardware": 13366,
+      "lab": "02",
+      "rep": 0,
+      "software": 56028
+    },
+    {
+      "gap": 4,
+      "hardware": 13366,
+      "lab": "02",
+      "rep": 1,
+      "software": 56028
+    },
+    {
+      "gap": 16,
+      "hardware": 16887,
+      "lab": "02",
+      "rep": 0,
+      "software": 59569
+    },
+    {
+      "gap": 16,
+      "hardware": 16887,
+      "lab": "02",
+      "rep": 1,
+      "software": 59569
+    }
+  ],
+  "jobs": {
+    "gap-0-0-0": "01660475ce44756534116fd2c81dcd7a7e3a359e2a5d9b04e15dc64df968ef15",
+    "gap-0-0-1": "ad9972b32f85ff93047f344540cb5597a678998c801add06c3be47b393564d0c",
+    "gap-0-1-0": "3441e739ba8d0cd85a2573661d7ab5445111a05dc0daf93c86fd4e5ed5adf808",
+    "gap-0-1-1": "f7278e90b258fbfc9d13755860d72785d43343be01c20b95845ad1114c442008",
+    "gap-1-0-0": "6ce0cd4081b0db6ac6ac739c52f191da3e7c8ac249461a58bfb16369b2c7d7ce",
+    "gap-1-0-1": "6802ce611e70ab58bdb6fa1b42b267f4477368cddc8a131d7ef05739c918fd78",
+    "gap-1-1-0": "10f61467c7169681ba35643b013efa98ca3097b0e32f3957e9c6b49aeafbf4a9",
+    "gap-1-1-1": "bebd410a000c5dcef86fc4d369b956432ea5b212971ee4fc60067e6f45d3339c",
+    "gap-16-0-0": "b4495fbf54de3ef82251e4d03cf525501c98d068b0a5707980951dcc314c4549",
+    "gap-16-0-1": "cc5529d9e843bdd6bd0e49b3aacf064f011e731324eeb1a83795de298dc7190f",
+    "gap-16-1-0": "ff45c3b2491c31d0dbedbfdd326715989e46adab523fcd3bee0a5cf80cb9dbbf",
+    "gap-16-1-1": "e3c4af296c8ef20fad52b1cff122974f2ff42caf49067fe25fe84b5910131a5a",
+    "gap-4-0-0": "4f6f38aeda845487f47ab270e23392cb5ec5ea2e95eb255c9476df5946b61664",
+    "gap-4-0-1": "52a510b6913a592dbd45a282a5cdd267f3dc7626cd5276d94d9e302d069df522",
+    "gap-4-1-0": "07465563e2a7b7ea78477ae5a43f15fbf737063fe6e6517ba942837eb2c449e7",
+    "gap-4-1-1": "de6d85c6e071158ade7c5b8569257e2fcc21be3813fa1b6eb0a4a3ef9d3f910d",
+    "illegal-first-0": "f642ad0c6742b15d1e55eda11142c61eabd30713eb17613a6cc05fa81acbc690",
+    "illegal-first-1": "fc907905aa6796a4c061d03d26146c839c41e63d6b9085c1a5501a05afa95a4d",
+    "illegal-last-0": "72032d322682e1337e31a2979d8bd3a27ea02a91c180a4738cd41e1c34851b99",
+    "illegal-last-1": "866c03c3a864eb853c7a80dad43feed06b610ab74041ec7496be2f84c611efdf",
+    "trace-0-0": "e4d4b6ec218b1a2df3f00b6ec1f7a7afb6a83c7ab14ad1c90f7056ca7e991763",
+    "trace-0-1": "04f15ad9b2f8aee8d66a3467c991cefc775cd6e3c057ec5457ab71c649565954",
+    "trace-16-0": "03d586ce47243c517045eb19710174f45f7ebdb9c539eea414ee8d81ac1385bf",
+    "trace-16-1": "a21e57233528292bffe4a971cf2c154d2c02feb4795aec7e08c295070cb77da5"
+  },
+  "observations": {
+    "gap-0-0-0": {
+      "accelerator": {
+        "done": 56012,
+        "last_edge": 56499,
+        "max_owed": 8,
+        "max_reserved": 8,
+        "max_writer": 1,
+        "mode": 1,
+        "mode_we": 52611,
+        "setup_edges": 1024,
+        "start": 52612,
+        "tile_first": 52615,
+        "tile_last": 55750
+      },
+      "banks": {
+        "last_edge": 56499,
+        "markers": [
+          [
+            1034,
+            81
+          ],
+          [
+            52556,
+            82
+          ],
+          [
+            56056,
+            83
+          ]
+        ],
+        "phases": {
+          "dma_in": {
+            "first": 1113,
+            "last": 1372,
+            "words": 2080
+          },
+          "dma_out": {
+            "first": 56106,
+            "last": 56137,
+            "words": 256
+          },
+          "pack_read": {
+            "first": 1435,
+            "last": 52430,
+            "words": 4160
+          },
+          "pack_write": {
+            "first": 1445,
+            "last": 52474,
+            "words": 16512
+          },
+          "tile_read": {
+            "first": 52614,
+            "last": 55742,
+            "words": 2112
+          },
+          "tile_write": {
+            "first": 55754,
+            "last": 56009,
+            "words": 256
+          }
+        },
+        "reset_edges": [
+          1,
+          2,
+          3
+        ]
+      },
+      "csr": {
+        "pack": null,
+        "reads": 313,
+        "requests": 325,
+        "sha256": "d9750ab7a5258f224977fb09bb0c77652c6f651c9856636ddcf92c638c471429",
+        "tile": {
+          "first": 52614,
+          "idle": 56037,
+          "initial": 52557,
+          "polls": 310,
+          "terminal": 56016
+        },
+        "writes": 12
+      },
+      "elapsed": 55153,
+      "external": {
+        "descriptor": 1043,
+        "elapsed": 55153,
+        "end": 56187,
+        "first_input": 1104,
+        "first_output": 56115,
+        "gap": 0,
+        "last_input": 1363,
+        "last_output": 56146,
+        "mode": 0,
+        "narrow": {
+          "last_event": 56390,
+          "read_stalls": 0,
+          "reads": 22,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "aa3a3557d27cf031de9b50bf5d93a6c7ee286051f9e926c49841dd376c344efc",
+          "write_bytes": 112,
+          "write_stalls": 0,
+          "writes": 28
+        },
+        "payload": {
+          "read_stalls": 0,
+          "reads": 260,
+          "stalls": 0,
+          "write_bytes": 2048,
+          "write_stalls": 0,
+          "writes": 32
+        },
+        "start": 1034,
+        "wide": {
+          "last_event": 56391,
+          "read_stalls": 0,
+          "reads": 367,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "2cd1d25798c56dcafd7b3d71b7ca14f825f395c7d91491a17a2f7b7c985014d6",
+          "write_bytes": 2048,
+          "write_stalls": 0,
+          "writes": 32
+        }
+      },
+      "fault": null,
+      "gap": 0,
+      "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+      "mode": 0,
+      "owner": {
+        "conversion": 1435,
+        "counts": {
+          "headers": 128,
+          "masks": 16384,
+          "per_hart": [
+            10336,
+            10336
+          ],
+          "reads": 4160,
+          "returns": 20672,
+          "stalls": 0,
+          "w_reads": 4096,
+          "writes": 16512,
+          "x_reads": 64
+        },
+        "fault_stripe": null,
+        "first_offer": 1435,
+        "first_tile": 52614,
+        "last_activity": 56409,
+        "last_edge": 56499,
+        "last_grant": 52474,
+        "last_return": 52475,
+        "last_tile": 56009,
+        "markers": [
+          1034,
+          52556,
+          56056
+        ],
+        "pack_status": 0,
+        "packed_sha256": "2528c5ba4ede8fc07973b98ce83a5c58013b6fc90835d24b7570a170349fd7cc",
+        "start": null,
+        "stripe_errors": [
+          0,
+          0
+        ],
+        "stripe_last": [
+          52474,
+          52474
+        ]
+      },
+      "phases": {
+        "configuration": 56,
+        "conversion_and_sync": 51179,
+        "egress": 131,
+        "ingress": 343,
+        "mover": 3400,
+        "poll_tail": 44
+      },
+      "reads": {
+        "busy": 52613,
+        "first_raw": 52614,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            1599
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            24,
+            504
+          ]
+        ],
+        "held": 0
+      },
+      "retirement": {
+        "conversion": 1435,
+        "inbound": {
+          "first_request": 1111,
+          "last_reply": 1377,
+          "last_request": 1376,
+          "polls": 54,
+          "target": 3
+        },
+        "last_edge": 56499,
+        "outbound": {
+          "first_request": 56108,
+          "last_reply": 56154,
+          "last_request": 56153,
+          "polls": 10,
+          "target": 4
+        },
+        "tag": 56187,
+        "transfers": [
+          {
+            "beats": 256,
+            "completed": 1372,
+            "destination": 268435456,
+            "enqueue": 1097,
+            "id": 2,
+            "id_reply": 1098,
+            "issue": 1098,
+            "last_b": 1371,
+            "last_commit": 1368,
+            "last_w": 1366,
+            "retirement": 1371,
+            "source": 2164264960
+          },
+          {
+            "beats": 4,
+            "completed": 1376,
+            "destination": 268451840,
+            "enqueue": 1109,
+            "id": 3,
+            "id_reply": 1110,
+            "issue": 1175,
+            "last_b": 1375,
+            "last_commit": 1372,
+            "last_w": 1370,
+            "retirement": 1375,
+            "source": 2164281344
+          },
+          {
+            "beats": 32,
+            "completed": 56153,
+            "destination": 2164285440,
+            "enqueue": 56102,
+            "id": 4,
+            "id_reply": 56103,
+            "issue": 56103,
+            "last_b": 56152,
+            "last_commit": 56146,
+            "last_w": 56141,
+            "retirement": 56152,
+            "source": 268468992
+          }
+        ]
+      },
+      "shutdown": {
+        "end": 56499,
+        "last": {
+          "wn": 56012,
+          "wn_banks": 56409,
+          "wn_csr": 56037,
+          "wn_dma": 56154,
+          "wn_narrow": 56390,
+          "wn_owners": 56409,
+          "wn_wide": 56391
+        },
+        "poll": 56399,
+        "runtime": {
+          "post_poll_returns": [
+            [
+              56401,
+              27,
+              131032,
+              9223374064079339520
+            ],
+            [
+              56405,
+              26,
+              131024,
+              0
+            ],
+            [
+              56409,
+              26,
+              131024,
+              0
+            ]
+          ],
+          "reads": 47,
+          "stores": 75
+        },
+        "stores": {
+          "bank": 75,
+          "narrow": 27,
+          "sha256": "d11b210ecf6cd5d66e37bd087c6c0cb3d16de9ff5e6ca6ea8fa3b72a0dd5ba1f"
+        }
+      },
+      "traffic": {
+        "charged": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 37,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 2048,
+            "write_stalls": 0,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 6,
+            "stalls": 0,
+            "write_bytes": 20,
+            "write_stalls": 0,
+            "writes": 5
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        },
+        "final_sha256": "e730493230e97b809f1b6a66391b516f4a41e323357c9285dc7e64b0311cf514",
+        "flags": {
+          "error": 56064,
+          "joined": [
+            52529,
+            52543
+          ],
+          "published": [
+            56081,
+            56082
+          ],
+          "read_mode": [
+            1079,
+            1080
+          ],
+          "shared": 1060,
+          "stripes": {
+            "0": 52511,
+            "1": 52510
+          }
+        },
+        "image": {
+          "commits": 95,
+          "lookahead": 1,
+          "tail": [
+            [
+              56341,
+              2147495168
+            ],
+            [
+              56362,
+              2147495200
+            ],
+            [
+              56391,
+              2147495232
+            ]
+          ]
+        },
+        "tohost": 56390,
+        "whole": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 12,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 95,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 2048,
+            "write_stalls": 0,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 21,
+            "stalls": 0,
+            "write_bytes": 104,
+            "write_stalls": 0,
+            "writes": 26
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        }
+      }
+    },
+    "gap-0-1-0": {
+      "accelerator": {
+        "done": 13350,
+        "last_edge": 13899,
+        "max_owed": 8,
+        "max_reserved": 8,
+        "max_writer": 1,
+        "mode": 1,
+        "mode_we": 9949,
+        "setup_edges": 1024,
+        "start": 9950,
+        "tile_first": 9953,
+        "tile_last": 13088
+      },
+      "banks": {
+        "last_edge": 13899,
+        "markers": [
+          [
+            1034,
+            81
+          ],
+          [
+            9907,
+            82
+          ],
+          [
+            13394,
+            83
+          ]
+        ],
+        "phases": {
+          "dma_in": {
+            "first": 1113,
+            "last": 1372,
+            "words": 2080
+          },
+          "dma_out": {
+            "first": 13444,
+            "last": 13475,
+            "words": 256
+          },
+          "pack_read": {
+            "first": 1428,
+            "last": 9806,
+            "words": 2080
+          },
+          "pack_write": {
+            "first": 1444,
+            "last": 9810,
+            "words": 2112
+          },
+          "tile_read": {
+            "first": 9952,
+            "last": 13080,
+            "words": 2112
+          },
+          "tile_write": {
+            "first": 13092,
+            "last": 13347,
+            "words": 256
+          }
+        },
+        "reset_edges": [
+          1,
+          2,
+          3
+        ]
+      },
+      "csr": {
+        "pack": {
+          "initial": 1400,
+          "polls": 1049,
+          "result": 3,
+          "start": 1427,
+          "terminal": 9819
+        },
+        "reads": 1363,
+        "requests": 1376,
+        "sha256": "17ea7bb28ee004477f8c18897621cbed5c0b2fde180973b03be4804bda580f4e",
+        "tile": {
+          "first": 9952,
+          "idle": 13375,
+          "initial": 9908,
+          "polls": 310,
+          "terminal": 13354
+        },
+        "writes": 13
+      },
+      "elapsed": 12491,
+      "external": {
+        "descriptor": 1043,
+        "elapsed": 12491,
+        "end": 13525,
+        "first_input": 1104,
+        "first_output": 13453,
+        "gap": 0,
+        "last_input": 1363,
+        "last_output": 13484,
+        "mode": 1,
+        "narrow": {
+          "last_event": 13728,
+          "read_stalls": 0,
+          "reads": 22,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "470be659e0457809068f2e68d1e9aeffc1d6e046a147011b3fc1b3f6d1b7f015",
+          "write_bytes": 112,
+          "write_stalls": 0,
+          "writes": 28
+        },
+        "payload": {
+          "read_stalls": 0,
+          "reads": 260,
+          "stalls": 0,
+          "write_bytes": 2048,
+          "write_stalls": 0,
+          "writes": 32
+        },
+        "start": 1034,
+        "wide": {
+          "last_event": 13729,
+          "read_stalls": 0,
+          "reads": 351,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "3cf9ba3443ae199b5fcd80b5fbe216f094df7e8400d98e9e1398e38df99b9ee0",
+          "write_bytes": 2048,
+          "write_stalls": 0,
+          "writes": 32
+        }
+      },
+      "fault": null,
+      "gap": 0,
+      "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+      "mode": 1,
+      "owner": {
+        "conversion": 1428,
+        "counts": {
+          "headers": 64,
+          "masks": 2048,
+          "per_hart": [
+            0,
+            0
+          ],
+          "reads": 2080,
+          "returns": 4192,
+          "stalls": 0,
+          "w_reads": 2048,
+          "writes": 2112,
+          "x_reads": 32
+        },
+        "fault_stripe": null,
+        "first_offer": 1428,
+        "first_tile": 9952,
+        "last_activity": 13747,
+        "last_edge": 13899,
+        "last_grant": 9810,
+        "last_return": 9811,
+        "last_tile": 13347,
+        "markers": [
+          1034,
+          9907,
+          13394
+        ],
+        "pack_status": 3,
+        "packed_sha256": "2528c5ba4ede8fc07973b98ce83a5c58013b6fc90835d24b7570a170349fd7cc",
+        "start": 1427,
+        "stripe_errors": [
+          0,
+          0
+        ],
+        "stripe_last": []
+      },
+      "phases": {
+        "configuration": 43,
+        "conversion_and_sync": 8530,
+        "egress": 131,
+        "ingress": 343,
+        "mover": 3400,
+        "poll_tail": 44
+      },
+      "reads": {
+        "busy": 9951,
+        "first_raw": 9952,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            1599
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            24,
+            504
+          ]
+        ],
+        "held": 0
+      },
+      "retirement": {
+        "conversion": 1428,
+        "inbound": {
+          "first_request": 1111,
+          "last_reply": 1377,
+          "last_request": 1376,
+          "polls": 54,
+          "target": 3
+        },
+        "last_edge": 13899,
+        "outbound": {
+          "first_request": 13446,
+          "last_reply": 13492,
+          "last_request": 13491,
+          "polls": 10,
+          "target": 4
+        },
+        "tag": 13525,
+        "transfers": [
+          {
+            "beats": 256,
+            "completed": 1372,
+            "destination": 268435456,
+            "enqueue": 1097,
+            "id": 2,
+            "id_reply": 1098,
+            "issue": 1098,
+            "last_b": 1371,
+            "last_commit": 1368,
+            "last_w": 1366,
+            "retirement": 1371,
+            "source": 2164264960
+          },
+          {
+            "beats": 4,
+            "completed": 1376,
+            "destination": 268451840,
+            "enqueue": 1109,
+            "id": 3,
+            "id_reply": 1110,
+            "issue": 1175,
+            "last_b": 1375,
+            "last_commit": 1372,
+            "last_w": 1370,
+            "retirement": 1375,
+            "source": 2164281344
+          },
+          {
+            "beats": 32,
+            "completed": 13491,
+            "destination": 2164285440,
+            "enqueue": 13440,
+            "id": 4,
+            "id_reply": 13441,
+            "issue": 13441,
+            "last_b": 13490,
+            "last_commit": 13484,
+            "last_w": 13479,
+            "retirement": 13490,
+            "source": 268468992
+          }
+        ]
+      },
+      "shutdown": {
+        "end": 13899,
+        "last": {
+          "wn": 13350,
+          "wn_banks": 13747,
+          "wn_csr": 13375,
+          "wn_dma": 13492,
+          "wn_narrow": 13728,
+          "wn_owners": 13747,
+          "wn_wide": 13729
+        },
+        "poll": 13799,
+        "runtime": {
+          "post_poll_returns": [],
+          "reads": 47,
+          "stores": 75
+        },
+        "stores": {
+          "bank": 75,
+          "narrow": 27,
+          "sha256": "29901d9ae82376136aca78173a54e8943c0716c41abfccc12392091ede2116ad"
+        }
+      },
+      "traffic": {
+        "charged": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 21,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 2048,
+            "write_stalls": 0,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 6,
+            "stalls": 0,
+            "write_bytes": 20,
+            "write_stalls": 0,
+            "writes": 5
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        },
+        "final_sha256": "1ce2b2426e7db011ba7c54d4675b63c9178ca906e24d90bd3969029c6454216f",
+        "flags": {
+          "error": 13402,
+          "joined": [
+            9880,
+            9894
+          ],
+          "published": [
+            13419,
+            13420
+          ],
+          "read_mode": [
+            1079,
+            1080
+          ],
+          "shared": 1060,
+          "stripes": {
+            "0": 9862,
+            "1": 1393
+          }
+        },
+        "image": {
+          "commits": 79,
+          "lookahead": 1,
+          "tail": [
+            [
+              13679,
+              2147495168
+            ],
+            [
+              13700,
+              2147495200
+            ],
+            [
+              13729,
+              2147495232
+            ]
+          ]
+        },
+        "tohost": 13728,
+        "whole": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 12,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 79,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 2048,
+            "write_stalls": 0,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 21,
+            "stalls": 0,
+            "write_bytes": 104,
+            "write_stalls": 0,
+            "writes": 26
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        }
+      }
+    },
+    "gap-1-0-0": {
+      "accelerator": {
+        "done": 56012,
+        "last_edge": 56499,
+        "max_owed": 8,
+        "max_reserved": 8,
+        "max_writer": 1,
+        "mode": 1,
+        "mode_we": 52611,
+        "setup_edges": 1024,
+        "start": 52612,
+        "tile_first": 52615,
+        "tile_last": 55750
+      },
+      "banks": {
+        "last_edge": 56499,
+        "markers": [
+          [
+            1034,
+            81
+          ],
+          [
+            52556,
+            82
+          ],
+          [
+            56056,
+            83
+          ]
+        ],
+        "phases": {
+          "dma_in": {
+            "first": 1113,
+            "last": 1372,
+            "words": 2080
+          },
+          "dma_out": {
+            "first": 56106,
+            "last": 56137,
+            "words": 256
+          },
+          "pack_read": {
+            "first": 1435,
+            "last": 52430,
+            "words": 4160
+          },
+          "pack_write": {
+            "first": 1445,
+            "last": 52474,
+            "words": 16512
+          },
+          "tile_read": {
+            "first": 52614,
+            "last": 55742,
+            "words": 2112
+          },
+          "tile_write": {
+            "first": 55754,
+            "last": 56009,
+            "words": 256
+          }
+        },
+        "reset_edges": [
+          1,
+          2,
+          3
+        ]
+      },
+      "csr": {
+        "pack": null,
+        "reads": 313,
+        "requests": 325,
+        "sha256": "d9750ab7a5258f224977fb09bb0c77652c6f651c9856636ddcf92c638c471429",
+        "tile": {
+          "first": 52614,
+          "idle": 56037,
+          "initial": 52557,
+          "polls": 310,
+          "terminal": 56016
+        },
+        "writes": 12
+      },
+      "elapsed": 55153,
+      "external": {
+        "descriptor": 1043,
+        "elapsed": 55153,
+        "end": 56187,
+        "first_input": 1104,
+        "first_output": 56115,
+        "gap": 1,
+        "last_input": 1363,
+        "last_output": 56146,
+        "mode": 0,
+        "narrow": {
+          "last_event": 56390,
+          "read_stalls": 0,
+          "reads": 22,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "aa3a3557d27cf031de9b50bf5d93a6c7ee286051f9e926c49841dd376c344efc",
+          "write_bytes": 112,
+          "write_stalls": 0,
+          "writes": 28
+        },
+        "payload": {
+          "read_stalls": 0,
+          "reads": 260,
+          "stalls": 0,
+          "write_bytes": 2048,
+          "write_stalls": 0,
+          "writes": 32
+        },
+        "start": 1034,
+        "wide": {
+          "last_event": 56391,
+          "read_stalls": 0,
+          "reads": 367,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "2cd1d25798c56dcafd7b3d71b7ca14f825f395c7d91491a17a2f7b7c985014d6",
+          "write_bytes": 2048,
+          "write_stalls": 0,
+          "writes": 32
+        }
+      },
+      "fault": null,
+      "gap": 1,
+      "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+      "mode": 0,
+      "owner": {
+        "conversion": 1435,
+        "counts": {
+          "headers": 128,
+          "masks": 16384,
+          "per_hart": [
+            10336,
+            10336
+          ],
+          "reads": 4160,
+          "returns": 20672,
+          "stalls": 0,
+          "w_reads": 4096,
+          "writes": 16512,
+          "x_reads": 64
+        },
+        "fault_stripe": null,
+        "first_offer": 1435,
+        "first_tile": 52614,
+        "last_activity": 56409,
+        "last_edge": 56499,
+        "last_grant": 52474,
+        "last_return": 52475,
+        "last_tile": 56009,
+        "markers": [
+          1034,
+          52556,
+          56056
+        ],
+        "pack_status": 0,
+        "packed_sha256": "2528c5ba4ede8fc07973b98ce83a5c58013b6fc90835d24b7570a170349fd7cc",
+        "start": null,
+        "stripe_errors": [
+          0,
+          0
+        ],
+        "stripe_last": [
+          52474,
+          52474
+        ]
+      },
+      "phases": {
+        "configuration": 56,
+        "conversion_and_sync": 51179,
+        "egress": 131,
+        "ingress": 343,
+        "mover": 3400,
+        "poll_tail": 44
+      },
+      "reads": {
+        "busy": 52613,
+        "first_raw": 52614,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            1599
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            24,
+            504
+          ]
+        ],
+        "held": 0
+      },
+      "retirement": {
+        "conversion": 1435,
+        "inbound": {
+          "first_request": 1111,
+          "last_reply": 1377,
+          "last_request": 1376,
+          "polls": 54,
+          "target": 3
+        },
+        "last_edge": 56499,
+        "outbound": {
+          "first_request": 56108,
+          "last_reply": 56154,
+          "last_request": 56153,
+          "polls": 10,
+          "target": 4
+        },
+        "tag": 56187,
+        "transfers": [
+          {
+            "beats": 256,
+            "completed": 1372,
+            "destination": 268435456,
+            "enqueue": 1097,
+            "id": 2,
+            "id_reply": 1098,
+            "issue": 1098,
+            "last_b": 1371,
+            "last_commit": 1368,
+            "last_w": 1366,
+            "retirement": 1371,
+            "source": 2164264960
+          },
+          {
+            "beats": 4,
+            "completed": 1376,
+            "destination": 268451840,
+            "enqueue": 1109,
+            "id": 3,
+            "id_reply": 1110,
+            "issue": 1175,
+            "last_b": 1375,
+            "last_commit": 1372,
+            "last_w": 1370,
+            "retirement": 1375,
+            "source": 2164281344
+          },
+          {
+            "beats": 32,
+            "completed": 56153,
+            "destination": 2164285440,
+            "enqueue": 56102,
+            "id": 4,
+            "id_reply": 56103,
+            "issue": 56103,
+            "last_b": 56152,
+            "last_commit": 56146,
+            "last_w": 56141,
+            "retirement": 56152,
+            "source": 268468992
+          }
+        ]
+      },
+      "shutdown": {
+        "end": 56499,
+        "last": {
+          "wn": 56012,
+          "wn_banks": 56409,
+          "wn_csr": 56037,
+          "wn_dma": 56154,
+          "wn_narrow": 56390,
+          "wn_owners": 56409,
+          "wn_wide": 56391
+        },
+        "poll": 56399,
+        "runtime": {
+          "post_poll_returns": [
+            [
+              56401,
+              27,
+              131032,
+              9223374064079339520
+            ],
+            [
+              56405,
+              26,
+              131024,
+              0
+            ],
+            [
+              56409,
+              26,
+              131024,
+              0
+            ]
+          ],
+          "reads": 47,
+          "stores": 75
+        },
+        "stores": {
+          "bank": 75,
+          "narrow": 27,
+          "sha256": "d11b210ecf6cd5d66e37bd087c6c0cb3d16de9ff5e6ca6ea8fa3b72a0dd5ba1f"
+        }
+      },
+      "traffic": {
+        "charged": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 37,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 2048,
+            "write_stalls": 0,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 6,
+            "stalls": 0,
+            "write_bytes": 20,
+            "write_stalls": 0,
+            "writes": 5
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        },
+        "final_sha256": "e730493230e97b809f1b6a66391b516f4a41e323357c9285dc7e64b0311cf514",
+        "flags": {
+          "error": 56064,
+          "joined": [
+            52529,
+            52543
+          ],
+          "published": [
+            56081,
+            56082
+          ],
+          "read_mode": [
+            1079,
+            1080
+          ],
+          "shared": 1060,
+          "stripes": {
+            "0": 52511,
+            "1": 52510
+          }
+        },
+        "image": {
+          "commits": 95,
+          "lookahead": 1,
+          "tail": [
+            [
+              56341,
+              2147495168
+            ],
+            [
+              56362,
+              2147495200
+            ],
+            [
+              56391,
+              2147495232
+            ]
+          ]
+        },
+        "tohost": 56390,
+        "whole": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 12,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 95,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 2048,
+            "write_stalls": 0,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 21,
+            "stalls": 0,
+            "write_bytes": 104,
+            "write_stalls": 0,
+            "writes": 26
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        }
+      }
+    },
+    "gap-1-1-0": {
+      "accelerator": {
+        "done": 13350,
+        "last_edge": 13899,
+        "max_owed": 8,
+        "max_reserved": 8,
+        "max_writer": 1,
+        "mode": 1,
+        "mode_we": 9949,
+        "setup_edges": 1024,
+        "start": 9950,
+        "tile_first": 9953,
+        "tile_last": 13088
+      },
+      "banks": {
+        "last_edge": 13899,
+        "markers": [
+          [
+            1034,
+            81
+          ],
+          [
+            9907,
+            82
+          ],
+          [
+            13394,
+            83
+          ]
+        ],
+        "phases": {
+          "dma_in": {
+            "first": 1113,
+            "last": 1372,
+            "words": 2080
+          },
+          "dma_out": {
+            "first": 13444,
+            "last": 13475,
+            "words": 256
+          },
+          "pack_read": {
+            "first": 1428,
+            "last": 9806,
+            "words": 2080
+          },
+          "pack_write": {
+            "first": 1444,
+            "last": 9810,
+            "words": 2112
+          },
+          "tile_read": {
+            "first": 9952,
+            "last": 13080,
+            "words": 2112
+          },
+          "tile_write": {
+            "first": 13092,
+            "last": 13347,
+            "words": 256
+          }
+        },
+        "reset_edges": [
+          1,
+          2,
+          3
+        ]
+      },
+      "csr": {
+        "pack": {
+          "initial": 1400,
+          "polls": 1049,
+          "result": 3,
+          "start": 1427,
+          "terminal": 9819
+        },
+        "reads": 1363,
+        "requests": 1376,
+        "sha256": "17ea7bb28ee004477f8c18897621cbed5c0b2fde180973b03be4804bda580f4e",
+        "tile": {
+          "first": 9952,
+          "idle": 13375,
+          "initial": 9908,
+          "polls": 310,
+          "terminal": 13354
+        },
+        "writes": 13
+      },
+      "elapsed": 12491,
+      "external": {
+        "descriptor": 1043,
+        "elapsed": 12491,
+        "end": 13525,
+        "first_input": 1104,
+        "first_output": 13453,
+        "gap": 1,
+        "last_input": 1363,
+        "last_output": 13484,
+        "mode": 1,
+        "narrow": {
+          "last_event": 13728,
+          "read_stalls": 0,
+          "reads": 22,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "470be659e0457809068f2e68d1e9aeffc1d6e046a147011b3fc1b3f6d1b7f015",
+          "write_bytes": 112,
+          "write_stalls": 0,
+          "writes": 28
+        },
+        "payload": {
+          "read_stalls": 0,
+          "reads": 260,
+          "stalls": 0,
+          "write_bytes": 2048,
+          "write_stalls": 0,
+          "writes": 32
+        },
+        "start": 1034,
+        "wide": {
+          "last_event": 13729,
+          "read_stalls": 0,
+          "reads": 351,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "3cf9ba3443ae199b5fcd80b5fbe216f094df7e8400d98e9e1398e38df99b9ee0",
+          "write_bytes": 2048,
+          "write_stalls": 0,
+          "writes": 32
+        }
+      },
+      "fault": null,
+      "gap": 1,
+      "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+      "mode": 1,
+      "owner": {
+        "conversion": 1428,
+        "counts": {
+          "headers": 64,
+          "masks": 2048,
+          "per_hart": [
+            0,
+            0
+          ],
+          "reads": 2080,
+          "returns": 4192,
+          "stalls": 0,
+          "w_reads": 2048,
+          "writes": 2112,
+          "x_reads": 32
+        },
+        "fault_stripe": null,
+        "first_offer": 1428,
+        "first_tile": 9952,
+        "last_activity": 13747,
+        "last_edge": 13899,
+        "last_grant": 9810,
+        "last_return": 9811,
+        "last_tile": 13347,
+        "markers": [
+          1034,
+          9907,
+          13394
+        ],
+        "pack_status": 3,
+        "packed_sha256": "2528c5ba4ede8fc07973b98ce83a5c58013b6fc90835d24b7570a170349fd7cc",
+        "start": 1427,
+        "stripe_errors": [
+          0,
+          0
+        ],
+        "stripe_last": []
+      },
+      "phases": {
+        "configuration": 43,
+        "conversion_and_sync": 8530,
+        "egress": 131,
+        "ingress": 343,
+        "mover": 3400,
+        "poll_tail": 44
+      },
+      "reads": {
+        "busy": 9951,
+        "first_raw": 9952,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            1599
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            24,
+            504
+          ]
+        ],
+        "held": 0
+      },
+      "retirement": {
+        "conversion": 1428,
+        "inbound": {
+          "first_request": 1111,
+          "last_reply": 1377,
+          "last_request": 1376,
+          "polls": 54,
+          "target": 3
+        },
+        "last_edge": 13899,
+        "outbound": {
+          "first_request": 13446,
+          "last_reply": 13492,
+          "last_request": 13491,
+          "polls": 10,
+          "target": 4
+        },
+        "tag": 13525,
+        "transfers": [
+          {
+            "beats": 256,
+            "completed": 1372,
+            "destination": 268435456,
+            "enqueue": 1097,
+            "id": 2,
+            "id_reply": 1098,
+            "issue": 1098,
+            "last_b": 1371,
+            "last_commit": 1368,
+            "last_w": 1366,
+            "retirement": 1371,
+            "source": 2164264960
+          },
+          {
+            "beats": 4,
+            "completed": 1376,
+            "destination": 268451840,
+            "enqueue": 1109,
+            "id": 3,
+            "id_reply": 1110,
+            "issue": 1175,
+            "last_b": 1375,
+            "last_commit": 1372,
+            "last_w": 1370,
+            "retirement": 1375,
+            "source": 2164281344
+          },
+          {
+            "beats": 32,
+            "completed": 13491,
+            "destination": 2164285440,
+            "enqueue": 13440,
+            "id": 4,
+            "id_reply": 13441,
+            "issue": 13441,
+            "last_b": 13490,
+            "last_commit": 13484,
+            "last_w": 13479,
+            "retirement": 13490,
+            "source": 268468992
+          }
+        ]
+      },
+      "shutdown": {
+        "end": 13899,
+        "last": {
+          "wn": 13350,
+          "wn_banks": 13747,
+          "wn_csr": 13375,
+          "wn_dma": 13492,
+          "wn_narrow": 13728,
+          "wn_owners": 13747,
+          "wn_wide": 13729
+        },
+        "poll": 13799,
+        "runtime": {
+          "post_poll_returns": [],
+          "reads": 47,
+          "stores": 75
+        },
+        "stores": {
+          "bank": 75,
+          "narrow": 27,
+          "sha256": "29901d9ae82376136aca78173a54e8943c0716c41abfccc12392091ede2116ad"
+        }
+      },
+      "traffic": {
+        "charged": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 21,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 2048,
+            "write_stalls": 0,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 6,
+            "stalls": 0,
+            "write_bytes": 20,
+            "write_stalls": 0,
+            "writes": 5
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        },
+        "final_sha256": "1ce2b2426e7db011ba7c54d4675b63c9178ca906e24d90bd3969029c6454216f",
+        "flags": {
+          "error": 13402,
+          "joined": [
+            9880,
+            9894
+          ],
+          "published": [
+            13419,
+            13420
+          ],
+          "read_mode": [
+            1079,
+            1080
+          ],
+          "shared": 1060,
+          "stripes": {
+            "0": 9862,
+            "1": 1393
+          }
+        },
+        "image": {
+          "commits": 79,
+          "lookahead": 1,
+          "tail": [
+            [
+              13679,
+              2147495168
+            ],
+            [
+              13700,
+              2147495200
+            ],
+            [
+              13729,
+              2147495232
+            ]
+          ]
+        },
+        "tohost": 13728,
+        "whole": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 12,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 79,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 2048,
+            "write_stalls": 0,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 21,
+            "stalls": 0,
+            "write_bytes": 104,
+            "write_stalls": 0,
+            "writes": 26
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        }
+      }
+    },
+    "gap-16-0-0": {
+      "accelerator": {
+        "done": 60155,
+        "last_edge": 61199,
+        "max_owed": 8,
+        "max_reserved": 8,
+        "max_writer": 1,
+        "mode": 1,
+        "mode_we": 56754,
+        "setup_edges": 1024,
+        "start": 56755,
+        "tile_first": 56758,
+        "tile_last": 59893
+      },
+      "banks": {
+        "last_edge": 61199,
+        "markers": [
+          [
+            1228,
+            81
+          ],
+          [
+            56692,
+            82
+          ],
+          [
+            60201,
+            83
+          ]
+        ],
+        "phases": {
+          "dma_in": {
+            "first": 1330,
+            "last": 5474,
+            "words": 2080
+          },
+          "dma_out": {
+            "first": 60251,
+            "last": 60459,
+            "words": 256
+          },
+          "pack_read": {
+            "first": 5543,
+            "last": 56566,
+            "words": 4160
+          },
+          "pack_write": {
+            "first": 5555,
+            "last": 56610,
+            "words": 16512
+          },
+          "tile_read": {
+            "first": 56757,
+            "last": 59885,
+            "words": 2112
+          },
+          "tile_write": {
+            "first": 59897,
+            "last": 60152,
+            "words": 256
+          }
+        },
+        "reset_edges": [
+          1,
+          2,
+          3
+        ]
+      },
+      "csr": {
+        "pack": null,
+        "reads": 313,
+        "requests": 325,
+        "sha256": "fb3daa510b3c3e15f928434a0f7d78c61dda1682b9f4797d785dbc3942facfbf",
+        "tile": {
+          "first": 56757,
+          "idle": 60182,
+          "initial": 56693,
+          "polls": 310,
+          "terminal": 60161
+        },
+        "writes": 12
+      },
+      "elapsed": 59569,
+      "external": {
+        "descriptor": 1237,
+        "elapsed": 59569,
+        "end": 60797,
+        "first_input": 1321,
+        "first_output": 60260,
+        "gap": 16,
+        "last_input": 5465,
+        "last_output": 60756,
+        "mode": 0,
+        "narrow": {
+          "last_event": 61012,
+          "read_stalls": 0,
+          "reads": 22,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "20d8f7a585aba788f82b167198fe3928e524e4532f48f840119d59003d69309d",
+          "write_bytes": 112,
+          "write_stalls": 0,
+          "writes": 28
+        },
+        "payload": {
+          "read_stalls": 3898,
+          "reads": 260,
+          "stalls": 4363,
+          "write_bytes": 2048,
+          "write_stalls": 465,
+          "writes": 32
+        },
+        "start": 1228,
+        "wide": {
+          "last_event": 61013,
+          "read_stalls": 4362,
+          "reads": 367,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 4827,
+          "trace_sha256": "5f43ba49187bde27607daf4dbbc456d289399775576626fcfd6be5edb4af9499",
+          "write_bytes": 2048,
+          "write_stalls": 465,
+          "writes": 32
+        }
+      },
+      "fault": null,
+      "gap": 16,
+      "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+      "mode": 0,
+      "owner": {
+        "conversion": 5543,
+        "counts": {
+          "headers": 128,
+          "masks": 16384,
+          "per_hart": [
+            10336,
+            10336
+          ],
+          "reads": 4160,
+          "returns": 20672,
+          "stalls": 0,
+          "w_reads": 4096,
+          "writes": 16512,
+          "x_reads": 64
+        },
+        "fault_stripe": null,
+        "first_offer": 5543,
+        "first_tile": 56757,
+        "last_activity": 61031,
+        "last_edge": 61199,
+        "last_grant": 56610,
+        "last_return": 56611,
+        "last_tile": 60152,
+        "markers": [
+          1228,
+          56692,
+          60201
+        ],
+        "pack_status": 0,
+        "packed_sha256": "2528c5ba4ede8fc07973b98ce83a5c58013b6fc90835d24b7570a170349fd7cc",
+        "start": null,
+        "stripe_errors": [
+          0,
+          0
+        ],
+        "stripe_last": [
+          56610,
+          56610
+        ]
+      },
+      "phases": {
+        "configuration": 63,
+        "conversion_and_sync": 51211,
+        "egress": 596,
+        "ingress": 4253,
+        "mover": 3400,
+        "poll_tail": 46
+      },
+      "reads": {
+        "busy": 56756,
+        "first_raw": 56757,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            1599
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            24,
+            504
+          ]
+        ],
+        "held": 0
+      },
+      "retirement": {
+        "conversion": 5543,
+        "inbound": {
+          "first_request": 1320,
+          "last_reply": 5481,
+          "last_request": 5480,
+          "polls": 833,
+          "target": 3
+        },
+        "last_edge": 61199,
+        "outbound": {
+          "first_request": 60253,
+          "last_reply": 60764,
+          "last_request": 60763,
+          "polls": 103,
+          "target": 4
+        },
+        "tag": 60797,
+        "transfers": [
+          {
+            "beats": 256,
+            "completed": 5414,
+            "destination": 268435456,
+            "enqueue": 1301,
+            "id": 2,
+            "id_reply": 1302,
+            "issue": 1302,
+            "last_b": 5413,
+            "last_commit": 5410,
+            "last_w": 5408,
+            "retirement": 5413,
+            "source": 2164264960
+          },
+          {
+            "beats": 4,
+            "completed": 5478,
+            "destination": 268451840,
+            "enqueue": 1318,
+            "id": 3,
+            "id_reply": 1319,
+            "issue": 2337,
+            "last_b": 5477,
+            "last_commit": 5474,
+            "last_w": 5472,
+            "retirement": 5477,
+            "source": 2164281344
+          },
+          {
+            "beats": 32,
+            "completed": 60763,
+            "destination": 2164285440,
+            "enqueue": 60247,
+            "id": 4,
+            "id_reply": 60248,
+            "issue": 60248,
+            "last_b": 60762,
+            "last_commit": 60756,
+            "last_w": 60601,
+            "retirement": 60762,
+            "source": 268468992
+          }
+        ]
+      },
+      "shutdown": {
+        "end": 61199,
+        "last": {
+          "wn": 60155,
+          "wn_banks": 61031,
+          "wn_csr": 60182,
+          "wn_dma": 60764,
+          "wn_narrow": 61012,
+          "wn_owners": 61031,
+          "wn_wide": 61013
+        },
+        "poll": 61099,
+        "runtime": {
+          "post_poll_returns": [],
+          "reads": 47,
+          "stores": 75
+        },
+        "stores": {
+          "bank": 75,
+          "narrow": 27,
+          "sha256": "d11b210ecf6cd5d66e37bd087c6c0cb3d16de9ff5e6ca6ea8fa3b72a0dd5ba1f"
+        }
+      },
+      "traffic": {
+        "charged": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 89,
+            "reads": 37,
+            "stalls": 89,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "payload": {
+            "read_stalls": 3898,
+            "reads": 260,
+            "stalls": 4363,
+            "write_bytes": 2048,
+            "write_stalls": 465,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 6,
+            "stalls": 0,
+            "write_bytes": 20,
+            "write_stalls": 0,
+            "writes": 5
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        },
+        "final_sha256": "e730493230e97b809f1b6a66391b516f4a41e323357c9285dc7e64b0311cf514",
+        "flags": {
+          "error": 60209,
+          "joined": [
+            56665,
+            56679
+          ],
+          "published": [
+            60226,
+            60227
+          ],
+          "read_mode": [
+            1283,
+            1284
+          ],
+          "shared": 1254,
+          "stripes": {
+            "0": 56647,
+            "1": 56646
+          }
+        },
+        "image": {
+          "commits": 95,
+          "lookahead": 1,
+          "tail": [
+            [
+              60963,
+              2147495168
+            ],
+            [
+              60984,
+              2147495200
+            ],
+            [
+              61013,
+              2147495232
+            ]
+          ]
+        },
+        "tohost": 61012,
+        "whole": {
+          "boot": {
+            "read_stalls": 165,
+            "reads": 12,
+            "stalls": 165,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 299,
+            "reads": 95,
+            "stalls": 299,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          },
+          "payload": {
+            "read_stalls": 3898,
+            "reads": 260,
+            "stalls": 4363,
+            "write_bytes": 2048,
+            "write_stalls": 465,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 21,
+            "stalls": 0,
+            "write_bytes": 104,
+            "write_stalls": 0,
+            "writes": 26
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        }
+      }
+    },
+    "gap-16-1-0": {
+      "accelerator": {
+        "done": 17473,
+        "last_edge": 18499,
+        "max_owed": 8,
+        "max_reserved": 8,
+        "max_writer": 1,
+        "mode": 1,
+        "mode_we": 14072,
+        "setup_edges": 1024,
+        "start": 14073,
+        "tile_first": 14076,
+        "tile_last": 17211
+      },
+      "banks": {
+        "last_edge": 18499,
+        "markers": [
+          [
+            1228,
+            81
+          ],
+          [
+            14028,
+            82
+          ],
+          [
+            17519,
+            83
+          ]
+        ],
+        "phases": {
+          "dma_in": {
+            "first": 1330,
+            "last": 5474,
+            "words": 2080
+          },
+          "dma_out": {
+            "first": 17569,
+            "last": 17777,
+            "words": 256
+          },
+          "pack_read": {
+            "first": 5553,
+            "last": 13931,
+            "words": 2080
+          },
+          "pack_write": {
+            "first": 5569,
+            "last": 13935,
+            "words": 2112
+          },
+          "tile_read": {
+            "first": 14075,
+            "last": 17203,
+            "words": 2112
+          },
+          "tile_write": {
+            "first": 17215,
+            "last": 17470,
+            "words": 256
+          }
+        },
+        "reset_edges": [
+          1,
+          2,
+          3
+        ]
+      },
+      "csr": {
+        "pack": {
+          "initial": 5504,
+          "polls": 1048,
+          "result": 3,
+          "start": 5552,
+          "terminal": 13938
+        },
+        "reads": 1362,
+        "requests": 1375,
+        "sha256": "fcfa730f8c701d23bd114efd0e18e7a1ff393d896339921d51d302b520f955a1",
+        "tile": {
+          "first": 14075,
+          "idle": 17500,
+          "initial": 14029,
+          "polls": 310,
+          "terminal": 17479
+        },
+        "writes": 13
+      },
+      "elapsed": 16887,
+      "external": {
+        "descriptor": 1237,
+        "elapsed": 16887,
+        "end": 18115,
+        "first_input": 1321,
+        "first_output": 17578,
+        "gap": 16,
+        "last_input": 5465,
+        "last_output": 18074,
+        "mode": 1,
+        "narrow": {
+          "last_event": 18318,
+          "read_stalls": 0,
+          "reads": 22,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "7b288006d5e68ad042e715aeefd04aace9e0fb719897acccd755981c79d80fc2",
+          "write_bytes": 112,
+          "write_stalls": 0,
+          "writes": 28
+        },
+        "payload": {
+          "read_stalls": 3898,
+          "reads": 260,
+          "stalls": 4363,
+          "write_bytes": 2048,
+          "write_stalls": 465,
+          "writes": 32
+        },
+        "start": 1228,
+        "wide": {
+          "last_event": 18319,
+          "read_stalls": 4346,
+          "reads": 351,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 4811,
+          "trace_sha256": "808e4a37add2b2f0e791b7296ee64cffda1629df8f2a5bcaff16cd83eee3e6c2",
+          "write_bytes": 2048,
+          "write_stalls": 465,
+          "writes": 32
+        }
+      },
+      "fault": null,
+      "gap": 16,
+      "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+      "mode": 1,
+      "owner": {
+        "conversion": 5553,
+        "counts": {
+          "headers": 64,
+          "masks": 2048,
+          "per_hart": [
+            0,
+            0
+          ],
+          "reads": 2080,
+          "returns": 4192,
+          "stalls": 0,
+          "w_reads": 2048,
+          "writes": 2112,
+          "x_reads": 32
+        },
+        "fault_stripe": null,
+        "first_offer": 5553,
+        "first_tile": 14075,
+        "last_activity": 18337,
+        "last_edge": 18499,
+        "last_grant": 13935,
+        "last_return": 13936,
+        "last_tile": 17470,
+        "markers": [
+          1228,
+          14028,
+          17519
+        ],
+        "pack_status": 3,
+        "packed_sha256": "2528c5ba4ede8fc07973b98ce83a5c58013b6fc90835d24b7570a170349fd7cc",
+        "start": 5552,
+        "stripe_errors": [
+          0,
+          0
+        ],
+        "stripe_last": []
+      },
+      "phases": {
+        "configuration": 45,
+        "conversion_and_sync": 8547,
+        "egress": 596,
+        "ingress": 4253,
+        "mover": 3400,
+        "poll_tail": 46
+      },
+      "reads": {
+        "busy": 14074,
+        "first_raw": 14075,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            1599
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            24,
+            504
+          ]
+        ],
+        "held": 0
+      },
+      "retirement": {
+        "conversion": 5553,
+        "inbound": {
+          "first_request": 1320,
+          "last_reply": 5481,
+          "last_request": 5480,
+          "polls": 833,
+          "target": 3
+        },
+        "last_edge": 18499,
+        "outbound": {
+          "first_request": 17571,
+          "last_reply": 18082,
+          "last_request": 18081,
+          "polls": 103,
+          "target": 4
+        },
+        "tag": 18115,
+        "transfers": [
+          {
+            "beats": 256,
+            "completed": 5414,
+            "destination": 268435456,
+            "enqueue": 1301,
+            "id": 2,
+            "id_reply": 1302,
+            "issue": 1302,
+            "last_b": 5413,
+            "last_commit": 5410,
+            "last_w": 5408,
+            "retirement": 5413,
+            "source": 2164264960
+          },
+          {
+            "beats": 4,
+            "completed": 5478,
+            "destination": 268451840,
+            "enqueue": 1318,
+            "id": 3,
+            "id_reply": 1319,
+            "issue": 2337,
+            "last_b": 5477,
+            "last_commit": 5474,
+            "last_w": 5472,
+            "retirement": 5477,
+            "source": 2164281344
+          },
+          {
+            "beats": 32,
+            "completed": 18081,
+            "destination": 2164285440,
+            "enqueue": 17565,
+            "id": 4,
+            "id_reply": 17566,
+            "issue": 17566,
+            "last_b": 18080,
+            "last_commit": 18074,
+            "last_w": 17919,
+            "retirement": 18080,
+            "source": 268468992
+          }
+        ]
+      },
+      "shutdown": {
+        "end": 18499,
+        "last": {
+          "wn": 17473,
+          "wn_banks": 18337,
+          "wn_csr": 17500,
+          "wn_dma": 18082,
+          "wn_narrow": 18318,
+          "wn_owners": 18337,
+          "wn_wide": 18319
+        },
+        "poll": 18399,
+        "runtime": {
+          "post_poll_returns": [],
+          "reads": 47,
+          "stores": 75
+        },
+        "stores": {
+          "bank": 75,
+          "narrow": 27,
+          "sha256": "29901d9ae82376136aca78173a54e8943c0716c41abfccc12392091ede2116ad"
+        }
+      },
+      "traffic": {
+        "charged": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 84,
+            "reads": 22,
+            "stalls": 84,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "payload": {
+            "read_stalls": 3898,
+            "reads": 260,
+            "stalls": 4363,
+            "write_bytes": 2048,
+            "write_stalls": 465,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 6,
+            "stalls": 0,
+            "write_bytes": 20,
+            "write_stalls": 0,
+            "writes": 5
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        },
+        "final_sha256": "1ce2b2426e7db011ba7c54d4675b63c9178ca906e24d90bd3969029c6454216f",
+        "flags": {
+          "error": 17527,
+          "joined": [
+            14001,
+            14015
+          ],
+          "published": [
+            17544,
+            17545
+          ],
+          "read_mode": [
+            1283,
+            1284
+          ],
+          "shared": 1254,
+          "stripes": {
+            "0": 13983,
+            "1": 5497
+          }
+        },
+        "image": {
+          "commits": 79,
+          "lookahead": 1,
+          "tail": [
+            [
+              18269,
+              2147495168
+            ],
+            [
+              18290,
+              2147495200
+            ],
+            [
+              18319,
+              2147495232
+            ]
+          ]
+        },
+        "tohost": 18318,
+        "whole": {
+          "boot": {
+            "read_stalls": 165,
+            "reads": 12,
+            "stalls": 165,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 283,
+            "reads": 79,
+            "stalls": 283,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          },
+          "payload": {
+            "read_stalls": 3898,
+            "reads": 260,
+            "stalls": 4363,
+            "write_bytes": 2048,
+            "write_stalls": 465,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 21,
+            "stalls": 0,
+            "write_bytes": 104,
+            "write_stalls": 0,
+            "writes": 26
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        }
+      }
+    },
+    "gap-4-0-0": {
+      "accelerator": {
+        "done": 56795,
+        "last_edge": 57399,
+        "max_owed": 8,
+        "max_reserved": 8,
+        "max_writer": 1,
+        "mode": 1,
+        "mode_we": 53394,
+        "setup_edges": 1024,
+        "start": 53395,
+        "tile_first": 53398,
+        "tile_last": 56533
+      },
+      "banks": {
+        "last_edge": 57399,
+        "markers": [
+          [
+            1037,
+            81
+          ],
+          [
+            53339,
+            82
+          ],
+          [
+            56839,
+            83
+          ]
+        ],
+        "phases": {
+          "dma_in": {
+            "first": 1116,
+            "last": 2152,
+            "words": 2080
+          },
+          "dma_out": {
+            "first": 56889,
+            "last": 56953,
+            "words": 256
+          },
+          "pack_read": {
+            "first": 2218,
+            "last": 53213,
+            "words": 4160
+          },
+          "pack_write": {
+            "first": 2228,
+            "last": 53257,
+            "words": 16512
+          },
+          "tile_read": {
+            "first": 53397,
+            "last": 56525,
+            "words": 2112
+          },
+          "tile_write": {
+            "first": 56537,
+            "last": 56792,
+            "words": 256
+          }
+        },
+        "reset_edges": [
+          1,
+          2,
+          3
+        ]
+      },
+      "csr": {
+        "pack": null,
+        "reads": 313,
+        "requests": 325,
+        "sha256": "7661de6bdeeac833597d4b7d0c00a8c6c35af3a04bcd61fb3f24922ed8e67374",
+        "tile": {
+          "first": 53397,
+          "idle": 56820,
+          "initial": 53340,
+          "polls": 310,
+          "terminal": 56799
+        },
+        "writes": 12
+      },
+      "elapsed": 56028,
+      "external": {
+        "descriptor": 1046,
+        "elapsed": 56028,
+        "end": 57065,
+        "first_input": 1107,
+        "first_output": 56898,
+        "gap": 4,
+        "last_input": 2143,
+        "last_output": 57022,
+        "mode": 0,
+        "narrow": {
+          "last_event": 57268,
+          "read_stalls": 0,
+          "reads": 22,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "3aa0d8d24ff41a4d901a2d3892428536e0e9166536fec4ff0140d5d4ac95dc0f",
+          "write_bytes": 112,
+          "write_stalls": 0,
+          "writes": 28
+        },
+        "payload": {
+          "read_stalls": 777,
+          "reads": 260,
+          "stalls": 870,
+          "write_bytes": 2048,
+          "write_stalls": 93,
+          "writes": 32
+        },
+        "start": 1037,
+        "wide": {
+          "last_event": 57269,
+          "read_stalls": 791,
+          "reads": 367,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 884,
+          "trace_sha256": "22b1c008f7578e60a621624f5f0b4578906ef32a93cf29319da75ddb1ba1380d",
+          "write_bytes": 2048,
+          "write_stalls": 93,
+          "writes": 32
+        }
+      },
+      "fault": null,
+      "gap": 4,
+      "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+      "mode": 0,
+      "owner": {
+        "conversion": 2218,
+        "counts": {
+          "headers": 128,
+          "masks": 16384,
+          "per_hart": [
+            10336,
+            10336
+          ],
+          "reads": 4160,
+          "returns": 20672,
+          "stalls": 0,
+          "w_reads": 4096,
+          "writes": 16512,
+          "x_reads": 64
+        },
+        "fault_stripe": null,
+        "first_offer": 2218,
+        "first_tile": 53397,
+        "last_activity": 57287,
+        "last_edge": 57399,
+        "last_grant": 53257,
+        "last_return": 53258,
+        "last_tile": 56792,
+        "markers": [
+          1037,
+          53339,
+          56839
+        ],
+        "pack_status": 0,
+        "packed_sha256": "2528c5ba4ede8fc07973b98ce83a5c58013b6fc90835d24b7570a170349fd7cc",
+        "start": null,
+        "stripe_errors": [
+          0,
+          0
+        ],
+        "stripe_last": [
+          53257,
+          53257
+        ]
+      },
+      "phases": {
+        "configuration": 56,
+        "conversion_and_sync": 51179,
+        "egress": 226,
+        "ingress": 1123,
+        "mover": 3400,
+        "poll_tail": 44
+      },
+      "reads": {
+        "busy": 53396,
+        "first_raw": 53397,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            1599
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            24,
+            504
+          ]
+        ],
+        "held": 0
+      },
+      "retirement": {
+        "conversion": 2218,
+        "inbound": {
+          "first_request": 1114,
+          "last_reply": 2160,
+          "last_request": 2159,
+          "polls": 210,
+          "target": 3
+        },
+        "last_edge": 57399,
+        "outbound": {
+          "first_request": 56891,
+          "last_reply": 57032,
+          "last_request": 57031,
+          "polls": 29,
+          "target": 4
+        },
+        "tag": 57065,
+        "transfers": [
+          {
+            "beats": 256,
+            "completed": 2140,
+            "destination": 268435456,
+            "enqueue": 1100,
+            "id": 2,
+            "id_reply": 1101,
+            "issue": 1101,
+            "last_b": 2139,
+            "last_commit": 2136,
+            "last_w": 2134,
+            "retirement": 2139,
+            "source": 2164264960
+          },
+          {
+            "beats": 4,
+            "completed": 2156,
+            "destination": 268451840,
+            "enqueue": 1112,
+            "id": 3,
+            "id_reply": 1113,
+            "issue": 1367,
+            "last_b": 2155,
+            "last_commit": 2152,
+            "last_w": 2150,
+            "retirement": 2155,
+            "source": 2164281344
+          },
+          {
+            "beats": 32,
+            "completed": 57029,
+            "destination": 2164285440,
+            "enqueue": 56885,
+            "id": 4,
+            "id_reply": 56886,
+            "issue": 56886,
+            "last_b": 57028,
+            "last_commit": 57022,
+            "last_w": 56987,
+            "retirement": 57028,
+            "source": 268468992
+          }
+        ]
+      },
+      "shutdown": {
+        "end": 57399,
+        "last": {
+          "wn": 56795,
+          "wn_banks": 57287,
+          "wn_csr": 56820,
+          "wn_dma": 57032,
+          "wn_narrow": 57268,
+          "wn_owners": 57287,
+          "wn_wide": 57269
+        },
+        "poll": 57299,
+        "runtime": {
+          "post_poll_returns": [],
+          "reads": 47,
+          "stores": 75
+        },
+        "stores": {
+          "bank": 75,
+          "narrow": 27,
+          "sha256": "d11b210ecf6cd5d66e37bd087c6c0cb3d16de9ff5e6ca6ea8fa3b72a0dd5ba1f"
+        }
+      },
+      "traffic": {
+        "charged": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 2,
+            "reads": 37,
+            "stalls": 2,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "payload": {
+            "read_stalls": 777,
+            "reads": 260,
+            "stalls": 870,
+            "write_bytes": 2048,
+            "write_stalls": 93,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 6,
+            "stalls": 0,
+            "write_bytes": 20,
+            "write_stalls": 0,
+            "writes": 5
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        },
+        "final_sha256": "e730493230e97b809f1b6a66391b516f4a41e323357c9285dc7e64b0311cf514",
+        "flags": {
+          "error": 56847,
+          "joined": [
+            53312,
+            53326
+          ],
+          "published": [
+            56864,
+            56865
+          ],
+          "read_mode": [
+            1082,
+            1083
+          ],
+          "shared": 1063,
+          "stripes": {
+            "0": 53294,
+            "1": 53293
+          }
+        },
+        "image": {
+          "commits": 95,
+          "lookahead": 1,
+          "tail": [
+            [
+              57219,
+              2147495168
+            ],
+            [
+              57240,
+              2147495200
+            ],
+            [
+              57269,
+              2147495232
+            ]
+          ]
+        },
+        "tohost": 57268,
+        "whole": {
+          "boot": {
+            "read_stalls": 3,
+            "reads": 12,
+            "stalls": 3,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 11,
+            "reads": 95,
+            "stalls": 11,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          },
+          "payload": {
+            "read_stalls": 777,
+            "reads": 260,
+            "stalls": 870,
+            "write_bytes": 2048,
+            "write_stalls": 93,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 21,
+            "stalls": 0,
+            "write_bytes": 104,
+            "write_stalls": 0,
+            "writes": 26
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        }
+      }
+    },
+    "gap-4-1-0": {
+      "accelerator": {
+        "done": 14133,
+        "last_edge": 14799,
+        "max_owed": 8,
+        "max_reserved": 8,
+        "max_writer": 1,
+        "mode": 1,
+        "mode_we": 10732,
+        "setup_edges": 1024,
+        "start": 10733,
+        "tile_first": 10736,
+        "tile_last": 13871
+      },
+      "banks": {
+        "last_edge": 14799,
+        "markers": [
+          [
+            1037,
+            81
+          ],
+          [
+            10690,
+            82
+          ],
+          [
+            14177,
+            83
+          ]
+        ],
+        "phases": {
+          "dma_in": {
+            "first": 1116,
+            "last": 2152,
+            "words": 2080
+          },
+          "dma_out": {
+            "first": 14227,
+            "last": 14291,
+            "words": 256
+          },
+          "pack_read": {
+            "first": 2211,
+            "last": 10589,
+            "words": 2080
+          },
+          "pack_write": {
+            "first": 2227,
+            "last": 10593,
+            "words": 2112
+          },
+          "tile_read": {
+            "first": 10735,
+            "last": 13863,
+            "words": 2112
+          },
+          "tile_write": {
+            "first": 13875,
+            "last": 14130,
+            "words": 256
+          }
+        },
+        "reset_edges": [
+          1,
+          2,
+          3
+        ]
+      },
+      "csr": {
+        "pack": {
+          "initial": 2183,
+          "polls": 1049,
+          "result": 3,
+          "start": 2210,
+          "terminal": 10602
+        },
+        "reads": 1363,
+        "requests": 1376,
+        "sha256": "1934812fe3753b31f0d4f74423988719b7b40397f6a46b73daaeeacdd70e3fa6",
+        "tile": {
+          "first": 10735,
+          "idle": 14158,
+          "initial": 10691,
+          "polls": 310,
+          "terminal": 14137
+        },
+        "writes": 13
+      },
+      "elapsed": 13366,
+      "external": {
+        "descriptor": 1046,
+        "elapsed": 13366,
+        "end": 14403,
+        "first_input": 1107,
+        "first_output": 14236,
+        "gap": 4,
+        "last_input": 2143,
+        "last_output": 14360,
+        "mode": 1,
+        "narrow": {
+          "last_event": 14606,
+          "read_stalls": 0,
+          "reads": 22,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "cb79fd104eb4830d9b4b467965df4a9364e5a95d2ffd5e9fd135b39dfb80d225",
+          "write_bytes": 112,
+          "write_stalls": 0,
+          "writes": 28
+        },
+        "payload": {
+          "read_stalls": 777,
+          "reads": 260,
+          "stalls": 870,
+          "write_bytes": 2048,
+          "write_stalls": 93,
+          "writes": 32
+        },
+        "start": 1037,
+        "wide": {
+          "last_event": 14607,
+          "read_stalls": 792,
+          "reads": 351,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 885,
+          "trace_sha256": "483324ac85b7163e6109c661d0a9d727b10bfae20cf3f4b70877363227a2002d",
+          "write_bytes": 2048,
+          "write_stalls": 93,
+          "writes": 32
+        }
+      },
+      "fault": null,
+      "gap": 4,
+      "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+      "mode": 1,
+      "owner": {
+        "conversion": 2211,
+        "counts": {
+          "headers": 64,
+          "masks": 2048,
+          "per_hart": [
+            0,
+            0
+          ],
+          "reads": 2080,
+          "returns": 4192,
+          "stalls": 0,
+          "w_reads": 2048,
+          "writes": 2112,
+          "x_reads": 32
+        },
+        "fault_stripe": null,
+        "first_offer": 2211,
+        "first_tile": 10735,
+        "last_activity": 14625,
+        "last_edge": 14799,
+        "last_grant": 10593,
+        "last_return": 10594,
+        "last_tile": 14130,
+        "markers": [
+          1037,
+          10690,
+          14177
+        ],
+        "pack_status": 3,
+        "packed_sha256": "2528c5ba4ede8fc07973b98ce83a5c58013b6fc90835d24b7570a170349fd7cc",
+        "start": 2210,
+        "stripe_errors": [
+          0,
+          0
+        ],
+        "stripe_last": []
+      },
+      "phases": {
+        "configuration": 43,
+        "conversion_and_sync": 8530,
+        "egress": 226,
+        "ingress": 1123,
+        "mover": 3400,
+        "poll_tail": 44
+      },
+      "reads": {
+        "busy": 10734,
+        "first_raw": 10735,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            1599
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            24,
+            504
+          ]
+        ],
+        "held": 0
+      },
+      "retirement": {
+        "conversion": 2211,
+        "inbound": {
+          "first_request": 1114,
+          "last_reply": 2160,
+          "last_request": 2159,
+          "polls": 210,
+          "target": 3
+        },
+        "last_edge": 14799,
+        "outbound": {
+          "first_request": 14229,
+          "last_reply": 14370,
+          "last_request": 14369,
+          "polls": 29,
+          "target": 4
+        },
+        "tag": 14403,
+        "transfers": [
+          {
+            "beats": 256,
+            "completed": 2140,
+            "destination": 268435456,
+            "enqueue": 1100,
+            "id": 2,
+            "id_reply": 1101,
+            "issue": 1101,
+            "last_b": 2139,
+            "last_commit": 2136,
+            "last_w": 2134,
+            "retirement": 2139,
+            "source": 2164264960
+          },
+          {
+            "beats": 4,
+            "completed": 2156,
+            "destination": 268451840,
+            "enqueue": 1112,
+            "id": 3,
+            "id_reply": 1113,
+            "issue": 1367,
+            "last_b": 2155,
+            "last_commit": 2152,
+            "last_w": 2150,
+            "retirement": 2155,
+            "source": 2164281344
+          },
+          {
+            "beats": 32,
+            "completed": 14367,
+            "destination": 2164285440,
+            "enqueue": 14223,
+            "id": 4,
+            "id_reply": 14224,
+            "issue": 14224,
+            "last_b": 14366,
+            "last_commit": 14360,
+            "last_w": 14325,
+            "retirement": 14366,
+            "source": 268468992
+          }
+        ]
+      },
+      "shutdown": {
+        "end": 14799,
+        "last": {
+          "wn": 14133,
+          "wn_banks": 14625,
+          "wn_csr": 14158,
+          "wn_dma": 14370,
+          "wn_narrow": 14606,
+          "wn_owners": 14625,
+          "wn_wide": 14607
+        },
+        "poll": 14699,
+        "runtime": {
+          "post_poll_returns": [],
+          "reads": 47,
+          "stores": 75
+        },
+        "stores": {
+          "bank": 75,
+          "narrow": 27,
+          "sha256": "29901d9ae82376136aca78173a54e8943c0716c41abfccc12392091ede2116ad"
+        }
+      },
+      "traffic": {
+        "charged": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 3,
+            "reads": 21,
+            "stalls": 3,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "payload": {
+            "read_stalls": 777,
+            "reads": 260,
+            "stalls": 870,
+            "write_bytes": 2048,
+            "write_stalls": 93,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 6,
+            "stalls": 0,
+            "write_bytes": 20,
+            "write_stalls": 0,
+            "writes": 5
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        },
+        "final_sha256": "1ce2b2426e7db011ba7c54d4675b63c9178ca906e24d90bd3969029c6454216f",
+        "flags": {
+          "error": 14185,
+          "joined": [
+            10663,
+            10677
+          ],
+          "published": [
+            14202,
+            14203
+          ],
+          "read_mode": [
+            1082,
+            1083
+          ],
+          "shared": 1063,
+          "stripes": {
+            "0": 10645,
+            "1": 2176
+          }
+        },
+        "image": {
+          "commits": 79,
+          "lookahead": 1,
+          "tail": [
+            [
+              14557,
+              2147495168
+            ],
+            [
+              14578,
+              2147495200
+            ],
+            [
+              14607,
+              2147495232
+            ]
+          ]
+        },
+        "tohost": 14606,
+        "whole": {
+          "boot": {
+            "read_stalls": 3,
+            "reads": 12,
+            "stalls": 3,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 12,
+            "reads": 79,
+            "stalls": 12,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          },
+          "payload": {
+            "read_stalls": 777,
+            "reads": 260,
+            "stalls": 870,
+            "write_bytes": 2048,
+            "write_stalls": 93,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 21,
+            "stalls": 0,
+            "write_bytes": 104,
+            "write_stalls": 0,
+            "writes": 26
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        }
+      }
+    },
+    "illegal-first-0": {
+      "csr": {
+        "pack": null,
+        "reads": 0,
+        "requests": 0,
+        "sha256": "88da5f1facee2dff71c30f6b0bc9eec19003e464d8a8e77b7225a252746a8b49",
+        "tile": null,
+        "writes": 0
+      },
+      "error": 3,
+      "external": {
+        "descriptor": 1043,
+        "end": 52618,
+        "first_input": 1104,
+        "gap": 0,
+        "last_input": 1363,
+        "mode": 0,
+        "narrow": {
+          "last_event": 52821,
+          "read_stalls": 0,
+          "reads": 22,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "e6289e5809ca4717caaa36c2780f42fb8e495a04c9154defb079ac87999624b9",
+          "write_bytes": 112,
+          "write_stalls": 0,
+          "writes": 28
+        },
+        "payload": {
+          "read_stalls": 0,
+          "reads": 260,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "start": 1034,
+        "wide": {
+          "last_event": 52822,
+          "read_stalls": 0,
+          "reads": 361,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "9061c56c0c2e36803973217a56f0f06ea0dec261fb51862bfd7136a1a5ec346b",
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        }
+      },
+      "fault": "first",
+      "gap": 0,
+      "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+      "mode": 0,
+      "owner": {
+        "conversion": 1435,
+        "counts": {
+          "headers": 128,
+          "masks": 16384,
+          "per_hart": [
+            10336,
+            10336
+          ],
+          "reads": 4160,
+          "returns": 20672,
+          "stalls": 0,
+          "w_reads": 4096,
+          "writes": 16512,
+          "x_reads": 64
+        },
+        "fault_stripe": 0,
+        "first_offer": 1435,
+        "first_tile": null,
+        "last_activity": 52840,
+        "last_edge": 52999,
+        "last_grant": 52474,
+        "last_return": 52475,
+        "last_tile": null,
+        "markers": [
+          1034
+        ],
+        "pack_status": 0,
+        "packed_sha256": "516e4b156e8296d25cbe7d778cca9e3a9c3708644175a5a6397f16890aace4cb",
+        "start": null,
+        "stripe_errors": [
+          3,
+          0
+        ],
+        "stripe_last": [
+          52474,
+          52474
+        ]
+      },
+      "retirement": {
+        "conversion": 1435,
+        "last_b": 1375,
+        "last_reply": 1377,
+        "polls": 54,
+        "retirements": [
+          1371,
+          1375
+        ]
+      },
+      "shutdown": {
+        "end": 52999,
+        "last": {
+          "wn": 4,
+          "wn_banks": 52840,
+          "wn_csr": 0,
+          "wn_dma": 1377,
+          "wn_narrow": 52821,
+          "wn_owners": 52840,
+          "wn_wide": 52822
+        },
+        "poll": 52899,
+        "runtime": {
+          "post_poll_returns": [],
+          "reads": 47,
+          "stores": 75
+        },
+        "stores": {
+          "bank": 75,
+          "narrow": 27,
+          "sha256": "e6a4f9692f73eccbd4a2537dea74a0883787b7712579cb6d22a1bef5e64b49a0"
+        }
+      },
+      "traffic": {
+        "charged": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 31,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 6,
+            "stalls": 0,
+            "write_bytes": 20,
+            "write_stalls": 0,
+            "writes": 5
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        },
+        "final_sha256": "9c1c301aa51ec1bcaf056b633f31e5e7c2a579dd90a7955e4054ecfdc2d228ef",
+        "flags": {
+          "error": 52560,
+          "joined": [
+            52529,
+            52543
+          ],
+          "published": [
+            52577,
+            52578
+          ],
+          "read_mode": [
+            1079,
+            1080
+          ],
+          "shared": 1060,
+          "stripes": {
+            "0": 52511,
+            "1": 52510
+          }
+        },
+        "image": {
+          "commits": 89,
+          "lookahead": 1,
+          "tail": [
+            [
+              52772,
+              2147495168
+            ],
+            [
+              52793,
+              2147495200
+            ],
+            [
+              52822,
+              2147495232
+            ]
+          ]
+        },
+        "tohost": 52821,
+        "whole": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 12,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 89,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 21,
+            "stalls": 0,
+            "write_bytes": 104,
+            "write_stalls": 0,
+            "writes": 26
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        }
+      }
+    },
+    "illegal-first-1": {
+      "csr": {
+        "pack": {
+          "initial": 1400,
+          "polls": 1049,
+          "result": 7,
+          "start": 1427,
+          "terminal": 9819
+        },
+        "reads": 1050,
+        "requests": 1051,
+        "sha256": "58f683461df7bdee21837149e3b98eaf72d54cebdd49b299347b21a730eed566",
+        "tile": null,
+        "writes": 1
+      },
+      "error": 3,
+      "external": {
+        "descriptor": 1043,
+        "end": 9969,
+        "first_input": 1104,
+        "gap": 0,
+        "last_input": 1363,
+        "mode": 1,
+        "narrow": {
+          "last_event": 10172,
+          "read_stalls": 0,
+          "reads": 22,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "9fcb277ffd913668fa9607bc9928f45195f5a91be88e531ceef70abe8c9ff8c0",
+          "write_bytes": 112,
+          "write_stalls": 0,
+          "writes": 28
+        },
+        "payload": {
+          "read_stalls": 0,
+          "reads": 260,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "start": 1034,
+        "wide": {
+          "last_event": 10173,
+          "read_stalls": 0,
+          "reads": 346,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "ff8e244de66e53236dab8d63429e5dce4460a2b1fa84dd10ee3cdf9be9284fc4",
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        }
+      },
+      "fault": "first",
+      "gap": 0,
+      "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+      "mode": 1,
+      "owner": {
+        "conversion": 1428,
+        "counts": {
+          "headers": 64,
+          "masks": 2048,
+          "per_hart": [
+            0,
+            0
+          ],
+          "reads": 2080,
+          "returns": 4192,
+          "stalls": 0,
+          "w_reads": 2048,
+          "writes": 2112,
+          "x_reads": 32
+        },
+        "fault_stripe": 0,
+        "first_offer": 1428,
+        "first_tile": null,
+        "last_activity": 10191,
+        "last_edge": 10299,
+        "last_grant": 9810,
+        "last_return": 9811,
+        "last_tile": null,
+        "markers": [
+          1034
+        ],
+        "pack_status": 7,
+        "packed_sha256": "516e4b156e8296d25cbe7d778cca9e3a9c3708644175a5a6397f16890aace4cb",
+        "start": 1427,
+        "stripe_errors": [
+          3,
+          0
+        ],
+        "stripe_last": []
+      },
+      "retirement": {
+        "conversion": 1428,
+        "last_b": 1375,
+        "last_reply": 1377,
+        "polls": 54,
+        "retirements": [
+          1371,
+          1375
+        ]
+      },
+      "shutdown": {
+        "end": 10299,
+        "last": {
+          "wn": 4,
+          "wn_banks": 10191,
+          "wn_csr": 9820,
+          "wn_dma": 1377,
+          "wn_narrow": 10172,
+          "wn_owners": 10191,
+          "wn_wide": 10173
+        },
+        "poll": 10199,
+        "runtime": {
+          "post_poll_returns": [],
+          "reads": 47,
+          "stores": 75
+        },
+        "stores": {
+          "bank": 75,
+          "narrow": 27,
+          "sha256": "eb4b5240e0716f873d8c21a404d6828987b389436a5d3b33f43b50fe8556be3a"
+        }
+      },
+      "traffic": {
+        "charged": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 16,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 6,
+            "stalls": 0,
+            "write_bytes": 20,
+            "write_stalls": 0,
+            "writes": 5
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        },
+        "final_sha256": "b8893efe5e8be13ed5b7ddb4c447e7d8c8da87c396eaa507480f296397b4bf94",
+        "flags": {
+          "error": 9911,
+          "joined": [
+            9880,
+            9894
+          ],
+          "published": [
+            9928,
+            9929
+          ],
+          "read_mode": [
+            1079,
+            1080
+          ],
+          "shared": 1060,
+          "stripes": {
+            "0": 9862,
+            "1": 1393
+          }
+        },
+        "image": {
+          "commits": 74,
+          "lookahead": 1,
+          "tail": [
+            [
+              10123,
+              2147495168
+            ],
+            [
+              10144,
+              2147495200
+            ],
+            [
+              10173,
+              2147495232
+            ]
+          ]
+        },
+        "tohost": 10172,
+        "whole": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 12,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 74,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 21,
+            "stalls": 0,
+            "write_bytes": 104,
+            "write_stalls": 0,
+            "writes": 26
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        }
+      }
+    },
+    "illegal-last-0": {
+      "csr": {
+        "pack": null,
+        "reads": 0,
+        "requests": 0,
+        "sha256": "88da5f1facee2dff71c30f6b0bc9eec19003e464d8a8e77b7225a252746a8b49",
+        "tile": null,
+        "writes": 0
+      },
+      "error": 3,
+      "external": {
+        "descriptor": 1043,
+        "end": 52618,
+        "first_input": 1104,
+        "gap": 0,
+        "last_input": 1363,
+        "mode": 0,
+        "narrow": {
+          "last_event": 52821,
+          "read_stalls": 0,
+          "reads": 22,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "654b8047e11bfa66e7f5c98d102fc58406c0788cb2d41a53dd574dedf9a71861",
+          "write_bytes": 112,
+          "write_stalls": 0,
+          "writes": 28
+        },
+        "payload": {
+          "read_stalls": 0,
+          "reads": 260,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "start": 1034,
+        "wide": {
+          "last_event": 52822,
+          "read_stalls": 0,
+          "reads": 361,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "9ff47c5dcf2743b556f5b3a5389b9a0d0a635fc710d6e69aa7951bae7a0eca3a",
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        }
+      },
+      "fault": "last",
+      "gap": 0,
+      "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+      "mode": 0,
+      "owner": {
+        "conversion": 1435,
+        "counts": {
+          "headers": 128,
+          "masks": 16384,
+          "per_hart": [
+            10336,
+            10336
+          ],
+          "reads": 4160,
+          "returns": 20672,
+          "stalls": 0,
+          "w_reads": 4096,
+          "writes": 16512,
+          "x_reads": 64
+        },
+        "fault_stripe": 1,
+        "first_offer": 1435,
+        "first_tile": null,
+        "last_activity": 52840,
+        "last_edge": 52999,
+        "last_grant": 52474,
+        "last_return": 52475,
+        "last_tile": null,
+        "markers": [
+          1034
+        ],
+        "pack_status": 0,
+        "packed_sha256": "e876654a6f9af2ffb6810cb09a59cfde03380d10dbed14054a51152cd4a6a721",
+        "start": null,
+        "stripe_errors": [
+          0,
+          3
+        ],
+        "stripe_last": [
+          52474,
+          52474
+        ]
+      },
+      "retirement": {
+        "conversion": 1435,
+        "last_b": 1375,
+        "last_reply": 1377,
+        "polls": 54,
+        "retirements": [
+          1371,
+          1375
+        ]
+      },
+      "shutdown": {
+        "end": 52999,
+        "last": {
+          "wn": 4,
+          "wn_banks": 52840,
+          "wn_csr": 0,
+          "wn_dma": 1377,
+          "wn_narrow": 52821,
+          "wn_owners": 52840,
+          "wn_wide": 52822
+        },
+        "poll": 52899,
+        "runtime": {
+          "post_poll_returns": [],
+          "reads": 47,
+          "stores": 75
+        },
+        "stores": {
+          "bank": 75,
+          "narrow": 27,
+          "sha256": "66e53b9f1de3c04f8668434148e13928da8938faf7c02843f1d092f371328786"
+        }
+      },
+      "traffic": {
+        "charged": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 31,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 6,
+            "stalls": 0,
+            "write_bytes": 20,
+            "write_stalls": 0,
+            "writes": 5
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        },
+        "final_sha256": "a63580d7abe3141beabfd3ca4c66661c6f6abf7e454bfc40e05abbf243492c35",
+        "flags": {
+          "error": 52560,
+          "joined": [
+            52529,
+            52543
+          ],
+          "published": [
+            52577,
+            52578
+          ],
+          "read_mode": [
+            1079,
+            1080
+          ],
+          "shared": 1060,
+          "stripes": {
+            "0": 52511,
+            "1": 52510
+          }
+        },
+        "image": {
+          "commits": 89,
+          "lookahead": 1,
+          "tail": [
+            [
+              52772,
+              2147495168
+            ],
+            [
+              52793,
+              2147495200
+            ],
+            [
+              52822,
+              2147495232
+            ]
+          ]
+        },
+        "tohost": 52821,
+        "whole": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 12,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 89,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 21,
+            "stalls": 0,
+            "write_bytes": 104,
+            "write_stalls": 0,
+            "writes": 26
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        }
+      }
+    },
+    "illegal-last-1": {
+      "csr": {
+        "pack": {
+          "initial": 1400,
+          "polls": 1049,
+          "result": 7,
+          "start": 1427,
+          "terminal": 9819
+        },
+        "reads": 1050,
+        "requests": 1051,
+        "sha256": "58f683461df7bdee21837149e3b98eaf72d54cebdd49b299347b21a730eed566",
+        "tile": null,
+        "writes": 1
+      },
+      "error": 3,
+      "external": {
+        "descriptor": 1043,
+        "end": 9969,
+        "first_input": 1104,
+        "gap": 0,
+        "last_input": 1363,
+        "mode": 1,
+        "narrow": {
+          "last_event": 10172,
+          "read_stalls": 0,
+          "reads": 22,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "9fcb277ffd913668fa9607bc9928f45195f5a91be88e531ceef70abe8c9ff8c0",
+          "write_bytes": 112,
+          "write_stalls": 0,
+          "writes": 28
+        },
+        "payload": {
+          "read_stalls": 0,
+          "reads": 260,
+          "stalls": 0,
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        },
+        "start": 1034,
+        "wide": {
+          "last_event": 10173,
+          "read_stalls": 0,
+          "reads": 346,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "4edc2630242c94d2c45f27b0feccbd175f20585128471dd49b8d0c12fe2989f9",
+          "write_bytes": 0,
+          "write_stalls": 0,
+          "writes": 0
+        }
+      },
+      "fault": "last",
+      "gap": 0,
+      "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+      "mode": 1,
+      "owner": {
+        "conversion": 1428,
+        "counts": {
+          "headers": 64,
+          "masks": 2048,
+          "per_hart": [
+            0,
+            0
+          ],
+          "reads": 2080,
+          "returns": 4192,
+          "stalls": 0,
+          "w_reads": 2048,
+          "writes": 2112,
+          "x_reads": 32
+        },
+        "fault_stripe": 1,
+        "first_offer": 1428,
+        "first_tile": null,
+        "last_activity": 10191,
+        "last_edge": 10299,
+        "last_grant": 9810,
+        "last_return": 9811,
+        "last_tile": null,
+        "markers": [
+          1034
+        ],
+        "pack_status": 7,
+        "packed_sha256": "e876654a6f9af2ffb6810cb09a59cfde03380d10dbed14054a51152cd4a6a721",
+        "start": 1427,
+        "stripe_errors": [
+          3,
+          0
+        ],
+        "stripe_last": []
+      },
+      "retirement": {
+        "conversion": 1428,
+        "last_b": 1375,
+        "last_reply": 1377,
+        "polls": 54,
+        "retirements": [
+          1371,
+          1375
+        ]
+      },
+      "shutdown": {
+        "end": 10299,
+        "last": {
+          "wn": 4,
+          "wn_banks": 10191,
+          "wn_csr": 9820,
+          "wn_dma": 1377,
+          "wn_narrow": 10172,
+          "wn_owners": 10191,
+          "wn_wide": 10173
+        },
+        "poll": 10199,
+        "runtime": {
+          "post_poll_returns": [],
+          "reads": 47,
+          "stores": 75
+        },
+        "stores": {
+          "bank": 75,
+          "narrow": 27,
+          "sha256": "eb4b5240e0716f873d8c21a404d6828987b389436a5d3b33f43b50fe8556be3a"
+        }
+      },
+      "traffic": {
+        "charged": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 16,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 6,
+            "stalls": 0,
+            "write_bytes": 20,
+            "write_stalls": 0,
+            "writes": 5
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        },
+        "final_sha256": "e43505d72809986ad80ad3f3df2889d5d0fbbd1245139667b10659a96b416a56",
+        "flags": {
+          "error": 9911,
+          "joined": [
+            9880,
+            9894
+          ],
+          "published": [
+            9928,
+            9929
+          ],
+          "read_mode": [
+            1079,
+            1080
+          ],
+          "shared": 1060,
+          "stripes": {
+            "0": 9862,
+            "1": 1393
+          }
+        },
+        "image": {
+          "commits": 74,
+          "lookahead": 1,
+          "tail": [
+            [
+              10123,
+              2147495168
+            ],
+            [
+              10144,
+              2147495200
+            ],
+            [
+              10173,
+              2147495232
+            ]
+          ]
+        },
+        "tohost": 10172,
+        "whole": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 12,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 74,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 21,
+            "stalls": 0,
+            "write_bytes": 104,
+            "write_stalls": 0,
+            "writes": 26
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        }
+      }
+    },
+    "trace-0-0": {
+      "accelerator": {
+        "done": 56012,
+        "last_edge": 56499,
+        "max_owed": 8,
+        "max_reserved": 8,
+        "max_writer": 1,
+        "mode": 1,
+        "mode_we": 52611,
+        "setup_edges": 1024,
+        "start": 52612,
+        "tile_first": 52615,
+        "tile_last": 55750
+      },
+      "banks": {
+        "last_edge": 56499,
+        "markers": [
+          [
+            1034,
+            81
+          ],
+          [
+            52556,
+            82
+          ],
+          [
+            56056,
+            83
+          ]
+        ],
+        "phases": {
+          "dma_in": {
+            "first": 1113,
+            "last": 1372,
+            "words": 2080
+          },
+          "dma_out": {
+            "first": 56106,
+            "last": 56137,
+            "words": 256
+          },
+          "pack_read": {
+            "first": 1435,
+            "last": 52430,
+            "words": 4160
+          },
+          "pack_write": {
+            "first": 1445,
+            "last": 52474,
+            "words": 16512
+          },
+          "tile_read": {
+            "first": 52614,
+            "last": 55742,
+            "words": 2112
+          },
+          "tile_write": {
+            "first": 55754,
+            "last": 56009,
+            "words": 256
+          }
+        },
+        "reset_edges": [
+          1,
+          2,
+          3
+        ]
+      },
+      "csr": {
+        "pack": null,
+        "reads": 313,
+        "requests": 325,
+        "sha256": "d9750ab7a5258f224977fb09bb0c77652c6f651c9856636ddcf92c638c471429",
+        "tile": {
+          "first": 52614,
+          "idle": 56037,
+          "initial": 52557,
+          "polls": 310,
+          "terminal": 56016
+        },
+        "writes": 12
+      },
+      "elapsed": 55153,
+      "external": {
+        "descriptor": 1043,
+        "elapsed": 55153,
+        "end": 56187,
+        "first_input": 1104,
+        "first_output": 56115,
+        "gap": 0,
+        "last_input": 1363,
+        "last_output": 56146,
+        "mode": 0,
+        "narrow": {
+          "last_event": 56390,
+          "read_stalls": 0,
+          "reads": 22,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "aa3a3557d27cf031de9b50bf5d93a6c7ee286051f9e926c49841dd376c344efc",
+          "write_bytes": 112,
+          "write_stalls": 0,
+          "writes": 28
+        },
+        "payload": {
+          "read_stalls": 0,
+          "reads": 260,
+          "stalls": 0,
+          "write_bytes": 2048,
+          "write_stalls": 0,
+          "writes": 32
+        },
+        "start": 1034,
+        "wide": {
+          "last_event": 56391,
+          "read_stalls": 0,
+          "reads": 367,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "2cd1d25798c56dcafd7b3d71b7ca14f825f395c7d91491a17a2f7b7c985014d6",
+          "write_bytes": 2048,
+          "write_stalls": 0,
+          "writes": 32
+        }
+      },
+      "fault": null,
+      "gap": 0,
+      "issue": {
+        "csr_reads": 313,
+        "csr_sha256": "aae6ad00f7b6e07f5cd39a8a99f971c9a946af8898afcf4a19ba2149347e52d7",
+        "dma_issues": [
+          1096,
+          1108,
+          56101
+        ],
+        "dma_sha256": "8779988fac8d962f21cee11e25e53631987ac2563a907328a91788c440f12475",
+        "elf_sha256": "09161d540c3aa3dcc8527ab672d43f58e68b84ea2ca34585ec48f824b3a03aae",
+        "harts": [
+          {
+            "barriers": [
+              [
+                620,
+                897,
+                899
+              ],
+              [
+                688,
+                914,
+                961
+              ],
+              [
+                724,
+                972,
+                974
+              ],
+              [
+                916,
+                1006,
+                1008
+              ],
+              [
+                972,
+                1035,
+                1037
+              ],
+              [
+                1004,
+                1071,
+                1073
+              ],
+              [
+                1096,
+                1088,
+                1383
+              ],
+              [
+                1760,
+                52520,
+                52522
+              ],
+              [
+                1824,
+                56073,
+                56075
+              ],
+              [
+                1908,
+                56092,
+                56160
+              ],
+              [
+                10960,
+                56253,
+                56255
+              ],
+              [
+                10968,
+                56256,
+                56258
+              ],
+              [
+                11468,
+                56270,
+                56350
+              ]
+            ],
+            "first_scratch": 1434,
+            "flags": {
+              "0x2d1c": [
+                56383
+              ],
+              "0x3d0": [
+                1037,
+                1050
+              ],
+              "0x3dc": [
+                1053
+              ],
+              "0x3e4": [
+                1055
+              ],
+              "0x3f0": [
+                1073,
+                1086
+              ],
+              "0x6d8": [
+                52503
+              ],
+              "0x6e8": [
+                52523,
+                52536
+              ],
+              "0x6ec": [
+                52537,
+                52550
+              ],
+              "0x718": [
+                56057
+              ],
+              "0x724": [
+                56075,
+                56088
+              ],
+              "0x798": [
+                56180
+              ]
+            },
+            "header": 64,
+            "issued": 50132,
+            "last_event": 56412,
+            "last_scratch": 52473,
+            "mask": 8192,
+            "sha256": "6fc9c1562960aeaa332dede82dfe19bcd074a43bd3a6957d499ee8eba2d8dcb5",
+            "w": 2048,
+            "wfi": 56412,
+            "x": 32
+          },
+          {
+            "barriers": [
+              [
+                620,
+                896,
+                899
+              ],
+              [
+                688,
+                959,
+                961
+              ],
+              [
+                724,
+                971,
+                974
+              ],
+              [
+                916,
+                1005,
+                1008
+              ],
+              [
+                928,
+                1018,
+                1037
+              ],
+              [
+                936,
+                1038,
+                1073
+              ],
+              [
+                1096,
+                1381,
+                1383
+              ],
+              [
+                1760,
+                52519,
+                52522
+              ],
+              [
+                1824,
+                52547,
+                56075
+              ],
+              [
+                1908,
+                56158,
+                56160
+              ],
+              [
+                11424,
+                56229,
+                56255
+              ],
+              [
+                11432,
+                56256,
+                56258
+              ],
+              [
+                11520,
+                56348,
+                56367
+              ]
+            ],
+            "first_scratch": 1434,
+            "flags": {
+              "0x3ac": [
+                1073,
+                1087
+              ],
+              "0x6d8": [
+                52503
+              ],
+              "0x724": [
+                56075,
+                56089
+              ]
+            },
+            "header": 64,
+            "issued": 47995,
+            "last_event": 56398,
+            "last_scratch": 52473,
+            "mask": 8192,
+            "sha256": "2cc995cc2d3ef936197a97fa7692afdc5bbe001c90031f27a930408115516938",
+            "w": 2048,
+            "wfi": 56398,
+            "x": 32
+          }
+        ],
+        "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+        "marker_issues": [
+          1033,
+          52555,
+          56055
+        ],
+        "markers": [
+          1034,
+          52556,
+          56056
+        ],
+        "mode": 0,
+        "packer_polls": 0,
+        "polls": 310,
+        "tag_issue": 56180,
+        "tohost_issue": 56383,
+        "wait_polls": [
+          54,
+          10
+        ],
+        "waits": [
+          {
+            "branch": 1379,
+            "completed": 3,
+            "hart_result": 1378,
+            "issue": 1375,
+            "polls": 54,
+            "reply": 1377,
+            "request": 1376
+          },
+          {
+            "branch": 56156,
+            "completed": 4,
+            "hart_result": 56155,
+            "issue": 56152,
+            "polls": 10,
+            "reply": 56154,
+            "request": 56153
+          }
+        ]
+      },
+      "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+      "mode": 0,
+      "owner": {
+        "conversion": 1435,
+        "counts": {
+          "headers": 128,
+          "masks": 16384,
+          "per_hart": [
+            10336,
+            10336
+          ],
+          "reads": 4160,
+          "returns": 20672,
+          "stalls": 0,
+          "w_reads": 4096,
+          "writes": 16512,
+          "x_reads": 64
+        },
+        "fault_stripe": null,
+        "first_offer": 1435,
+        "first_tile": 52614,
+        "last_activity": 56409,
+        "last_edge": 56499,
+        "last_grant": 52474,
+        "last_return": 52475,
+        "last_tile": 56009,
+        "markers": [
+          1034,
+          52556,
+          56056
+        ],
+        "pack_status": 0,
+        "packed_sha256": "2528c5ba4ede8fc07973b98ce83a5c58013b6fc90835d24b7570a170349fd7cc",
+        "start": null,
+        "stripe_errors": [
+          0,
+          0
+        ],
+        "stripe_last": [
+          52474,
+          52474
+        ]
+      },
+      "phases": {
+        "configuration": 56,
+        "conversion_and_sync": 51179,
+        "egress": 131,
+        "ingress": 343,
+        "mover": 3400,
+        "poll_tail": 44
+      },
+      "reads": {
+        "busy": 52613,
+        "first_raw": 52614,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            1599
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            24,
+            504
+          ]
+        ],
+        "held": 0
+      },
+      "retirement": {
+        "conversion": 1435,
+        "inbound": {
+          "first_request": 1111,
+          "last_reply": 1377,
+          "last_request": 1376,
+          "polls": 54,
+          "target": 3
+        },
+        "last_edge": 56499,
+        "outbound": {
+          "first_request": 56108,
+          "last_reply": 56154,
+          "last_request": 56153,
+          "polls": 10,
+          "target": 4
+        },
+        "tag": 56187,
+        "transfers": [
+          {
+            "beats": 256,
+            "completed": 1372,
+            "destination": 268435456,
+            "enqueue": 1097,
+            "id": 2,
+            "id_reply": 1098,
+            "issue": 1098,
+            "last_b": 1371,
+            "last_commit": 1368,
+            "last_w": 1366,
+            "retirement": 1371,
+            "source": 2164264960
+          },
+          {
+            "beats": 4,
+            "completed": 1376,
+            "destination": 268451840,
+            "enqueue": 1109,
+            "id": 3,
+            "id_reply": 1110,
+            "issue": 1175,
+            "last_b": 1375,
+            "last_commit": 1372,
+            "last_w": 1370,
+            "retirement": 1375,
+            "source": 2164281344
+          },
+          {
+            "beats": 32,
+            "completed": 56153,
+            "destination": 2164285440,
+            "enqueue": 56102,
+            "id": 4,
+            "id_reply": 56103,
+            "issue": 56103,
+            "last_b": 56152,
+            "last_commit": 56146,
+            "last_w": 56141,
+            "retirement": 56152,
+            "source": 268468992
+          }
+        ]
+      },
+      "shutdown": {
+        "end": 56499,
+        "last": {
+          "wn": 56012,
+          "wn_banks": 56409,
+          "wn_csr": 56037,
+          "wn_dma": 56154,
+          "wn_narrow": 56390,
+          "wn_owners": 56409,
+          "wn_wide": 56391
+        },
+        "poll": 56399,
+        "runtime": {
+          "post_poll_returns": [
+            [
+              56401,
+              27,
+              131032,
+              9223374064079339520
+            ],
+            [
+              56405,
+              26,
+              131024,
+              0
+            ],
+            [
+              56409,
+              26,
+              131024,
+              0
+            ]
+          ],
+          "reads": 47,
+          "stores": 75
+        },
+        "stores": {
+          "bank": 75,
+          "narrow": 27,
+          "sha256": "d11b210ecf6cd5d66e37bd087c6c0cb3d16de9ff5e6ca6ea8fa3b72a0dd5ba1f"
+        }
+      },
+      "traffic": {
+        "charged": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 37,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 2048,
+            "write_stalls": 0,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 6,
+            "stalls": 0,
+            "write_bytes": 20,
+            "write_stalls": 0,
+            "writes": 5
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        },
+        "final_sha256": "e730493230e97b809f1b6a66391b516f4a41e323357c9285dc7e64b0311cf514",
+        "flags": {
+          "error": 56064,
+          "joined": [
+            52529,
+            52543
+          ],
+          "published": [
+            56081,
+            56082
+          ],
+          "read_mode": [
+            1079,
+            1080
+          ],
+          "shared": 1060,
+          "stripes": {
+            "0": 52511,
+            "1": 52510
+          }
+        },
+        "image": {
+          "commits": 95,
+          "lookahead": 1,
+          "tail": [
+            [
+              56341,
+              2147495168
+            ],
+            [
+              56362,
+              2147495200
+            ],
+            [
+              56391,
+              2147495232
+            ]
+          ]
+        },
+        "tohost": 56390,
+        "whole": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 12,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 95,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 2048,
+            "write_stalls": 0,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 21,
+            "stalls": 0,
+            "write_bytes": 104,
+            "write_stalls": 0,
+            "writes": 26
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        }
+      }
+    },
+    "trace-0-1": {
+      "accelerator": {
+        "done": 13350,
+        "last_edge": 13899,
+        "max_owed": 8,
+        "max_reserved": 8,
+        "max_writer": 1,
+        "mode": 1,
+        "mode_we": 9949,
+        "setup_edges": 1024,
+        "start": 9950,
+        "tile_first": 9953,
+        "tile_last": 13088
+      },
+      "banks": {
+        "last_edge": 13899,
+        "markers": [
+          [
+            1034,
+            81
+          ],
+          [
+            9907,
+            82
+          ],
+          [
+            13394,
+            83
+          ]
+        ],
+        "phases": {
+          "dma_in": {
+            "first": 1113,
+            "last": 1372,
+            "words": 2080
+          },
+          "dma_out": {
+            "first": 13444,
+            "last": 13475,
+            "words": 256
+          },
+          "pack_read": {
+            "first": 1428,
+            "last": 9806,
+            "words": 2080
+          },
+          "pack_write": {
+            "first": 1444,
+            "last": 9810,
+            "words": 2112
+          },
+          "tile_read": {
+            "first": 9952,
+            "last": 13080,
+            "words": 2112
+          },
+          "tile_write": {
+            "first": 13092,
+            "last": 13347,
+            "words": 256
+          }
+        },
+        "reset_edges": [
+          1,
+          2,
+          3
+        ]
+      },
+      "csr": {
+        "pack": {
+          "initial": 1400,
+          "polls": 1049,
+          "result": 3,
+          "start": 1427,
+          "terminal": 9819
+        },
+        "reads": 1363,
+        "requests": 1376,
+        "sha256": "17ea7bb28ee004477f8c18897621cbed5c0b2fde180973b03be4804bda580f4e",
+        "tile": {
+          "first": 9952,
+          "idle": 13375,
+          "initial": 9908,
+          "polls": 310,
+          "terminal": 13354
+        },
+        "writes": 13
+      },
+      "elapsed": 12491,
+      "external": {
+        "descriptor": 1043,
+        "elapsed": 12491,
+        "end": 13525,
+        "first_input": 1104,
+        "first_output": 13453,
+        "gap": 0,
+        "last_input": 1363,
+        "last_output": 13484,
+        "mode": 1,
+        "narrow": {
+          "last_event": 13728,
+          "read_stalls": 0,
+          "reads": 22,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "470be659e0457809068f2e68d1e9aeffc1d6e046a147011b3fc1b3f6d1b7f015",
+          "write_bytes": 112,
+          "write_stalls": 0,
+          "writes": 28
+        },
+        "payload": {
+          "read_stalls": 0,
+          "reads": 260,
+          "stalls": 0,
+          "write_bytes": 2048,
+          "write_stalls": 0,
+          "writes": 32
+        },
+        "start": 1034,
+        "wide": {
+          "last_event": 13729,
+          "read_stalls": 0,
+          "reads": 351,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "3cf9ba3443ae199b5fcd80b5fbe216f094df7e8400d98e9e1398e38df99b9ee0",
+          "write_bytes": 2048,
+          "write_stalls": 0,
+          "writes": 32
+        }
+      },
+      "fault": null,
+      "gap": 0,
+      "issue": {
+        "csr_reads": 1363,
+        "csr_sha256": "ab1424cd821511403c2b63a8ce85a03ef319e6c22eee6fa3e09fcd6fc251c07a",
+        "dma_issues": [
+          1096,
+          1108,
+          13439
+        ],
+        "dma_sha256": "7a5ee3faf71124d33a0c5d6394e8b15cd87e8940469945a4f2dda777a931773f",
+        "elf_sha256": "09161d540c3aa3dcc8527ab672d43f58e68b84ea2ca34585ec48f824b3a03aae",
+        "harts": [
+          {
+            "barriers": [
+              [
+                620,
+                897,
+                899
+              ],
+              [
+                688,
+                914,
+                961
+              ],
+              [
+                724,
+                972,
+                974
+              ],
+              [
+                916,
+                1006,
+                1008
+              ],
+              [
+                972,
+                1035,
+                1037
+              ],
+              [
+                1004,
+                1071,
+                1073
+              ],
+              [
+                1096,
+                1088,
+                1383
+              ],
+              [
+                1760,
+                9871,
+                9873
+              ],
+              [
+                1824,
+                13411,
+                13413
+              ],
+              [
+                1908,
+                13430,
+                13498
+              ],
+              [
+                10960,
+                13591,
+                13593
+              ],
+              [
+                10968,
+                13594,
+                13596
+              ],
+              [
+                11468,
+                13608,
+                13688
+              ]
+            ],
+            "flags": {
+              "0x2d1c": [
+                13721
+              ],
+              "0x3d0": [
+                1037,
+                1050
+              ],
+              "0x3dc": [
+                1053
+              ],
+              "0x3e4": [
+                1055
+              ],
+              "0x3f0": [
+                1073,
+                1086
+              ],
+              "0x6d8": [
+                9855
+              ],
+              "0x6e8": [
+                9874,
+                9887
+              ],
+              "0x6ec": [
+                9888,
+                9901
+              ],
+              "0x718": [
+                13395
+              ],
+              "0x724": [
+                13413,
+                13426
+              ],
+              "0x798": [
+                13518
+              ]
+            },
+            "header": 0,
+            "issued": 8051,
+            "last_event": 13750,
+            "mask": 0,
+            "sha256": "bb0a574180c120b5db6a8aca64def301160e4a1e180247cc2fea089606f59a4b",
+            "w": 0,
+            "wfi": 13750,
+            "x": 0
+          },
+          {
+            "barriers": [
+              [
+                620,
+                896,
+                899
+              ],
+              [
+                688,
+                959,
+                961
+              ],
+              [
+                724,
+                971,
+                974
+              ],
+              [
+                916,
+                1005,
+                1008
+              ],
+              [
+                928,
+                1018,
+                1037
+              ],
+              [
+                936,
+                1038,
+                1073
+              ],
+              [
+                1096,
+                1381,
+                1383
+              ],
+              [
+                1120,
+                1402,
+                9873
+              ],
+              [
+                1824,
+                9888,
+                13413
+              ],
+              [
+                1908,
+                13496,
+                13498
+              ],
+              [
+                11424,
+                13567,
+                13593
+              ],
+              [
+                11432,
+                13594,
+                13596
+              ],
+              [
+                11520,
+                13686,
+                13705
+              ]
+            ],
+            "flags": {
+              "0x3ac": [
+                1073,
+                1087
+              ],
+              "0x458": [
+                1386
+              ],
+              "0x724": [
+                13413,
+                13427
+              ]
+            },
+            "header": 0,
+            "issued": 656,
+            "last_event": 13736,
+            "mask": 0,
+            "sha256": "a2cb7963bf5b57f06e45964ad879885b5ee2496aa5533fee4f18399723c13663",
+            "w": 0,
+            "wfi": 13736,
+            "x": 0
+          }
+        ],
+        "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+        "marker_issues": [
+          1033,
+          9906,
+          13393
+        ],
+        "markers": [
+          1034,
+          9907,
+          13394
+        ],
+        "mode": 1,
+        "packer_polls": 1049,
+        "polls": 310,
+        "tag_issue": 13518,
+        "tohost_issue": 13721,
+        "wait_polls": [
+          54,
+          10
+        ],
+        "waits": [
+          {
+            "branch": 1379,
+            "completed": 3,
+            "hart_result": 1378,
+            "issue": 1375,
+            "polls": 54,
+            "reply": 1377,
+            "request": 1376
+          },
+          {
+            "branch": 13494,
+            "completed": 4,
+            "hart_result": 13493,
+            "issue": 13490,
+            "polls": 10,
+            "reply": 13492,
+            "request": 13491
+          }
+        ]
+      },
+      "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+      "mode": 1,
+      "owner": {
+        "conversion": 1428,
+        "counts": {
+          "headers": 64,
+          "masks": 2048,
+          "per_hart": [
+            0,
+            0
+          ],
+          "reads": 2080,
+          "returns": 4192,
+          "stalls": 0,
+          "w_reads": 2048,
+          "writes": 2112,
+          "x_reads": 32
+        },
+        "fault_stripe": null,
+        "first_offer": 1428,
+        "first_tile": 9952,
+        "last_activity": 13747,
+        "last_edge": 13899,
+        "last_grant": 9810,
+        "last_return": 9811,
+        "last_tile": 13347,
+        "markers": [
+          1034,
+          9907,
+          13394
+        ],
+        "pack_status": 3,
+        "packed_sha256": "2528c5ba4ede8fc07973b98ce83a5c58013b6fc90835d24b7570a170349fd7cc",
+        "start": 1427,
+        "stripe_errors": [
+          0,
+          0
+        ],
+        "stripe_last": []
+      },
+      "phases": {
+        "configuration": 43,
+        "conversion_and_sync": 8530,
+        "egress": 131,
+        "ingress": 343,
+        "mover": 3400,
+        "poll_tail": 44
+      },
+      "reads": {
+        "busy": 9951,
+        "first_raw": 9952,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            1599
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            24,
+            504
+          ]
+        ],
+        "held": 0
+      },
+      "retirement": {
+        "conversion": 1428,
+        "inbound": {
+          "first_request": 1111,
+          "last_reply": 1377,
+          "last_request": 1376,
+          "polls": 54,
+          "target": 3
+        },
+        "last_edge": 13899,
+        "outbound": {
+          "first_request": 13446,
+          "last_reply": 13492,
+          "last_request": 13491,
+          "polls": 10,
+          "target": 4
+        },
+        "tag": 13525,
+        "transfers": [
+          {
+            "beats": 256,
+            "completed": 1372,
+            "destination": 268435456,
+            "enqueue": 1097,
+            "id": 2,
+            "id_reply": 1098,
+            "issue": 1098,
+            "last_b": 1371,
+            "last_commit": 1368,
+            "last_w": 1366,
+            "retirement": 1371,
+            "source": 2164264960
+          },
+          {
+            "beats": 4,
+            "completed": 1376,
+            "destination": 268451840,
+            "enqueue": 1109,
+            "id": 3,
+            "id_reply": 1110,
+            "issue": 1175,
+            "last_b": 1375,
+            "last_commit": 1372,
+            "last_w": 1370,
+            "retirement": 1375,
+            "source": 2164281344
+          },
+          {
+            "beats": 32,
+            "completed": 13491,
+            "destination": 2164285440,
+            "enqueue": 13440,
+            "id": 4,
+            "id_reply": 13441,
+            "issue": 13441,
+            "last_b": 13490,
+            "last_commit": 13484,
+            "last_w": 13479,
+            "retirement": 13490,
+            "source": 268468992
+          }
+        ]
+      },
+      "shutdown": {
+        "end": 13899,
+        "last": {
+          "wn": 13350,
+          "wn_banks": 13747,
+          "wn_csr": 13375,
+          "wn_dma": 13492,
+          "wn_narrow": 13728,
+          "wn_owners": 13747,
+          "wn_wide": 13729
+        },
+        "poll": 13799,
+        "runtime": {
+          "post_poll_returns": [],
+          "reads": 47,
+          "stores": 75
+        },
+        "stores": {
+          "bank": 75,
+          "narrow": 27,
+          "sha256": "29901d9ae82376136aca78173a54e8943c0716c41abfccc12392091ede2116ad"
+        }
+      },
+      "traffic": {
+        "charged": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 21,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 2048,
+            "write_stalls": 0,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 6,
+            "stalls": 0,
+            "write_bytes": 20,
+            "write_stalls": 0,
+            "writes": 5
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        },
+        "final_sha256": "1ce2b2426e7db011ba7c54d4675b63c9178ca906e24d90bd3969029c6454216f",
+        "flags": {
+          "error": 13402,
+          "joined": [
+            9880,
+            9894
+          ],
+          "published": [
+            13419,
+            13420
+          ],
+          "read_mode": [
+            1079,
+            1080
+          ],
+          "shared": 1060,
+          "stripes": {
+            "0": 9862,
+            "1": 1393
+          }
+        },
+        "image": {
+          "commits": 79,
+          "lookahead": 1,
+          "tail": [
+            [
+              13679,
+              2147495168
+            ],
+            [
+              13700,
+              2147495200
+            ],
+            [
+              13729,
+              2147495232
+            ]
+          ]
+        },
+        "tohost": 13728,
+        "whole": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 12,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 0,
+            "reads": 79,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          },
+          "payload": {
+            "read_stalls": 0,
+            "reads": 260,
+            "stalls": 0,
+            "write_bytes": 2048,
+            "write_stalls": 0,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 21,
+            "stalls": 0,
+            "write_bytes": 104,
+            "write_stalls": 0,
+            "writes": 26
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        }
+      }
+    },
+    "trace-16-0": {
+      "accelerator": {
+        "done": 60155,
+        "last_edge": 61199,
+        "max_owed": 8,
+        "max_reserved": 8,
+        "max_writer": 1,
+        "mode": 1,
+        "mode_we": 56754,
+        "setup_edges": 1024,
+        "start": 56755,
+        "tile_first": 56758,
+        "tile_last": 59893
+      },
+      "banks": {
+        "last_edge": 61199,
+        "markers": [
+          [
+            1228,
+            81
+          ],
+          [
+            56692,
+            82
+          ],
+          [
+            60201,
+            83
+          ]
+        ],
+        "phases": {
+          "dma_in": {
+            "first": 1330,
+            "last": 5474,
+            "words": 2080
+          },
+          "dma_out": {
+            "first": 60251,
+            "last": 60459,
+            "words": 256
+          },
+          "pack_read": {
+            "first": 5543,
+            "last": 56566,
+            "words": 4160
+          },
+          "pack_write": {
+            "first": 5555,
+            "last": 56610,
+            "words": 16512
+          },
+          "tile_read": {
+            "first": 56757,
+            "last": 59885,
+            "words": 2112
+          },
+          "tile_write": {
+            "first": 59897,
+            "last": 60152,
+            "words": 256
+          }
+        },
+        "reset_edges": [
+          1,
+          2,
+          3
+        ]
+      },
+      "csr": {
+        "pack": null,
+        "reads": 313,
+        "requests": 325,
+        "sha256": "fb3daa510b3c3e15f928434a0f7d78c61dda1682b9f4797d785dbc3942facfbf",
+        "tile": {
+          "first": 56757,
+          "idle": 60182,
+          "initial": 56693,
+          "polls": 310,
+          "terminal": 60161
+        },
+        "writes": 12
+      },
+      "elapsed": 59569,
+      "external": {
+        "descriptor": 1237,
+        "elapsed": 59569,
+        "end": 60797,
+        "first_input": 1321,
+        "first_output": 60260,
+        "gap": 16,
+        "last_input": 5465,
+        "last_output": 60756,
+        "mode": 0,
+        "narrow": {
+          "last_event": 61012,
+          "read_stalls": 0,
+          "reads": 22,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "20d8f7a585aba788f82b167198fe3928e524e4532f48f840119d59003d69309d",
+          "write_bytes": 112,
+          "write_stalls": 0,
+          "writes": 28
+        },
+        "payload": {
+          "read_stalls": 3898,
+          "reads": 260,
+          "stalls": 4363,
+          "write_bytes": 2048,
+          "write_stalls": 465,
+          "writes": 32
+        },
+        "start": 1228,
+        "wide": {
+          "last_event": 61013,
+          "read_stalls": 4362,
+          "reads": 367,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 4827,
+          "trace_sha256": "5f43ba49187bde27607daf4dbbc456d289399775576626fcfd6be5edb4af9499",
+          "write_bytes": 2048,
+          "write_stalls": 465,
+          "writes": 32
+        }
+      },
+      "fault": null,
+      "gap": 16,
+      "issue": {
+        "csr_reads": 313,
+        "csr_sha256": "dffdabe0f7248d9239a944f497d90e5b9b11cc68a83b20ec2d0b36faa0323591",
+        "dma_issues": [
+          1300,
+          1317,
+          60246
+        ],
+        "dma_sha256": "9a4fb76c472a08f46852899dc1dce142ee4bf5e70ffa7fd68572fc88207c3321",
+        "elf_sha256": "09161d540c3aa3dcc8527ab672d43f58e68b84ea2ca34585ec48f824b3a03aae",
+        "harts": [
+          {
+            "barriers": [
+              [
+                620,
+                1088,
+                1090
+              ],
+              [
+                688,
+                1105,
+                1152
+              ],
+              [
+                724,
+                1163,
+                1165
+              ],
+              [
+                916,
+                1197,
+                1199
+              ],
+              [
+                972,
+                1229,
+                1231
+              ],
+              [
+                1004,
+                1275,
+                1277
+              ],
+              [
+                1096,
+                1292,
+                5487
+              ],
+              [
+                1760,
+                56656,
+                56658
+              ],
+              [
+                1824,
+                60218,
+                60220
+              ],
+              [
+                1908,
+                60237,
+                60770
+              ],
+              [
+                10960,
+                60875,
+                60877
+              ],
+              [
+                10968,
+                60878,
+                60880
+              ],
+              [
+                11468,
+                60892,
+                60972
+              ]
+            ],
+            "first_scratch": 5542,
+            "flags": {
+              "0x2d1c": [
+                61005
+              ],
+              "0x3d0": [
+                1231,
+                1244
+              ],
+              "0x3dc": [
+                1247
+              ],
+              "0x3e4": [
+                1259
+              ],
+              "0x3f0": [
+                1277,
+                1290
+              ],
+              "0x6d8": [
+                56639
+              ],
+              "0x6e8": [
+                56659,
+                56672
+              ],
+              "0x6ec": [
+                56673,
+                56686
+              ],
+              "0x718": [
+                60202
+              ],
+              "0x724": [
+                60220,
+                60233
+              ],
+              "0x798": [
+                60790
+              ]
+            },
+            "header": 64,
+            "issued": 50132,
+            "last_event": 61034,
+            "last_scratch": 56609,
+            "mask": 8192,
+            "sha256": "00e546c305ff78ae5b8d1d171846341c65c876fdf30290c83dd1715179677be2",
+            "w": 2048,
+            "wfi": 61034,
+            "x": 32
+          },
+          {
+            "barriers": [
+              [
+                620,
+                1087,
+                1090
+              ],
+              [
+                688,
+                1150,
+                1152
+              ],
+              [
+                724,
+                1162,
+                1165
+              ],
+              [
+                916,
+                1196,
+                1199
+              ],
+              [
+                928,
+                1210,
+                1231
+              ],
+              [
+                936,
+                1232,
+                1277
+              ],
+              [
+                1096,
+                5485,
+                5487
+              ],
+              [
+                1760,
+                56655,
+                56658
+              ],
+              [
+                1824,
+                56685,
+                60220
+              ],
+              [
+                1908,
+                60768,
+                60770
+              ],
+              [
+                11424,
+                60847,
+                60877
+              ],
+              [
+                11432,
+                60878,
+                60880
+              ],
+              [
+                11520,
+                60970,
+                60989
+              ]
+            ],
+            "first_scratch": 5542,
+            "flags": {
+              "0x3ac": [
+                1277,
+                1291
+              ],
+              "0x6d8": [
+                56639
+              ],
+              "0x724": [
+                60220,
+                60234
+              ]
+            },
+            "header": 64,
+            "issued": 49739,
+            "last_event": 61020,
+            "last_scratch": 56609,
+            "mask": 8192,
+            "sha256": "36892a24774b8a5d95be7e0faa0e7b2d9b75e30cba477e5915b5ac8d02489719",
+            "w": 2048,
+            "wfi": 61020,
+            "x": 32
+          }
+        ],
+        "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+        "marker_issues": [
+          1227,
+          56691,
+          60200
+        ],
+        "markers": [
+          1228,
+          56692,
+          60201
+        ],
+        "mode": 0,
+        "packer_polls": 0,
+        "polls": 310,
+        "tag_issue": 60790,
+        "tohost_issue": 61005,
+        "wait_polls": [
+          833,
+          103
+        ],
+        "waits": [
+          {
+            "branch": 5483,
+            "completed": 3,
+            "hart_result": 5482,
+            "issue": 5479,
+            "polls": 833,
+            "reply": 5481,
+            "request": 5480
+          },
+          {
+            "branch": 60766,
+            "completed": 4,
+            "hart_result": 60765,
+            "issue": 60762,
+            "polls": 103,
+            "reply": 60764,
+            "request": 60763
+          }
+        ]
+      },
+      "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+      "mode": 0,
+      "owner": {
+        "conversion": 5543,
+        "counts": {
+          "headers": 128,
+          "masks": 16384,
+          "per_hart": [
+            10336,
+            10336
+          ],
+          "reads": 4160,
+          "returns": 20672,
+          "stalls": 0,
+          "w_reads": 4096,
+          "writes": 16512,
+          "x_reads": 64
+        },
+        "fault_stripe": null,
+        "first_offer": 5543,
+        "first_tile": 56757,
+        "last_activity": 61031,
+        "last_edge": 61199,
+        "last_grant": 56610,
+        "last_return": 56611,
+        "last_tile": 60152,
+        "markers": [
+          1228,
+          56692,
+          60201
+        ],
+        "pack_status": 0,
+        "packed_sha256": "2528c5ba4ede8fc07973b98ce83a5c58013b6fc90835d24b7570a170349fd7cc",
+        "start": null,
+        "stripe_errors": [
+          0,
+          0
+        ],
+        "stripe_last": [
+          56610,
+          56610
+        ]
+      },
+      "phases": {
+        "configuration": 63,
+        "conversion_and_sync": 51211,
+        "egress": 596,
+        "ingress": 4253,
+        "mover": 3400,
+        "poll_tail": 46
+      },
+      "reads": {
+        "busy": 56756,
+        "first_raw": 56757,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            1599
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            24,
+            504
+          ]
+        ],
+        "held": 0
+      },
+      "retirement": {
+        "conversion": 5543,
+        "inbound": {
+          "first_request": 1320,
+          "last_reply": 5481,
+          "last_request": 5480,
+          "polls": 833,
+          "target": 3
+        },
+        "last_edge": 61199,
+        "outbound": {
+          "first_request": 60253,
+          "last_reply": 60764,
+          "last_request": 60763,
+          "polls": 103,
+          "target": 4
+        },
+        "tag": 60797,
+        "transfers": [
+          {
+            "beats": 256,
+            "completed": 5414,
+            "destination": 268435456,
+            "enqueue": 1301,
+            "id": 2,
+            "id_reply": 1302,
+            "issue": 1302,
+            "last_b": 5413,
+            "last_commit": 5410,
+            "last_w": 5408,
+            "retirement": 5413,
+            "source": 2164264960
+          },
+          {
+            "beats": 4,
+            "completed": 5478,
+            "destination": 268451840,
+            "enqueue": 1318,
+            "id": 3,
+            "id_reply": 1319,
+            "issue": 2337,
+            "last_b": 5477,
+            "last_commit": 5474,
+            "last_w": 5472,
+            "retirement": 5477,
+            "source": 2164281344
+          },
+          {
+            "beats": 32,
+            "completed": 60763,
+            "destination": 2164285440,
+            "enqueue": 60247,
+            "id": 4,
+            "id_reply": 60248,
+            "issue": 60248,
+            "last_b": 60762,
+            "last_commit": 60756,
+            "last_w": 60601,
+            "retirement": 60762,
+            "source": 268468992
+          }
+        ]
+      },
+      "shutdown": {
+        "end": 61199,
+        "last": {
+          "wn": 60155,
+          "wn_banks": 61031,
+          "wn_csr": 60182,
+          "wn_dma": 60764,
+          "wn_narrow": 61012,
+          "wn_owners": 61031,
+          "wn_wide": 61013
+        },
+        "poll": 61099,
+        "runtime": {
+          "post_poll_returns": [],
+          "reads": 47,
+          "stores": 75
+        },
+        "stores": {
+          "bank": 75,
+          "narrow": 27,
+          "sha256": "d11b210ecf6cd5d66e37bd087c6c0cb3d16de9ff5e6ca6ea8fa3b72a0dd5ba1f"
+        }
+      },
+      "traffic": {
+        "charged": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 89,
+            "reads": 37,
+            "stalls": 89,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "payload": {
+            "read_stalls": 3898,
+            "reads": 260,
+            "stalls": 4363,
+            "write_bytes": 2048,
+            "write_stalls": 465,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 6,
+            "stalls": 0,
+            "write_bytes": 20,
+            "write_stalls": 0,
+            "writes": 5
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        },
+        "final_sha256": "e730493230e97b809f1b6a66391b516f4a41e323357c9285dc7e64b0311cf514",
+        "flags": {
+          "error": 60209,
+          "joined": [
+            56665,
+            56679
+          ],
+          "published": [
+            60226,
+            60227
+          ],
+          "read_mode": [
+            1283,
+            1284
+          ],
+          "shared": 1254,
+          "stripes": {
+            "0": 56647,
+            "1": 56646
+          }
+        },
+        "image": {
+          "commits": 95,
+          "lookahead": 1,
+          "tail": [
+            [
+              60963,
+              2147495168
+            ],
+            [
+              60984,
+              2147495200
+            ],
+            [
+              61013,
+              2147495232
+            ]
+          ]
+        },
+        "tohost": 61012,
+        "whole": {
+          "boot": {
+            "read_stalls": 165,
+            "reads": 12,
+            "stalls": 165,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 299,
+            "reads": 95,
+            "stalls": 299,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          },
+          "payload": {
+            "read_stalls": 3898,
+            "reads": 260,
+            "stalls": 4363,
+            "write_bytes": 2048,
+            "write_stalls": 465,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 21,
+            "stalls": 0,
+            "write_bytes": 104,
+            "write_stalls": 0,
+            "writes": 26
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        }
+      }
+    },
+    "trace-16-1": {
+      "accelerator": {
+        "done": 17473,
+        "last_edge": 18499,
+        "max_owed": 8,
+        "max_reserved": 8,
+        "max_writer": 1,
+        "mode": 1,
+        "mode_we": 14072,
+        "setup_edges": 1024,
+        "start": 14073,
+        "tile_first": 14076,
+        "tile_last": 17211
+      },
+      "banks": {
+        "last_edge": 18499,
+        "markers": [
+          [
+            1228,
+            81
+          ],
+          [
+            14028,
+            82
+          ],
+          [
+            17519,
+            83
+          ]
+        ],
+        "phases": {
+          "dma_in": {
+            "first": 1330,
+            "last": 5474,
+            "words": 2080
+          },
+          "dma_out": {
+            "first": 17569,
+            "last": 17777,
+            "words": 256
+          },
+          "pack_read": {
+            "first": 5553,
+            "last": 13931,
+            "words": 2080
+          },
+          "pack_write": {
+            "first": 5569,
+            "last": 13935,
+            "words": 2112
+          },
+          "tile_read": {
+            "first": 14075,
+            "last": 17203,
+            "words": 2112
+          },
+          "tile_write": {
+            "first": 17215,
+            "last": 17470,
+            "words": 256
+          }
+        },
+        "reset_edges": [
+          1,
+          2,
+          3
+        ]
+      },
+      "csr": {
+        "pack": {
+          "initial": 5504,
+          "polls": 1048,
+          "result": 3,
+          "start": 5552,
+          "terminal": 13938
+        },
+        "reads": 1362,
+        "requests": 1375,
+        "sha256": "fcfa730f8c701d23bd114efd0e18e7a1ff393d896339921d51d302b520f955a1",
+        "tile": {
+          "first": 14075,
+          "idle": 17500,
+          "initial": 14029,
+          "polls": 310,
+          "terminal": 17479
+        },
+        "writes": 13
+      },
+      "elapsed": 16887,
+      "external": {
+        "descriptor": 1237,
+        "elapsed": 16887,
+        "end": 18115,
+        "first_input": 1321,
+        "first_output": 17578,
+        "gap": 16,
+        "last_input": 5465,
+        "last_output": 18074,
+        "mode": 1,
+        "narrow": {
+          "last_event": 18318,
+          "read_stalls": 0,
+          "reads": 22,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 0,
+          "trace_sha256": "7b288006d5e68ad042e715aeefd04aace9e0fb719897acccd755981c79d80fc2",
+          "write_bytes": 112,
+          "write_stalls": 0,
+          "writes": 28
+        },
+        "payload": {
+          "read_stalls": 3898,
+          "reads": 260,
+          "stalls": 4363,
+          "write_bytes": 2048,
+          "write_stalls": 465,
+          "writes": 32
+        },
+        "start": 1228,
+        "wide": {
+          "last_event": 18319,
+          "read_stalls": 4346,
+          "reads": 351,
+          "reset_edges": [
+            1,
+            2,
+            3
+          ],
+          "stalls": 4811,
+          "trace_sha256": "808e4a37add2b2f0e791b7296ee64cffda1629df8f2a5bcaff16cd83eee3e6c2",
+          "write_bytes": 2048,
+          "write_stalls": 465,
+          "writes": 32
+        }
+      },
+      "fault": null,
+      "gap": 16,
+      "issue": {
+        "csr_reads": 1362,
+        "csr_sha256": "3262601571ccf8e436d07407b71e1e00bc51b4e13ceb0690f5993f857a0cfbd3",
+        "dma_issues": [
+          1300,
+          1317,
+          17564
+        ],
+        "dma_sha256": "d440948d0adfbe6ea6f6ac1a72ac04614c8c4c475e2638194d274c096d7b8856",
+        "elf_sha256": "09161d540c3aa3dcc8527ab672d43f58e68b84ea2ca34585ec48f824b3a03aae",
+        "harts": [
+          {
+            "barriers": [
+              [
+                620,
+                1088,
+                1090
+              ],
+              [
+                688,
+                1105,
+                1152
+              ],
+              [
+                724,
+                1163,
+                1165
+              ],
+              [
+                916,
+                1197,
+                1199
+              ],
+              [
+                972,
+                1229,
+                1231
+              ],
+              [
+                1004,
+                1275,
+                1277
+              ],
+              [
+                1096,
+                1292,
+                5487
+              ],
+              [
+                1760,
+                13992,
+                13994
+              ],
+              [
+                1824,
+                17536,
+                17538
+              ],
+              [
+                1908,
+                17555,
+                18088
+              ],
+              [
+                10960,
+                18181,
+                18183
+              ],
+              [
+                10968,
+                18184,
+                18186
+              ],
+              [
+                11468,
+                18200,
+                18278
+              ]
+            ],
+            "flags": {
+              "0x2d1c": [
+                18311
+              ],
+              "0x3d0": [
+                1231,
+                1244
+              ],
+              "0x3dc": [
+                1247
+              ],
+              "0x3e4": [
+                1259
+              ],
+              "0x3f0": [
+                1277,
+                1290
+              ],
+              "0x6d8": [
+                13976
+              ],
+              "0x6e8": [
+                13995,
+                14008
+              ],
+              "0x6ec": [
+                14009,
+                14022
+              ],
+              "0x718": [
+                17520
+              ],
+              "0x724": [
+                17538,
+                17551
+              ],
+              "0x798": [
+                18108
+              ]
+            },
+            "header": 0,
+            "issued": 8046,
+            "last_event": 18340,
+            "mask": 0,
+            "sha256": "36a3b7419a4336922d9a717d2991fd59f71927d0da5bb0eb23a33ba26e759542",
+            "w": 0,
+            "wfi": 18340,
+            "x": 0
+          },
+          {
+            "barriers": [
+              [
+                620,
+                1087,
+                1090
+              ],
+              [
+                688,
+                1150,
+                1152
+              ],
+              [
+                724,
+                1162,
+                1165
+              ],
+              [
+                916,
+                1196,
+                1199
+              ],
+              [
+                928,
+                1210,
+                1231
+              ],
+              [
+                936,
+                1232,
+                1277
+              ],
+              [
+                1096,
+                5485,
+                5487
+              ],
+              [
+                1120,
+                5506,
+                13994
+              ],
+              [
+                1824,
+                14009,
+                17538
+              ],
+              [
+                1908,
+                18086,
+                18088
+              ],
+              [
+                11424,
+                18165,
+                18183
+              ],
+              [
+                11432,
+                18184,
+                18186
+              ],
+              [
+                11520,
+                18276,
+                18295
+              ]
+            ],
+            "flags": {
+              "0x3ac": [
+                1277,
+                1291
+              ],
+              "0x458": [
+                5490
+              ],
+              "0x724": [
+                17538,
+                17552
+              ]
+            },
+            "header": 0,
+            "issued": 2400,
+            "last_event": 18326,
+            "mask": 0,
+            "sha256": "37e7e1badfdf51bf3211901a403aa32c522b9a4fa0c0d10b7130d4f6792a370c",
+            "w": 0,
+            "wfi": 18326,
+            "x": 0
+          }
+        ],
+        "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+        "marker_issues": [
+          1227,
+          14027,
+          17518
+        ],
+        "markers": [
+          1228,
+          14028,
+          17519
+        ],
+        "mode": 1,
+        "packer_polls": 1048,
+        "polls": 310,
+        "tag_issue": 18108,
+        "tohost_issue": 18311,
+        "wait_polls": [
+          833,
+          103
+        ],
+        "waits": [
+          {
+            "branch": 5483,
+            "completed": 3,
+            "hart_result": 5482,
+            "issue": 5479,
+            "polls": 833,
+            "reply": 5481,
+            "request": 5480
+          },
+          {
+            "branch": 18084,
+            "completed": 4,
+            "hart_result": 18083,
+            "issue": 18080,
+            "polls": 103,
+            "reply": 18082,
+            "request": 18081
+          }
+        ]
+      },
+      "load_sha256": "20521eab75859846ace3ffb683b9ee65ab92c244575bf6dec9fe232f97df637b",
+      "mode": 1,
+      "owner": {
+        "conversion": 5553,
+        "counts": {
+          "headers": 64,
+          "masks": 2048,
+          "per_hart": [
+            0,
+            0
+          ],
+          "reads": 2080,
+          "returns": 4192,
+          "stalls": 0,
+          "w_reads": 2048,
+          "writes": 2112,
+          "x_reads": 32
+        },
+        "fault_stripe": null,
+        "first_offer": 5553,
+        "first_tile": 14075,
+        "last_activity": 18337,
+        "last_edge": 18499,
+        "last_grant": 13935,
+        "last_return": 13936,
+        "last_tile": 17470,
+        "markers": [
+          1228,
+          14028,
+          17519
+        ],
+        "pack_status": 3,
+        "packed_sha256": "2528c5ba4ede8fc07973b98ce83a5c58013b6fc90835d24b7570a170349fd7cc",
+        "start": 5552,
+        "stripe_errors": [
+          0,
+          0
+        ],
+        "stripe_last": []
+      },
+      "phases": {
+        "configuration": 45,
+        "conversion_and_sync": 8547,
+        "egress": 596,
+        "ingress": 4253,
+        "mover": 3400,
+        "poll_tail": 46
+      },
+      "reads": {
+        "busy": 14074,
+        "first_raw": 14075,
+        "full_bursts": 64,
+        "grant_to_take": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            1599
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            24,
+            504
+          ]
+        ],
+        "held": 0
+      },
+      "retirement": {
+        "conversion": 5553,
+        "inbound": {
+          "first_request": 1320,
+          "last_reply": 5481,
+          "last_request": 5480,
+          "polls": 833,
+          "target": 3
+        },
+        "last_edge": 18499,
+        "outbound": {
+          "first_request": 17571,
+          "last_reply": 18082,
+          "last_request": 18081,
+          "polls": 103,
+          "target": 4
+        },
+        "tag": 18115,
+        "transfers": [
+          {
+            "beats": 256,
+            "completed": 5414,
+            "destination": 268435456,
+            "enqueue": 1301,
+            "id": 2,
+            "id_reply": 1302,
+            "issue": 1302,
+            "last_b": 5413,
+            "last_commit": 5410,
+            "last_w": 5408,
+            "retirement": 5413,
+            "source": 2164264960
+          },
+          {
+            "beats": 4,
+            "completed": 5478,
+            "destination": 268451840,
+            "enqueue": 1318,
+            "id": 3,
+            "id_reply": 1319,
+            "issue": 2337,
+            "last_b": 5477,
+            "last_commit": 5474,
+            "last_w": 5472,
+            "retirement": 5477,
+            "source": 2164281344
+          },
+          {
+            "beats": 32,
+            "completed": 18081,
+            "destination": 2164285440,
+            "enqueue": 17565,
+            "id": 4,
+            "id_reply": 17566,
+            "issue": 17566,
+            "last_b": 18080,
+            "last_commit": 18074,
+            "last_w": 17919,
+            "retirement": 18080,
+            "source": 268468992
+          }
+        ]
+      },
+      "shutdown": {
+        "end": 18499,
+        "last": {
+          "wn": 17473,
+          "wn_banks": 18337,
+          "wn_csr": 17500,
+          "wn_dma": 18082,
+          "wn_narrow": 18318,
+          "wn_owners": 18337,
+          "wn_wide": 18319
+        },
+        "poll": 18399,
+        "runtime": {
+          "post_poll_returns": [],
+          "reads": 47,
+          "stores": 75
+        },
+        "stores": {
+          "bank": 75,
+          "narrow": 27,
+          "sha256": "29901d9ae82376136aca78173a54e8943c0716c41abfccc12392091ede2116ad"
+        }
+      },
+      "traffic": {
+        "charged": {
+          "boot": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 84,
+            "reads": 22,
+            "stalls": 84,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "payload": {
+            "read_stalls": 3898,
+            "reads": 260,
+            "stalls": 4363,
+            "write_bytes": 2048,
+            "write_stalls": 465,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 6,
+            "stalls": 0,
+            "write_bytes": 20,
+            "write_stalls": 0,
+            "writes": 5
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        },
+        "final_sha256": "1ce2b2426e7db011ba7c54d4675b63c9178ca906e24d90bd3969029c6454216f",
+        "flags": {
+          "error": 17527,
+          "joined": [
+            14001,
+            14015
+          ],
+          "published": [
+            17544,
+            17545
+          ],
+          "read_mode": [
+            1283,
+            1284
+          ],
+          "shared": 1254,
+          "stripes": {
+            "0": 13983,
+            "1": 5497
+          }
+        },
+        "image": {
+          "commits": 79,
+          "lookahead": 1,
+          "tail": [
+            [
+              18269,
+              2147495168
+            ],
+            [
+              18290,
+              2147495200
+            ],
+            [
+              18319,
+              2147495232
+            ]
+          ]
+        },
+        "tohost": 18318,
+        "whole": {
+          "boot": {
+            "read_stalls": 165,
+            "reads": 12,
+            "stalls": 165,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "code": {
+            "read_stalls": 283,
+            "reads": 79,
+            "stalls": 283,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "descriptor": {
+            "read_stalls": 0,
+            "reads": 1,
+            "stalls": 0,
+            "write_bytes": 0,
+            "write_stalls": 0,
+            "writes": 0
+          },
+          "exit": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          },
+          "payload": {
+            "read_stalls": 3898,
+            "reads": 260,
+            "stalls": 4363,
+            "write_bytes": 2048,
+            "write_stalls": 465,
+            "writes": 32
+          },
+          "runtime": {
+            "read_stalls": 0,
+            "reads": 21,
+            "stalls": 0,
+            "write_bytes": 104,
+            "write_stalls": 0,
+            "writes": 26
+          },
+          "tag": {
+            "read_stalls": 0,
+            "reads": 0,
+            "stalls": 0,
+            "write_bytes": 4,
+            "write_stalls": 0,
+            "writes": 1
+          }
+        }
+      }
+    }
+  },
+  "outcome": "SUPPORTED_IN_TIER",
+  "pair": {
+    "history": "8248179e12c43cf742038ec17b2d14d8b01a227e238831907df278f2e7fa08a4",
+    "jobs": 24,
+    "registration": "d59db85227a8a67f367ced4e1222addfa4992df4989a7ea35f328d132cf78a5c"
+  }
+}

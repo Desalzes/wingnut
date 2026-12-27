@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -21,9 +22,21 @@ def _base_file(ref: str, path: str) -> bytes:
 
 
 def _base_files(ref: str, folder: str) -> list[str]:
-    """Names of the files directly inside a capsule folder at the base revision."""
-    out = subprocess.check_output(["git", "ls-tree", "--name-only", f"{ref}:{folder}"], text=True)
-    return [n for n in out.splitlines() if n]
+    """List regular files recursively, preserving Git paths without quoting."""
+    out = subprocess.check_output(["git", "ls-tree", "-rz", f"{ref}:{folder}"])
+    names = []
+    for entry in out.split(b"\0"):
+        if not entry:
+            continue
+        metadata, raw_path = entry.split(b"\t", 1)
+        mode, kind, _ = metadata.split()
+        name = os.fsdecode(raw_path)
+        if kind != b"blob" or mode not in (b"100644", b"100755"):
+            raise ValueError(f"Unsupported base capsule entry: {name!r}")
+        if Path(name).is_absolute() or ".." in Path(name).parts:
+            raise ValueError(f"Invalid base capsule path: {name!r}")
+        names.append(name)
+    return names
 
 
 def compare_holdouts(root: Path, base_ref: str, offsets: list[int]) -> list[dict]:
@@ -37,7 +50,9 @@ def compare_holdouts(root: Path, base_ref: str, offsets: list[int]) -> list[dict
             baseline_dir = Path(tmp) / "capsules" / capsule
             baseline_dir.mkdir(parents=True)
             for name in _base_files(base_ref, f"capsules/{capsule}"):
-                (baseline_dir / name).write_bytes(_base_file(base_ref, f"capsules/{capsule}/{name}"))
+                target = baseline_dir / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(_base_file(base_ref, f"capsules/{capsule}/{name}"))
             if not (baseline_dir / "referee.py").exists():
                 # Only a base revision from before referees moved into capsule folders lacks one.
                 # Grade its submission with the candidate's referee so both sides share a grader.

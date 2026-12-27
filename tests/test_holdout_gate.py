@@ -1,8 +1,10 @@
 """Regression controls for the instance-relative holdout gate."""
 from __future__ import annotations
 
+import subprocess
 import tempfile
 import unittest
+from contextlib import chdir
 from pathlib import Path
 from unittest.mock import patch
 
@@ -69,6 +71,51 @@ class TestHoldoutGate(unittest.TestCase):
         ), patch.object(holdout_gate, "evaluate_capsule", side_effect=fake_evaluate):
             holdout_gate.compare_holdouts(self.root, "base-sha", [1])
         self.assertEqual(seen, [b"BASE REFEREE", b"BASE REFEREE"])
+
+    def test_base_tree_preserves_nested_binary_fixtures(self):
+        import os
+
+        relative = Path("fixtures/deep/row 1\nβ.bin")
+        seen = []
+
+        def inspect(capsule, root, holdout_seed_offset):
+            if Path(root) != self.root:
+                folder = Path(root) / "capsules" / capsule
+                self.assertEqual((folder / relative).read_bytes(), b"\x00\xff" + capsule.encode())
+                self.assertFalse((folder / "fixtures/untracked").exists())
+                seen.append(capsule)
+            return {"candidate_score": 1.0, "submission_sha256": "same",
+                    "containment": {"enforced": True}}
+
+        # Older gates have no published inventory. Include every paired capsule.
+        capsules = getattr(holdout_gate, "SEEDED_CAPSULES", ("CAP-002", "CAP-003"))
+        self.assertTrue({"CAP-002", "CAP-003"}.issubset(capsules))
+        # Ignore any repository or index inherited from an enclosing Git hook.
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        with chdir(self.root), patch.dict(os.environ, env, clear=True):
+            subprocess.run(["git", "init", "-q"], check=True)
+            folders = [Path("capsules") / cap for cap in capsules]
+            for folder in folders:
+                (folder / relative).parent.mkdir(parents=True)
+                (folder / relative).write_bytes(b"\x00\xff" + folder.name.encode())
+                (folder / "referee.py").write_bytes(b"# base")
+            subprocess.run(["git", "add", "-f", "capsules"], check=True)
+            tree = subprocess.check_output(["git", "write-tree"], text=True).strip()
+            for folder in folders:
+                (folder / relative).write_bytes(b"candidate")
+                (folder / "fixtures/untracked").touch()
+            with patch.object(holdout_gate, "evaluate_capsule", side_effect=inspect):
+                holdout_gate.compare_holdouts(self.root, tree, [1])
+        self.assertEqual(seen, list(capsules))
+
+    def test_base_tree_rejects_unsupported_entries(self):
+        for entry in (b"120000 blob abc\tlink", b"160000 commit abc\tmodule",
+                      b"100644 blob abc\t../outside", b"100644 blob abc\t/outside"):
+            with self.subTest(entry=entry), patch.object(
+                subprocess, "check_output", return_value=entry + b"\0"
+            ):
+                with self.assertRaises(ValueError):
+                    holdout_gate._base_files("base", "capsules/CAP-002")
 
     def test_public_offset_is_rejected(self):
         with patch.object(holdout_gate, "_base_file", return_value=b"placeholder"), patch.object(

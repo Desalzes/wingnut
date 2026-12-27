@@ -1,5 +1,8 @@
 """Verify the published EXP-068 receipt and comparison using only Python 3.11+."""
 
+import argparse
+from copy import deepcopy
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -16,6 +19,25 @@ SOURCES = ("protocol.json", "PROTOCOL.md", "tile.py", "tb_tile.py", "simulation.
            "flow.py", "mapped_bench.v", "mapped_check.py", "collect.py", "report.py")
 EVIDENCE = HERE / "evidence"
 SPEC = report.SPEC
+RECEIPT_SHA256 = "f40bb852108e8a0fe5db0085f7262a18d164b85002c67d1bf928e2a8c18a7011"
+
+
+def stable_fields(tables):
+    """Exclude only the logs and the derived command record with local build paths."""
+    sim, mapped, physical = deepcopy(tables)
+    for name in flow.VARIANTS:
+        del mapped[name]["sha256"]["synth.json"]
+    for row in physical["corners"]:
+        del row["sha256"]["route.log"]
+        del row["synth_sha256"]["synth.log"]
+    physical["corners"].sort(key=lambda r: (r["variant"], r["seed"]))
+    return sim, mapped, physical
+
+
+def verify_replay(tables, reference):
+    result = report.compare_replay(tables, reference)
+    collect.same(stable_fields(tables), stable_fields(reference), "design and placement products")
+    return result
 
 
 def validate(receipt):
@@ -64,9 +86,22 @@ def validate(receipt):
           and controls[1]["detail"] == inputs[1][SPEC["primary"]]["detected_error"]
           and all(c["name"] and c["detail"] and c["expected_failure_detected"] is True for c in controls),
           "Incomplete negative controls")
+    # Also bind the historical identity, provenance and complete control descriptions.
+    # This is a consistency check on the published record, not a digital signature.
+    canonical = json.dumps(receipt, indent=2, sort_keys=True, allow_nan=False) + "\n"
+    check(hashlib.sha256(canonical.encode()).hexdigest() == RECEIPT_SHA256,
+          "Published receipt changed")
     return result
 
 
 if __name__ == "__main__":
-    result = validate(collect.load(RECEIPT))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--replay", type=Path, help="Compare a fresh collected build to the publication")
+    args = parser.parse_args()
+    try:
+        result = validate(collect.load(RECEIPT))
+        if args.replay:
+            verify_replay(report.read_tables(args.replay), report.read_tables(EVIDENCE))
+    except (ValueError, KeyError, TypeError, OSError, AttributeError, OverflowError) as exc:
+        parser.error(f"INCONCLUSIVE: {exc}")
     print(json.dumps(result, sort_keys=True, indent=2))

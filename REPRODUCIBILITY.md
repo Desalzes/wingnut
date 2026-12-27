@@ -78,4 +78,11 @@ When advancing an experiment from `SOFTWARE_TRACE_SIM` to `CYCLE_ACCURATE_RTL_SI
 - `cocotb` (BSD-3-Clause)
 - `nextpnr-ecp5` / `ecppack` (ISC, Project Trellis)
 
+Pass the versions used for the run as `toolchain={"verilator": version_output}`
+to `ExperimentRegistry.record_run`. Capture them in the build environment.
+The JSON object may also include source hashes and seed lists.
+The registry stores the same data in both the returned receipt and SQLite.
+It does not probe the reporting host. Omit the argument for experiments
+that use no external tools.
+
 Always report post-place-and-route `nextpnr` static timing (`Max frequency for clock`) across **at least 5 distinct `--seed` placement seeds** (reporting median and min-max range) to account for heuristic placer variance, following Kuon & Rose's multi-seed FPGA methodology.

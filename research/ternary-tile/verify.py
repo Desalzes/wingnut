@@ -12,6 +12,7 @@ sys.path.insert(0, str(HERE))
 import collect
 import flow
 import report
+import source_paths
 
 ROOT = HERE.parents[1]
 RECEIPT = ROOT / "results/exp068_ternary_tile_receipt.json"
@@ -20,9 +21,11 @@ SOURCES = ("protocol.json", "PROTOCOL.md", "tile.py", "tb_tile.py", "simulation.
 EVIDENCE = HERE / "evidence"
 SPEC = report.SPEC
 RECEIPT_SHA256 = "f40bb852108e8a0fe5db0085f7262a18d164b85002c67d1bf928e2a8c18a7011"
+LOCATION_FILE = EVIDENCE / "source-paths.json"
+LOCATION_SHA256 = "4f06f250fde56bf7845fbc73a23bb41b36cf748ea1344db10278e3056d76d0aa"
 
 
-def stable_fields(tables):
+def stable_fields(tables, checked_locations=False):
     """Exclude only the logs and the derived command record with local build paths."""
     sim, mapped, physical = deepcopy(tables)
     for name in flow.VARIANTS:
@@ -30,13 +33,25 @@ def stable_fields(tables):
     for row in physical["corners"]:
         del row["sha256"]["route.log"]
         del row["synth_sha256"]["synth.log"]
+        if checked_locations:
+            # All three raw hashes and all non-location bytes were checked separately.
+            del row["sha256"]["routed.json"], row["sha256"]["report.json"]
+            del row["synth_sha256"]["mapped.json"]
     physical["corners"].sort(key=lambda r: (r["variant"], r["seed"]))
     return sim, mapped, physical
 
 
-def verify_replay(tables, reference):
+def verify_replay(tables, reference, folder=None, suite=None):
     result = report.compare_replay(tables, reference)
-    collect.same(stable_fields(tables), stable_fields(reference), "design and placement products")
+    if (folder is None) != (suite is None):
+        raise ValueError("Supply both --flow and --suite for a relocated toolchain")
+    relocated = folder is not None
+    if relocated:
+        report.require(flow.sha(LOCATION_FILE) == LOCATION_SHA256, "Source manifest changed")
+        observed = source_paths.manifest(folder, suite, tables[2])
+        collect.same(observed, collect.load(LOCATION_FILE), "relocated products")
+    collect.same(stable_fields(tables, relocated), stable_fields(reference, relocated),
+                 "design and placement products")
     return result
 
 
@@ -70,6 +85,8 @@ def validate(receipt):
           and all(toolchain[k] == v for k, v in collect.TOOLS.items()), "Toolchain mismatch")
     inputs = report.read_tables(EVIDENCE)
     result = report.summarize(*inputs)
+    check(flow.sha(LOCATION_FILE) == LOCATION_SHA256 and collect.load(LOCATION_FILE).keys()
+          == source_paths.identities(inputs[2]).keys(), "Supplementary source manifest mismatch")
     collect.same(collect.load(EVIDENCE / "comparison.json"), result, "published comparison")
     designs = result["designs"]
     metrics = dict(baseline=designs["tree"], candidate=designs[SPEC["primary"]],
@@ -97,11 +114,16 @@ def validate(receipt):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay", type=Path, help="Compare a fresh collected build to the publication")
+    parser.add_argument("--flow", type=Path, help="Raw implementation products for a relocated replay")
+    parser.add_argument("--suite", type=Path, help="OSS CAD Suite used to generate those products")
     args = parser.parse_args()
+    if (args.flow or args.suite) and not args.replay:
+        parser.error("Use --replay to check the implementation")
     try:
         result = validate(collect.load(RECEIPT))
         if args.replay:
-            verify_replay(report.read_tables(args.replay), report.read_tables(EVIDENCE))
+            verify_replay(report.read_tables(args.replay), report.read_tables(EVIDENCE),
+                          args.flow, args.suite)
     except (ValueError, KeyError, TypeError, OSError, AttributeError, OverflowError) as exc:
         parser.error(f"INCONCLUSIVE: {exc}")
     print(json.dumps(result, sort_keys=True, indent=2))

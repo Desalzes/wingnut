@@ -1,0 +1,21 @@
+{
+  "hypothesis_id": "H2.5",
+  "experiment_id": "EXP-068",
+  "track": "track2_memory_ai",
+  "title": "Two subset reads per ternary group on a streamed ECP5 tile",
+  "baseline": "tree, direct signed pass, negate or zero with matched accumulation and transport",
+  "falsification_criterion": "At 50 MHz with all placements meeting the clock, the serially built distributed table must exceed the tree in both GOPS per (LUT4 + 120 EBR) and GOPS per (TRELLIS_COMB + 120 EBR). A ratio at or below 1 in either falsifies H2.5 for this design. Incomplete controls or unmet timing make the comparison inconclusive.",
+  "primary": "table",
+  "secondary": "parallel",
+  "target": {"family": "ECP5", "device": "25k", "package": "CABGA381", "speed": "6", "MHz": 50},
+  "seeds": [1, 2, 3, 4, 5],
+  "fixture_seed": 20261227,
+  "rows": 256,
+  "columns": 256,
+  "group": 4,
+  "lanes": 8,
+  "bus_bits": 64,
+  "ebram_cost": 120,
+  "toolchain_archive_sha256": "52d40f6797973d3a07b9f3575e3298188a917503537171ba45fbaa7349e757dc",
+  "amaranth": "0.5.10"
+}

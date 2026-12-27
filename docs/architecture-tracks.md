@@ -97,6 +97,14 @@ This document evaluates Wingnut's three research tracks on equal empirical footi
 
 ---
 
+#### `H2.5` Two subset reads per four ternary weights
+
+[EXP-068](../research/ternary-tile/PROTOCOL.md) reserves 16 logical subset-table reads for eight signed four-weight groups per beat. Charge table construction and all replication. At a shared 50 MHz require higher throughput per charged LUT and per packed combinational site than the direct ternary tree, including setup and drain. Both denominators charge 120 units per EBR. Preserve the separate parallel-table control regardless of the outcome.
+
+**Falsified for this implementation in synthesis and placement estimates.** The serial table took 3,394 cycles against 2,370 for the tree. Efficiency rose 11.54% per raw LUT4 and fell 25.24% per packed combinational site. The raw measure in H2.3 alone misses this loss. All 15 placements met the internal clock target. The [results and replay](../research/ternary-tile/README.md) and [negative receipt](../results/exp068_ternary_tile_receipt.json) retain all three designs. This isolated tile comparison leaves the complete data path and the INT8 DSP comparison open.
+
+---
+
 ### Track 3 -- Mathematical Computing Accelerators
 
 #### `H3.1`: Deep BRAM-Pipelined Batch-Affine Montgomery + Bernstein-Yang `divsteps` Ring (`TESTED IN EXP-003`)

@@ -1,0 +1,143 @@
+{
+  "parallel": {
+    "cocotb": "2.1.0.dev0+41564633",
+    "frame_cycles": 2370,
+    "frames": [
+      {
+        "cycles": 2370,
+        "input_beats": 2112,
+        "input_gaps": 0,
+        "input_wait": 0,
+        "name": "canonical",
+        "output_beats": 256,
+        "output_wait": 0
+      },
+      {
+        "cycles": 2370,
+        "input_beats": 2112,
+        "input_gaps": 0,
+        "input_wait": 0,
+        "name": "endpoints",
+        "output_beats": 256,
+        "output_wait": 0
+      },
+      {
+        "cycles": 3186,
+        "input_beats": 2112,
+        "input_gaps": 687,
+        "input_wait": 0,
+        "name": "all_masks",
+        "output_beats": 256,
+        "output_wait": 129
+      }
+    ],
+    "input_sha256": "acfbabfaa9f89d64b72a60e11410f7faf9f40154341a56b1deb0e9638efbba4e",
+    "negative_controls": [
+      {
+        "detail": "row 0: expected -125, got -126",
+        "expected_failure_detected": true,
+        "name": "flipped output bit"
+      }
+    ],
+    "result_sha256": "9522f175852b3303d717f5272d19fa83aa351b6f4815cb0670082429bb149b85",
+    "seed": 20261227,
+    "top": "ternary_tile",
+    "variant": "parallel",
+    "verilator": "Verilator 5.055 devel rev v5.054-642-g84128b1b7 (mod)",
+    "verilog_sha256": "637b4a96ac979407f026b2c7325648ad26f8f9e8b784709a2250b129f2a2f1f8"
+  },
+  "table": {
+    "cocotb": "2.1.0.dev0+41564633",
+    "frame_cycles": 3394,
+    "frames": [
+      {
+        "cycles": 3394,
+        "input_beats": 2112,
+        "input_gaps": 0,
+        "input_wait": 1024,
+        "name": "canonical",
+        "output_beats": 256,
+        "output_wait": 0
+      },
+      {
+        "cycles": 3394,
+        "input_beats": 2112,
+        "input_gaps": 0,
+        "input_wait": 1024,
+        "name": "endpoints",
+        "output_beats": 256,
+        "output_wait": 0
+      },
+      {
+        "cycles": 4201,
+        "input_beats": 2112,
+        "input_gaps": 695,
+        "input_wait": 1003,
+        "name": "all_masks",
+        "output_beats": 256,
+        "output_wait": 133
+      }
+    ],
+    "input_sha256": "acfbabfaa9f89d64b72a60e11410f7faf9f40154341a56b1deb0e9638efbba4e",
+    "negative_controls": [
+      {
+        "detail": "row 0: expected -125, got -126",
+        "expected_failure_detected": true,
+        "name": "flipped output bit"
+      }
+    ],
+    "result_sha256": "9522f175852b3303d717f5272d19fa83aa351b6f4815cb0670082429bb149b85",
+    "seed": 20261227,
+    "top": "ternary_tile",
+    "variant": "table",
+    "verilator": "Verilator 5.055 devel rev v5.054-642-g84128b1b7 (mod)",
+    "verilog_sha256": "e2d9751d30cb6e91110fb50ce22506beaf077ee781e232cee480ddc77e3a6e76"
+  },
+  "tree": {
+    "cocotb": "2.1.0.dev0+41564633",
+    "frame_cycles": 2370,
+    "frames": [
+      {
+        "cycles": 2370,
+        "input_beats": 2112,
+        "input_gaps": 0,
+        "input_wait": 0,
+        "name": "canonical",
+        "output_beats": 256,
+        "output_wait": 0
+      },
+      {
+        "cycles": 2370,
+        "input_beats": 2112,
+        "input_gaps": 0,
+        "input_wait": 0,
+        "name": "endpoints",
+        "output_beats": 256,
+        "output_wait": 0
+      },
+      {
+        "cycles": 3186,
+        "input_beats": 2112,
+        "input_gaps": 687,
+        "input_wait": 0,
+        "name": "all_masks",
+        "output_beats": 256,
+        "output_wait": 129
+      }
+    ],
+    "input_sha256": "acfbabfaa9f89d64b72a60e11410f7faf9f40154341a56b1deb0e9638efbba4e",
+    "negative_controls": [
+      {
+        "detail": "row 0: expected -125, got -126",
+        "expected_failure_detected": true,
+        "name": "flipped output bit"
+      }
+    ],
+    "result_sha256": "9522f175852b3303d717f5272d19fa83aa351b6f4815cb0670082429bb149b85",
+    "seed": 20261227,
+    "top": "ternary_tile",
+    "variant": "tree",
+    "verilator": "Verilator 5.055 devel rev v5.054-642-g84128b1b7 (mod)",
+    "verilog_sha256": "3aeec4a69efa9653e54b9a5cacee07206029c009e2b3cc33a18e0101c784f4d9"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "checker_sha256": "739cc5fc5e4da449173fdb2addb04f0127971008f8cdc36c7244cc4fa4dc3d42",
+  "parallel": {
+    "detected_error": "Edge 2184: expected 01 08000, observed 01 08001",
+    "edges": 4923,
+    "frames": [
+      {
+        "cycles": 2370,
+        "inputs": 2112,
+        "outputs": 256
+      },
+      {
+        "cycles": 2482,
+        "inputs": 2112,
+        "outputs": 256
+      }
+    ],
+    "sha256": {
+      "mapped.trace": "188125470ea19a6653b5d179e41c8ec807249f6bcc113b84e8e4478d082e2782",
+      "mapped.v": "8523c14428370334ef7986bfd506af5b79895b130eb0b3a28a28c57a8af19bf0",
+      "mapped_bench.v": "3add4769ef18d0e226e6ef6e2d0ef588beb06687976655f324b8f10012c8cd64",
+      "offers.hex": "59494cab655685b3a6d29e28057d6c19818dc9054c7aa73cef28dfdb44074b9c",
+      "rtl.trace": "188125470ea19a6653b5d179e41c8ec807249f6bcc113b84e8e4478d082e2782",
+      "synth.json": "04cbd44f6734a25e558711d31eb50cd784a8eb462ab9d2525ceb8997e6f41b0e",
+      "ternary_tile.il": "d01ac428f0ade533a0f4855351ae1a27f3f852801abca40fee5fa47a589ced72",
+      "ternary_tile.v": "637b4a96ac979407f026b2c7325648ad26f8f9e8b784709a2250b129f2a2f1f8"
+    }
+  },
+  "protocol_sha256": "776945f187d20689e2947a45b4eadfde20d5c5326d32d3f84a49121b86a5bf3e",
+  "smoke": false,
+  "table": {
+    "detected_error": "Edge 3208: expected 01 08000, observed 01 08001",
+    "edges": 6971,
+    "frames": [
+      {
+        "cycles": 3394,
+        "inputs": 2112,
+        "outputs": 256
+      },
+      {
+        "cycles": 3506,
+        "inputs": 2112,
+        "outputs": 256
+      }
+    ],
+    "sha256": {
+      "mapped.trace": "a2070c4edcbc0b4f69544caf17fcde05062484f09721c66978dbf0c8f4bc34eb",
+      "mapped.v": "fa59da03c80ff27ae2757bc54e97ed99a721ea827705543b58b3cffb07a25951",
+      "mapped_bench.v": "3add4769ef18d0e226e6ef6e2d0ef588beb06687976655f324b8f10012c8cd64",
+      "offers.hex": "f651b555c04943eecd583fcece17c81e18af40ae1c7e14b8b44c34f1a81e3cda",
+      "rtl.trace": "a2070c4edcbc0b4f69544caf17fcde05062484f09721c66978dbf0c8f4bc34eb",
+      "synth.json": "63d5b2c93f68198f1f7ddb50c85d60bcb6cc6fd05c7b1c7d4584a6db28338573",
+      "ternary_tile.il": "422849dc7dcf0723e254596575c47bc5213c41d0ab1ae98e484b0f541bc75ac5",
+      "ternary_tile.v": "e2d9751d30cb6e91110fb50ce22506beaf077ee781e232cee480ddc77e3a6e76"
+    }
+  },
+  "toolchain": {
+    "bin/iverilog": "6d84be4052a92cf7184c7149506f5db6ac251f99e438a96ae3ce33f326e2ff9d",
+    "bin/vvp": "9f6d770762b5e77d81216e5f21a634028a9ee062a724eeb116980bdb6cb110cc",
+    "lib/ivl/ivl": "888a4f5a9d0f381b72ba755cefa4b1dc036044428cab9e1f6ef4be9854b055fd",
+    "lib/ivl/ivlpp": "903113d60f198b8a072273a78c555124975e0ce12dd720b391f7964dbef8f784",
+    "lib/ivl/vvp.conf": "010640622bb192ad3d7b3d405e27b5c226955685b217b4f5c27cabf60ef99d6e",
+    "lib/ivl/vvp.tgt": "e521a36bcf735600d1591202e6ea55e47b14d5cb97ef1b7522fa72ee90492b9b",
+    "libexec/iverilog": "d4fbac00fd66e2b243511cd407995f12eb01e5f8e05269a24751e573b1cb7c6c",
+    "libexec/vvp": "cdd10a63169fd4a23aac16db6002e70b7d64cbf4c01497383245c8d33cee0f7b",
+    "share/yosys/lattice/ccu2c_sim.vh": "178b1310b2e70768114e1c795118529055799df1ad650a09d0613b3856a81ccc",
+    "share/yosys/lattice/cells_ff.vh": "9d3c49d7a470d87a8888ffef5312334f5a4b9567d71bffb33782f88a59c296f4",
+    "share/yosys/lattice/cells_io.vh": "bbc7bb1406ed0d249ac588f1216c3c3964eb98a802816a4a21b14703d8dae62b",
+    "share/yosys/lattice/cells_sim_ecp5.v": "26a9e84042ec9f5ecbbe1dcacc34e610c0cadfe9a83d52193a6d2be83191f11d",
+    "share/yosys/lattice/common_sim.vh": "3d55fcb1b659f9a99e081d0e8cd3e0a74fb8d659644103db9ad10b04a64ce75d"
+  },
+  "tree": {
+    "detected_error": "Edge 2184: expected 01 08000, observed 01 08001",
+    "edges": 4923,
+    "frames": [
+      {
+        "cycles": 2370,
+        "inputs": 2112,
+        "outputs": 256
+      },
+      {
+        "cycles": 2482,
+        "inputs": 2112,
+        "outputs": 256
+      }
+    ],
+    "sha256": {
+      "mapped.trace": "188125470ea19a6653b5d179e41c8ec807249f6bcc113b84e8e4478d082e2782",
+      "mapped.v": "37670ec72aa9883699d6e17bf17e52dccf174d20561cbe9b5b1a2e7b28a3d0c5",
+      "mapped_bench.v": "3add4769ef18d0e226e6ef6e2d0ef588beb06687976655f324b8f10012c8cd64",
+      "offers.hex": "59494cab655685b3a6d29e28057d6c19818dc9054c7aa73cef28dfdb44074b9c",
+      "rtl.trace": "188125470ea19a6653b5d179e41c8ec807249f6bcc113b84e8e4478d082e2782",
+      "synth.json": "ef1e5891a1656855ae5d9f9a8d1b42835e9409ae54dca57a36bbb1d941581ada",
+      "ternary_tile.il": "1c614ef46e1e1cb0222757f82b40be5c15bd54da465cb14335e56c545c9efdff",
+      "ternary_tile.v": "3aeec4a69efa9653e54b9a5cacee07206029c009e2b3cc33a18e0101c784f4d9"
+    }
+  }
+}

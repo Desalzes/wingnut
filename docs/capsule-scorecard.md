@@ -12,7 +12,7 @@ base=$(git rev-parse origin/main)
 echo "$base"
 ```
 
-To reproduce a specific CI run, use the full PR base SHA from that run and the checkout it tested. The branch point and today's main can differ from that base. If the PR base advances, update your branch and repeat the checks before reporting new scores.
+To reproduce a specific CI run, use the full PR base SHA from that run and the checkout it tested. The branch point and today's main can differ from that base. If the PR base advances, update your branch and repeat the checks before reporting new scores. Use a trusted base commit. On revisions that load capsule-local referees, grading code from the base can run outside submission containment.
 
 ## Check the final candidate
 

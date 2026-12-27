@@ -4,7 +4,7 @@ CAP-003 asks for a small, shallow network of four-input lookup tables (LUT4s) im
 
 ## 1. Pick or open an issue
 
-Say you think the generic synthesis path can share more sub-terms between outputs. Open an issue (or comment on an existing one) with one paragraph: which capsule, the idea, and how you will know it worked. A maintainer replies within two days. For a capsule change this is optional, but it stops two people doing the same work.
+Suppose you want to share more subexpressions between outputs. Check existing issues first. An optional issue or comment can help avoid duplicate work. Name the capsule, describe your idea and explain how you would test it.
 
 ## 2. Branch and record the starting score
 
@@ -46,15 +46,18 @@ Edit only `capsules/CAP-003/submission.py`. Try one idea at a time and re-score 
 python3 -m wingnut_bench evaluate CAP-003
 ```
 
-Keep a change only if the score improved and `exhaustive_65536_vectors_verified` is still `true`. Write down what did not work; it goes in the PR.
+Keep a change only if the score improved and `exhaustive_65536_vectors_verified` is still `true`. Record unsuccessful ideas for the PR.
 
 When scoring fails, look for the error code in the diagnostic.
 
-- `E_SANDBOX_VIOLATION`: the submission tried something it may not, which is different from a wrong answer. The static check says which rule: `Disallowed import` (only `__future__`, `bisect`, `collections`, `dataclasses`, `functools`, `heapq`, `itertools`, `math` and `typing` are allowed), `Disallowed builtin reference` (`open`, `eval`, `exec` and similar, even without calling them), `Disallowed dunder attribute`, or `LOC limit exceeded` (more than 250 non-empty, non-comment lines). If the check passes but the worker is killed for a forbidden system call (opening a file, starting a program, using the network), the message says so.
-- `E_VERIFICATION_FAILED`: the code ran and the verifier rejected the answer, for example a wrong truth table or a bad wire index.
-- `E_TIMEOUT`: it exceeded the 5.0 s budget, or the worker hit its hard time limit.
-- `E_RESOURCE_LIMIT`: it ran out of memory. `E_SUBMISSION_ERROR`: your own code raised an exception.
-- `E_WORKER_CRASH`: the worker could not start or complete the run. Check the diagnostic and host requirements.
+| Code | What to check |
+| --- | --- |
+| `E_SANDBOX_VIOLATION` | Look for a disallowed import, built-in reference, dunder attribute, excess lines or a forbidden operation during execution. The limit is 250 non-empty, non-comment lines. |
+| `E_VERIFICATION_FAILED` | Inspect the returned structure, wire indices and truth tables. The worker also uses this code for `ValueError` raised by the submission. |
+| `E_TIMEOUT` | Check the 5.0 second synthesis budget and the worker's time limit. |
+| `E_RESOURCE_LIMIT` | Check memory use and recursion depth. A worker segmentation fault also maps to this code. |
+| `E_SUBMISSION_ERROR` | Inspect the remaining exceptions reported by the worker. |
+| `E_WORKER_CRASH` | Check the failure diagnostic and host requirements. |
 
 Every result also has a `containment` block. Before you report a score, check that `containment.enforced` is `true`. Scores marked `UNSANDBOXED_` are unverified. The full static rule list is at the top of `wingnut_bench/sandbox_guard.py`.
 

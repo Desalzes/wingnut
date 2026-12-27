@@ -73,6 +73,8 @@ class TestHoldoutGate(unittest.TestCase):
         self.assertEqual(seen, [b"BASE REFEREE", b"BASE REFEREE"])
 
     def test_base_tree_preserves_nested_binary_fixtures(self):
+        import os
+
         relative = Path("fixtures/deep/row 1\nβ.bin")
         seen = []
 
@@ -85,9 +87,14 @@ class TestHoldoutGate(unittest.TestCase):
             return {"candidate_score": 1.0, "submission_sha256": "same",
                     "containment": {"enforced": True}}
 
-        with chdir(self.root):
+        # Older gates have no published inventory. Include every paired capsule.
+        capsules = getattr(holdout_gate, "SEEDED_CAPSULES", ("CAP-002", "CAP-003"))
+        self.assertTrue({"CAP-002", "CAP-003"}.issubset(capsules))
+        # Ignore any repository or index inherited from an enclosing Git hook.
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        with chdir(self.root), patch.dict(os.environ, env, clear=True):
             subprocess.run(["git", "init", "-q"], check=True)
-            folders = [Path("capsules") / cap for cap in ("CAP-002", "CAP-003")]
+            folders = [Path("capsules") / cap for cap in capsules]
             for folder in folders:
                 (folder / relative).parent.mkdir(parents=True)
                 (folder / relative).write_bytes(b"\x00\xff" + folder.name.encode())
@@ -99,7 +106,7 @@ class TestHoldoutGate(unittest.TestCase):
                 (folder / "fixtures/untracked").touch()
             with patch.object(holdout_gate, "evaluate_capsule", side_effect=inspect):
                 holdout_gate.compare_holdouts(self.root, tree, [1])
-        self.assertEqual(seen, ["CAP-002", "CAP-003"])
+        self.assertEqual(seen, list(capsules))
 
     def test_base_tree_rejects_unsupported_entries(self):
         for entry in (b"120000 blob abc\tlink", b"160000 commit abc\tmodule",

@@ -127,7 +127,7 @@ def inputs():
 def freeze(root, index):
     work = root/("design-"+index)
     h, kit = hardware(work), sources()
-    checked = controls(root/("controls-"+index), h, kit)
+    checked = controls(root/("preflight-"+index), h, kit)
     link = driver.verify(work, root/("driver-"+index))
     require(link == driver.verify(work, root/("relink-"+index)) and
             link["objects"] == h["objects"], "modified driver or build objects")
@@ -150,16 +150,27 @@ def portable(plan):
     return dict(plan, hardware=h, driver=link, controls=controls)
 
 
+def separate(root):
+    for name in ("design","driver","relink","preflight"):
+        a,b = (root/(name+"-"+i) for i in INDEX)
+        require(a == a.resolve() and b == b.resolve() and not a.samefile(b), "shared or linked lab")
+    for i in INDEX:
+        sx = root/("design-"+i)/"snax_cluster"
+        files = [sx/identity.ELF, sx/identity.MODEL, sx/identity.TC/"work-vlt/Vtestharness__ALL.a"]
+        files += [root/(d+"-"+i)/driver.MODEL for d in ("driver","relink")]
+        require(all(f.is_file() and f.resolve() == f and f.stat().st_nlink == 1 for f in files),
+                "shared or linked build product")
+
+
 def bind(root, create=False):
+    separate(root)
     frozen = {i:freeze(root,i) for i in INDEX}
     left, right = (measure.encode(portable(frozen[i])) for i in INDEX)
     require(left == right, "mismatched labs")
-    for name in ("design","driver","relink","controls"):
-        a,b = (root/(name+"-"+i) for i in INDEX)
-        require(a == a.resolve() and b == b.resolve() and not a.samefile(b), "shared or linked lab")
     pair = dict(shared=sha256(left).hexdigest(), jobs=len(JOBS),
                 hashes={i:sha256(measure.encode(p)).hexdigest() for i,p in frozen.items()})
     folder = root/"plans"
+    require(folder == folder.resolve(), "linked plan directory")
     if create:
         require(not any((root/("batch-"+i)).exists() for i in INDEX), "existing matrix")
         folder.mkdir()

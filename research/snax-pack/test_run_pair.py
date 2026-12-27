@@ -87,6 +87,22 @@ class Evidence(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"launch order"):
                 r.matrix(root,"02",{}, {}, True, None)
 
+    def test_independent_link_products(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            for i in r.INDEX:
+                (root/("preflight-"+i)).mkdir()
+                sx = root/("design-"+i)/"snax_cluster"
+                files = [sx/r.identity.ELF, sx/r.identity.MODEL, sx/r.identity.TC/"work-vlt/Vtestharness__ALL.a"]
+                files += [root/(d+"-"+i)/r.driver.MODEL for d in ("driver","relink")]
+                for path in files:
+                    path.parent.mkdir(parents=True)
+                    path.write_bytes(b"same bytes")
+            r.release.separate(root)
+            (root/"duplicate").hardlink_to(sx/r.identity.ELF)
+            with self.assertRaisesRegex(ValueError,"linked build product"):
+                r.release.separate(root)
+
     def test_binaries(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()

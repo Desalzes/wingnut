@@ -45,6 +45,8 @@ def compact(entries):
 
 
 def export(pre, out, dest):
+    require(not any(dest.resolve().is_relative_to(source.resolve()) for source in (pre, out)),
+            "keep exports outside both sealed directories")
     seal = json.loads((out / "sealed.json").read_bytes())
     require(not any(p.is_symlink() for p in out.rglob("*")), "linked output")
     expected = {str(p.relative_to(out)): digest(p) for p in out.rglob("*")

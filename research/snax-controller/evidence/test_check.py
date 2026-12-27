@@ -2,11 +2,13 @@
 from copy import deepcopy
 from math import nextafter
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check
+import collect
 
 
 class Replay(unittest.TestCase):
@@ -28,6 +30,19 @@ class Replay(unittest.TestCase):
         self.assertEqual(summary["outcome"], "INCONCLUSIVE")
         self.assertEqual(summary["misses"], {"A": 10, "B": 10})
         self.assertEqual(summary["checked_paths"], 60)
+
+    def test_export_cannot_change_inputs(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp).resolve()
+            pre, lab = folder / "pre", folder / "measurements"
+            pre.mkdir()
+            lab.mkdir()
+            alias = folder / "alias"
+            alias.symlink_to(pre, target_is_directory=True)
+            for dest in (pre / "export", lab / "export", alias / "export"):
+                with self.assertRaisesRegex(ValueError, "outside both sealed"):
+                    collect.export(pre, lab, dest)
+            self.assertEqual(list(pre.iterdir()) + list(lab.iterdir()), [])
 
     def test_decision_edges(self):
         for build in self.routes.values():

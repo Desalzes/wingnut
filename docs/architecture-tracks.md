@@ -125,6 +125,8 @@ Require at least 10% fewer whole-job cycles in both fresh primary replays with o
 
 [EXP-074](../research/snax-lookahead/PROTOCOL.md) keeps the H2.10 converter, two-hart baseline, complete job and 20% target. Check one possible next-line read against the linked image without expanding executable bounds. Two new builds must first reproduce the stopped control byte for byte, apart from the verified local ELF path. At gap four require at least 20% fewer hardware-path cycles on both resets in both builds. A valid miss falsifies H2.11. Incomplete or inconsistent evidence leaves it inconclusive.
 
+**Supported in cycle-accurate RTL simulation.** [Both builds and both resets](../research/snax-lookahead/README.md) measured 56,028 cycles with two RV32 harts converting the matrix and 13,366 cycles with the fixed hardware packer, a 76.1441% reduction. Conversion and synchronization account for 42,649 of the 42,662 saved cycles. Both paths have the same hardware present. Area and clock cost remain open.
+
 ---
 
 ### Track 3 -- Mathematical Computing Accelerators

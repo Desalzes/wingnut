@@ -23,7 +23,7 @@ def blank(root):
 
 
 def proof(root, i, kit):
-    folder = root / ("tested-" + i)
+    folder = root / ("demand-tests-" + i)
     require(folder.resolve() == folder, "linked control folder")
     logs = {k: folder / (k + ".log") for k in SUITES}
     tests = {k: release.batch.passed(p, logs[k]) for k, p in SUITES.items()}
@@ -40,7 +40,7 @@ def test(root):
     for i in INDEX:
         env = dict(os.environ, **{"WN_DEMAND_" + a: str(work(root, a, i) / "snax_cluster")
                                   for a in ("D", "C")})
-        out = root / ("tested-" + i)
+        out = root / ("demand-tests-" + i)
         out.mkdir()
         for name, folder in SUITES.items():
             with (out / (name + ".log")).open("xb") as stream:
@@ -57,8 +57,8 @@ def test(root):
 def freeze(root, i):
     kit = sources()
     checks = proof(root, i, kit)
-    measure.receipt(root / ("tested-" + i) / "receipt.json", checks, False)
-    require({p.name for p in (root / ("tested-" + i)).iterdir()} ==
+    measure.receipt(root / ("demand-tests-" + i) / "receipt.json", checks, False)
+    require({p.name for p in (root / ("demand-tests-" + i)).iterdir()} ==
             {k + ".log" for k in SUITES} | {"receipt.json"}, "test inventory")
     arms = {a: design(root, a, i) for a in ARMS}
     compare(root, i, arms)

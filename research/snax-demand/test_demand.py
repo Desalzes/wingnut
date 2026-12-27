@@ -1,6 +1,8 @@
 """Registration, integration contracts and integer decision checks. No models."""
 
+from contextlib import redirect_stderr
 import inspect
+from io import StringIO
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -120,13 +122,16 @@ class Comparison(unittest.TestCase):
             for a in designs.ARMS:
                 designs.work(root, a, "01").mkdir(parents=True)
             plan = dict(sources=designs.sources())
-            with patch.object(campaign, "record", side_effect=ValueError("job failed")) as record:
+            transcript = StringIO()
+            with (patch.object(campaign, "record", side_effect=ValueError("job failed")) as record,
+                  redirect_stderr(transcript)):
                 with self.assertRaisesRegex(ValueError, "job failed"):
                     campaign.matrix(root, "01", plan, {}, True, None)
                 record.assert_called_once_with(root, "01", plan, designs.JOBS[0], True)
                 with self.assertRaises(FileExistsError):
                     campaign.matrix(root, "01", plan, {}, True, None)
                 self.assertEqual(record.call_count, 1)
+            self.assertEqual(transcript.getvalue(), "starting 01 illegal-first-D\n")
             for a in designs.ARMS:
                 self.assertTrue((designs.work(root, a, "01") / "pack-started.json").is_file())
             self.assertFalse((root / "batch-02").exists())

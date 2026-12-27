@@ -166,11 +166,13 @@ class ExperimentRegistry:
             fp = root / stored
             # A directory before ".." can be a symlink. Use the filesystem
             # for parent steps and leave the final file name intact.
-            candidate = fp.parent.resolve(strict=True) / fp.name if ".." in stored.parts else fp
-            for base in roots:
-                if candidate.is_relative_to(base):
-                    stored = candidate.relative_to(base)
-                    break
+            resolved = fp.parent.resolve(strict=True) / fp.name
+            # Prefer the given spelling. Fall back to the resolved parent when
+            # only the artifact path, not the root, goes through a link.
+            candidates = (resolved,) if ".." in stored.parts else (fp, resolved)
+            match = next(((c, b) for c in candidates for b in roots if c.is_relative_to(b)), None)
+            if match:
+                stored = match[0].relative_to(match[1])
             artifacts_meta.append(
                 {
                     "path": str(stored),

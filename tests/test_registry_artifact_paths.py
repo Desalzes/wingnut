@@ -97,3 +97,10 @@ class RegistryArtifactPaths(unittest.TestCase):
         self.assertTrue(registry.verify_artifacts(dest))
         (dest / "link").symlink_to(self.file.name)
         self.assertEqual(registry.verify_artifacts(dest), [])
+
+    def test_artifact_alias_with_a_real_root_is_portable(self):
+        alias = self.tmp / "alias"
+        alias.symlink_to(self.root, target_is_directory=True)
+        self.assertEqual(self.record(self.root, alias / "sample.txt")[0]["path"], "sample.txt")
+        registry, dest = self.moved()
+        self.assertEqual(len(registry.verify_artifacts(dest)), 1)

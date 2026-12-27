@@ -1,6 +1,7 @@
 """Regression controls for the instance-relative holdout gate."""
 from __future__ import annotations
 
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -32,7 +33,11 @@ class TestHoldoutGate(unittest.TestCase):
 
     def test_unchanged_submission_cannot_win_from_easier_holdout(self):
         results = self._run_case({1: 1456.0, 77: 1443.0}, {1: 1456.0, 77: 1443.0}, same_hash=True)
-        self.assertEqual(len(results), 4)
+        self.assertEqual(len(results), 6)
+        self.assertEqual(
+            {(r["capsule_id"], r["offset"]) for r in results},
+            {(c, i) for c in ("CAP-002", "CAP-003", "CAP-006") for i in (1, 77)},
+        )
         self.assertTrue(all(x["status"] == "MATCHES_BASELINE" for x in results))
         self.assertTrue(all(x["relative_improvement_pct"] == 0 for x in results))
 
@@ -45,6 +50,23 @@ class TestHoldoutGate(unittest.TestCase):
         results = self._run_case({1: 100.0, 77: 200.0}, {1: 97.0, 77: 201.0})
         self.assertEqual([x["status"] for x in results[:2]],
                          ["VERIFIED_IMPROVEMENT", "REGRESSION_VS_BASELINE"])
+
+    def test_missing_epfl_base_cannot_be_treated_as_new(self):
+        def load(ref, path):
+            if path == missing:
+                raise subprocess.CalledProcessError(128, ["git", "show"])
+            return b"fixture"
+
+        scored = {"containment": {"enforced": True}, "submission_sha256": "same", "candidate_score": 1}
+        for name in ("capsule.json", "submission.py"):
+            missing = f"capsules/CAP-006/{name}"
+            with (
+                self.subTest(name=name),
+                patch.object(holdout_gate, "_base_file", side_effect=load),
+                patch.object(holdout_gate, "evaluate_capsule", return_value=scored),
+                self.assertRaises(subprocess.CalledProcessError),
+            ):
+                holdout_gate.compare_holdouts(self.root, "base-sha", [1, 77])
 
     def test_zero_baseline_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "Baseline score must be positive"):

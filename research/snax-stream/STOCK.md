@@ -1,8 +1,8 @@
 # Reproduce the stock SNAX ALU control
 
-One local **CYCLE_ACCURATE_RTL_SIM** smoke run completed the upstream integer addition test with zero mismatches across 100 elements. This establishes that the stock software, streamer, ALU and testbench worked together on that input. It says nothing about low-bit arithmetic, throughput, energy or silicon.
+Three fresh local builds each completed 100 integer additions with zero mismatches in **CYCLE_ACCURATE_RTL_SIM**. The inputs differ because upstream generates them without a seed. This checks the stock software, streamer, ALU and testbench together on the recorded inputs. It says nothing about low-bit arithmetic, throughput, energy or silicon.
 
-The [upstream generic LLVM recipe](https://github.com/KULeuven-MICAS/snax_cluster/blob/b999090b9bb819d22ccf757f63f0383040392205/.github/workflows/ci.yml#L132-L234) builds several software targets. This guide restricts the run to the [one ALU test](https://github.com/KULeuven-MICAS/snax_cluster/blob/b999090b9bb819d22ccf757f63f0383040392205/target/snitch_cluster/sw/snax-alu-run.yaml). The kit packages commands from that successful manual run. The standalone reader was checked against the archived run and synthetic failures. A fresh end-to-end invocation of the packaged script remains unverified.
+The [upstream generic LLVM recipe](https://github.com/KULeuven-MICAS/snax_cluster/blob/b999090b9bb819d22ccf757f63f0383040392205/.github/workflows/ci.yml#L132-L234) builds several software targets. This guide restricts the run to the [one ALU test](https://github.com/KULeuven-MICAS/snax_cluster/blob/b999090b9bb819d22ccf757f63f0383040392205/target/snitch_cluster/sw/snax-alu-run.yaml). One manual build and two runs of the packaged commands passed. The second packaged run used the nine-entry inventory below. After tightening the trace checks, we reread the retained evidence from all three runs. Keep these checks separate from any comparison proposed in [#67](https://github.com/Desalzes/wingnut/issues/67).
 
 ## Fresh native build
 
@@ -38,7 +38,13 @@ python3 -IB "$KIT/smoke.py" "$LAB" | cmp - "$LAB/smoke.sha256"
 
 The launcher compares all four entries of `built.sha256` before and after the run, covering the model, RTL file list, generated header and ELF. The nine entries of `smoke.sha256` cover the model, ELF, header, simulator and wrapper output, two hart traces, command status and recorded ELF path. Compare complete inventories in their original order to catch missing, duplicate or partial records.
 
-The [generator](https://github.com/KULeuven-MICAS/snax_cluster/blob/b999090b9bb819d22ccf757f63f0383040392205/target/snitch_cluster/sw/apps/snax-alu/data/datagen.py) draws unseeded inputs. Preserve `snax_cluster/target/snitch_cluster/sw/apps/snax-alu/{data/data.h,build/snax-alu.elf}`. Rebuilding can change their hashes. The original header SHA256 was `05dc71c84c4dde90330921909ce6277392c03794e0b6bbbcdf29694cdc0f4658` and the ELF SHA256 was `e064c1533b621328c5beb31c032e8b9b24fb7c1b28b7a470e41696865c2fae80`. These identify one observation only.
+The [generator](https://github.com/KULeuven-MICAS/snax_cluster/blob/b999090b9bb819d22ccf757f63f0383040392205/target/snitch_cluster/sw/apps/snax-alu/data/datagen.py) draws unseeded inputs. Preserve `snax_cluster/target/snitch_cluster/sw/apps/snax-alu/{data/data.h,build/snax-alu.elf}`. The following SHA256 values identify the local observations. Check new builds against their own headers and linked data.
+
+| Build | Header | ELF |
+| --- | --- | --- |
+| Manual | `05dc71c84c4dde90330921909ce6277392c03794e0b6bbbcdf29694cdc0f4658` | `e064c1533b621328c5beb31c032e8b9b24fb7c1b28b7a470e41696865c2fae80` |
+| Packaged 1 | `d2bf5c497fcd2e2f5d82ca9d0e0dfe87b5476548b14e83931c5d636a434918fd` | `499fc0cff265242dae893fc42f2fedd1f9935c971c57e8ea113314fa9d0f5328` |
+| Packaged 2 | `741eaf9cd8fd44f7c6b9e54c3f89ff153ec6a60e36578c70d46702d97e38c0dc` | `47b8b7cdf7687e5f22a162f0fbbaf45561ec4d921d92f1b707a20cde15d4d951` |
 
 The [firmware](https://github.com/KULeuven-MICAS/snax_cluster/blob/b999090b9bb819d22ccf757f63f0383040392205/target/snitch_cluster/sw/apps/snax-alu/src/snax-alu.c) loads both arrays, waits, synchronizes, programs the accelerator and checks local outputs. The [smoke reader](tools/smoke.py) checks mode 0, 25 four-lane iterations, the 100 golden additions, one exact passing invocation and unique successful output. It rejects explicit interruption and timeout diagnostics. The ALU counter is a sanity check only.
 

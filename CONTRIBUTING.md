@@ -9,35 +9,38 @@ New here? Look for issues labelled [`good first issue`](https://github.com/Desal
 
 ## Setup
 
-Python 3.11 or newer. The capsules need nothing outside the standard library.
+Use Python 3.11 or newer on Linux x86_64 or aarch64 with kernel isolation for verified scores. The capsules use only the standard library.
 
 ```bash
 git clone https://github.com/Desalzes/wingnut && cd wingnut
 python3 -m unittest discover -s tests
-python3 -m wingnut_bench evaluate --all
+python3 -m wingnut_bench evaluate --all --strict
 ```
 
 RTL and synthesis work also needs Yosys, nextpnr and Verilator at pinned versions; you only need them if you touch that area. See `REPRODUCIBILITY.md`.
 
 ## A capsule PR in five steps
 
+CAP-001, CAP-002 and CAP-003 accept submissions. [CAP-006 (#65)](https://github.com/Desalzes/wingnut/issues/65) is closed to submissions until maintainers explicitly open it. A registered baseline or leaderboard entry alone does not open a challenge.
+
+Fetch the project's main branch with `git fetch origin main`. If `origin` points to your fork, use the project remote instead. Replace `<your-handle>` including the angle brackets before running the example.
+
 1. Branch from main: `git switch -c feat/cap-003-<your-handle> origin/main`.
 2. Edit **only** `capsules/CAP-xxx/submission.py`. Stdlib imports only, at most 250 non-blank, non-comment lines, deterministic, under 5 seconds.
 3. Score it: `python3 -m wingnut_bench evaluate CAP-xxx`. You need `"status": "VERIFIED_IMPROVEMENT"`, which means at least 2% better than `champion_score` in `capsule.json`.
-4. For CAP-002 and CAP-003, compare the final candidate to the same base on both published offsets. Each must improve by at least 2%. CAP-001 uses algebraic verification and has no offset rows.
-   `python3 -m wingnut_bench.holdout_gate --base-ref origin/main --offsets 1 77`
+4. For CAP-002 and CAP-003, compare the final candidate with the PR base at offsets 1 and 77. The [paired check](docs/capsule-scorecard.md) must succeed and each offset must improve by at least 2%. CAP-001 uses algebraic verification and has no offset rows.
 5. Follow the [scorecard guide](docs/capsule-scorecard.md) to fill in the PR template. Include the method, base commit, measured scores and any AI assistance.
 
-## What CI checks on every PR
+## What CI checks on PRs targeting main
 
-The `deterministic-gate` check must pass before anything merges. It:
+The required `deterministic-gate` job runs the following checks.
 
-- refuses a capsule PR that changes any file other than that capsule's `submission.py`;
-- runs the unit tests and negative controls;
-- re-scores every capsule under the static sandbox;
-- compares CAP-002 and CAP-003 with the PR base on the same two published offsets. Do not tune to these instances.
+- Rejects changes that mix submission paths with other files. Keep your PR to one target.
+- Runs the unit tests and negative controls, then verifies the experiment registry.
+- Re-scores registered capsules under containment with `evaluate --all --strict`.
+- Compares seeded capsules against the PR base on the same published offsets. Do not tune to these instances.
 
-If it fails, the log names the step, and you can run each step locally with the commands above. A maintainer has to approve the first CI run from a new contributor; that is a GitHub safety setting, not a judgement on your PR.
+If a step fails, check its log and the [workflow commands](.github/workflows/verify-capsules.yml). A first CI run from a new contributor may need maintainer approval.
 
 ## What to expect from us
 

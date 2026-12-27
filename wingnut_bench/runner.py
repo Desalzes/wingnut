@@ -23,7 +23,6 @@ import subprocess
 import sys
 import time
 from collections import OrderedDict
-from fractions import Fraction
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -783,6 +782,9 @@ def _evaluate_isolated(
 
 def meets_improvement_threshold(baseline: float, score: float, *, lower_is_better: bool) -> bool:
     """Compare the reported decimal scores at the inclusive 2% cutoff."""
+    # Keep this parent-side dependency out of the isolated worker startup.
+    from fractions import Fraction
+
     # For example (10.0 - 9.8) / 10.0 is just below 0.02 in binary.
     # Comparing exactly avoids both false rejections and an epsilon allowance.
     reference = Fraction(str(baseline))

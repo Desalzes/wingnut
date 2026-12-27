@@ -1,0 +1,630 @@
+{
+  "artifacts": [
+    {
+      "bytes": 5465,
+      "path": "research/snax-retire/PROTOCOL.md",
+      "sha256": "48642674b8945f651d7a5614f4bd6b3495cef0ce942eca528faee4b0a6f89bf5"
+    },
+    {
+      "bytes": 6453,
+      "path": "research/snax-retire/README.md",
+      "sha256": "64305d07686a395316154e6ddc926f44ec816ddf9289ba94aeebe17895f0e3f2"
+    },
+    {
+      "bytes": 2960,
+      "path": "research/snax-retire/WAIT.md",
+      "sha256": "74651701b28f2a834ed72b7efc3a965d9159d2b19d29cbd96e148d5bef5ad4e8"
+    },
+    {
+      "bytes": 6691,
+      "path": "research/snax-retire/batch.py",
+      "sha256": "a7b6a23a4febe803ed75637ef5b1132c3c41c14dfebe77daf67c47ee8effad72"
+    },
+    {
+      "bytes": 4020,
+      "path": "research/snax-retire/checks.sh",
+      "sha256": "8d60c8e69f8b192d24ee7ddc2edf4a4bbfa13ea5a7c7d24312f3391a5cf7d4a5"
+    },
+    {
+      "bytes": 6069,
+      "path": "research/snax-retire/compare.py",
+      "sha256": "b292372ee890054fc77fa57ea777bac822a7763a49b91262d48881ae187c0e35"
+    },
+    {
+      "bytes": 5118,
+      "path": "research/snax-retire/design.py",
+      "sha256": "b7f1ec77c291d643e552c9fb6a129737608e5bc978a5d5561bdf39a8ae38c188"
+    },
+    {
+      "bytes": 1842,
+      "path": "research/snax-retire/evidence/stopped.json",
+      "sha256": "00be4945af3c2c07cd8018d976d1c30edfac2adcbf4e232de6df84b0b5abab65"
+    },
+    {
+      "bytes": 7337,
+      "path": "research/snax-retire/evidence/terminal.json",
+      "sha256": "05f8b63b6a343c527dbf24c9b7300fa8e9799429c19e998ade7d79c929ac278d"
+    },
+    {
+      "bytes": 6769,
+      "path": "research/snax-retire/fault_dma.py",
+      "sha256": "d15ab93bece11361ef90eeddb9e9a18ca19168cc6d149385bea9aceb94a8138f"
+    },
+    {
+      "bytes": 9047,
+      "path": "research/snax-retire/firmware.py",
+      "sha256": "f5c095e1e50ff0eed706f463eff1d2d2e925d14f59b5749c902ff6bf7c959637"
+    },
+    {
+      "bytes": 15207,
+      "path": "research/snax-retire/instructions.py",
+      "sha256": "34b0c882caf4d27172a7a4907a9e64f2ae2c9d30db10e133e718fe4990449e10"
+    },
+    {
+      "bytes": 4435,
+      "path": "research/snax-retire/observe.py",
+      "sha256": "3d508abb090d4c15b670d8aaf061460e41edef250192baf8dc328168c8eed8eb"
+    },
+    {
+      "bytes": 2849,
+      "path": "research/snax-retire/protocol.json",
+      "sha256": "fd73b1ae54afac397df13750457d23b5e1e387abd2241f2d5efcc1cbad1e0182"
+    },
+    {
+      "bytes": 597,
+      "path": "research/snax-retire/register.py",
+      "sha256": "84550ec1286958ed858f5be514c6e1587263a1d283549acec0cc2b4add660d66"
+    },
+    {
+      "bytes": 7551,
+      "path": "research/snax-retire/retirement.py",
+      "sha256": "55846843ce294c89d824d0e0580719d55b3f0773de60bf66109f19e673a16e2c"
+    },
+    {
+      "bytes": 5384,
+      "path": "research/snax-retire/stopped/report.py",
+      "sha256": "9d11b8d9ca948c1d83e6035536568ea33a9085338772acf8a8a01a6e6b20d963"
+    },
+    {
+      "bytes": 4932,
+      "path": "research/snax-retire/stopped/terminal.py",
+      "sha256": "508d484afb185b080a854c83f96d8e5b8f9374ad38c95f6ebaa7a88b58a9de7a"
+    },
+    {
+      "bytes": 6407,
+      "path": "research/snax-retire/stopped/test_report.py",
+      "sha256": "95edd260c87e8fe8b5bdf233d9a3af292a3a0401ca015375b91ac2ebe374a5fa"
+    },
+    {
+      "bytes": 1685,
+      "path": "research/snax-retire/stopped/test_terminal.py",
+      "sha256": "178a55f1ccd81be25c12fe46d2df909b7bd276120ff03b0fe834f46229721b76"
+    },
+    {
+      "bytes": 9148,
+      "path": "research/snax-retire/test_batch.py",
+      "sha256": "50e22efb6fa54399545aa8758fd929d0b95f87c2c522708695b6a22c83bfb2cf"
+    },
+    {
+      "bytes": 5823,
+      "path": "research/snax-retire/test_fault_dma.py",
+      "sha256": "feb75625d7a3b10a66104771c94f6155ce27a35e171a95bb19f603222aef3131"
+    },
+    {
+      "bytes": 5501,
+      "path": "research/snax-retire/test_firmware.py",
+      "sha256": "5d5da1b870634f3b25d34b92e8cd5b26611d802859c61fc04d748592e45d1689"
+    },
+    {
+      "bytes": 7977,
+      "path": "research/snax-retire/test_instructions.py",
+      "sha256": "8440f8bed3b947b169315cd8b80080a8c0f46560442d6173354a49662bca8df8"
+    },
+    {
+      "bytes": 3108,
+      "path": "research/snax-retire/test_observe.py",
+      "sha256": "659d9703ea332bfc44f8f3fb21e225f96fba24e03c2eebc8f33b66c70e904b73"
+    },
+    {
+      "bytes": 8219,
+      "path": "research/snax-retire/test_retirement.py",
+      "sha256": "572bec52cefcd2a825b2ed05f256af6e2df3b1565f84597ecce9650bf4006fba"
+    },
+    {
+      "bytes": 1583,
+      "path": "research/snax-retire/versions.py",
+      "sha256": "bdb9a7ce9929f5bc0d917793de72057bab973e10b41cddcd5861cfe7a46b4e21"
+    },
+    {
+      "bytes": 6953,
+      "path": "research/snax-stream/PROTOCOL.md",
+      "sha256": "26d2b4923dd22502d9e862356760b07cfab027ca1e5135220f7018e887d3b909"
+    },
+    {
+      "bytes": 8441,
+      "path": "research/snax-stream/README.md",
+      "sha256": "e2738220fc11f7f595146a473afaf122e13e4ad33e1044fca1f6b18b5bc5eb92"
+    },
+    {
+      "bytes": 9402,
+      "path": "research/snax-stream/STOCK.md",
+      "sha256": "51056eff062320f372c101ae5f1195454b50a90c8e197bd87940029f38e7c1f8"
+    },
+    {
+      "bytes": 3142,
+      "path": "research/snax-stream/TABLE.md",
+      "sha256": "d979706b537e2f73f6d81628f6459138632f13a776e8f05436bc1540151c37f7"
+    },
+    {
+      "bytes": 3076,
+      "path": "research/snax-stream/cluster.sh",
+      "sha256": "a3317f8feb3f3525e2e676d6912a0da7851979022c9c2c6d5001b811b7c88bf7"
+    },
+    {
+      "bytes": 3255,
+      "path": "research/snax-stream/controls.sh",
+      "sha256": "5068b5eb6f8f22731048fccd83bde43ad113a70c3d04fb6f6dfcd2ac1eec0815"
+    },
+    {
+      "bytes": 5239,
+      "path": "research/snax-stream/diagnostics/ACKS.md",
+      "sha256": "8467eb299f6b4c6c226d9039ed94fd4c3cc70ffc4e80954060f568fbf9fcd41e"
+    },
+    {
+      "bytes": 11466,
+      "path": "research/snax-stream/diagnostics/dma.py",
+      "sha256": "4821cc88d8e54e0d5d0fef06c4a8b0e93c957a9e1c47d43c75d0ea152e575033"
+    },
+    {
+      "bytes": 3232,
+      "path": "research/snax-stream/diagnostics/dma.svh",
+      "sha256": "1f5b5e4ac68c6e10e71bc602949fbfb731240be9a679fe28309781704cb8b043"
+    },
+    {
+      "bytes": 3164,
+      "path": "research/snax-stream/diagnostics/export.py",
+      "sha256": "5a87b9acd3d1430fa0346088f30310724c52fda9f3b8599cbecd0d385cf29212"
+    },
+    {
+      "bytes": 3598,
+      "path": "research/snax-stream/diagnostics/failure.py",
+      "sha256": "80c4bf2c56e04642c8b763c0bcbd70513227046fb512ac2eb7421f32fcfeb86b"
+    },
+    {
+      "bytes": 6711,
+      "path": "research/snax-stream/diagnostics/instructions.py",
+      "sha256": "f6d1dabf971590f2c31502318d237f2ad9d5c7534fb742adc41a305bb21524b3"
+    },
+    {
+      "bytes": 2099,
+      "path": "research/snax-stream/diagnostics/instrument.py",
+      "sha256": "ab71363bbd1dae671e08c35bb5f9d3cab484e799c6d2bf01cd4738d1b2c0238d"
+    },
+    {
+      "bytes": 5680,
+      "path": "research/snax-stream/diagnostics/probe.py",
+      "sha256": "c7d0da81cc39adfad97c07ea370f0aff85fc5e30cfa7766d73d40bb15ff7994d"
+    },
+    {
+      "bytes": 6032,
+      "path": "research/snax-stream/diagnostics/test_dma.py",
+      "sha256": "7a06f97275e7c702ee30d2c32a497da54746a0977dd2a5e64d66f635332f27bf"
+    },
+    {
+      "bytes": 3823,
+      "path": "research/snax-stream/diagnostics/test_instructions.py",
+      "sha256": "92983962a05b928b71b4f1f92e292e107373f26be4e1c91ba92eba36f7d5c6af"
+    },
+    {
+      "bytes": 4068,
+      "path": "research/snax-stream/diagnostics/test_stop.py",
+      "sha256": "299d4e9840134279333266022d2b99306889b0bef320728040f109dbc9fea475"
+    },
+    {
+      "bytes": 4505,
+      "path": "research/snax-stream/diagnostics/test_visibility.py",
+      "sha256": "3fb78035d7d08f661e373c972961bfa73a39f363873a00eaab2c0d26d60c563b"
+    },
+    {
+      "bytes": 3879,
+      "path": "research/snax-stream/diagnostics/visibility.py",
+      "sha256": "ba3365f4a513f9502312175d4317b09b444bbee7d7bfc154aabf158fb7078b80"
+    },
+    {
+      "bytes": 10608,
+      "path": "research/snax-stream/external/banks.py",
+      "sha256": "34b4140dd3ee93cfa61b341f82527c081dd9a79606a9b0b43f9fbba4e3e78549"
+    },
+    {
+      "bytes": 2910,
+      "path": "research/snax-stream/external/gate.svh",
+      "sha256": "220b36710429828c1624597f984790cbf7bb16c449368fca2ef0ee0c7c46ecf4"
+    },
+    {
+      "bytes": 1001,
+      "path": "research/snax-stream/external/memory_test.cpp",
+      "sha256": "264479c9659c46c9101f3360d2e46407ab408ab3543bf979c632ad308b0f8c3c"
+    },
+    {
+      "bytes": 2803,
+      "path": "research/snax-stream/external/memory_test.sv",
+      "sha256": "20fcc7636fe4af576a86106356fda70a00d5ffc4c1e2287882b0ede6af4468bb"
+    },
+    {
+      "bytes": 1851,
+      "path": "research/snax-stream/external/overlay.py",
+      "sha256": "5e14d3dcc70f35f77af4a13d5ce2888216eacc8f7b3472750ff54122e4308301"
+    },
+    {
+      "bytes": 6858,
+      "path": "research/snax-stream/external/test_banks.py",
+      "sha256": "8b147fc1b8e4f62c1f8a5b00f2644ac0f345c0d2e7bf010d15ee55f8434eb309"
+    },
+    {
+      "bytes": 5777,
+      "path": "research/snax-stream/external/test_overlay.py",
+      "sha256": "5036e1d360be7037054f19497a2d1039af15b04f698cab0eecb5b109c67a461b"
+    },
+    {
+      "bytes": 9124,
+      "path": "research/snax-stream/external/test_trace.py",
+      "sha256": "a65cf3ec19a55f72dd9eb2177e59af642027a153f561d0da9a1ffc2c88ba361b"
+    },
+    {
+      "bytes": 9138,
+      "path": "research/snax-stream/external/trace.py",
+      "sha256": "ddf8ff3059bf71a0c29ee5c3e7d445cac9af7859271bb4b7981abc757fb41e17"
+    },
+    {
+      "bytes": 2743,
+      "path": "research/snax-stream/host.py",
+      "sha256": "c7d11f8fa292b9d85d5f27086a8d11217ce16ddf6dc147fd991198e481466544"
+    },
+    {
+      "bytes": 5933,
+      "path": "research/snax-stream/identity.py",
+      "sha256": "3ad8ed6ff0ad16595962fd587a0024a936d6562b5d1c0f5c9cbe2595373683c0"
+    },
+    {
+      "bytes": 6429,
+      "path": "research/snax-stream/integrate.py",
+      "sha256": "0d2b32e2c57f8386a068e79bc8356c4f6f6676dd474e79a51239b91fefb4f8b2"
+    },
+    {
+      "bytes": 8301,
+      "path": "research/snax-stream/measure.py",
+      "sha256": "d774afef38f7982ea0f35eb4d90babfe32a78cb78f0bce614cf8e56ff8eca7a5"
+    },
+    {
+      "bytes": 2453,
+      "path": "research/snax-stream/protocol.json",
+      "sha256": "437cd61124f98ac4828bb0677c84237cfe80cd351be4612c0a8a30e1121e3135"
+    },
+    {
+      "bytes": 9373,
+      "path": "research/snax-stream/readout.py",
+      "sha256": "45b3665c0f328eb07a326a30c85a3bf2f34b5e8f23689b5834a7efa898eef04b"
+    },
+    {
+      "bytes": 601,
+      "path": "research/snax-stream/register.py",
+      "sha256": "f3b2b489816dd625fca78815c30e6e7085290337879d85441abd233f36122315"
+    },
+    {
+      "bytes": 2033,
+      "path": "research/snax-stream/rtl/banks.svh",
+      "sha256": "104dc43265ce9bf06e8bebb21402f3958f1e448c55a895998d698feb0af52b0e"
+    },
+    {
+      "bytes": 19686,
+      "path": "research/snax-stream/rtl/elaboration.py",
+      "sha256": "3670aef983e0eaab44976a3b6e4931eba2d95f809df15aac95a2685324f5d025"
+    },
+    {
+      "bytes": 7301,
+      "path": "research/snax-stream/rtl/tb_attachment.sv",
+      "sha256": "6d8bc6c5ccfb237b92bbbfdbaf43f8d9a4bfa4df1ed20af8fb4c9785ce71c1b5"
+    },
+    {
+      "bytes": 5078,
+      "path": "research/snax-stream/rtl/test_elaboration.py",
+      "sha256": "be804fbd641e4749ae764c5dd6c833b6ac9d9b1adb9184ec86234a2554c17b19"
+    },
+    {
+      "bytes": 9194,
+      "path": "research/snax-stream/rtl/test_trace.py",
+      "sha256": "2907a4e68030227a5c140772c17fc8d5d78599746ab4bc4f4e644f1fd2bfaace"
+    },
+    {
+      "bytes": 9360,
+      "path": "research/snax-stream/rtl/trace.py",
+      "sha256": "8a163bf16318bcf17aede27c428a6c80e810ea403b02cf4b7ab8d3050115b05c"
+    },
+    {
+      "bytes": 3065,
+      "path": "research/snax-stream/rtl/trace.svh",
+      "sha256": "dc4b95866145412324450cde27d10ac9fe02346216fdf3b040d3eacb310d2e09"
+    },
+    {
+      "bytes": 5519,
+      "path": "research/snax-stream/rtl/wn_attachment.sv",
+      "sha256": "6307ada17e42aaf099c5a08ace80148a004a80f7c76688045e2d58b8fd8ae28f"
+    },
+    {
+      "bytes": 4640,
+      "path": "research/snax-stream/rtl/wrapper_body.svh",
+      "sha256": "28827140568b7ec45aff4ee75addfff60898cc97866799d0c3083cc93a922812"
+    },
+    {
+      "bytes": 4642,
+      "path": "research/snax-stream/stage.py",
+      "sha256": "c7d075a4380a309f1080798c5f8ce0209c25d606746e9d56fa61fe33ba777940"
+    },
+    {
+      "bytes": 105,
+      "path": "research/snax-stream/sw/Makefile",
+      "sha256": "312a3e826c41d7458d91452c5c5035ce10c08f0fb014267a05ba3a5265510e21"
+    },
+    {
+      "bytes": 979,
+      "path": "research/snax-stream/sw/control.h",
+      "sha256": "4103dde2fe83515f2728e2efb72138c51cd04cd57c6d0eabd7e804018fded95f"
+    },
+    {
+      "bytes": 4784,
+      "path": "research/snax-stream/sw/csr.py",
+      "sha256": "0a54e98da3172b6bf79e01dda680e28af14411477d3dc1ae0da1bf0da91be195"
+    },
+    {
+      "bytes": 6937,
+      "path": "research/snax-stream/sw/fault.py",
+      "sha256": "d015764e50658a8c2e3391cb71ea70725b53b0d35a5449847bbb1524e0e28f68"
+    },
+    {
+      "bytes": 10839,
+      "path": "research/snax-stream/sw/issued.py",
+      "sha256": "51d7b3b3c6982fd9fa824a5297f46ecdb1295d2f4de9c0874364051815701810"
+    },
+    {
+      "bytes": 739,
+      "path": "research/snax-stream/sw/overlay.py",
+      "sha256": "99c02334d4bed90ab56fea8ad6fd774cad3e942ca37b180d0f034a950ea6d576"
+    },
+    {
+      "bytes": 1822,
+      "path": "research/snax-stream/sw/pack.h",
+      "sha256": "c94c1f25f1834a2d17a7bee4abe0efa95be610e63feb61340ec0d5802fbf74e7"
+    },
+    {
+      "bytes": 1458,
+      "path": "research/snax-stream/sw/test_contract.c",
+      "sha256": "da1b67ff252f6165e61c1cd44db51ee5ceeb7931c31b118794cf9ba6a0418da9"
+    },
+    {
+      "bytes": 4895,
+      "path": "research/snax-stream/sw/test_csr.py",
+      "sha256": "918ffbe19df079c5b674f6c280f8c6761b575c07178c4a29c38ed38e8fafb44e"
+    },
+    {
+      "bytes": 4957,
+      "path": "research/snax-stream/sw/test_elf.py",
+      "sha256": "762e4f7f646125babe3370b5c76def318e91456db2ef3af3b1171b44449e4b4c"
+    },
+    {
+      "bytes": 5222,
+      "path": "research/snax-stream/sw/test_fault.py",
+      "sha256": "ab1488944a034b72fb06c92cbd68bd07fc9cd068c108e722fa6a0eb42afa225e"
+    },
+    {
+      "bytes": 5266,
+      "path": "research/snax-stream/sw/test_issued.py",
+      "sha256": "336dad770eba0e75662afa7b8e06b5e41b57183fd0d80d699f442e9d7a0c666d"
+    },
+    {
+      "bytes": 3025,
+      "path": "research/snax-stream/sw/test_sw.py",
+      "sha256": "e103a9f148fcf49acaa71af866c03e54f74ef2ff9fcaef3c55b3b121645d0270"
+    },
+    {
+      "bytes": 8953,
+      "path": "research/snax-stream/sw/verify_elf.py",
+      "sha256": "6f041ec88a425a2c33bb9a3541dacea7ff03c87e7f0cb721d54cb5f0d940736a"
+    },
+    {
+      "bytes": 4307,
+      "path": "research/snax-stream/sw/wingnut-stream.c",
+      "sha256": "3204943a98d263887f3a9b6d20d6d79f93e9d576e7813ebebe2c7a4b71df4118"
+    },
+    {
+      "bytes": 3765,
+      "path": "research/snax-stream/table_source.py",
+      "sha256": "8e0178f1fb51cad2165116ad142a6d4ac54a75da7bdf285ebfb2125edffdbe47"
+    },
+    {
+      "bytes": 2107,
+      "path": "research/snax-stream/test_host.py",
+      "sha256": "d9c5d3bd90ed597134065b16d11f1cd6ef0094b75c8fef35708d1229e7b5666d"
+    },
+    {
+      "bytes": 4872,
+      "path": "research/snax-stream/test_measure.py",
+      "sha256": "cd719929373bb8b9be7bb8dc86313ebbfeb8521851fddb661c6a51ab5e7f75ba"
+    },
+    {
+      "bytes": 6558,
+      "path": "research/snax-stream/test_readout.py",
+      "sha256": "034763338127d456a4428dbecc02b09af6cd0f5c06343970fd846e47c7e679cd"
+    },
+    {
+      "bytes": 4671,
+      "path": "research/snax-stream/tools/Bender.lock",
+      "sha256": "7fd988453ef93b83ef933260b54ab0500ccebc852bb00ca51a19afb99e955c06"
+    },
+    {
+      "bytes": 92860,
+      "path": "research/snax-stream/tools/jvm.sha256",
+      "sha256": "2bab38f111f29b914a58b41da98633e86d617e09cc0062d26638d7bbcdab525e"
+    },
+    {
+      "bytes": 9942,
+      "path": "research/snax-stream/tools/linked.py",
+      "sha256": "795798c9d608a3f435e726e9d4684014975f309fd8fca1e3c48be14c22dfc8ae"
+    },
+    {
+      "bytes": 3907,
+      "path": "research/snax-stream/tools/smoke.py",
+      "sha256": "d61eb8b2b89e0143b3647be65ba0837a157d5e9bfbc6f25f67565097aa92cd0c"
+    },
+    {
+      "bytes": 4710,
+      "path": "research/snax-stream/tools/stock.sh",
+      "sha256": "56f2b5f9ea8aaa9131b15abc2c5c50d2e7f71504feb17ff50f7c0eabf21f6eb5"
+    },
+    {
+      "bytes": 7674,
+      "path": "research/snax-stream/tools/test_linked.py",
+      "sha256": "3619ae92d986e7357ee047a526b2b98817854925d9e3d93fc7a7a5912d909f14"
+    },
+    {
+      "bytes": 6826,
+      "path": "research/snax-stream/tools/test_tools.py",
+      "sha256": "40d651fa662618788f235b2a50a452ddc644163eb91f50a8226dc000224dc18d"
+    },
+    {
+      "bytes": 5432,
+      "path": "research/snax-stream/tools/verify.py",
+      "sha256": "e6e46c6bbccd881ca9fed863f7352058c698244e6c545730d68603690d000915"
+    }
+  ],
+  "environment": {
+    "deterministic_seed": 20261227,
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python_version": "3.11.16",
+    "toolchain": {
+      "amaranth": "0.5.10",
+      "bender": "bender 0.28.1",
+      "chisel": "6.4.0",
+      "clang": "clang version 21.1.6 (https://github.com/conda-forge/clangdev-feedstock 579f79cc874469ea5b381200f0ab981e771884a4)",
+      "ecppack": "Project Trellis ecppack Version 1.4-94-g8e1feb3",
+      "idma": "e859ffc3dd5bdf726111ac2b202845ef5e8ef800",
+      "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-1613-g2b0fcee1c-dirty)",
+      "java": "openjdk 23.0.2-internal 2025-01-21",
+      "nextpnr-ecp5": "\"nextpnr-ecp5\" -- Next Generation Place and Route (Version nextpnr-0.11.1-181-gd8576b42)",
+      "oss_cad_suite": "20261216",
+      "python3": "Python 3.12.11",
+      "registry_source": "8de167c5fad7a2e2bce0bc4ce7962342650fdd85",
+      "scala_sbt": "1.11.3",
+      "snax": "b999090b9bb819d22ccf757f63f0383040392205",
+      "spike": "98d2c29e431f3b14feefbda48c5f70c2f451acf2",
+      "unused": [
+        "cocotb"
+      ],
+      "verilator": "Verilator 5.034 2025-02-24 rev conda-forge build 0",
+      "versions_only": [
+        "nextpnr-ecp5",
+        "ecppack"
+      ],
+      "yosys": "Yosys 0.72+19 (git sha1 d7ebcc3a7, Release, Clang /usr/bin/clang++ 21.1.8)"
+    }
+  },
+  "evidence_tier": "CYCLE_ACCURATE_RTL_SIM",
+  "experiment_id": "EXP-071",
+  "falsification_evaluation": {
+    "criterion": "At a four-edge external service gap, require 100 * streaming cycles <= 90 * demand cycles in both fresh reset comparisons. A valid miss falsifies H2.8. An incomplete matrix, bad answer, early tag, absent response, missing completion evidence, changed program or nonrepeatable observation leaves H2.8 inconclusive.",
+    "notes": "The first primary job stopped when simulation ended with a pending read outside the workload. All 256 outputs matched. The completion tag followed output commitment. No paired performance verdict. The second lab was frozen and never launched.",
+    "outcome": "INCONCLUSIVE"
+  },
+  "git_commit": "f7d39fcc1731c9aa64afd58471eb8a6474c54cf2",
+  "hypothesis_id": "H2.8",
+  "matched_baseline": {
+    "name": "One-credit demand reads with the EXP-070 tile and completed-ID polls for the two inbound copies and outbound copy",
+    "parameters": {
+      "builds": [
+        {
+          "elf_sha256": "d4c730a0b927a1cdc17dce36da8a61ac5405b7918a0b7173b0bd1b1cc814f5de",
+          "frozen_sha256": "e32d82a3b7a8a8cb5790a3103bbd70a0e681edc9c7e2ce842fcc76f5c2522111",
+          "load_sha256": "77bebd85822186d25616452299b94035b1e6bd16c3623ac3396ad2c413ea4693",
+          "model_sha256": "38cb4085f7c54ab6129f264dee7d23bc582e4f9f958bc8e6f00de2b9ec523e64"
+        },
+        {
+          "elf_sha256": "d4c730a0b927a1cdc17dce36da8a61ac5405b7918a0b7173b0bd1b1cc814f5de",
+          "frozen_sha256": "8fd41f16cb352aa619bca76d90f21344827ce1907ec6d5696939789cf0ee8ea1",
+          "load_sha256": "77bebd85822186d25616452299b94035b1e6bd16c3623ac3396ad2c413ea4693",
+          "model_sha256": "1d2dfb12b33b901b7740fecf24377157bd5c48dab174cb03519ff48c1ab96eb4"
+        }
+      ],
+      "diagnostic_gaps": [
+        1,
+        16
+      ],
+      "measurement_commit": "7452b9b0040dd503fe15bf0d0895031710ce7fef",
+      "primary_gap": 4,
+      "registered_commit": "72bb46a292e46391aab76c879317ae0a70845807",
+      "registered_utc": "2026-12-27T19:27:24.242964+00:00",
+      "trials": 2
+    },
+    "workload_id": "snax-ternary-256x256-two-mask-table-retired-v1"
+  },
+  "metrics": {
+    "baseline": {
+      "bank": 25,
+      "byte_enable": "0f",
+      "failed_control": "gap-4-0-1",
+      "last_edge": 117299,
+      "mode": "demand",
+      "return_due": 117300,
+      "row": 507,
+      "tag": 117137,
+      "tohost": 117295
+    },
+    "candidate": {
+      "incomplete": true,
+      "mode": "stream"
+    },
+    "comparison": {
+      "attempted_jobs": [
+        14,
+        0
+      ],
+      "completed_reply": 117118,
+      "job_reads_returned": 6528,
+      "last_b": 117114,
+      "last_external_write": 117108,
+      "non_job_read_pending": 1,
+      "observations_sha256": "b27891e23727e37442736aa12688a24f1c110a37501c27b2975ac07c4315364b",
+      "planned_jobs_per_build": 21,
+      "reason": "missing final bank return",
+      "verdict_available": false,
+      "verified_jobs": [
+        13,
+        0
+      ]
+    }
+  },
+  "negative_controls": [
+    {
+      "detail": "Build one returned error 3 with the failure tag, no tile CSR accesses and no outgoing DMA.",
+      "expected_failure_detected": true,
+      "name": "Integrated illegal trit"
+    },
+    {
+      "detail": "Both preflights rejected 31 invalid elaboration and source variants each.",
+      "expected_failure_detected": true,
+      "name": "Structural mutations"
+    },
+    {
+      "detail": "Both controls rejected five invalid memory simulations each.",
+      "expected_failure_detected": true,
+      "name": "External memory fault tests"
+    },
+    {
+      "detail": "Synthetic controls rejected impossible branch spacing, an altered footer, a substituted exception source and a second launch marker.",
+      "expected_failure_detected": true,
+      "name": "Observer timing and missing evidence"
+    }
+  ],
+  "receipt_id": "rcpt-3186db831bb4176a",
+  "schema_version": "wingnut-experiment-receipt/1",
+  "timestamp_utc": "2026-12-27T19:52:53.888059+00:00",
+  "track": "track2_memory_ai"
+}

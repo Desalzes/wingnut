@@ -8,6 +8,8 @@ The Phase 0 software baselines (`EXP-001`, `EXP-002`, `EXP-003`) and SQLite WAL 
 
 ### Check the committed receipts
 
+Git checks out byte-sensitive text such as capsule sources and result JSON with LF endings. The [checkout rules](.gitattributes) also preserve the binary registry. If an older checkout reports a digest mismatch, check the same revision in a fresh clone before editing any evidence. For example, `git ls-files --eol -- capsules/CAP-002/submission.py results/exp001_track1_bit_adaptive.json` should show `i/lf` and `w/lf` on both lines. A local edit or a stale checkout can still differ from the recorded bytes.
+
 From the repository root, paste the whole block to verify the registered artifacts at `HEAD` in a fresh local clone. Check that the list includes the expected runs. Uncommitted changes and local registrations stay in your checkout.
 
 ```bash

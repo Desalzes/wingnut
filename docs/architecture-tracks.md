@@ -115,6 +115,12 @@ Require at least 10% fewer whole-job cycles in both fresh primary replays with o
 
 **Falsified in cycle-accurate RTL simulation.** Both independent builds and both resets gave [116,128 cycles for demand and 116,062 for streaming](../research/snax-drain/README.md), a 0.0568% saving. Conversion took 111,191 cycles in each arm. The 14 historical prefixes matched. The new captures recorded the previously missing bank return on edge 117300. Neither earlier stop changes status.
 
+#### `H2.10` Convert a ternary matrix in scratchpad before the tile starts
+
+[EXP-073](../research/snax-pack/PROTOCOL.md) compares a fixed 8 × 8 byte packer with two RV32 harts converting disjoint stripes. Both arms share the eight-credit mover, linked image, canonical row-major input, DMA completion waits and job boundary. In cycle-accurate RTL simulation at gap four, require at least 20% fewer complete-job cycles on both reset pairs in both builds. Any valid miss falsifies H2.10. Incomplete evidence leaves it inconclusive. The [prior art](../research/snax-pack/BACKGROUND.md) motivates an experiment about this particular layout and conversion cost.
+
+**Inconclusive.** The first illegal-input control stopped on a [wide read at `0x80002d40`](../research/snax-pack/README.md). The 64 returned bytes match read-only data in the linked image. The frozen reader excluded that address. Neither a timed job nor the second lab ran.
+
 ---
 
 ### Track 3 -- Mathematical Computing Accelerators

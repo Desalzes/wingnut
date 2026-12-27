@@ -1,0 +1,114 @@
+{
+  "hypothesis_id": "H2.10",
+  "experiment_id": "EXP-073",
+  "track": "track2_memory_ai",
+  "title": "Can a fixed-function scratchpad packer save 20% against two-hart conversion?",
+  "baseline": "Both RV32 harts convert disjoint stripes after DMA retirement with the same eight-credit mover and hardware present but idle",
+  "falsification_criterion": "At external service gap four require 100 * hardware cycles <= 80 * software cycles on both reset pairs in both builds. Any valid miss falsifies H2.10. Failed controls, incomplete or inconsistent observations, unretired work, timeout or incorrect data leave the comparison inconclusive.",
+  "tier": "CYCLE_ACCURATE_RTL_SIM",
+  "fixture_seed": 20261227,
+  "snax_revision": "b999090b9bb819d22ccf757f63f0383040392205",
+  "spike_revision": "98d2c29e431f3b14feefbda48c5f70c2f451acf2",
+  "toplevel": "ternary_tile",
+  "reference_revision": "0a0114abf6369d51014ef623c96a63671a4949aa",
+  "reference_rtl_sha256": "e2d9751d30cb6e91110fb50ce22506beaf077ee781e232cee480ddc77e3a6e76",
+  "workload_id": "snax-ternary-256x256-two-mask-table-pack-v1",
+  "rows": 256,
+  "columns": 256,
+  "group": 4,
+  "lanes": 8,
+  "setup_cycles": 16,
+  "scratch_bytes": 35584,
+  "tcdm_kib": 128,
+  "banks": 32,
+  "ports": 2,
+  "word_bytes": 8,
+  "external_beat_bytes": 64,
+  "layout": {
+    "weights": {
+      "base": "0x10000000",
+      "offset": "0x0",
+      "bytes": 16384,
+      "last_byte": "0x3fff",
+      "sha256": "df1382d15e3e984f28c0d977459241180e3ae23dcf0329f19c8c1beedecc86f3"
+    },
+    "x": {
+      "base": "0x10004000",
+      "offset": "0x4000",
+      "bytes": 256,
+      "last_byte": "0x40ff",
+      "sha256": "ef80abf928ee3d989637c4d4f6ef860c1096155675269d6c2029fd91107b4338"
+    },
+    "packed": {
+      "base": "0x10004100",
+      "offset": "0x4100",
+      "bytes": 16896,
+      "last_byte": "0x82ff",
+      "sha256": "2528c5ba4ede8fc07973b98ce83a5c58013b6fc90835d24b7570a170349fd7cc"
+    },
+    "y": {
+      "base": "0x10008300",
+      "offset": "0x8300",
+      "bytes": 2048,
+      "last_byte": "0x8aff",
+      "sha256": "432b2d98042b2853f26964343e546de92cdeea1fda2de77be8266e13da2c1c07"
+    }
+  },
+  "inputs": 2112,
+  "outputs": 256,
+  "primary_gap": 4,
+  "diagnostic_gaps": [
+    0,
+    1,
+    16
+  ],
+  "trials": 2,
+  "modes": {
+    "software": 0,
+    "hardware": 1
+  },
+  "max_unconsumed": 8,
+  "expected_payload_beats": 292,
+  "watchdog_edges": 5000000,
+  "prior_protocol_sha256": "9c7585e9ba73dbe7b56cf685f14a5d8b04eaa2807ed892b1743374b186836a9a",
+  "prior_kit_commit": "8cbd837d192ce3bfe801f891ced4804148e49b74",
+  "status_selector": 0,
+  "terminal_completed": [
+    3,
+    4
+  ],
+  "traced_gaps": [
+    0,
+    16
+  ],
+  "attempts_per_build": 24,
+  "required_builds": 2,
+  "drain_edges": 100,
+  "quiet_edges": 16,
+  "stream_mode": 1,
+  "cpu_stripe_groups": 16,
+  "block_rows": 8,
+  "block_groups": 8,
+  "packer_reads": 2080,
+  "packer_writes": 2112,
+  "packer_start": 975,
+  "packer_status": 976,
+  "converter_primary_fraction": [
+    80,
+    100
+  ],
+  "illegal_cases": [
+    {
+      "name": "first",
+      "host_offset": 4096,
+      "mask": 3,
+      "hart": 0
+    },
+    {
+      "name": "last",
+      "host_offset": 20479,
+      "mask": 192,
+      "hart": 1
+    }
+  ]
+}

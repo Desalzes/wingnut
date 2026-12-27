@@ -13,6 +13,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from wingnut_bench import cap006, errors, runner
+from wingnut_bench.epfl_aiger import eval_aig_truth_tables, permute_aig_npn
 
 REPO = Path(__file__).resolve().parents[1]
 FIXTURE = REPO / "tests" / "fixtures" / "epfl"
@@ -43,8 +44,13 @@ class TestEpflBaseline(unittest.TestCase):
         cmd = [sys.executable, "-m", "wingnut_bench", "evaluate", "CAP-006",
                "--root", str(FIXTURE), "--strict"]
         public = json.loads(subprocess.check_output(cmd, cwd=REPO, text=True, timeout=20))
-        replay = runner.evaluate_capsule("CAP-006", FIXTURE)
-        for result in (public, replay):
+        # Compare the worker's full JSON netlists, excluding wall time.
+        with patch.object(cap006, "score", wraps=cap006.score) as score:
+            first = runner.evaluate_capsule("CAP-006", FIXTURE)
+            second = runner.evaluate_capsule("CAP-006", FIXTURE)
+        left, right = score.call_args_list
+        self.assertEqual(left.args[1]["netlists"], right.args[1]["netlists"])
+        for result in (public, first, second):
             self.assertTrue(result["containment"]["enforced"])
             self.assertEqual(result["containment"]["kernel_filter"], "seccomp-bpf")
             self.assertEqual(result["submission_sha256"], GREEDY_SHA256)
@@ -80,6 +86,19 @@ class TestEpflBaseline(unittest.TestCase):
             with self.assertRaises(errors.CapsuleEvaluationError) as caught:
                 runner.evaluate_capsule("CAP-006", FIXTURE)
             self.assertEqual(caught.exception.code, errors.E_SANDBOX_VIOLATION)
+
+    def test_synthetic_transform_is_reproducible(self):
+        # Two independent ANDs. Input swaps and negations preserve each
+        # output's minority count, even if the output is complemented.
+        graph = (2, [(2, 4), (3, 5)], [6, 8])
+        transformed = permute_aig_npn(*graph, seed=101)
+        self.assertEqual(transformed, permute_aig_npn(*graph, seed=101))
+        self.assertNotEqual(transformed, graph)
+        self.assertEqual(graph, (2, [(2, 4), (3, 5)], [6, 8]))
+        tables = eval_aig_truth_tables(*transformed)
+        self.assertEqual(len(tables), 2)
+        for table in tables:
+            self.assertIn(table.bit_count(), (1, 3))
 
     def test_graph_transform_uses_frozen_seed_schedule(self):
         # Check the contract without scoring holdouts.

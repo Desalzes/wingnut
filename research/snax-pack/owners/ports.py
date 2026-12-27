@@ -171,7 +171,8 @@ def check(run: Path, mode: int, fault: str | None = None) -> dict:
     # publication by the grants of that core, independently of the join.
     stripe_last = [] if mode else [
         max(q.edge for q in pack if q.port == i and q.write) for i in (0, 1)]
-    return dict(start=start, conversion=pack[0].edge, last_grant=pack[-1].edge, last_return=final,
+    return dict(start=start, first_offer=first, conversion=pack[0].edge,
+                last_grant=pack[-1].edge, last_return=final,
                 stripe_last=stripe_last,
                 last_edge=last, last_activity=activity, markers=markers, pack_status=terminal,
                 stripe_errors=errors, fault_stripe=stripe, counts=counts, packed_sha256=sha256(packed).hexdigest(),

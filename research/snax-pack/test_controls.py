@@ -43,14 +43,21 @@ class CommandControls(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name)/"wn_csr.trace"
 
-    def parse(self, hardware, bad, rows):
+    def parse(self, hardware, bad, rows, second=420):
         self.path.write_text(rows)
         owner = dict(last_edge=1000, start=210 if hardware else None, last_return=400,
                      stripe_errors=[3 if bad else 0,0], markers=[100] if bad else [100,500,800],
                      pack_status=(7 if bad else 3) if hardware else 0)
         app = dict(mode=1, last_edge=1000, mode_we=600, start=610, done=700)
-        return controls.check(self.path, owner, {"stripes":{"0":435}}, {"last_reply":160},
+        return controls.check(self.path, owner, {"stripes":{"0":435,"1":second}}, {"last_reply":160},
                               None if bad else app)
+
+    def test_idle_hart_waits_for_retirement(self):
+        for bad in (False,True):
+            for edge in (159,160):
+                with self.assertRaisesRegex(ValueError,"before inbound"):
+                    self.parse(1,bad,generate(1,bad),edge)
+            self.parse(1,bad,generate(1,bad),180)
 
     def test_both_paths_and_faults(self):
         for hw in (0,1):

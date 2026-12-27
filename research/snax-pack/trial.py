@@ -66,11 +66,18 @@ def memory(run, owner, acc):
     return dict(markers=markers, reset_edges=reset, phases=phases, last_edge=owner["last_edge"])
 
 
+def handoff(flags, ack):
+    # The bus lacks a hart ID. At least one read must precede the corresponding
+    # copy, and the linked instruction trace identifies the issuer separately.
+    require(min(flags["read_mode"]) < ack["transfers"][0]["enqueue"] and
+            min(flags["published"]) < ack["transfers"][2]["enqueue"], "DMA before shared input")
+
+
 def partition(owner, acc, ack, ext):
     """Use the same completed-ID reply boundary before either conversion path."""
     start, packed, drained = owner["markers"]
     reply = ack["inbound"]["last_reply"]
-    require(start == ext["start"] < ext["descriptor"] < reply < owner["conversion"]
+    require(start == ext["start"] < ext["descriptor"] < reply < owner["first_offer"] <= owner["conversion"]
             == ack["conversion"] <= owner["last_grant"] < owner["last_return"] < packed
             and drained < ack["outbound"]["last_reply"] < ext["end"], "inconsistent milestones")
     points = (start, reply, packed, acc["start"], acc["done"], drained, ext["end"])
@@ -101,10 +108,12 @@ def check(run: Path, app: Path, mode: int, gap: int, traced: bool, fault):
     flags = traffic["flags"]
     if fault:
         controls.inactive(logs/"wn.trace", end)
+        # Require even the first input command to follow a shared mode read.
         ack = drain_job.invalid_dma(logs, (run/"host.bin").read_bytes(), end,
-                                    flags["error"], edges, ext["descriptor"])
+                                    flags["error"], edges, min(flags["read_mode"]))
         require(ack["conversion"] == owner["conversion"] and ack["last_reply"] <
-                owner["conversion"] < flags["error"] < ext["end"], "illegal job ordering")
+                owner["first_offer"] <= owner["conversion"] < flags["error"] < ext["end"],
+                "illegal job ordering")
         result.update(error=3, retirement=ack,
                       csr=controls.check(logs/"wn_csr.trace", owner, flags, ack))
         return result
@@ -112,6 +121,7 @@ def check(run: Path, app: Path, mode: int, gap: int, traced: bool, fault):
     acc = tile.verify(logs/"wn.trace", run/"packed.bin", run/"expected.bin", 1)
     bank = memory(run, owner, acc)
     ack = retirement.check(run, mode, bank, ext)
+    handoff(flags, ack)
     control = controls.check(logs/"wn_csr.trace", owner, flags, ack["inbound"], acc)
     result.update(elapsed=ext["elapsed"], phases=partition(owner, acc, ack, ext),
                   accelerator={k:v for k,v in acc.items() if k not in ("reads", "writes")},

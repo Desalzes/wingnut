@@ -16,6 +16,8 @@ def check(path: Path, owner, flags, inbound, acc=None):
     raw = path.read_bytes()
     lines = iter(raw.splitlines(keepends=True))
     previous = inbound["last_reply"]
+    require(set(flags["stripes"]) == {"0","1"} and previous < min(flags["stripes"].values()),
+            "stripe result before inbound retirement")
     reads = writes = 0
 
     def request(address, distance, value=None):

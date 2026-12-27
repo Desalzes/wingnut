@@ -10,7 +10,8 @@ from external import banks
 
 class JoinTests(unittest.TestCase):
     def setUp(self):
-        self.owner = dict(markers=[100,500,800], conversion=300, last_grant=480, last_return=481)
+        self.owner = dict(markers=[100,500,800], first_offer=299, conversion=300,
+                          last_grant=480, last_return=481)
         self.acc = dict(start=550, done=775)
         self.ack = dict(inbound=dict(last_reply=250), outbound=dict(last_reply=850), conversion=300)
         self.ext = dict(start=100, descriptor=125, end=900, elapsed=800)
@@ -21,8 +22,16 @@ class JoinTests(unittest.TestCase):
                          dict(ingress=150, conversion_and_sync=250, configuration=50,
                               mover=225, poll_tail=25, egress=100))
 
+    def test_shared_copy_handoff(self):
+        ack = dict(transfers=[dict(enqueue=t) for t in (150,170,830)])
+        flags = dict(read_mode=[148,152],published=[828,834])
+        trial.handoff(flags,ack)
+        for key,t in (("read_mode",150),("published",830)):
+            with self.assertRaisesRegex(ValueError,"DMA before shared"):
+                trial.handoff(flags | {key:[t,t+1]},ack)
+
     def test_disagree(self):
-        for n,k,v in ((0,"last_return",500), (0,"conversion",299), (1,"start",500),
+        for n,k,v in ((0,"last_return",500), (0,"conversion",299), (0,"first_offer",250), (1,"start",500),
                       (1,"done",800), (2,"inbound",{"last_reply":300}),
                       (2,"outbound",{"last_reply":900}), (3,"elapsed",799), (3,"descriptor",250)):
             test = deepcopy(self.args)

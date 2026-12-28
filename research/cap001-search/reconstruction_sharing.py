@@ -1,7 +1,7 @@
 import sys, itertools
 sys.path.insert(0, "capsules/CAP-001")
 import submission as champ
-import, random, collections
+import random, collections
 nodes,outs=champ.build_mul16_circuit()
 W=[('A',tuple(int(i==k) for i in range(16))) for k in range(16)]+[('B',tuple(int(i==k) for i in range(16))) for k in range(16)]
 prods=[]; Pv={}  # wire -> vector over products

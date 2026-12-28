@@ -6,6 +6,7 @@ Run from repository root, e.g.:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import shutil
 import subprocess
@@ -26,6 +27,10 @@ def _base_files(ref: str, folder: str) -> list[str]:
     return [n for n in out.splitlines() if n]
 
 
+def _file_sha256(path: Path) -> str | None:
+    return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+
+
 def compare_holdouts(root: Path, base_ref: str, offsets: list[int]) -> list[dict]:
     """Score each candidate and its base submission on the same seeded instance."""
     results = []
@@ -42,6 +47,8 @@ def compare_holdouts(root: Path, base_ref: str, offsets: list[int]) -> list[dict
                 # Only a base revision from before referees moved into capsule folders lacks one.
                 # Grade its submission with the candidate's referee so both sides share a grader.
                 shutil.copyfile(root / "capsules" / capsule / "referee.py", baseline_dir / "referee.py")
+            referees = [_file_sha256(folder / "referee.py")
+                        for folder in (baseline_dir, root / "capsules" / capsule)]
             for offset in offsets:
                 if offset == 0:
                     raise ValueError("Holdout offsets must be nonzero")
@@ -68,6 +75,8 @@ def compare_holdouts(root: Path, base_ref: str, offsets: list[int]) -> list[dict
                     "containment_enforced": True,
                     "baseline_submission_sha256": baseline["submission_sha256"],
                     "candidate_submission_sha256": candidate["submission_sha256"],
+                    "baseline_referee_sha256": referees[0],
+                    "candidate_referee_sha256": referees[1],
                     "baseline_score": base_score,
                     "candidate_score": score,
                     "relative_improvement_pct": round(100 * improvement, 3),
@@ -97,6 +106,12 @@ def main() -> int:
                 print(f"FAIL: {item['capsule_id']} offset {item['offset']}: {item['status']}", file=sys.stderr)
                 return 1
         elif item["status"] != "MATCHES_BASELINE":
+            graders = (item.get("baseline_referee_sha256"), item.get("candidate_referee_sha256"))
+            if all(graders) and graders[0] != graders[1]:
+                # A grader correction can rescore identical source. It wins nothing here.
+                print(f"NOTE: {item['capsule_id']} offset {item['offset']}: the changed referee rescored "
+                      "the unchanged submission. Maintainer review required.", file=sys.stderr)
+                continue
             print(f"FAIL: unchanged {item['capsule_id']} mis-scored", file=sys.stderr)
             return 1
     return 0

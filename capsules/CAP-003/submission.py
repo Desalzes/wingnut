@@ -1,46 +1,36 @@
-# CAP-003: runtime algebraic cofactor & mixed-depth multi-output LUT4 synthesis.
+# CAP-003: anneal an exact XOR cover of all outputs with shared LUT4s at depth 3.
 #
-# Synthesizes general multi-output Algebraic Normal Form (ANF) Boolean systems into
-# bounded-depth 4-input LUT4 DAGs at run time with zero instance-specific tables:
-# 1. Algebraic 5-variable cofactor factoring (x_v * (c_1 ^ c_2)) and shared degree-3
-#    kernel extraction (w_K * x_r), lowering 5-variable monomial pairs and shared
-#    degree-4 quads into a single Depth-1 LUT4 plus a 2-pin Depth-2 product.
-# 2. Multi-output Depth-1 cut packing with spare-pin linear variable piggybacking.
-# 3. Depth-2 cross-output XOR sharing with GF(2) 3-of-4 differential cancellation
-#    ((a ^ b ^ c ^ d) ^ d = a ^ b ^ c) and exact O(1) mixed-weight pin budgeting.
-# 4. Bit-parallel truth-table LUT contraction across fanout-1 and fanout-2 cones.
+# Every output polynomial is an XOR of items, and an item is a product of variables
+# with an optional Depth-1 LUT. Items sit in shared Depth-2 LUTs, private Depth-2
+# LUTs or the output LUT itself. Each move rewrites items without changing any
+# output, so the circuit stays correct and only its size is searched. All choices
+# come from a fixed seed, and no instance data is stored.
 
 from __future__ import annotations
 from functools import reduce
-from itertools import combinations
-from typing import Dict, Iterable, List, Sequence, Set, Tuple
+from math import inf, log
+from typing import Dict, FrozenSet, Iterable, List, Sequence, Tuple
 
-Gate, Mon, _CM = Tuple[int, int, int, int, int], Tuple[int, ...], (0xAAAA, 0xCCCC, 0xF0F0, 0xFF00)
-
-
-class _RNG:
-    def __init__(self, seed: int) -> None:
-        self.s = seed
-
-    def rand(self) -> float:
-        self.s = (1664525 * self.s + 1013904223) & 0xFFFFFFFF
-        return self.s / 4294967296.0
+Gate, Mon = Tuple[int, int, int, int, int], Tuple[int, ...]
+# Cost shaping: credit for a nearly saved private LUT, and mild charges for LUTs
+# that hold many monomials or serve many outputs.
+SLOPE, SPREAD, SHARE = 0.6, 0.1, 0.1
+T_START, T_END = 0.2, 0.15
+P_MOVE, P_FORM, P_DROP, P_KEEP, P_JOIN = (int(p * 4096) for p in (0.55, 0.75, 0.7, 0.3, 0.8))
+# Per output mask: one unit in each output's 4-bit field, and the sharing term.
+SPLIT = [sum(1 << 4 * j for j in range(8) if u >> j & 1) for u in range(256)]
+SHARED = [SHARE * (u.bit_count() - 2) for u in range(256)]
+# (surviving starts, steps for each).
+ROUNDS = ((12, 11000), (6, 22000), (3, 44000), (1, 132000))
 
 
 def _norm_row(terms: Iterable[Sequence[int]]) -> List[Mon]:
     return sorted(reduce(lambda s, m: s ^ {tuple(sorted(set(m)))}, terms, set()))
 
 
-def _eval16(t0: int, t1: int, t2: int, t3: int, m: int) -> int:
-    n0, n1, n2, n3 = 0xFFFF ^ t0, 0xFFFF ^ t1, 0xFFFF ^ t2, 0xFFFF ^ t3
-    b, c = (n0 & n1, t0 & n1, n0 & t1, t0 & t1), (n2 & n3, t2 & n3, n2 & t3, t2 & t3)
-    return reduce(lambda a, r: a | (b[r & 3] & c[r >> 2]), [r for r in range(16) if (m >> r) & 1], 0)
-
-
 def _emit_poly(gates: List[Gate], memo: Dict[Tuple[Mon, ...], int], nv: int, prods: Iterable[Sequence[int]]) -> int:
     norm = tuple(_norm_row(prods))
-    if not norm or (len(norm) == 1 and len(norm[0]) == 1):
-        return norm[0][0] if norm else nv
+    if not norm or (len(norm) == 1 and len(norm[0]) == 1): return norm[0][0] if norm else nv
     if norm not in memo:
         pins = sorted({w for pr in norm for w in pr})
         idx, pad = {w: i for i, w in enumerate(pins)}, pins + [nv] * (4 - len(pins))
@@ -61,220 +51,257 @@ def _fallback(nv: int, clean_rows: Sequence[Sequence[Mon]]) -> Tuple[List[Gate],
         lay = [wires[m] if len(m) > 1 else m[0] for m in r if m]
         while len(lay) > 1:
             lay = [_emit_poly(gates, memo, nv, [(w,) for w in lay[i : i + 4]]) for i in range(0, len(lay), 4)]
-        if () in r:
-            gates.append((lay[0] if lay else nv, nv, nv, nv, 0x5555 if lay else 0xFFFF))
+        if () in r: gates.append((lay[0] if lay else nv, nv, nv, nv, 0x5555 if lay else 0xFFFF))
         outs.append((nv + len(gates)) if () in r else (lay[0] if lay else nv))
     return gates, outs
 
 
-def _min_d2(n1: int, n2: int, slots: int) -> int:
-    if slots < 0 or (n1 == 0 and n2 == 0):
-        return 99 if slots < 0 else 0
-    return next((d for d in range(max(0, (n1 + 2 * n2 - slots + 2) // 3), slots + 1) if n2 <= 2 * d + (slots - d) // 2), 99)
+class _Cover:
+    # State of an exact XOR cover of every output by shared Depth-1 and Depth-2 LUTs.
+    #
+    # An item (c, v) stands for XOR(c) AND the variables in mask v. XOR(c) is one
+    # LUT4 over at most four variables, and an empty c means a plain product of
+    # variables, which costs no LUT. An item reads one wire per variable in v and
+    # one for XOR(c). A LUT4 holds any items that read at most four distinct wires.
 
+    def __init__(self, nv: int, rows: Sequence[Sequence[int]]) -> None:
+        self.nv, self.n_out = nv, len(rows)
+        self.ids: Dict[Tuple[FrozenSet[int], int], int] = {(frozenset(), 0): 0}
+        self.body, self.var, self.mons, self.wires = [frozenset()], [0], [()], [0]
+        self.fn, self.fn_cost, self.order = [0], [0.0], [0]
+        self.fn_ids, self.toggles, self.forms, self.needs = {}, {}, {}, {}
+        self.start = [frozenset(self.item(frozenset((m,)), 0) for m in r) for r in rows]
 
-def _compact(nv: int, net: Tuple[List[Gate], List[int]]) -> Tuple[int, Tuple[List[Gate], List[int]]]:
-    gates, outputs = net
-    nodes, out_set = {nv + i + 1: (g[:4], g[4]) for i, g in enumerate(gates)}, set(outputs)
-    while True:
-        consumers: Dict[int, List[int]] = {w: [] for w in nodes}
-        for w, (pins, _) in nodes.items():
-            for x in [u for u in set(pins) if u in consumers]:
-                consumers[x].append(w)
-        changed = False
-        for fo in (0, 1, 2):
-            for x in [u for u in sorted(nodes) if u not in out_set and len(consumers[u]) == fo]:
-                if fo == 0:
-                    del nodes[x]
-                    changed = True
-                    break
-                xp, xm = nodes[x]
-                xr, ok, upd = set(xp) - {nv}, True, []
-                for w in consumers[x]:
-                    wp, wm = nodes[w]
-                    cut = sorted((set(wp) - {x, nv}) | xr)
-                    if len(cut) > 4:
-                        ok = False
-                        break
-                    pos, pad = {v: _CM[i] for i, v in enumerate(cut)}, cut + [nv] * (4 - len(cut))
-                    yt = _eval16(pos.get(xp[0], 0), pos.get(xp[1], 0), pos.get(xp[2], 0), pos.get(xp[3], 0), xm)
-                    wt = [yt if v == x else pos.get(v, 0) for v in wp]
-                    upd.append((w, ((pad[0], pad[1], pad[2], pad[3]), _eval16(wt[0], wt[1], wt[2], wt[3], wm))))
-                if ok:
-                    nodes.update(upd)
-                    del nodes[x]
-                    changed = True
-                    break
-            if changed:
-                break
-        if not changed:
-            break
-    remap, res, depth = {i: i for i in range(nv + 1)}, [], [0] * (nv + 1)
-    for w, (p, mask) in sorted(nodes.items()):
-        q = (remap[p[0]], remap[p[1]], remap[p[2]], remap[p[3]])
-        remap[w] = nv + len(res) + 1
-        res.append((q[0], q[1], q[2], q[3], mask))
-        depth.append(1 + max(depth[q[0]], depth[q[1]], depth[q[2]], depth[q[3]]))
-    return len(res) * (10 + max((depth[remap[x]] for x in outputs), default=0)), (res, [remap[x] for x in outputs])
+    def item(self, c: FrozenSet[int], v: int) -> int:
+        # Intern an item. 0 is the empty XOR and -1 does not fit.
+        if len(c) == 1:
+            m = next(iter(c))
+            if m & (m - 1) == 0: c, v = frozenset(), v | m
+        got = self.ids.get((c, v))
+        if got is None:
+            sup = reduce(lambda a, m: a | m, c, 0)
+            if sup & v or sup.bit_count() > 4 or (0 in c and not v) or v.bit_count() > (2 if c else 3): got = -1
+            else:
+                got = len(self.fn)
+                if c and c not in self.fn_ids:
+                    self.fn_ids[c] = len(self.fn_cost)
+                    self.fn_cost.append(1.0 + SPREAD * (len(c) - 1))
+                f = self.fn_ids[c] if c else 0
+                wires = v | (1 << self.nv + f if f else 0)
+                row = (c, v, tuple(sorted(m | v for m in c)) if c else (v,), wires, f, got - (wires.bit_count() << 24))
+                for column, x in zip((self.body, self.var, self.mons, self.wires, self.fn, self.order), row): column.append(x)
+            self.ids[(c, v)] = got
+        return got
+
+    def toggle(self, a: int, m: int) -> int:
+        # Item a XOR monomial m.
+        got = self.toggles.get((a, m))
+        if got is None:
+            c, v = self.body[a], self.var[a]
+            d = c ^ {m & ~v}
+            if not c: got = 0 if m == v else self.item(frozenset((v, m)), 0)
+            else: got = -1 if m & v != v else self.item(d, v) if d else 0
+            self.toggles[(a, m)] = got
+        return got
+
+    def other_forms(self, a: int) -> List[int]:
+        # The same function with other variables factored out.
+        if a not in self.forms:
+            ms = self.mons[a]
+            common = v = reduce(lambda x, m: x & m, ms)
+            got = {self.item(frozenset(ms), 0)}
+            while v:
+                got.add(self.item(frozenset(m & ~v for m in ms), v))
+                v = (v - 1) & common
+            self.forms[a] = sorted(x for x in got if x > 0 and x != a)
+        return self.forms[a]
+
+    def pack(self, items: Iterable[int], free: int):
+        # Fit items into the output LUT's free pins using the fewest private LUTs.
+        wires, order = self.wires, sorted(items, key=lambda a: self.order[a])
+        every = reduce(lambda x, a: x | wires[a], order, 0)
+        # A private LUT takes one pin and holds four wires.
+        for d in range(max(0, (every.bit_count() - free + 2) // 3), free + 1):
+            bins, room, held = [0] * (d + 1), [4] * d + [free - d], []
+            for a in order:
+                w, fit, best = wires[a], -1, 99
+                for k, b in enumerate(bins):
+                    total = (b | w).bit_count()
+                    if total <= room[k]:
+                        rank = 8 * total - 9 * b.bit_count()
+                        if rank < best: best, fit = rank, k
+                if fit < 0: break
+                bins[fit] |= w
+                held.append((fit, a))
+            else: return d, [[a for k, a in held if k == b] for b in range(d + 1)]
+        return 9, None
+
+    def need(self, items: FrozenSet[int], used: int) -> Tuple[int, float]:
+        # Private LUTs for one output, and the same with a slope toward the next one saved.
+        got = (99, 12.0)
+        if used <= 4:
+            d, pins = self.pack(items, 4 - used)[0], sum([self.wires[a].bit_count() for a in items])
+            got = (d if d < 9 else 99, d + SLOPE * (max(0.0, (pins - 4 + used) / 3) - d))
+        self.needs[(items, used)] = got
+        return got
+
+    def blocks(self, left, groups) -> Tuple[int, float]:
+        # (Depth-1 LUTs in use, their smoothed cost).
+        used = {self.fn[a] for a in frozenset().union(*left, *groups)}
+        return len(used) - (0 in used), sum([self.fn_cost[f] for f in used])
+
+    def price(self, left, groups, blocks: Tuple[int, float], limit: float = inf):
+        # (LUTs below the output layer, smoothed cost), or None once the cost passes limit.
+        hard, soft, taken, needs = len(groups) + blocks[0], len(groups) + blocks[1], 0, self.needs
+        for u in groups.values():
+            taken, soft = taken + SPLIT[u], soft + SHARED[u]
+        for l in left:
+            if soft > limit: return None
+            d, s = needs.get((l, taken & 15)) or self.need(l, taken & 15)
+            hard, soft, taken = hard + d, soft + s, taken >> 4
+        return (hard, soft) if soft <= limit else None
+
+    def anneal(self, state, steps: int, rng: int):
+        # Metropolis walk. Every move keeps each output's polynomial exact.
+        left, groups = state
+        n_out, wires, mons, toggles = self.n_out, self.wires, self.mons, self.toggles
+        blocks, best_state, pools, temp = self.blocks(left, groups), state, [None] * n_out, T_START
+        best, cur = self.price(left, groups, blocks)
+        for step in range(steps):
+            if not step & 1023: temp = T_START * (T_END / T_START) ** (step / steps)
+            # One draw supplies the move kind, the output and two item picks.
+            rng = (rng * 6364136223846793005 + 1442695040888963407) & 0xFFFFFFFFFFFFFFFF
+            kind, i = rng >> 52, (rng >> 41 & 2047) * n_out >> 11
+            if kind < P_FORM:
+                pool = pools[i]
+                if pool is None: pool = pools[i] = sorted(left[i]) + [a for g, u in groups.items() if u >> i & 1 for a in sorted(g)]
+                a = pool[(rng >> 29 & 4095) * len(pool) >> 12]
+                if kind < P_MOVE:
+                    # Move monomial m between two items of one output.
+                    b = pool[(rng >> 17 & 4095) * len(pool) >> 12]
+                    if a == b: continue
+                    m = mons[a][(rng >> 9 & 255) * len(mons[a]) >> 8]
+                    nb = toggles.get((b, m))
+                    if nb is None: nb = self.toggle(b, m)
+                    if nb <= 0: continue
+                    na = self.toggle(a, m)
+                    if na < 0: continue
+                else:
+                    forms = self.other_forms(a)
+                    if not forms: continue
+                    b, nb, m, na = -1, -1, 0, forms[(rng >> 17 & 4095) * len(forms) >> 12]
+                new = self._replace(left, groups, a, na, b, nb, m)
+                if new is None: continue
+                (new_left, new_groups), new_blocks = new, self.blocks(*new)
+            else:
+                new_left, new_groups, new_blocks = left, groups, blocks
+                q = rng >> 29 & 4095
+                if groups and q < P_DROP:
+                    g = list(groups)[(rng >> 17 & 4095) * len(groups) >> 12]
+                    new_groups = dict(groups)
+                    u = new_groups.pop(g)
+                    new_left = [l | g if u >> j & 1 else l for j, l in enumerate(left)]
+                if q > P_KEEP or not groups:
+                    rng = (rng * 6364136223846793005 + 1442695040888963407) & 0xFFFFFFFFFFFFFFFF
+                    k = (rng >> 32) * n_out >> 32
+                    both = sorted(new_left[i] & new_left[k]) if k != i else ()
+                    if not both: continue
+                    pick, w = [], 0
+                    while both:
+                        rng = (rng * 6364136223846793005 + 1442695040888963407) & 0xFFFFFFFFFFFFFFFF
+                        a = both.pop((rng >> 32) * len(both) >> 32)
+                        if (w | wires[a]).bit_count() <= 4: pick, w = pick + [a], w | wires[a]
+                    if w & (w - 1) == 0: continue
+                    g, u, new_left = frozenset(pick), 0, list(new_left)
+                    for j, l in enumerate(new_left):
+                        if g <= l:
+                            rng = (rng * 6364136223846793005 + 1442695040888963407) & 0xFFFFFFFFFFFFFFFF
+                            if j == i or j == k or rng >> 52 < P_JOIN: new_left[j], u = l - g, u | 1 << j
+                    if new_groups is groups: new_groups = dict(groups)
+                    new_groups[g] = new_groups.get(g, 0) | u
+            rng = (rng * 6364136223846793005 + 1442695040888963407) & 0xFFFFFFFFFFFFFFFF
+            priced = self.price(new_left, new_groups, new_blocks, cur - temp * log(((rng >> 32) + 1) / 4294967296.0))
+            if priced is None: continue
+            hard, soft = priced
+            cur, left, groups, blocks, pools = soft, new_left, new_groups, new_blocks, [None] * n_out
+            if hard < best: best, best_state = hard, (left, groups)
+        return best, best_state
+
+    def _replace(self, left, groups, a, na, b, nb, m):
+        # Swap a -> na and b -> nb everywhere, then repair outputs that used only one.
+        wires, pair, with_a, with_b = self.wires, frozenset((a, b)), 0, 0
+        fresh, new_left, new_groups, loose, every = {na, nb}, list(left), {}, [], range(self.n_out)
+
+        def swap(old):
+            h = set(old)
+            h -= pair
+            if not fresh.isdisjoint(h): return None
+            if na and a in old: h.add(na)
+            if b in old: h.add(nb)
+            return h
+
+        for g, u in groups.items():
+            if a in g or b in g:
+                h, w = swap(g), 0
+                if h is None: return None
+                with_a, with_b = with_a | (u if a in g else 0), with_b | (u if b in g else 0)
+                for x in h: w |= wires[x]
+                if w.bit_count() > 4: return None
+                if w & (w - 1) == 0:
+                    loose.append((h, u))
+                    continue
+                g = frozenset(h)
+            if g in new_groups: return None
+            new_groups[g] = u
+        for j, l in enumerate(left):
+            if a in l or b in l:
+                new_left[j] = swap(l)
+                if new_left[j] is None: return None
+                with_a, with_b = with_a | (1 << j if a in l else 0), with_b | (1 << j if b in l else 0)
+        for h, u in loose:
+            for j in [j for j in every if u >> j & 1]:
+                if not h.isdisjoint(new_left[j]): return None
+                new_left[j] = new_left[j] | h
+        odd = with_a ^ with_b if m else 0
+        s = self.item(frozenset((m,)), 0) if odd else 0
+        for j in [j for j in every if odd >> j & 1]:
+            # The leftover monomial must leave any shared LUT before it toggles.
+            for g, u in [(g, u) for g, u in new_groups.items() if u >> j & 1 and s in g]:
+                if not g.isdisjoint(new_left[j]): return None
+                new_left[j] = new_left[j] | g
+                if u == 1 << j: del new_groups[g]
+                else: new_groups[g] = u ^ 1 << j
+            new_left[j] = new_left[j] ^ {s}
+        for j in [j for j in every if (with_a | with_b) >> j & 1]:
+            l, mine = new_left[j], [g for g, u in new_groups.items() if u >> j & 1]
+            if len(l.union(*mine)) != len(l) + sum(map(len, mine)) or len(l) > 40: return None
+        return [l if type(l) is frozenset else frozenset(l) for l in new_left], new_groups
+
+    def build(self, state) -> Tuple[List[Gate], List[int]]:
+        gates, memo, outs, nv = [], {}, [], self.nv
+        split = lambda mask: tuple(v for v in range(nv) if mask >> v & 1)
+
+        def product(a):
+            if not self.body[a]: return split(self.var[a])
+            return (_emit_poly(gates, memo, nv, [split(m) for m in sorted(self.body[a])]),) + split(self.var[a])
+
+        for j, l in enumerate(state[0]):
+            shared = [sorted(g) for g, u in state[1].items() if u >> j & 1]
+            private = self.pack(l, 4 - len(shared))[1]
+            tops = [(_emit_poly(gates, memo, nv, [product(a) for a in g]),) for g in shared + private[:-1]]
+            outs.append(_emit_poly(gates, memo, nv, tops + [product(a) for a in private[-1]]))
+        return gates, outs
 
 
 def synthesize_lut4_netlist(num_vars: int, output_anf: List[List[Tuple[int, ...]]]) -> Tuple[List[Gate], List[int]]:
-    if not output_anf:
-        return [], []
-    clean_rows = [_norm_row(row) for row in output_anf]
-    if any(len(m) == 0 or len(m) > 4 for r in clean_rows for m in r):
-        return _fallback(num_vars, clean_rows)
-    n_out, terms = len(clean_rows), [tuple((m,) for m in r) for r in clean_rows]
-    mon = sorted({x for r in terms for x in r})
-    if len(mon) <= 4:
-        return _fallback(num_vars, clean_rows)
-    support = {x: set(x[0]) for x in mon}
-    packs = [(p, frozenset(p), len(p) - 1) for p in sorted({p for r in terms for k in range(2, 5) for p in combinations(r, k) if len(set().union(*(support[x] for x in p))) <= 4})]
-    non1, m_outs = [x for x in mon if len(x[0]) > 1], {x: {i for i, r in enumerate(terms) if x in r} for x in mon}
-    cof_packs = [(v, x1, x2, tuple(sorted((tuple(u for u in x1[0] if u != v), tuple(u for u in x2[0] if u != v))))) for v in range(num_vars) for a, x1 in enumerate([x for x in non1 if v in x[0]]) for x2 in [x for x in non1 if v in x[0]][a + 1 :] if len(support[x1] | support[x2]) == 5 and (m_outs[x1] & m_outs[x2])]
-    quads, triples, kern_map = [x for x in non1 if len(x[0]) == 4], {x[0] for x in non1 if len(x[0]) == 3}, {}
-    for a, q1 in enumerate(quads):
-        for sub in [s for s in combinations(q1[0], 3) if s in triples]:
-            kern_map.setdefault(sub, set()).add(q1)
-        for q2 in [q for q in quads[a + 1 :] if len(support[q1] & support[q]) == 3]:
-            kern_map.setdefault(tuple(sorted(support[q1] & support[q2])), set()).update((q1, q2))
-    kern_list = sorted((K, sorted(qs)) for K, qs in kern_map.items())
-
-    def plan_d1(rng: _RNG, strength: float, weight: float, mode: int):
-        rows, used = [set(r) for r in terms], [set() for _ in terms]
-        for K, qs in (kern_list if mode in (1, 3) else ()):
-            act_q = [q for q in qs if any(q in r for r in rows)] if rng.rand() < 0.55 else []
-            for q in (act_q if (K in triples and act_q) or len(act_q) >= 2 else ()):
-                for i in [i for i in range(n_out) if q in rows[i]]:
-                    rows[i].remove(q)
-                    used[i].add(("M", (K,), next(u for u in q[0] if u not in K)))
-        while True:
-            freq: Dict[Tuple[Mon, ...], int] = {}
-            for x in (x for r in rows for x in r):
-                freq[x] = freq.get(x, 0) + 1
-            best, score = None, -1e9
-            for p, ps, pm1 in packs:
-                outs = [i for i, r in enumerate(rows) if ps <= r]
-                if outs:
-                    val = sum(1 for x in p if len(x[0]) > 1 and freq[x] == len(outs)) - 1 + len(outs) * pm1 * weight + rng.rand() * strength
-                    if val > score:
-                        score, best = val, ("P", p, outs)
-            for v, x1, x2, cblk in (cof_packs if mode in (2, 3) else ()):
-                outs = [i for i, r in enumerate(rows) if x1 in r and x2 in r]
-                if outs:
-                    lo, f1, f2 = len(outs), freq.get(x1, 0), freq.get(x2, 0)
-                    val = (f1 == lo) + (f2 == lo) - 1 + (0.45 if (f1 - lo == 1 and len(x1[0]) == 2) or (f2 - lo == 1 and len(x2[0]) == 2) else 0.0) + lo * 0.08 * weight + rng.rand() * strength
-                    if val > score:
-                        score, best = val, ("C", (v, x1, x2, cblk), outs)
-            if best is None or score < 0.15:
-                break
-            for i in best[2]:
-                rows[i].difference_update(best[1] if best[0] == "P" else best[1][1:3])
-                used[i].add(("B", tuple(sorted(m for x in best[1] for m in x))) if best[0] == "P" else ("M", best[1][3], best[1][0]))
-        out_rows, do_lp = [used[i] | {("B", x) for x in rows[i]} for i in range(n_out)], rng.rand() < 0.5
-        while do_lp:
-            b_msk: Dict[Tuple, int] = {}
-            for i, r in enumerate(out_rows):
-                for it in r:
-                    b_msk[it] = b_msk.get(it, 0) | (1 << i)
-            hit = False
-            for lit in sorted([it for it in b_msk if it[0] == "B" and len(it[1]) == 1 and len(it[1][0]) == 1], key=lambda z: -b_msk[z].bit_count()):
-                v, lmsk = lit[1][0][0], b_msk[lit]
-                cands = [((v in {u for m in git[1] for u in m}, gmsk.bit_count(), rng.rand()), git, gmsk) for git, gmsk in b_msk.items() if git[0] == "B" and git != lit and not (len(git[1]) == 1 and len(git[1][0]) == 1) and (gmsk & ~lmsk) == 0 and len({u for m in git[1] for u in m} | {v}) <= 4]
-                if cands:
-                    _, git, gmsk = max(cands)
-                    for i in [i for i in range(n_out) if (gmsk >> i) & 1]:
-                        out_rows[i].difference_update((git, lit))
-                        out_rows[i].add(("B", tuple(sorted(set(git[1]) ^ {(v,)}))))
-                    hit = True
-                    break
-            if not hit:
-                break
-        return out_rows
-
-    def groups_d2(rows, rng: _RNG, strength: float, weight: float, use_diff: bool):
-        left, assigned = [set(r) for r in rows], [[] for _ in rows]
-        while True:
-            cands = set()
-            for a, b in combinations(range(n_out), 2):
-                ov = sorted(left[a] & left[b])
-                cands.update(g for k in range(2, min(4, len(ov)) + 1) for g in combinations(ov, k) if sum(1 if x[0] == "B" else 2 for x in g) <= 4)
-                if use_diff and len(ov) >= 3:
-                    ex_ab = ([x for x in sorted(left[a] - left[b]) if x[0] == "B"][:4], [x for x in sorted(left[b] - left[a]) if x[0] == "B"][:4])
-                    cands.update(tuple(sorted(base + (ex,))) for base in combinations([x for x in ov if x[0] == "B"], 3) for exs in ex_ab for ex in exs)
-            if not cands:
-                break
-            cur_n2 = [sum(1 for x in left[i] if x[0] == "M") for i in range(n_out)]
-            cur_n1, cur_sl = [len(left[i]) - cur_n2[i] for i in range(n_out)], [4 - len(assigned[i]) for i in range(n_out)]
-            cur_bef, act_i, best, val = [_min_d2(cur_n1[i], cur_n2[i], cur_sl[i]) for i in range(n_out)], [i for i in range(n_out) if cur_sl[i] > 0], None, -1e9
-            for g in sorted(cands):
-                gs, g2 = set(g), sum(1 for x in g if x[0] == "M")
-                g1, gp, elig, saving = len(g) - g2, len(g) + g2, [], 0
-                for i in act_i:
-                    df = gs - left[i]
-                    aft = _min_d2(cur_n1[i] - g1, cur_n2[i] - g2, cur_sl[i] - 1) if not df else (_min_d2(cur_n1[i] - 2, cur_n2[i], cur_sl[i] - 1) if use_diff and gp == 4 and len(g) == 4 and len(df) == 1 and next(iter(df))[0] == "B" else 99)
-                    if aft < 99 and (aft <= cur_bef[i] if not df else aft < cur_bef[i]):
-                        saving += cur_bef[i] - aft
-                        elig.append((i, df))
-                if len(elig) >= 2:
-                    sc = saving - 1 + weight * (len(elig) - 1) + 0.07 * gp + strength * rng.rand()
-                    if sc > val:
-                        val, best = sc, (g, elig)
-            if best is None or val < 0.35:
-                break
-            for i, diff in best[1]:
-                left[i] = (left[i] - set(best[0])) | diff
-                assigned[i].append(best[0])
-        freq: Dict[Tuple, int] = {}
-        for x in [x for r in left for x in r] + [x for g in {g for row in assigned for g in row} for x in g]:
-            freq[x] = freq.get(x, 0) + 1
-        directs: List[Tuple] = [() for _ in range(n_out)]
-        for i, r in enumerate(left):
-            rest, slots = sorted(r, key=lambda x: (0 if x[0] == "M" else 1, x)), 4 - len(assigned[i])
-            needed = _min_d2(sum(1 for x in rest if x[0] == "B"), sum(1 for x in rest if x[0] == "M"), slots)
-            if needed >= 99:
-                return None
-            for j in range(needed):
-                tn2, cands_p = sum(1 for x in rest if x[0] == "M"), []
-                for g in (g for k in range(1, min(4, len(rest)) + 1) for g in combinations(rest, k)):
-                    g2 = sum(1 for x in g if x[0] == "M")
-                    gp = len(g) + g2
-                    if 2 <= gp <= 4 and _min_d2(len(rest) - tn2 - (len(g) - g2), tn2 - g2, slots - 1) <= needed - j - 1:
-                        cands_p.append(((any(x[0] == "B" and freq.get(x, 0) == 1 and len({v for m in x[1] for v in m}) <= 5 - gp for x in g), -gp, rng.rand()), g))
-                if not cands_p:
-                    return None
-                g = max(cands_p)[1]
-                assigned[i].append(g)
-                slots, rest = slots - 1, [x for x in rest if x not in set(g)]
-            directs[i] = tuple(rest)
-        return assigned, directs
-
-    def build(pd2) -> Tuple[List[Gate], List[int]]:
-        gates, memo, bw, mids = [], {}, {}, {}
-        ip = lambda x: (bw.setdefault(x[1], _emit_poly(gates, memo, num_vars, x[1])),) if x[0] == "B" else (bw.setdefault(x[1], _emit_poly(gates, memo, num_vars, x[1])), x[2])
-        return gates, [_emit_poly(gates, memo, num_vars, [(mids.setdefault(g, _emit_poly(gates, memo, num_vars, [ip(x) for x in g])),) for g in pd2[0][i]] + [ip(x) for x in pd2[1][i]]) for i in range(n_out)]
-
-    best, cost, sl, seen = None, 10**9, [], set()
-    for t in range(220):
-        rng = _RNG(t + 1)
-        rows = plan_d1(rng, (t % 7) * 0.35, 0.12 + (t % 11) * 0.055, t % 4)
-        pd2 = groups_d2(rows, rng, (t % 8) * 0.26, (t % 9) * 0.2, t % 3 == 1)
-        if pd2 is not None:
-            c, net = _compact(num_vars, build(pd2))
-            sl.append((c, t, rows))
-            if c < cost:
-                cost, best = c, net
-    for _, t, rows in sorted(sl, key=lambda z: z[0]):
-        sig = tuple(tuple(sorted(r)) for r in rows)
-        if sig not in seen:
-            seen.add(sig)
-            for j in range(20):
-                rng = _RNG(1000 + t * 20 + j)
-                pd2 = groups_d2(rows, rng, (j % 6) * 0.6, (j % 5) * 0.22, j % 3 == 1)
-                if pd2 is not None:
-                    c, net = _compact(num_vars, build(pd2))
-                    if c < cost:
-                        cost, best = c, net
-            if len(seen) > 12:
-                break
-    return best if best is not None else _fallback(num_vars, clean_rows)
+    rows = [_norm_row(r) for r in output_anf]
+    if not rows or len(rows) > 8 or any(not r or len(r) > 16 or not 0 < len(m) <= 4 for r in rows for m in r or [()]):
+        return _fallback(num_vars, rows)
+    cover = _Cover(num_vars, [[sum(1 << v for v in m) for m in r] for r in rows])
+    found = [(999, k, (cover.start, {})) for k in range(ROUNDS[0][0])]
+    for r, (keep, steps) in enumerate(ROUNDS):
+        for n, (cost, k, state) in enumerate(found[:keep]):
+            got, best = cover.anneal(state, steps, 7919 * (64 * r + k) + 12345)
+            if got <= cost: found[n] = (got, k, best)
+        found.sort(key=lambda f: f[:2])
+    return cover.build(found[0][2])

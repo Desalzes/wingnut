@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import random
 import subprocess
 import sys
 import tempfile
@@ -22,15 +23,14 @@ GREEDY_SHA256 = "f246f74c146f93a24f689a1fb7bf434c0dac7ae034c0a635e4443223838da87
 
 
 class TestEpflBaseline(unittest.TestCase):
-    def test_frozen_sources_and_staging(self):
+    def test_frozen_sources_and_registration(self):
         source = (BASE / "submission.py").read_bytes()
         self.assertEqual(hashlib.sha256(source).hexdigest(), GREEDY_SHA256)
-        # Until registration and mandatory paired scoring land, only the
-        # exact tested greedy source may be staged in a submission-only PR.
-        staged = REPO / "capsules" / "CAP-006"
-        if staged.exists():
-            self.assertEqual((staged / "submission.py").read_bytes(), source)
-            self.assertFalse((staged / "capsule.json").exists(), "CAP-006 is not registered yet")
+        # This is a baseline-only registration. Keep submissions closed
+        # until mandatory same-base checks include CAP-006.
+        registered = REPO / "capsules" / "CAP-006"
+        self.assertEqual((registered / "submission.py").read_bytes(), source)
+        self.assertEqual((registered / "capsule.json").read_bytes(), (BASE / "capsule.json").read_bytes())
 
         data = REPO / "wingnut_bench" / "data" / "epfl"
         for name, digest in {
@@ -39,6 +39,28 @@ class TestEpflBaseline(unittest.TestCase):
             "cavlc": "125e0fdeb41ccadac5e6ada71f3c416fd026cfcbc8e75ad1c6b57ddc2b100f31",
         }.items():
             self.assertEqual(hashlib.sha256((data / f"{name}.aig").read_bytes()).hexdigest(), digest)
+
+    def test_registered_baseline_matches_fixture_on_both_offsets(self):
+        # The parent of the registration commit has no capsule.json.
+        # Check reproducibility only. This cannot certify an improvement.
+        public = cap006.prepare(0)
+        for offset in (1, 77):
+            with self.subTest(offset=offset):
+                expected = [permute_aig_npn(*g, seed=20261216 + offset * 131 + i)
+                            for i, g in enumerate(public)]
+                with patch.object(cap006, "score", wraps=cap006.score) as score:
+                    reference = runner.evaluate_capsule("CAP-006", FIXTURE, holdout_seed_offset=offset)
+                    registered = runner.evaluate_capsule("CAP-006", REPO, holdout_seed_offset=offset)
+                self.assertEqual(score.call_count, 2)
+                for call in score.call_args_list:
+                    self.assertEqual(call.args[0], expected)
+                for result in (reference, registered):
+                    self.assertTrue(result["containment"]["enforced"])
+                    self.assertEqual(result["submission_sha256"], GREEDY_SHA256)
+                    self.assertTrue(result["evaluation"]["details"]["exhaustive_all_truth_tables_verified"])
+                self.assertEqual(registered["candidate_score"], reference["candidate_score"])
+                self.assertEqual(registered["evaluation"]["details"]["circuits"],
+                                 reference["evaluation"]["details"]["circuits"])
 
     def test_strict_cli_and_replay(self):
         cmd = [sys.executable, "-m", "wingnut_bench", "evaluate", "CAP-006",
@@ -100,6 +122,31 @@ class TestEpflBaseline(unittest.TestCase):
         self.assertEqual(len(tables), 2)
         for table in tables:
             self.assertIn(table.bit_count(), (1, 3))
+
+    def test_real_graph_transforms_preserve_every_function(self):
+        """Each output must equal the original up to the seed's input map and output sign."""
+        public = cap006.prepare(0)
+        signs = set()
+        for offset in (1, 77):
+            for index, (graph, changed) in enumerate(zip(public, cap006.prepare(offset))):
+                n = graph[0]
+                rng = random.Random(20261216 + offset * 131 + index)
+                order = list(range(n))
+                rng.shuffle(order)
+                flips = [rng.randint(0, 1) for _ in range(n)]
+                rows = [
+                    sum(((row >> order[i] & 1) ^ flips[i]) << i for i in range(n))
+                    for row in range(1 << n)
+                ]
+                full = (1 << (1 << n)) - 1
+                before, after = eval_aig_truth_tables(*graph), eval_aig_truth_tables(*changed)
+                self.assertEqual(len(before), len(after))
+                for out, (old, new) in enumerate(zip(before, after)):
+                    moved = sum((old >> source & 1) << row for row, source in enumerate(rows))
+                    with self.subTest(offset=offset, circuit=cap006.CIRCUITS[index], output=out):
+                        self.assertIn(new, (moved, full ^ moved))
+                    signs.add(new == moved)
+        self.assertEqual(signs, {True, False}, "output negation must be exercised")
 
     def test_graph_transform_uses_frozen_seed_schedule(self):
         # Check the contract without scoring holdouts.

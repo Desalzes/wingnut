@@ -65,6 +65,8 @@ jobs:
         run: python3 -m wingnut_bench.holdout_gate --base-ref "${{ github.event.pull_request.base.sha }}" --offsets 1 77
 
       # The paired gate does not cover CAP-001, and `evaluate --strict` accepts ties.
+      # This compares with the recorded champion only. It cannot see a CAP-001 change
+      # that is worse than a merged win whose record has not landed yet.
       # HEAD is the PR merge commit, so its first parent is the exact base it merges into.
       - name: Require a public win for each changed open submission
         if: github.event_name == 'pull_request'

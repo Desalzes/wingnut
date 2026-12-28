@@ -1,5 +1,6 @@
 """Run the workflow's public-win step on real merge commits in a disposable clone."""
 
+import json
 import os
 from pathlib import Path
 import re
@@ -8,11 +9,14 @@ import sys
 import tempfile
 import unittest
 
+from wingnut_bench import _seccomp, evaluate_capsule
+
 REPO = Path(__file__).resolve().parents[1]
 STEP = "Require a public win for each changed open submission\n"
 SUBMISSION = "capsules/CAP-001/submission.py"
 
 
+@unittest.skipIf(_seccomp.unsupported_reason(), "needs the kernel filter")
 class TestPublicGateWorkflow(unittest.TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
@@ -28,6 +32,12 @@ class TestPublicGateWorkflow(unittest.TestCase):
                     target = self.root / source.relative_to(REPO)
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.write_bytes(source.read_bytes())
+        # Pin the copy's champion to its own score, so the comment-only edit is a tie
+        # even while a real, unrecorded win is checked out.
+        meta_path = self.root / "capsules/CAP-001/capsule.json"
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        meta["champion_score"] = evaluate_capsule("CAP-001", self.root)["candidate_score"]
+        meta_path.write_text(json.dumps(meta), encoding="utf-8")
         self.git("init", "-q")
         self.git("add", "-f", "wingnut_bench", "capsules")
         self.git("commit", "-qm", "base")

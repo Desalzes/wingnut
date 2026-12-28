@@ -3,11 +3,17 @@
 from __future__ import annotations
 
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import MagicMock, patch
 
 from wingnut_bench import SandboxViolationError, _seccomp, evaluate_all_capsules, evaluate_capsule, runner
+from wingnut_bench._referee import load_referee_module
+
+REPO = Path(__file__).resolve().parents[1]
+_Policy = MagicMock()
 
 REFEREE = '''
 INTERACTIVE = False
@@ -92,6 +98,38 @@ class TestCapsuleFolderIsSelfContained(unittest.TestCase):
 
 
 class TestRunnerIsGeneric(unittest.TestCase):
+    def test_a_referee_may_define_a_dataclass(self) -> None:
+        source = (
+            "from __future__ import annotations\nfrom dataclasses import dataclass\n"
+            "@dataclass\nclass Row:\n    cost: float\n" + REFEREE
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "referee.py"
+            path.write_text(source, encoding="utf-8")
+            module = load_referee_module(path, "wingnut_referee_toy")
+        self.assertEqual(module.Row(2.0).cost, 2.0)
+        self.assertNotIn("wingnut_referee_toy", sys.modules)
+
+    def test_holdout_seeds_change_the_real_instances(self) -> None:
+        """A referee that ignores its seed would turn the holdout into the public instance."""
+        def load(name):
+            folder = REPO / "capsules" / name
+            return load_referee_module(folder / "referee.py", f"seed_{name}"), json.loads(
+                (folder / "capsule.json").read_text(encoding="utf-8"))
+
+        referee, meta = load("CAP-003")
+        seen = [json.dumps(referee.prepare(meta, 20261216 + offset)) for offset in (0, 1, 77)]
+        self.assertEqual(len(set(seen)), 3)
+
+        referee, meta = load("CAP-002")
+        seeds = []
+        for offset in (0, 1, 77):
+            with patch.object(referee, "_gen_cap002_regime_trace", side_effect=StopIteration) as trace:
+                with self.assertRaises(StopIteration):
+                    referee.run(_Policy, referee.prepare(meta, 20261216 + offset))
+            seeds.append(trace.call_args.kwargs["seed"])
+        self.assertEqual([s - seeds[0] for s in seeds], [0, 1, 77])
+
     def test_runner_has_no_per_capsule_branch(self) -> None:
         text = Path(runner.__file__).read_text(encoding="utf-8")
         self.assertNotIn("capsule_id ==", text)

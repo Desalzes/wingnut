@@ -232,7 +232,10 @@ class TestHoldoutGate(unittest.TestCase):
                 "baseline_referee_sha256": referees[0], "candidate_referee_sha256": referees[1],
             }
             err = io.StringIO()
-            with patch.object(holdout_gate, "compare_holdouts", return_value=[row]), patch.object(
+            # One row is enough here. test_cap006_pairing covers complete inventories.
+            with patch.object(holdout_gate, "_check_coverage"), patch.object(
+                holdout_gate, "compare_holdouts", return_value=[row]
+            ), patch.object(
                 holdout_gate.sys, "argv", ["holdout_gate"]
             ), redirect_stdout(io.StringIO()), redirect_stderr(err):
                 return holdout_gate.main(), err.getvalue()

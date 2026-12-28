@@ -47,7 +47,8 @@ def main(argv: list[str] | None = None) -> int:
                 "Status compares against the public champion without checking the PR base.\n"
                 "For a public paired example, replace <trusted-full-sha> with the reviewed PR "
                 "base commit and run this from the checkout root.\n"
-                "python3 -m wingnut_bench.holdout_gate --base-ref <trusted-full-sha> --offsets 1 77",
+                "python3 -m wingnut_bench.holdout_gate --base-ref <trusted-full-sha> --offsets 1 77\n"
+                "The paired gate does not cover CAP-001.",
                 file=sys.stderr,
             )
         print(json.dumps(results if args.all else results[0], indent=2))

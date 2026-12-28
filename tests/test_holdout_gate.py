@@ -1,10 +1,11 @@
 """Regression controls for the instance-relative holdout gate."""
 from __future__ import annotations
 
+import io
 import subprocess
 import tempfile
 import unittest
-from contextlib import chdir
+from contextlib import chdir, redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -222,6 +223,26 @@ class TestHoldoutGate(unittest.TestCase):
             ):
                 with self.assertRaises(ValueError):
                     holdout_gate._base_files("base", "capsules/CAP-002")
+
+    def test_only_a_changed_referee_may_rescore_an_unchanged_submission(self):
+        def verdict(referees, sources=("same", "same")):
+            row = {
+                "capsule_id": "CAP-002", "offset": 1, "status": "REGRESSION_VS_BASELINE",
+                "baseline_submission_sha256": sources[0], "candidate_submission_sha256": sources[1],
+                "baseline_referee_sha256": referees[0], "candidate_referee_sha256": referees[1],
+            }
+            err = io.StringIO()
+            with patch.object(holdout_gate, "compare_holdouts", return_value=[row]), patch.object(
+                holdout_gate.sys, "argv", ["holdout_gate"]
+            ), redirect_stdout(io.StringIO()), redirect_stderr(err):
+                return holdout_gate.main(), err.getvalue()
+
+        code, message = verdict(("old", "new"))
+        self.assertEqual(code, 0)
+        self.assertIn("Maintainer review required", message)
+        self.assertEqual(verdict(("old", "old"))[0], 1)
+        self.assertEqual(verdict(("old", None))[0], 1)
+        self.assertEqual(verdict(("old", "new"), ("base", "candidate"))[0], 1)
 
     def test_public_offset_is_rejected(self):
         self.enterContext(patch.object(holdout_gate, "_resolve_base_ref", return_value="base-sha"))

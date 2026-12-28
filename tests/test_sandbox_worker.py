@@ -508,6 +508,7 @@ class TestContainmentIsRecordedOnEveryResult(unittest.TestCase):
         def fake_evaluate(capsule, root, holdout_seed_offset=0):
             return {"candidate_score": 90.0, "submission_sha256": "x", "containment": {"enforced": False}}
 
+        self.enterContext(mock.patch.object(holdout_gate, "_resolve_base_ref", return_value="base"))
         with mock.patch.object(holdout_gate, "_base_file", return_value=b"{}"), mock.patch.object(
             holdout_gate, "_base_files", return_value=["submission.py", "capsule.json", "referee.py"]
         ), mock.patch.object(

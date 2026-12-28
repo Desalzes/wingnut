@@ -36,8 +36,13 @@ The result carries `primary_metric_name`, `score`, `lower_is_better` and `detail
 - To check someone else's submission, copy only their `submission.py` into a
   clean worktree from the reviewed base. Keep isolation enabled and check
   `containment.enforced`. The kernel filter protects the submission step.
-- For a base that predates the move to capsule folders, the gate uses the
-  checkout's referee on both sides. Check a migration by comparing the old
-  and new evaluators directly, including their rejection of invalid outputs.
+- The gate resolves the base once and records that Git object ID on every
+  row. Save the ID with the scores so a later branch update cannot change
+  the meaning of a comparison.
+- For a base with the legacy inline graders, no referee loader and no
+  capsule referees, the gate reports the fallback on stderr and uses the
+  checkout's referee on both sides. A missing referee in a migrated base
+  stops the comparison. Check a migration by comparing the old and new
+  evaluators directly, including their rejection of invalid outputs.
 - Keep the code that judges an answer in `score`, which runs outside the sandbox on plain data. Put in `run` only what must touch the submission.
 - `referee.py` is trusted code, like `wingnut_bench/`. A submission PR may not change it (CI refuses a PR that edits a `submission.py` and any other file), and CODEOWNERS names the maintainer for it. Whoever can edit a referee can award themselves any score, so changes to one need the maintainer's review.

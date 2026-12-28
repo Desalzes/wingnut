@@ -446,26 +446,58 @@ class TestContainmentIsRecordedOnEveryResult(unittest.TestCase):
                     self.assertIn(limit, containment["rlimits"])
                 self.assertFalse(result["status"].startswith(runner.UNSANDBOXED_STATUS_PREFIX))
 
+    def _control_root(self) -> Path:
+        """Only test-owned code may run in the scorer process, even on a submission PR."""
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        cap = root / "capsules" / "CAP-001"
+        cap.mkdir(parents=True)
+        # The split-referee runner needs just the trusted grading code here.
+        referee = REPO_ROOT / "capsules" / "CAP-001" / "referee.py"
+        if referee.is_file():
+            shutil.copyfile(referee, cap / "referee.py")
+        # The schoolbook circuit beats this synthetic threshold in both modes.
+        (cap / "capsule.json").write_text(
+            '{"track":"test","title":"containment control","champion_score":40000}', encoding="utf-8"
+        )
+        (cap / "submission.py").write_text(
+            """def build_mul16_circuit():
+    # The 32 input wires come before the first node.
+    nodes = []
+    outputs = [None] * 31
+    for i in range(16):
+        for j in range(16):
+            nodes.append(("MUL18", i, 16 + j))
+            if outputs[i + j] is not None:
+                nodes.append(("ADD_P", outputs[i + j], 31 + len(nodes)))
+            outputs[i + j] = 31 + len(nodes)
+    return nodes, outputs
+""",
+            encoding="utf-8",
+        )
+        return root
+
     def test_an_unsandboxed_run_is_marked_and_cannot_pass_for_a_verified_one(self) -> None:
+        root = self._control_root()
         with mock.patch.dict(os.environ, {runner.UNSAFE_NO_SANDBOX_ENV: "1"}), contextlib.redirect_stderr(io.StringIO()) as err:
-            result = evaluate_capsule("CAP-001", repo_root=REPO_ROOT)
+            result = evaluate_capsule("CAP-001", repo_root=root)
         containment = result["containment"]
         self.assertIs(containment["enforced"], False)
         self.assertEqual(containment["mode"], "UNSAFE_NO_SANDBOX")
         self.assertIsNone(containment["kernel_filter"])
         self.assertIn("NOT a verified result", containment["warning"])
-        self.assertTrue(result["status"].startswith(runner.UNSANDBOXED_STATUS_PREFIX), result["status"])
-        self.assertNotEqual(result["status"], "VERIFIED_IMPROVEMENT")
+        self.assertEqual(result["status"], runner.UNSANDBOXED_STATUS_PREFIX + "VERIFIED_IMPROVEMENT")
         self.assertIn("NOT verified", err.getvalue())
 
     def test_the_score_itself_is_the_same_with_and_without_containment(self) -> None:
-        contained = evaluate_capsule("CAP-001", repo_root=REPO_ROOT)
+        root = self._control_root()
+        contained = evaluate_capsule("CAP-001", repo_root=root)
         with mock.patch.dict(os.environ, {runner.UNSAFE_NO_SANDBOX_ENV: "1"}), contextlib.redirect_stderr(io.StringIO()):
-            bare = evaluate_capsule("CAP-001", repo_root=REPO_ROOT)
+            bare = evaluate_capsule("CAP-001", repo_root=root)
+        self.assertEqual(contained["status"], "VERIFIED_IMPROVEMENT")
         self.assertEqual(contained["candidate_score"], bare["candidate_score"])
 
     def test_strict_mode_fails_an_unsandboxed_run_even_when_the_score_is_good(self) -> None:
-        argv = ["evaluate", "CAP-001", "--root", str(REPO_ROOT), "--strict"]
+        argv = ["evaluate", "CAP-001", "--root", str(self._control_root()), "--strict"]
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(wingnut_main(argv), 0)
             with mock.patch.dict(os.environ, {runner.UNSAFE_NO_SANDBOX_ENV: "1"}), contextlib.redirect_stderr(io.StringIO()):

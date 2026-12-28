@@ -1,7 +1,7 @@
 """Check public wins for changed open submissions from a trusted checkout root.
 
 Use a reviewed full base commit. The current scorer and any checkout referees
-are trusted. The base supplies data only. A zero exit can mean no open source
+are trusted. The base supplies data only, plus a contained source with --require-base-gain. A zero exit can mean no open source
 changed. No paired checks run here. CAP-006 is outside this check.
 """
 
@@ -14,10 +14,11 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 
 from . import _seccomp
 from .errors import CapsuleEvaluationError, E_WORKER_CRASH
-from .runner import UNSAFE_NO_SANDBOX_ENV, evaluate_capsule
+from .runner import UNSAFE_NO_SANDBOX_ENV, evaluate_capsule, meets_improvement_threshold
 
 OPEN_CAPSULES = ("CAP-001", "CAP-002", "CAP-003")
 
@@ -70,7 +71,27 @@ def _verify(name, digest, champion, record):
     return score
 
 
-def check_public(base: str) -> dict:
+def _score_base(name, original):
+    """Score the base source with the checkout's referee and metadata, under containment."""
+    with tempfile.TemporaryDirectory(prefix="wingnut-public-") as tmp:
+        folder = Path(tmp) / "capsules" / name
+        folder.mkdir(parents=True)
+        for item in ("capsule.json", "referee.py"):
+            source = Path("capsules") / name / item
+            if item == "capsule.json" or source.exists():
+                (folder / item).write_bytes(_read(source))
+        (folder / "submission.py").write_bytes(original)
+        record = evaluate_capsule(name, Path(tmp))
+    if (record.get("containment") or {}).get("enforced") is not True:
+        raise ValueError(f"{name}: missing base containment")
+    if record.get("submission_sha256") != hashlib.sha256(original).hexdigest():
+        raise ValueError(f"{name}: scored base source differs from the base commit")
+    if not _positive(record.get("candidate_score")):
+        raise ValueError(f"{name}: invalid base score")
+    return record["candidate_score"]
+
+
+def check_public(base: str, require_base_gain: bool = False) -> dict:
     """Compare actual working files to an exact base. Skip byte-identical sources."""
     if os.environ.get(UNSAFE_NO_SANDBOX_ENV) == "1":
         raise ValueError("public checks require containment")
@@ -120,6 +141,11 @@ def check_public(base: str) -> dict:
             score = _verify(name, digest, meta["champion_score"], record)
             row.update(status=record["status"], containment_enforced=True,
                        champion_score=meta["champion_score"], candidate_score=score)
+            if require_base_gain:
+                # The record can lag a merged win, so the champion alone is not enough.
+                row["base_score"] = base_score = _score_base(name, original)
+                if not meets_improvement_threshold(base_score, score, lower_is_better=True):
+                    raise ValueError(f"{name}: must beat the base submission by 2%, got {base_score} -> {score}")
         rows.append(row)
 
     for path, before in files.items():
@@ -131,9 +157,11 @@ def check_public(base: str) -> dict:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--base-ref", required=True, help="full SHA of a trusted base commit")
+    parser.add_argument("--require-base-gain", action="store_true",
+                        help="also require a 2%% gain over the base submission on the public instance")
     args = parser.parse_args(argv)
     try:
-        result = check_public(args.base_ref)
+        result = check_public(args.base_ref, args.require_base_gain)
     except subprocess.CalledProcessError:
         print("FAIL: cannot read base commit or its files from Git", file=sys.stderr)
         return 1

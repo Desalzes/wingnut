@@ -113,6 +113,38 @@ class TestPublicCheck(unittest.TestCase):
                 self.scorer.side_effect = score
                 self.run_check(status)
 
+    def test_base_gain_is_required_when_the_record_lags_a_merged_win(self):
+        self.source.write_bytes(b"# changed\n")
+        for base_score, passes in ((100.0, True), (96.0, False), (98.0, False), (99.9, False)):
+            def score(name, root, holdout_seed_offset=0):
+                data = (Path(root) / "capsules" / name / "submission.py").read_bytes()
+                is_base = Path(root) != self.root
+                self.assertEqual(data, b"# original\n" if is_base else b"# changed\n")
+                return {"capsule_id": name, "submission_sha256": hashlib.sha256(data).hexdigest(),
+                        "status": "VERIFIED_IMPROVEMENT", "containment": {"enforced": True},
+                        "champion_score": 100.0, "candidate_score": base_score if is_base else 98.0}
+            self.scorer.side_effect = score
+            with self.subTest(base_score=base_score):
+                self.assertEqual(self.run_check()["CAP-001"], "VERIFIED_IMPROVEMENT")
+                out, err = io.StringIO(), io.StringIO()
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    code = public_check.main(["--require-base-gain", "--base-ref", self.base])
+                self.assertEqual(code, 0 if passes else 1, err.getvalue())
+                if not passes:
+                    self.assertIn("must beat the base submission", err.getvalue())
+
+    def test_uncontained_base_is_refused(self):
+        self.source.write_bytes(b"# changed\n")
+        def score(name, root, holdout_seed_offset=0):
+            data = (Path(root) / "capsules" / name / "submission.py").read_bytes()
+            return {"capsule_id": name, "submission_sha256": hashlib.sha256(data).hexdigest(),
+                    "status": "VERIFIED_IMPROVEMENT", "containment": {"enforced": Path(root) == self.root},
+                    "champion_score": 100.0, "candidate_score": 98.0}
+        self.scorer.side_effect = score
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(public_check.main(["--require-base-gain", "--base-ref", self.base]), 1)
+        self.assertIn("missing base containment", err.getvalue())
+
     def test_invalid_results_do_not_count(self):
         self.source.write_bytes(b"# changed\n")
         valid = self.score("CAP-001", self.root)

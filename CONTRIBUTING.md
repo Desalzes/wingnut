@@ -41,7 +41,7 @@ The required `deterministic-gate` job runs the following checks.
 - Runs the unit tests and negative controls, then verifies the experiment registry.
 - Re-scores registered capsules under containment with `evaluate --all --strict`.
 - Compares the capsules in the [paired gate](docs/capsule-scorecard.md#check-the-paired-rows) against the PR base at offsets 1 and 77. Do not tune to these instances.
-- Requires each changed CAP-001, CAP-002 or CAP-003 submission to beat its recorded champion by at least 2%. Comment-only and clean-up edits fail this check, so ask a maintainer first.
+- Requires each changed CAP-001, CAP-002 or CAP-003 submission to beat both its recorded champion and the PR base by at least 2% on the public instance. Comment-only and clean-up edits fail this check, so ask a maintainer first.
 
 If a step fails, check its log and the [workflow commands](.github/workflows/verify-capsules.yml). A first CI run from a new contributor may need maintainer approval.
 

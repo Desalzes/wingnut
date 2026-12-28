@@ -16,12 +16,15 @@ Gate, Mon = Tuple[int, int, int, int, int], Tuple[int, ...]
 # that hold many monomials or serve many outputs.
 SLOPE, SPREAD, SHARE = 0.6, 0.1, 0.1
 T_START, T_END = 0.2, 0.15
-P_MOVE, P_FORM, P_DROP, P_KEEP, P_JOIN = (int(p * 4096) for p in (0.55, 0.75, 0.7, 0.3, 0.8))
+P_MOVE, P_FORM, P_DROP, P_KEEP, P_JOIN = (int(p * 4096) for p in (0.6, 0.82, 0.85, 0.15, 0.8))
+P_FREE = int(0.3 * 256)
+P_EXTRA = int(0.3 * 4294967296)
 # Per output mask: one unit in each output's 4-bit field, and the sharing term.
+SHAPE = (0, 8, 512, 32768, 2097152)
 SPLIT = [sum(1 << 4 * j for j in range(8) if u >> j & 1) for u in range(256)]
 SHARED = [SHARE * (u.bit_count() - 2) for u in range(256)]
 # (surviving starts, steps for each).
-ROUNDS = ((12, 11000), (6, 22000), (3, 44000), (1, 132000))
+ROUNDS = ((12, 16000), (6, 32000), (3, 64000), (1, 192000))
 
 
 def _norm_row(terms: Iterable[Sequence[int]]) -> List[Mon]:
@@ -68,8 +71,8 @@ class _Cover:
         self.nv, self.n_out = nv, len(rows)
         self.ids: Dict[Tuple[FrozenSet[int], int], int] = {(frozenset(), 0): 0}
         self.body, self.var, self.mons, self.wires = [frozenset()], [0], [()], [0]
-        self.fn, self.fn_cost, self.order = [0], [0.0], [0]
-        self.fn_ids, self.toggles, self.forms, self.needs = {}, {}, {}, {}
+        self.fn, self.fn_cost, self.order, self.size = [0], [0.0], [0], [0]
+        self.fn_ids, self.toggles, self.forms, self.fits, self.packed, self.needs = {}, {}, {}, {}, {}, [{} for _ in range(16)]
         self.start = [frozenset(self.item(frozenset((m,)), 0) for m in r) for r in rows]
 
     def item(self, c: FrozenSet[int], v: int) -> int:
@@ -88,8 +91,8 @@ class _Cover:
                     self.fn_cost.append(1.0 + SPREAD * (len(c) - 1))
                 f = self.fn_ids[c] if c else 0
                 wires = v | (1 << self.nv + f if f else 0)
-                row = (c, v, tuple(sorted(m | v for m in c)) if c else (v,), wires, f, got - (wires.bit_count() << 24))
-                for column, x in zip((self.body, self.var, self.mons, self.wires, self.fn, self.order), row): column.append(x)
+                row = (c, v, tuple(sorted(m | v for m in c)) if c else (v,), wires, f, got - (wires.bit_count() << 24), wires.bit_count())
+                for column, x in zip((self.body, self.var, self.mons, self.wires, self.fn, self.order, self.size), row): column.append(x)
             self.ids[(c, v)] = got
         return got
 
@@ -138,11 +141,16 @@ class _Cover:
 
     def need(self, items: FrozenSet[int], used: int) -> Tuple[int, float]:
         # Private LUTs for one output, and the same with a slope toward the next one saved.
-        got = (99, 12.0)
+        got, every, pins, shape = (99, 12.0), 0, 0, used
         if used <= 4:
-            d, pins = self.pack(items, 4 - used)[0], sum([self.wires[a].bit_count() for a in items])
+            for a in items: every, pins, shape = every | self.wires[a], pins + self.size[a], shape + SHAPE[self.size[a]]
+            # Without shared wires, only the number of items of each size matters.
+            key = shape if pins == every.bit_count() else None
+            d = self.packed.get(key)
+            if d is None: d = self.pack(items, 4 - used)[0]
+            if key is not None: self.packed[key] = d
             got = (d if d < 9 else 99, d + SLOPE * (max(0.0, (pins - 4 + used) / 3) - d))
-        self.needs[(items, used)] = got
+        self.needs[used][items] = got
         return got
 
     def blocks(self, left, groups) -> Tuple[int, float]:
@@ -155,16 +163,23 @@ class _Cover:
         hard, soft, taken, needs = len(groups) + blocks[0], len(groups) + blocks[1], 0, self.needs
         for u in groups.values():
             taken, soft = taken + SPLIT[u], soft + SHARED[u]
+        fresh = []
         for l in left:
+            got = needs[taken & 15].get(l)
+            if got is None: fresh.append((l, taken & 15))
+            else: hard, soft = hard + got[0], soft + got[1]
+            taken >>= 4
+        # Known costs come first, so most bad moves stop before any new packing.
+        for l, used in fresh:
             if soft > limit: return None
-            d, s = needs.get((l, taken & 15)) or self.need(l, taken & 15)
-            hard, soft, taken = hard + d, soft + s, taken >> 4
+            d, s = self.need(l, used)
+            hard, soft = hard + d, soft + s
         return (hard, soft) if soft <= limit else None
 
     def anneal(self, state, steps: int, rng: int):
-        # Metropolis walk. Every move keeps each output's polynomial exact.
+        # Metropolis walk. Every move is a pair of cancelling XORs, so outputs never change.
         left, groups = state
-        n_out, wires, mons, toggles = self.n_out, self.wires, self.mons, self.toggles
+        n_out, wires, mons, toggles, fits, body = self.n_out, self.wires, self.mons, self.toggles, self.fits, self.body
         blocks, best_state, pools, temp = self.blocks(left, groups), state, [None] * n_out, T_START
         best, cur = self.price(left, groups, blocks)
         for step in range(steps):
@@ -177,48 +192,82 @@ class _Cover:
                 if pool is None: pool = pools[i] = sorted(left[i]) + [a for g, u in groups.items() if u >> i & 1 for a in sorted(g)]
                 a = pool[(rng >> 29 & 4095) * len(pool) >> 12]
                 if kind < P_MOVE:
-                    # Move monomial m between two items of one output.
+                    # Move monomial m from item a to item b wherever they are used.
                     b = pool[(rng >> 17 & 4095) * len(pool) >> 12]
-                    if a == b: continue
+                    # A free product rarely repays becoming a LUT, so it is never the target.
+                    if a == b or not body[b]: continue
                     m = mons[a][(rng >> 9 & 255) * len(mons[a]) >> 8]
                     nb = toggles.get((b, m))
                     if nb is None: nb = self.toggle(b, m)
                     if nb <= 0: continue
                     na = self.toggle(a, m)
                     if na < 0: continue
+                    swap_b = {b, nb}
                 else:
                     forms = self.other_forms(a)
                     if not forms: continue
-                    b, nb, m, na = -1, -1, 0, forms[(rng >> 17 & 4095) * len(forms) >> 12]
-                new = self._replace(left, groups, a, na, b, nb, m)
-                if new is None: continue
-                (new_left, new_groups), new_blocks = new, self.blocks(*new)
+                    b, m, na = -1, 0, forms[(rng >> 17 & 4095) * len(forms) >> 12]
+                swap_a, odd, new_groups, loose = {a, na} if na else {a}, 0, {}, None
+                for g, u in groups.items():
+                    if a in g or b in g:
+                        h = g
+                        if a in g: h, odd = h ^ swap_a, odd ^ u
+                        if b in g: h, odd = h ^ swap_b, odd ^ u
+                        w = fits.get(h)
+                        if w is None: w = fits[h] = reduce(lambda x, z: x | wires[z], h, 0).bit_count()
+                        if w > 4: break
+                        if w < 2:
+                            loose = (loose or []) + [(h, u)]
+                            continue
+                        g = h
+                    if g in new_groups:
+                        u ^= new_groups.pop(g)
+                        if not u: continue
+                    new_groups[g] = u
+                else:
+                    new_left = list(left)
+                    for j, l in enumerate(left):
+                        if a in l: new_left[j], odd = new_left[j] ^ swap_a, odd ^ 1 << j
+                        if b in l: new_left[j], odd = new_left[j] ^ swap_b, odd ^ 1 << j
+                    for h, u in loose or ():
+                        new_left = [l ^ h if u >> j & 1 else l for j, l in enumerate(new_left)]
+                    if m and odd:
+                        free = 1 < m.bit_count() < 4 and rng & 255 < P_FREE
+                        rest = {self.item(frozenset(), m) if free else self.item(frozenset((m,)), 0)}
+                        new_left = [l ^ rest if odd >> j & 1 else l for j, l in enumerate(new_left)]
+                    w = 0
+                if w > 4: continue
+                new_blocks = self.blocks(new_left, new_groups)
             else:
-                new_left, new_groups, new_blocks = left, groups, blocks
-                q = rng >> 29 & 4095
+                new_left, new_groups, new_blocks, q = left, groups, blocks, rng >> 29 & 4095
                 if groups and q < P_DROP:
                     g = list(groups)[(rng >> 17 & 4095) * len(groups) >> 12]
                     new_groups = dict(groups)
                     u = new_groups.pop(g)
-                    new_left = [l | g if u >> j & 1 else l for j, l in enumerate(left)]
+                    new_left = [l ^ g if u >> j & 1 else l for j, l in enumerate(left)]
                 if q > P_KEEP or not groups:
                     rng = (rng * 6364136223846793005 + 1442695040888963407) & 0xFFFFFFFFFFFFFFFF
-                    k = (rng >> 32) * n_out >> 32
+                    k, w, g = (rng >> 32) * n_out >> 32, 0, set()
                     both = sorted(new_left[i] & new_left[k]) if k != i else ()
                     if not both: continue
-                    pick, w = [], 0
+                    if rng & 0xFFFFFFFF < P_EXTRA:
+                        # Output k may take an item it lacks and cancel it.
+                        extra = sorted(new_left[i] - new_left[k])
+                        if extra: both.append(-extra[(rng >> 20 & 4095) * len(extra) >> 12])
                     while both:
                         rng = (rng * 6364136223846793005 + 1442695040888963407) & 0xFFFFFFFFFFFFFFFF
-                        a = both.pop((rng >> 32) * len(both) >> 32)
-                        if (w | wires[a]).bit_count() <= 4: pick, w = pick + [a], w | wires[a]
+                        a = abs(both.pop((rng >> 32) * len(both) >> 32))
+                        if (w | wires[a]).bit_count() <= 4: w, g = w | wires[a], g | {a}
                     if w & (w - 1) == 0: continue
-                    g, u, new_left = frozenset(pick), 0, list(new_left)
+                    g, new_left, new_groups = frozenset(g), list(new_left), dict(new_groups)
+                    u = new_groups.get(g, 0)
                     for j, l in enumerate(new_left):
-                        if g <= l:
-                            rng = (rng * 6364136223846793005 + 1442695040888963407) & 0xFFFFFFFFFFFFFFFF
-                            if j == i or j == k or rng >> 52 < P_JOIN: new_left[j], u = l - g, u | 1 << j
-                    if new_groups is groups: new_groups = dict(groups)
-                    new_groups[g] = new_groups.get(g, 0) | u
+                        lacks = len(g - l) if not u >> j & 1 else 9
+                        if lacks > 1 or lacks and len(g) < 3: continue
+                        rng = (rng * 6364136223846793005 + 1442695040888963407) & 0xFFFFFFFFFFFFFFFF
+                        if j == i or j == k or rng >> 52 < P_JOIN: new_left[j], u = l ^ g, u | 1 << j
+                    if not u: continue
+                    new_groups[g] = u
             rng = (rng * 6364136223846793005 + 1442695040888963407) & 0xFFFFFFFFFFFFFFFF
             priced = self.price(new_left, new_groups, new_blocks, cur - temp * log(((rng >> 32) + 1) / 4294967296.0))
             if priced is None: continue
@@ -226,56 +275,6 @@ class _Cover:
             cur, left, groups, blocks, pools = soft, new_left, new_groups, new_blocks, [None] * n_out
             if hard < best: best, best_state = hard, (left, groups)
         return best, best_state
-
-    def _replace(self, left, groups, a, na, b, nb, m):
-        # Swap a -> na and b -> nb everywhere, then repair outputs that used only one.
-        wires, pair, with_a, with_b = self.wires, frozenset((a, b)), 0, 0
-        fresh, new_left, new_groups, loose, every = {na, nb}, list(left), {}, [], range(self.n_out)
-
-        def swap(old):
-            h = set(old)
-            h -= pair
-            if not fresh.isdisjoint(h): return None
-            if na and a in old: h.add(na)
-            if b in old: h.add(nb)
-            return h
-
-        for g, u in groups.items():
-            if a in g or b in g:
-                h, w = swap(g), 0
-                if h is None: return None
-                with_a, with_b = with_a | (u if a in g else 0), with_b | (u if b in g else 0)
-                for x in h: w |= wires[x]
-                if w.bit_count() > 4: return None
-                if w & (w - 1) == 0:
-                    loose.append((h, u))
-                    continue
-                g = frozenset(h)
-            if g in new_groups: return None
-            new_groups[g] = u
-        for j, l in enumerate(left):
-            if a in l or b in l:
-                new_left[j] = swap(l)
-                if new_left[j] is None: return None
-                with_a, with_b = with_a | (1 << j if a in l else 0), with_b | (1 << j if b in l else 0)
-        for h, u in loose:
-            for j in [j for j in every if u >> j & 1]:
-                if not h.isdisjoint(new_left[j]): return None
-                new_left[j] = new_left[j] | h
-        odd = with_a ^ with_b if m else 0
-        s = self.item(frozenset((m,)), 0) if odd else 0
-        for j in [j for j in every if odd >> j & 1]:
-            # The leftover monomial must leave any shared LUT before it toggles.
-            for g, u in [(g, u) for g, u in new_groups.items() if u >> j & 1 and s in g]:
-                if not g.isdisjoint(new_left[j]): return None
-                new_left[j] = new_left[j] | g
-                if u == 1 << j: del new_groups[g]
-                else: new_groups[g] = u ^ 1 << j
-            new_left[j] = new_left[j] ^ {s}
-        for j in [j for j in every if (with_a | with_b) >> j & 1]:
-            l, mine = new_left[j], [g for g, u in new_groups.items() if u >> j & 1]
-            if len(l.union(*mine)) != len(l) + sum(map(len, mine)) or len(l) > 40: return None
-        return [l if type(l) is frozenset else frozenset(l) for l in new_left], new_groups
 
     def build(self, state) -> Tuple[List[Gate], List[int]]:
         gates, memo, outs, nv = [], {}, [], self.nv

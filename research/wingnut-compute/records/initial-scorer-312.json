@@ -1,0 +1,50 @@
+{
+  "python": "3.12.16",
+  "architecture": "x86_64",
+  "device": "CPU only",
+  "event_control": {
+    "exhaustive_comparisons": 196608,
+    "long_comparisons": 3000,
+    "main_comparisons": 199608,
+    "extra_edge_comparisons": 84,
+    "mismatches": 0,
+    "reversed_order_detected": true,
+    "outputs": [
+      "final_state",
+      "completed_count"
+    ],
+    "seed": 12072
+  },
+  "circuit_control": {
+    "source_revision": "a6449c415eba5d7aa342c93688a9da52b8225fda",
+    "target": "CAP-003 public, independent circuit",
+    "gates": 114,
+    "outputs": 6,
+    "input_assignments": 65536,
+    "fault_detected": "Formal 2^16 equivalence FAILED on output 0 at input vector 0x0000",
+    "scorer_ms": [
+      1.3088,
+      10.3422,
+      2.7533,
+      2.3635,
+      3.2125,
+      1.8853,
+      3.0984,
+      2.363,
+      1.943,
+      1.908,
+      3.1274,
+      1.6879,
+      1.6571,
+      1.7304,
+      1.5834,
+      1.8273,
+      1.8003,
+      1.389,
+      1.4931,
+      1.4133,
+      1.5989
+    ],
+    "median_scorer_ms": 1.8273
+  }
+}

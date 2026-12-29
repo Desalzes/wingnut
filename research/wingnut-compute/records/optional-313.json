@@ -1,0 +1,55 @@
+{
+  "python": "3.13.5",
+  "architecture": "x86_64",
+  "device": "CPU only",
+  "event_control": {
+    "exhaustive_comparisons": 196608,
+    "long_comparisons": 3000,
+    "main_comparisons": 199608,
+    "extra_edge_comparisons": 84,
+    "mismatches": 0,
+    "reversed_order_detected": true,
+    "outputs": [
+      "final_state",
+      "completed_count"
+    ],
+    "seed": 12072
+  },
+  "circuit_control": {
+    "source_revision": "a6449c415eba5d7aa342c93688a9da52b8225fda",
+    "target": "CAP-003 public, independent circuit",
+    "gates": 114,
+    "outputs": 6,
+    "input_assignments": 65536,
+    "fault_detected": "Formal 2^16 equivalence FAILED on output 0 at input vector 0x0000",
+    "scorer_ms": [
+      3.7459,
+      3.3241,
+      3.4431,
+      2.5805,
+      2.4317,
+      2.7125,
+      4.7764,
+      3.4141,
+      3.5777,
+      4.7939,
+      4.071,
+      3.0262,
+      2.7696,
+      2.6237,
+      2.5782,
+      3.0596,
+      5.6141,
+      3.025,
+      2.2366,
+      2.6299,
+      3.0133
+    ],
+    "median_scorer_ms": 3.0262,
+    "official_evaluation": {
+      "ok": false,
+      "error": "E_TIMEOUT: TimeoutError: synthesize_lut4_netlist() exceeded 5.0s limit (6.44s)",
+      "wall_s": 6.7971
+    }
+  }
+}

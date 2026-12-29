@@ -1,0 +1,37 @@
+{
+  "environment": "shared Linux x86_64 workspace, CPU only",
+  "method": "Normal, contained CAP-003 public evaluation. Durations from timeout diagnostics, rounded by Wingnut. Last trial is also recorded in optional-313.json.",
+  "wingnut_revision": "a6449c415eba5d7aa342c93688a9da52b8225fda",
+  "attempts": [
+    {
+      "python": "3.12.16",
+      "search_seconds": 5.77,
+      "status": "E_TIMEOUT"
+    },
+    {
+      "python": "3.12.16",
+      "search_seconds": 8.42,
+      "status": "E_TIMEOUT"
+    },
+    {
+      "python": "3.12.16",
+      "search_seconds": 5.34,
+      "status": "E_TIMEOUT"
+    },
+    {
+      "python": "3.12.16",
+      "search_seconds": 5.61,
+      "status": "E_TIMEOUT"
+    },
+    {
+      "python": "3.13.5",
+      "search_seconds": 6.57,
+      "status": "E_TIMEOUT"
+    },
+    {
+      "python": "3.13.5",
+      "search_seconds": 6.44,
+      "status": "E_TIMEOUT"
+    }
+  ]
+}

@@ -6,6 +6,8 @@ Start with a decision. Would a different cache policy help? Is a benchmark rejec
 
 Pick a question from the [architecture tracks](../docs/architecture-tracks.md) or the [external research queue](external-research-queue-2026-12-20.md). Reproduce the baseline and state what would change your mind before tuning anything. Follow the [research contribution rules](../CONTRIBUTING.md#rules-for-research-and-rtl-changes).
 
+To compare CPU and GPU execution on stateful tasks, start with [Wingnut Compute](wingnut-compute/README.md). Its Python and C++ checks run without a GPU.
+
 **Example** — The [cache migration study](cache-migration-audit/README.md) asks what happens when moving data has a cost. Reproduce one workload with and without transfer charges, then compare the policy ranking. A result that disappears under realistic costs is worth publishing.
 
 To check a two-hart accelerator setup before changing the RTL, run the [stock SNAX ALU control](snax-stream/STOCK.md). It checks the operands linked into the program, both DMA requests on hart 1 and 100 result comparisons on hart 0.
